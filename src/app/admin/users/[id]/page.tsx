@@ -31,6 +31,23 @@ const TYPE_LABEL: Record<string, string> = {
   roi_level_income: "ROI level income",
 };
 
+// Strips technical IDs (manual_*/investment UUIDs) that clutter the ledger
+// note for admins trying to read the story at a glance — the full note is
+// still available on hover via the title attribute.
+function cleanNote(note: string | null): string {
+  if (!note) return "—";
+  return note
+    .replace(/\s*\(ID:\s*[^)]*\)/gi, "")
+    .replace(/\s*\(investment\s+[0-9a-f-]{36}\)/gi, "")
+    .trim() || "—";
+}
+
+function ledgerPillStyle(points: number) {
+  if (points > 0) return { background: "rgba(16,185,129,0.1)", color: "#10b981", border: "1px solid rgba(16,185,129,0.25)" };
+  if (points < 0) return { background: "rgba(239,68,68,0.08)", color: "#ef4444", border: "1px solid rgba(239,68,68,0.2)" };
+  return { background: "rgba(255,255,255,0.05)", color: "var(--muted)", border: "1px solid var(--border)" };
+}
+
 function Stat({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
     <div style={{ background: "var(--surface-2)", borderRadius: "var(--r-md)", padding: 14 }}>
@@ -406,22 +423,48 @@ export default async function UserJourney({ params }: { params: Promise<{ id: st
       </Card>
 
       {/* full ledger */}
-      <Card title="Full ledger" sub={`Complete transaction journey (latest ${ledger.length}).`}>
+      <Card title="Full ledger" sub={`Complete transaction journey (latest ${ledger.length}) — money in vs money out.`}>
         {ledger.length === 0 ? (
           <p style={{ color: "var(--faint)", fontSize: 14 }}>No transactions.</p>
         ) : (
           <table className="table">
-            <thead><tr><th>Type</th><th>Detail</th><th style={{ textAlign: "right" }}>Points</th><th style={{ textAlign: "right" }}>Balance</th><th style={{ textAlign: "right" }}>When</th></tr></thead>
+            <thead>
+              <tr>
+                <th>What happened</th>
+                <th style={{ textAlign: "right" }}>Amount</th>
+                <th style={{ textAlign: "right" }}>Balance after</th>
+                <th style={{ textAlign: "right" }}>When</th>
+              </tr>
+            </thead>
             <tbody>
-              {ledger.map((t) => (
-                <tr key={t.id}>
-                  <td><span className="pill">{TYPE_LABEL[t.type] ?? t.type}</span></td>
-                  <td style={{ color: "var(--muted)", fontSize: 12.5 }}>{t.note}</td>
-                  <td className="mono" style={{ textAlign: "right", fontWeight: 700, color: t.points >= 0 ? "var(--gold-bright)" : "var(--muted)" }}>{t.points >= 0 ? "+" : ""}{t.points}</td>
-                  <td className="mono" style={{ textAlign: "right" }}>{t.balanceAfter}</td>
-                  <td style={{ textAlign: "right", color: "var(--faint)", fontSize: 11 }}>{new Date(t.createdAt).toLocaleString()}</td>
-                </tr>
-              ))}
+              {ledger.map((t) => {
+                const when = new Date(t.createdAt);
+                return (
+                  <tr key={t.id}>
+                    <td style={{ padding: "10px 8px" }}>
+                      <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
+                        <span className="pill" style={{ width: "fit-content", fontSize: 11, fontWeight: 700, ...ledgerPillStyle(t.points) }}>
+                          {TYPE_LABEL[t.type] ?? t.type}
+                        </span>
+                        <span style={{ color: "var(--muted)", fontSize: 12.5 }} title={t.note ?? undefined}>
+                          {cleanNote(t.note)}
+                        </span>
+                      </div>
+                    </td>
+                    <td
+                      className="mono"
+                      style={{ textAlign: "right", fontWeight: 700, fontSize: 14, color: t.points > 0 ? "#10b981" : t.points < 0 ? "#ef4444" : "var(--muted)" }}
+                    >
+                      {t.points > 0 ? "+" : ""}{t.points}
+                    </td>
+                    <td className="mono" style={{ textAlign: "right" }}>{t.balanceAfter}</td>
+                    <td style={{ textAlign: "right", color: "var(--faint)", fontSize: 11.5 }}>
+                      {when.toLocaleDateString()}
+                      <div style={{ fontSize: 10.5 }}>{when.toLocaleTimeString()}</div>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         )}
