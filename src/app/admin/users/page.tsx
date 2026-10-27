@@ -25,15 +25,20 @@ export default async function UsersAdmin() {
           AND s.slab_level = ${users.currentSlab}
         LIMIT 1
       )`.as("matrix_pos"),
+      // 'gateway' requires a real completed deposit whose payment_id was NOT
+      // synthesized by an admin override — manuallyApproveDepositAction uses
+      // `manual_act_*`, manuallyInvestRoiPlanAction uses `manual_roi_*`. Both
+      // must be excluded, or a user whose only "deposit" is an admin-credited
+      // ROI investment gets mislabeled as having paid through the gateway.
       activationType: sql<string | null>`(
-        SELECT 
-          CASE 
+        SELECT
+          CASE
             WHEN EXISTS (
               SELECT 1 FROM crypto_transactions ct
-              WHERE ct.user_id = users.id 
-                AND ct.type = 'deposit' 
-                AND ct.status = 'completed' 
-                AND ct.payment_id NOT LIKE 'manual_act_%'
+              WHERE ct.user_id = users.id
+                AND ct.type = 'deposit'
+                AND ct.status = 'completed'
+                AND ct.payment_id NOT LIKE 'manual\_%' ESCAPE '\'
             ) THEN 'gateway'
             ELSE 'bypassed'
           END
