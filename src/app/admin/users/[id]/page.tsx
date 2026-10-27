@@ -42,11 +42,6 @@ function cleanNote(note: string | null): string {
     .trim() || "—";
 }
 
-function ledgerPillStyle(points: number) {
-  if (points > 0) return { background: "rgba(16,185,129,0.1)", color: "#10b981", border: "1px solid rgba(16,185,129,0.25)" };
-  if (points < 0) return { background: "rgba(239,68,68,0.08)", color: "#ef4444", border: "1px solid rgba(239,68,68,0.2)" };
-  return { background: "rgba(255,255,255,0.05)", color: "var(--muted)", border: "1px solid var(--border)" };
-}
 
 function Stat({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
@@ -423,50 +418,43 @@ export default async function UserJourney({ params }: { params: Promise<{ id: st
       </Card>
 
       {/* full ledger */}
-      <Card title="Full ledger" sub={`Complete transaction journey (latest ${ledger.length}) — money in vs money out.`}>
+      <Card title="Full ledger" sub={`How this user's balance got here, oldest to newest (latest ${ledger.length}).`}>
         {ledger.length === 0 ? (
           <p style={{ color: "var(--faint)", fontSize: 14 }}>No transactions.</p>
         ) : (
-          <table className="table">
-            <thead>
-              <tr>
-                <th>What happened</th>
-                <th style={{ textAlign: "right" }}>Amount</th>
-                <th style={{ textAlign: "right" }}>Balance after</th>
-                <th style={{ textAlign: "right" }}>When</th>
-              </tr>
-            </thead>
-            <tbody>
-              {ledger.map((t) => {
-                const when = new Date(t.createdAt);
-                return (
-                  <tr key={t.id}>
-                    <td style={{ padding: "10px 8px" }}>
-                      <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
-                        <span className="pill" style={{ width: "fit-content", fontSize: 11, fontWeight: 700, ...ledgerPillStyle(t.points) }}>
-                          {TYPE_LABEL[t.type] ?? t.type}
-                        </span>
-                        <span style={{ color: "var(--muted)", fontSize: 12.5 }} title={t.note ?? undefined}>
-                          {cleanNote(t.note)}
-                        </span>
-                      </div>
-                    </td>
-                    <td
-                      className="mono"
-                      style={{ textAlign: "right", fontWeight: 700, fontSize: 14, color: t.points > 0 ? "#10b981" : t.points < 0 ? "#ef4444" : "var(--muted)" }}
-                    >
-                      {t.points > 0 ? "+" : ""}{t.points}
-                    </td>
-                    <td className="mono" style={{ textAlign: "right" }}>{t.balanceAfter}</td>
-                    <td style={{ textAlign: "right", color: "var(--faint)", fontSize: 11.5 }}>
-                      {when.toLocaleDateString()}
-                      <div style={{ fontSize: 10.5 }}>{when.toLocaleTimeString()}</div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            {[...ledger].reverse().map((t, i, arr) => {
+              const when = new Date(t.createdAt);
+              const isCredit = t.points > 0;
+              const isDebit = t.points < 0;
+              const dotColor = isCredit ? "#10b981" : isDebit ? "#ef4444" : "var(--muted)";
+              const description = cleanNote(t.note) !== "—" ? cleanNote(t.note) : (TYPE_LABEL[t.type] ?? t.type);
+              return (
+                <div
+                  key={t.id}
+                  style={{
+                    display: "flex",
+                    gap: 12,
+                    padding: "10px 4px",
+                    borderBottom: i < arr.length - 1 ? "1px solid var(--border)" : "none",
+                  }}
+                >
+                  <span style={{ width: 8, height: 8, borderRadius: "50%", background: dotColor, marginTop: 6, flexShrink: 0 }} />
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontSize: 13.5, lineHeight: 1.4 }} title={t.note ?? undefined}>
+                      {description}{" "}
+                      <span className="mono" style={{ fontWeight: 700, color: dotColor }}>
+                        {isCredit ? "+" : ""}{t.points} pts
+                      </span>
+                    </div>
+                    <div style={{ fontSize: 11, color: "var(--faint)", marginTop: 2 }}>
+                      balance became <span className="mono">{t.balanceAfter}</span> · {when.toLocaleDateString()} {when.toLocaleTimeString()}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         )}
       </Card>
     </div>
