@@ -42,6 +42,37 @@ function cleanNote(note: string | null): string {
     .trim() || "—";
 }
 
+// The embedded "(ID: xxx)" in a note is the same payment_id convention
+// crypto_transactions uses — manual_act_*/manual_roi_* mean an admin
+// credited this without any real payment, exactly like the "Gateway Paid"
+// vs "System Bypassed" badge on the players list.
+function extractPaymentId(note: string | null): string | null {
+  const m = note?.match(/\(ID:\s*([^)]+)\)/i);
+  return m ? m[1].trim() : null;
+}
+
+const BONUS_TYPES = new Set([
+  "slot_credit", "referral_bonus", "royalty_payout", "royalty_reserve_reward",
+  "roi_direct_income", "roi_daily_payout", "roi_level_income", "upgrade_take", "exit_payout",
+]);
+const FEE_TYPES = new Set(["id_pin_fee", "royalty_fee", "activation_fee", "upgrade_fee", "company_fee"]);
+
+/** What KIND of money movement this is — the thing admins actually need to tell apart at a glance. */
+function categorize(t: { type: string; note: string | null }): { label: string; color: string } {
+  if (t.type === "usdt_deposit") {
+    const paymentId = extractPaymentId(t.note);
+    return paymentId?.startsWith("manual_")
+      ? { label: "Admin bypass — no real payment", color: "#f59e0b" }
+      : { label: "Real wallet deposit", color: "#10b981" };
+  }
+  if (t.type === "usdt_withdrawal") return { label: "Withdrawal", color: "#6fc3f7" };
+  if (t.type === "adjustment") return { label: "Adjustment", color: "#a78bfa" };
+  if (t.type === "roi_investment") return { label: "Investment", color: "#f5c617" };
+  if (BONUS_TYPES.has(t.type)) return { label: "Bonus / earning", color: "#10b981" };
+  if (FEE_TYPES.has(t.type)) return { label: "Fee", color: "#ef4444" };
+  return { label: TYPE_LABEL[t.type] ?? t.type, color: "var(--muted)" };
+}
+
 
 function Stat({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
@@ -429,6 +460,7 @@ export default async function UserJourney({ params }: { params: Promise<{ id: st
               const isDebit = t.points < 0;
               const dotColor = isCredit ? "#10b981" : isDebit ? "#ef4444" : "var(--muted)";
               const description = cleanNote(t.note) !== "—" ? cleanNote(t.note) : (TYPE_LABEL[t.type] ?? t.type);
+              const category = categorize(t);
               return (
                 <div
                   key={t.id}
@@ -441,7 +473,21 @@ export default async function UserJourney({ params }: { params: Promise<{ id: st
                 >
                   <span style={{ width: 8, height: 8, borderRadius: "50%", background: dotColor, marginTop: 6, flexShrink: 0 }} />
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: 13.5, lineHeight: 1.4 }} title={t.note ?? undefined}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                      <span
+                        className="pill"
+                        style={{
+                          fontSize: 10,
+                          fontWeight: 700,
+                          background: `${category.color}1a`,
+                          color: category.color,
+                          border: `1px solid ${category.color}40`,
+                        }}
+                      >
+                        {category.label}
+                      </span>
+                    </div>
+                    <div style={{ fontSize: 13.5, lineHeight: 1.4, marginTop: 3 }} title={t.note ?? undefined}>
                       {description}{" "}
                       <span className="mono" style={{ fontWeight: 700, color: dotColor }}>
                         {isCredit ? "+" : ""}{t.points} pts
