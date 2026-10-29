@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { getUserJourney } from "@/lib/queries";
+import { getUserJourney, getUserPaymentsSummary } from "@/lib/queries";
 import { memberCode } from "@/db/schema";
 import { toggleAutoUpgradeAction, manuallyActivateUserAction, reverseExitAction, manuallyInvestRoiPlanAction } from "@/app/actions/admin";
-import { getRoiSettings, getRoiDirectsPerformance, getRoiOverview } from "@/lib/roiPlan";
+import { getRoiSettings, getRoiDirectsPerformance, getRoiOverview, getRoiIncomeBreakdown } from "@/lib/roiPlan";
 import { RoiReverseButton } from "@/components/RoiReverseButton";
 import { FreezeUserButton } from "@/components/FreezeUserButton";
 
@@ -110,6 +110,13 @@ export default async function UserJourney({ params }: { params: Promise<{ id: st
   const roiDirects = await getRoiDirectsPerformance(user.id);
   const roiOverview = await getRoiOverview(user.id);
   const roiInvestments = roiOverview.me?.investments ?? [];
+  const roiIncome = await getRoiIncomeBreakdown(user.id);
+  const payments = await getUserPaymentsSummary(user.id);
+
+  const roiEarnedCombined = (roiOverview.me?.earned ?? 0) + (roiOverview.me?.tokenEarned ?? 0);
+  const totalEarnedAllSources = payments.mainEarningsTotal + roiEarnedCombined;
+  const totalWithdrawableNow = payments.mainWithdrawablePoints + (roiOverview.me?.withdrawableBalance ?? 0);
+  const earningByType = Object.fromEntries(payments.mainEarningsBySource.map((r) => [r.type, r]));
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
@@ -210,6 +217,112 @@ export default async function UserJourney({ params }: { params: Promise<{ id: st
           <Stat label="Joined" value={new Date(user.createdAt).toLocaleDateString()} />
         </div>
       </div>
+
+      {/* earnings & payouts — the single place to answer "how much, from what, what's paid out, what's pending, what can they withdraw now" */}
+      <Card title="Earnings & payouts" sub="Combined across the main plan and the ROI plan.">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 12, marginBottom: 20 }}>
+          <Stat label="Total earned (all sources)" value={totalEarnedAllSources.toLocaleString()} accent />
+          <Stat label="Withdrawable right now" value={totalWithdrawableNow.toLocaleString()} accent />
+          <Stat label="Already paid out" value={(payments.completedWithdrawalsTotal.main + payments.completedWithdrawalsTotal.roi).toLocaleString()} />
+          <Stat
+            label="Pending payout"
+            value={payments.pendingWithdrawals.length > 0 ? `${payments.pendingWithdrawals.reduce((s, w) => s + w.amountPoints, 0)} (${payments.pendingWithdrawals.length})` : "None"}
+          />
+        </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 16 }}>
+          <div>
+            <div style={{ fontSize: 12.5, fontWeight: 700, color: "var(--muted)", marginBottom: 8 }}>Main plan — by source</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              {[
+                ["slot_credit", "Slot credits"],
+                ["referral_bonus", "Sponsor rewards"],
+                ["royalty_payout", "Royalty rank"],
+                ["royalty_reserve_reward", "Royalty reserve"],
+              ].map(([key, label]) => {
+                const row = earningByType[key];
+                return (
+                  <div key={key} style={{ display: "flex", justifyContent: "space-between", fontSize: 13 }}>
+                    <span style={{ color: "var(--muted)" }}>{label}</span>
+                    <span className="mono">
+                      {(row?.total ?? 0).toLocaleString()}
+                      {row && row.count > 0 && <span style={{ color: "var(--faint)", fontSize: 11 }}> ({row.count}×)</span>}
+                    </span>
+                  </div>
+                );
+              })}
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, fontWeight: 700, borderTop: "1px solid var(--border)", paddingTop: 6, marginTop: 2 }}>
+                <span>Main plan total</span>
+                <span className="mono">{payments.mainEarningsTotal.toLocaleString()}</span>
+              </div>
+              <div style={{ fontSize: 11.5, color: "var(--faint)" }}>
+                Withdrawable now: <span className="mono">{payments.mainWithdrawablePoints}</span>
+                {payments.mainLockedPoints > 0 && <> · locked: <span className="mono">{payments.mainLockedPoints}</span></>}
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div style={{ fontSize: 12.5, fontWeight: 700, color: "var(--muted)", marginBottom: 8 }}>ROI plan — by source</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              {[
+                ["Direct income", roiIncome.directIncome],
+                ["Daily ROI", roiIncome.dailyPayout],
+                ["Level income", roiIncome.levelIncome],
+              ].map(([label, row]) => (
+                <div key={label as string} style={{ display: "flex", justifyContent: "space-between", fontSize: 13 }}>
+                  <span style={{ color: "var(--muted)" }}>{label as string}</span>
+                  <span className="mono">
+                    ${(row as { total: number }).total.toFixed(2)}
+                    {(row as { count: number }).count > 0 && <span style={{ color: "var(--faint)", fontSize: 11 }}> ({(row as { count: number }).count}×)</span>}
+                  </span>
+                </div>
+              ))}
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, fontWeight: 700, borderTop: "1px solid var(--border)", paddingTop: 6, marginTop: 2 }}>
+                <span>ROI plan total</span>
+                <span className="mono">${roiEarnedCombined.toFixed(2)}</span>
+              </div>
+              <div style={{ fontSize: 11.5, color: "var(--faint)" }}>
+                Withdrawable now: <span className="mono">${(roiOverview.me?.withdrawableBalance ?? 0).toLocaleString()}</span> (separate ROI wallet)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {payments.pendingWithdrawals.length > 0 && (
+          <div style={{ marginTop: 18, padding: 12, borderRadius: 10, background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.25)" }}>
+            <div style={{ fontSize: 12.5, fontWeight: 700, color: "#f59e0b", marginBottom: 6 }}>⏳ Pending withdrawal{payments.pendingWithdrawals.length > 1 ? "s" : ""}</div>
+            {payments.pendingWithdrawals.map((w) => (
+              <div key={w.id} style={{ fontSize: 12.5, color: "var(--muted)", display: "flex", justifyContent: "space-between" }}>
+                <span>{w.source === "roi" ? "ROI wallet" : "Main wallet"} — {w.status.replace(/_/g, " ")}</span>
+                <span className="mono">{w.amountPoints} pts · {new Date(w.createdAt).toLocaleDateString()}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {payments.withdrawals.length > 0 && (
+          <div style={{ marginTop: 18 }}>
+            <div style={{ fontSize: 12.5, fontWeight: 700, color: "var(--muted)", marginBottom: 8 }}>Withdrawal history</div>
+            <table className="table">
+              <thead>
+                <tr><th>Wallet</th><th>Status</th><th style={{ textAlign: "right" }}>Points</th><th style={{ textAlign: "right" }}>USDT</th><th style={{ textAlign: "right" }}>When</th></tr>
+              </thead>
+              <tbody>
+                {payments.withdrawals.map((w) => (
+                  <tr key={w.id}>
+                    <td>{w.source === "roi" ? "ROI" : "Main"}</td>
+                    <td style={{ textTransform: "capitalize" }}>{w.status.replace(/_/g, " ")}</td>
+                    <td className="mono" style={{ textAlign: "right" }}>{w.amountPoints}</td>
+                    <td className="mono" style={{ textAlign: "right" }}>{Number(w.amountUsdt).toFixed(2)}</td>
+                    <td style={{ textAlign: "right", color: "var(--faint)", fontSize: 12 }}>{new Date(w.createdAt).toLocaleDateString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Card>
 
       {/* slots / downline */}
       <Card title="Slots & downline" sub="Players placed beneath this user, by stage (who filled each slot).">

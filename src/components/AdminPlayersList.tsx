@@ -19,6 +19,11 @@ export type PlayerRow = {
   createdAt: Date;
   matrixPos?: number | null;
   activationType?: string | null;
+  mainEarned: number;
+  roiEarned: number;
+  roiWithdrawable: number;
+  mainWithdrawableNow: number;
+  pendingWithdrawalCount: number;
 };
 
 export function AdminPlayersList({ initialRows }: { initialRows: PlayerRow[] }) {
@@ -256,6 +261,8 @@ export function AdminPlayersList({ initialRows }: { initialRows: PlayerRow[] }) 
                 <th>Status</th>
                 <th>Joined</th>
                 <th style={{ textAlign: "right" }}>Balance</th>
+                <th style={{ textAlign: "right" }}>Earned (all sources)</th>
+                <th style={{ textAlign: "right" }}>Withdrawable now</th>
                 <th></th>
               </tr>
             </thead>
@@ -330,6 +337,17 @@ export function AdminPlayersList({ initialRows }: { initialRows: PlayerRow[] }) 
                   </td>
                   <td className="mono" style={{ textAlign: "right", fontWeight: 700 }}>
                     {r.balance.toLocaleString()}
+                  </td>
+                  <td className="mono" style={{ textAlign: "right" }} title={`Main plan: ${r.mainEarned.toLocaleString()} · ROI plan: $${r.roiEarned.toFixed(2)}`}>
+                    {(r.mainEarned + r.roiEarned).toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                  </td>
+                  <td className="mono" style={{ textAlign: "right" }}>
+                    <div>{(r.mainWithdrawableNow + r.roiWithdrawable).toLocaleString()}</div>
+                    {r.pendingWithdrawalCount > 0 && (
+                      <div style={{ fontSize: 10, color: "#f59e0b", fontWeight: 700 }}>
+                        ⏳ {r.pendingWithdrawalCount} pending
+                      </div>
+                    )}
                   </td>
                   <td style={{ textAlign: "right", display: "flex", gap: 12, justifyContent: "flex-end", alignItems: "center" }}>
                     {r.status === "registered" && (

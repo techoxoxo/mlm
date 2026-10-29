@@ -2,7 +2,11 @@ import { and, desc, eq, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { readDb as db, schema } from "@/db";
 
-const { users, slabs, slots, transactions, slabCompletions, royaltyPayouts } = schema;
+const { users, slabs, slots, transactions, slabCompletions, royaltyPayouts, cryptoTransactions } = schema;
+
+const PENDING_WITHDRAWAL_STATUSES = ["pending", "pending_admin_approval", "processing"] as const;
+/** Main-plan earning types — excludes deposits, fees, withdrawals, and ROI-plan income (tracked separately via roi_transactions). */
+const MAIN_EARNING_TYPES = ["slot_credit", "referral_bonus", "royalty_payout", "royalty_reserve_reward"] as const;
 
 export function maskName(serialNo: number | null): string {
   return serialNo ? `APX-${String(serialNo).padStart(6, '0')}` : "APX-000000";
@@ -540,6 +544,76 @@ export async function getUserWithdrawableDetails(userId: string) {
     pointsBalance: user.pointsBalance,
     lockedPoints,
     withdrawablePoints,
+  };
+}
+
+export type UserPaymentsSummary = {
+  mainEarningsBySource: { type: string; total: number; count: number }[];
+  mainEarningsTotal: number;
+  mainWithdrawablePoints: number;
+  mainLockedPoints: number;
+  withdrawals: {
+    id: string;
+    source: string;
+    status: string;
+    amountUsdt: string;
+    amountPoints: number;
+    txHash: string | null;
+    createdAt: Date;
+  }[];
+  completedWithdrawalsTotal: { main: number; roi: number };
+  pendingWithdrawals: { id: string; source: string; status: string; amountPoints: number; createdAt: Date }[];
+};
+
+/**
+ * Everything an admin needs to answer "how much did this user earn, from
+ * what, what have they already withdrawn, is anything pending, and how much
+ * can they withdraw right now" for the MAIN plan. ROI-plan earnings/payouts
+ * are tracked separately (see getRoiOverview/getRoiIncomeBreakdown in
+ * roiPlan.ts) and combined with this on the admin user detail page.
+ */
+export async function getUserPaymentsSummary(userId: string): Promise<UserPaymentsSummary> {
+  const [earningsRows, withdrawals, withdrawableDetails] = await Promise.all([
+    db
+      .select({
+        type: transactions.type,
+        total: sql<number>`coalesce(sum(${transactions.points}),0)::int`,
+        count: sql<number>`count(*)::int`,
+      })
+      .from(transactions)
+      .where(and(eq(transactions.userId, userId), sql`${transactions.type} in ${MAIN_EARNING_TYPES}`))
+      .groupBy(transactions.type),
+    db
+      .select({
+        id: cryptoTransactions.id,
+        source: cryptoTransactions.source,
+        status: cryptoTransactions.status,
+        amountUsdt: cryptoTransactions.amountUsdt,
+        amountPoints: cryptoTransactions.amountPoints,
+        txHash: cryptoTransactions.txHash,
+        createdAt: cryptoTransactions.createdAt,
+      })
+      .from(cryptoTransactions)
+      .where(and(eq(cryptoTransactions.userId, userId), eq(cryptoTransactions.type, "withdrawal")))
+      .orderBy(desc(cryptoTransactions.createdAt)),
+    getUserWithdrawableDetails(userId),
+  ]);
+
+  const mainEarningsTotal = earningsRows.reduce((sum, r) => sum + r.total, 0);
+  const completed = withdrawals.filter((w) => w.status === "completed");
+  const pending = withdrawals.filter((w) => (PENDING_WITHDRAWAL_STATUSES as readonly string[]).includes(w.status));
+
+  return {
+    mainEarningsBySource: earningsRows,
+    mainEarningsTotal,
+    mainWithdrawablePoints: withdrawableDetails.withdrawablePoints,
+    mainLockedPoints: withdrawableDetails.lockedPoints,
+    withdrawals,
+    completedWithdrawalsTotal: {
+      main: completed.filter((w) => w.source === "main").reduce((s, w) => s + w.amountPoints, 0),
+      roi: completed.filter((w) => w.source === "roi").reduce((s, w) => s + w.amountPoints, 0),
+    },
+    pendingWithdrawals: pending.map((w) => ({ id: w.id, source: w.source, status: w.status, amountPoints: w.amountPoints, createdAt: w.createdAt })),
   };
 }
 
