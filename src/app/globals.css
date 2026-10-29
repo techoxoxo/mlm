@@ -441,6 +441,21 @@ h4 {
   .table tbody tr:hover td {
     background: rgba(248, 198, 23, 0.025);
   }
+
+  /* Dense multi-column tables (e.g. admin players list) need horizontal
+     breathing room — the base .table rules use 0 left/right padding, which
+     works for sparse tables but runs adjacent numeric columns together once
+     a table has many tightly-packed columns. */
+  .table.table-dense th,
+  .table.table-dense td {
+    padding-left: 10px;
+    padding-right: 10px;
+    white-space: nowrap;
+  }
+  .table.table-dense th:first-child,
+  .table.table-dense td:first-child {
+    padding-left: 0;
+  }
 }
 
 /* ------------------------------------------------------------------ dark theme component overrides */

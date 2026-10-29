@@ -35,7 +35,16 @@ const CODE_COL_WIDTH = 120;
 const NAME_COL_WIDTH = 150;
 
 function stickyCellStyle(left: number, width: number): React.CSSProperties {
-  return { position: "sticky", left, zIndex: 1, minWidth: width, maxWidth: width, background: "var(--bg-2)" };
+  return {
+    position: "sticky",
+    left,
+    zIndex: 1,
+    minWidth: width,
+    maxWidth: width,
+    background: "var(--bg-2)",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+  };
 }
 function stickyHeaderStyle(left: number, width: number): React.CSSProperties {
   return { ...stickyCellStyle(left, width), zIndex: 2 };
@@ -265,7 +274,7 @@ export function AdminPlayersList({ initialRows }: { initialRows: PlayerRow[] }) 
         </div>
       ) : (
         <div style={{ overflowX: "auto", border: "1px solid var(--border)", borderRadius: 10 }}>
-          <table className="table" style={{ width: "100%" }}>
+          <table className="table table-dense" style={{ width: "100%" }}>
             <thead>
               <tr>
                 <th style={stickyHeaderStyle(0, CODE_COL_WIDTH)}>Member code</th>
