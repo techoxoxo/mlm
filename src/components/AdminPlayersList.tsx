@@ -20,11 +20,26 @@ export type PlayerRow = {
   matrixPos?: number | null;
   activationType?: string | null;
   mainEarned: number;
+  roiInvested: number;
   roiEarned: number;
   roiWithdrawable: number;
   mainWithdrawableNow: number;
   pendingWithdrawalCount: number;
 };
+
+// Member code + name stay pinned on the left while everything else scrolls
+// horizontally — there are now enough columns (ROI investment, per-source
+// earnings, both withdrawable balances) that the table needs to scroll, but
+// admins still need to see who each row is without scrolling back.
+const CODE_COL_WIDTH = 120;
+const NAME_COL_WIDTH = 150;
+
+function stickyCellStyle(left: number, width: number): React.CSSProperties {
+  return { position: "sticky", left, zIndex: 1, minWidth: width, maxWidth: width, background: "var(--bg-2)" };
+}
+function stickyHeaderStyle(left: number, width: number): React.CSSProperties {
+  return { ...stickyCellStyle(left, width), zIndex: 2 };
+}
 
 export function AdminPlayersList({ initialRows }: { initialRows: PlayerRow[] }) {
   const [rows, setRows] = useState<PlayerRow[]>(initialRows);
@@ -249,32 +264,35 @@ export function AdminPlayersList({ initialRows }: { initialRows: PlayerRow[] }) 
           No players match your search filters.
         </div>
       ) : (
-        <div style={{ overflowX: "auto" }}>
+        <div style={{ overflowX: "auto", border: "1px solid var(--border)", borderRadius: 10 }}>
           <table className="table" style={{ width: "100%" }}>
             <thead>
               <tr>
-                <th>Member code</th>
-                <th>Name</th>
+                <th style={stickyHeaderStyle(0, CODE_COL_WIDTH)}>Member code</th>
+                <th style={{ ...stickyHeaderStyle(CODE_COL_WIDTH, NAME_COL_WIDTH), boxShadow: "2px 0 6px rgba(0,0,0,0.15)" }}>Name</th>
                 <th>Email</th>
                 <th>Referral</th>
                 <th>Tier / Pos</th>
                 <th>Status</th>
                 <th>Joined</th>
                 <th style={{ textAlign: "right" }}>Balance</th>
-                <th style={{ textAlign: "right" }}>Earned (all sources)</th>
-                <th style={{ textAlign: "right" }}>Withdrawable now</th>
+                <th style={{ textAlign: "right" }}>ROI invested</th>
+                <th style={{ textAlign: "right" }}>Main earned</th>
+                <th style={{ textAlign: "right" }}>ROI earned</th>
+                <th style={{ textAlign: "right" }}>Main withdrawable</th>
+                <th style={{ textAlign: "right" }}>ROI withdrawable</th>
                 <th></th>
               </tr>
             </thead>
             <tbody>
               {filteredRows.map((r) => (
                 <tr key={r.id} style={{ cursor: "pointer" }}>
-                  <td className="mono" style={{ fontWeight: 600 }}>
+                  <td className="mono" style={{ ...stickyCellStyle(0, CODE_COL_WIDTH), fontWeight: 600 }}>
                     <Link href={`/admin/users/${r.id}`} style={{ color: "var(--gold-bright)" }}>
                       {memberCode(r.serialNo)}
                     </Link>
                   </td>
-                  <td>
+                  <td style={{ ...stickyCellStyle(CODE_COL_WIDTH, NAME_COL_WIDTH), boxShadow: "2px 0 6px rgba(0,0,0,0.15)" }}>
                     <Link href={`/admin/users/${r.id}`} style={{ color: "var(--text)" }}>
                       {r.name}
                     </Link>
@@ -338,13 +356,20 @@ export function AdminPlayersList({ initialRows }: { initialRows: PlayerRow[] }) 
                   <td className="mono" style={{ textAlign: "right", fontWeight: 700 }}>
                     {r.balance.toLocaleString()}
                   </td>
-                  <td className="mono" style={{ textAlign: "right" }} title={`Main plan: ${r.mainEarned.toLocaleString()} · ROI plan: $${r.roiEarned.toFixed(2)}`}>
-                    {(r.mainEarned + r.roiEarned).toLocaleString(undefined, { maximumFractionDigits: 2 })}
-                  </td>
                   <td className="mono" style={{ textAlign: "right" }}>
-                    <div>{(r.mainWithdrawableNow + r.roiWithdrawable).toLocaleString()}</div>
+                    {r.roiInvested > 0 ? (
+                      <span style={{ color: "#f5c617" }}>${r.roiInvested.toLocaleString()}</span>
+                    ) : (
+                      <span style={{ color: "var(--faint)" }}>—</span>
+                    )}
+                  </td>
+                  <td className="mono" style={{ textAlign: "right" }}>{r.mainEarned.toLocaleString()}</td>
+                  <td className="mono" style={{ textAlign: "right" }}>${r.roiEarned.toFixed(2)}</td>
+                  <td className="mono" style={{ textAlign: "right" }}>{r.mainWithdrawableNow.toLocaleString()}</td>
+                  <td className="mono" style={{ textAlign: "right" }}>
+                    <div>${r.roiWithdrawable.toLocaleString()}</div>
                     {r.pendingWithdrawalCount > 0 && (
-                      <div style={{ fontSize: 10, color: "#f59e0b", fontWeight: 700 }}>
+                      <div style={{ fontSize: 10, color: "#f59e0b", fontWeight: 700, whiteSpace: "nowrap" }}>
                         ⏳ {r.pendingWithdrawalCount} pending
                       </div>
                     )}

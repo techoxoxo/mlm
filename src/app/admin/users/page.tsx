@@ -51,6 +51,7 @@ export default async function UsersAdmin() {
         WHERE t.user_id = users.id AND t.type IN ('slot_credit','referral_bonus','royalty_payout','royalty_reserve_reward')
       )`.as("main_earned"),
       roiEarned: sql<number>`(${users.roiEarned}::numeric + ${users.roiTokenEarned}::numeric)::float8`.as("roi_earned_combined"),
+      roiInvested: users.roiInvested,
       roiWithdrawable: users.roiWithdrawableBalance,
       // Same tier-lock formula as getUserWithdrawableDetails() in queries.ts —
       // keep both in sync if that logic ever changes.
