@@ -1,5 +1,6 @@
 "use server";
 
+import { newOnboardingOpen, ONBOARDING_CLOSED_MESSAGE } from "@/lib/onboarding";
 import { z } from "zod";
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
@@ -49,6 +50,7 @@ function isUniqueViolation(e: unknown): { constraint?: string } | null {
 }
 
 export async function sendOtpAction(email: string): Promise<{ ok: boolean; error?: string }> {
+  if (!newOnboardingOpen()) return { ok: false, error: ONBOARDING_CLOSED_MESSAGE };
   const cleanEmail = String(email || "").trim().toLowerCase();
   if (!cleanEmail || !cleanEmail.includes("@")) {
     return { ok: false, error: "Please enter a valid email address" };
@@ -79,6 +81,7 @@ export async function sendOtpAction(email: string): Promise<{ ok: boolean; error
 }
 
 export async function registerAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  if (!newOnboardingOpen()) return { error: ONBOARDING_CLOSED_MESSAGE };
   const ip = await clientIp();
   const rl = await rateLimit(`register:${ip}`, 5, 600); // 5 signups / 10 min / IP
   if (!rl.ok) return { error: `Too many attempts. Try again in ${rl.retryAfter}s.` };

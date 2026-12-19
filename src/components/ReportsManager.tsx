@@ -75,7 +75,7 @@ export function ReportsManager({ initialTransactions }: { initialTransactions: T
   const downloadExcel = () => {
     const headers = ["Date", "Member Code", "Name", "Category", "Amount (pts)", "Balance After (pts)", "Note"];
     const rows = sorted.map((tx) => [
-      new Date(tx.createdAt).toLocaleString(),
+      new Date(tx.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
       memberCode(tx.userSerial),
       tx.userName,
       TYPE_LABELS[tx.type] || tx.type,
@@ -173,7 +173,7 @@ export function ReportsManager({ initialTransactions }: { initialTransactions: T
                 return (
                   <tr key={tx.id} style={{ borderBottom: "1px solid var(--color-border)" }}>
                     <td style={{ padding: "12px 8px", fontSize: 13, color: "var(--color-muted)" }}>
-                      {new Date(tx.createdAt).toLocaleString()}
+                      {new Date(tx.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}
                     </td>
                     <td style={{ padding: "12px 8px" }}>
                       <span className="mono" style={{ fontWeight: 700, color: "var(--color-brand)" }}>{memberCode(tx.userSerial)}</span>

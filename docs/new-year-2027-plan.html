@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Revolution Group — New Year 2027 plan, made simple</title>
+<!--
+  Direction
+  Product   A printed guide that explains the New Year 2027 investment plan to members and newcomers with no business background
+  Character Cheerful, honest, patient, with a premium finish
+  World     The logo's five-colour swirl on warm paper, like a New Year card with gift boxes
+  Moments   Every page has one illustration that IS the explanation: the 2027 swirl, the path of 4 steps, growing packages,
+            the jar filling to 2x, the pond of ripples, the 15-level share, one box times five, the reward steps, the seal
+  Signature The five logo colours mean one thing only, the five packages. Everything else is ink on cream with one pink accent.
+            Each page ends on a "Remember" note marked with a single pink logo dot.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root{
+  --paper:#f7f4ee; --card:#fdfbf7; --raised:#efe9df; --raised-2:#e6dfd3;
+  --ink:#24123f; --ink-2:#564d66; --ink-3:#7a7386;
+  --ink-soft:#ddd3e6; --ink-mid:#b9a9cc;
+  --line:rgba(36,18,63,.1);
+  --accent:#d0126f; --accent-ink:#b80f62; --accent-soft:#f6d5e5;
+  --starter:#8dc63f; --silver:#1fa9e1; --gold:#f7a21b; --platinum:#7b1fa2; --diamond:#e5157a;
+  --serif:'Bricolage Grotesque',system-ui,sans-serif; --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(36,18,63,.05),0 8px 24px rgba(36,18,63,.05);
+}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+@page{size:A4;margin:0;}
+html,body{margin:0;padding:0;background:#ddd;font-family:var(--sans);color:var(--ink);}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;margin:0;color:var(--ink);font-variation-settings:"opsz" 96;}
+p{margin:0;line-height:1.55;}
+b{font-weight:600;color:var(--ink);}
+.num{font-variant-numeric:tabular-nums lining-nums;}
+
+/* ---------------------------------------------------------------- page frame */
+.page{position:relative;width:210mm;height:297mm;overflow:hidden;background:var(--paper);padding:44px 56px 0;page-break-after:always;}
+.page:last-child{page-break-after:auto;}
+.top{display:flex;justify-content:space-between;align-items:center;height:52px;margin-bottom:36px;position:relative;z-index:2;}
+.top img{height:52px;}
+.top span{font-size:13px;color:var(--ink-3);}
+.bignum{position:absolute;right:44px;top:72px;font-family:var(--serif);font-weight:400;font-size:200px;line-height:1;
+  color:rgba(36,18,63,.055);letter-spacing:-.04em;font-variation-settings:"opsz" 96;z-index:0;}
+.head{position:relative;z-index:1;}
+.label{font-size:14px;font-weight:600;color:var(--accent-ink);}
+.title{font-size:44px;line-height:1.06;letter-spacing:-.015em;margin:8px 0 12px;}
+.lead{font-size:16px;line-height:1.55;color:var(--ink-2);max-width:500px;}
+
+.footer{position:absolute;left:56px;right:56px;bottom:28px;display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);
+  border-top:1px solid var(--line);padding-top:8px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);}
+.icon{width:18px;height:18px;color:var(--ink-3);flex-shrink:0;}
+.note{display:flex;gap:12px;align-items:flex-start;background:var(--raised);border-radius:12px;padding:12px 16px;font-size:13px;line-height:1.5;color:var(--ink-2);}
+.note .icon{margin-top:1px;}
+.sw{display:inline-block;width:12px;height:12px;border-radius:4px;flex-shrink:0;}
+
+.remember{position:absolute;left:56px;right:56px;bottom:72px;display:flex;gap:16px;align-items:flex-start;padding-top:20px;border-top:1px solid var(--line);}
+.remember i{width:16px;height:16px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:8px;}
+.remember small{display:block;font-size:13px;color:var(--ink-3);margin-bottom:4px;}
+.remember div{font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.22;letter-spacing:-.01em;color:var(--ink);}
+
+/* ---------------------------------------------------------------- 1 cover */
+.cover{background:var(--ink);padding:44px 56px;color:#fff;}
+.cover .badge{display:inline-block;background:var(--card);border-radius:14px;padding:6px 14px;position:relative;z-index:2;}
+.cover .badge img{height:64px;display:block;}
+.cover .art{position:absolute;right:-150px;top:-90px;width:760px;height:760px;}
+.cover .text{position:absolute;left:56px;right:56px;bottom:272px;}
+.cover .label{color:#f39ac5;}
+.cover h1{color:#fff;font-size:68px;line-height:1.02;letter-spacing:-.018em;margin-top:12px;font-variation-settings:"opsz" 96;}
+.cover .sub{font-size:18px;line-height:1.55;color:#cfc6dc;margin-top:20px;max-width:460px;}
+.cover .meta{display:flex;gap:40px;margin-top:28px;}
+.cover .meta small{display:block;font-size:13px;color:#a99dbd;margin-bottom:4px;}
+.cover .meta b{color:#fff;font-family:var(--serif);font-weight:500;font-size:19px;}
+.cover .toc{position:absolute;left:56px;right:56px;bottom:44px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column;column-gap:40px;}
+.cover .toc div{display:flex;justify-content:space-between;font-size:14px;color:#e6e0ee;padding:8px 0;border-top:1px solid rgba(255,255,255,.12);}
+.cover .toc span:last-child{color:#a99dbd;}
+
+/* ---------------------------------------------------------------- 2 path */
+.path{position:relative;height:420px;margin-top:24px;}
+.path svg.road{position:absolute;inset:0;width:100%;height:100%;}
+.node{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:26px;box-shadow:0 0 0 6px var(--paper);}
+.stepx{position:absolute;width:300px;}
+.stepx h3{font-size:22px;letter-spacing:-.01em;margin-bottom:4px;}
+.stepx p{font-size:14px;color:var(--ink-2);}
+.stepx .pk{display:flex;gap:4px;margin-top:8px;}
+.golden{margin:24px -56px 0;background:var(--ink);padding:24px 56px;color:#fff;display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center;}
+.golden small{font-size:14px;color:#f39ac5;}
+.golden h3{color:#fff;font-size:28px;line-height:1.1;letter-spacing:-.02em;margin:6px 0 8px;}
+.golden p{color:#cfc6dc;font-size:14px;}
+.golden ul{list-style:none;margin:0;padding:0 0 0 24px;border-left:1px solid rgba(255,255,255,.14);}
+.golden li{display:flex;gap:10px;align-items:center;font-size:14px;color:#e6e0ee;padding:6px 0;}
+.golden li .icon{color:#a99dbd;}
+
+/* ---------------------------------------------------------------- 3 packages */
+.shelf{position:relative;height:236px;margin-top:16px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 12px;}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:44px;height:1px;background:var(--line);}
+.shelf .item{display:flex;flex-direction:column;align-items:center;}
+.shelf .item small{margin-top:12px;font-size:13px;color:var(--ink-3);height:16px;}
+.shelf .item b{font-family:var(--serif);font-weight:500;font-size:18px;height:22px;}
+.plist{margin-top:20px;border-top:1px solid var(--line);}
+.prow{display:grid;grid-template-columns:20px 130px 1fr auto;gap:12px;align-items:center;height:52px;border-bottom:1px solid var(--line);}
+.prow h3{font-size:20px;}
+.prow .gift{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink-2);}
+.prow .price{font-family:var(--serif);font-weight:500;font-size:22px;}
+
+/* ---------------------------------------------------------------- 4 pond */
+.pond-wrap{display:grid;grid-template-columns:360px 1fr;gap:24px;margin-top:20px;align-items:center;}
+.levels{display:flex;flex-direction:column;}
+.lrow{display:grid;grid-template-columns:28px 1fr auto 40px;gap:10px;align-items:center;height:48px;border-bottom:1px solid var(--line);font-size:14px;}
+.lrow .d{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;}
+.lrow small{display:block;font-size:12px;color:var(--ink-3);}
+.lrow .a{font-family:var(--serif);font-weight:500;font-size:20px;text-align:right;}
+.lrow .p{font-size:12px;color:var(--ink-3);text-align:right;}
+.ltotal{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;}
+.ltotal span{font-size:14px;color:var(--ink-2);}
+.ltotal b{font-family:var(--serif);font-weight:500;font-size:28px;}
+.below{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+.quiz{padding:16px 20px;}
+.quiz .q{font-family:var(--serif);font-size:17px;line-height:1.3;margin:6px 0 8px;}
+.quiz .a{font-size:14px;color:var(--ink-2);}
+
+/* ---------------------------------------------------------------- 5 times five */
+.times{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding:16px 28px;}
+.times .col{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.times .col small{font-size:13px;color:var(--ink-3);}
+.times .col b{font-family:var(--serif);font-weight:500;font-size:22px;}
+.times .op{font-family:var(--serif);font-size:32px;color:var(--ink-3);}
+.times .five{display:flex;gap:4px;align-items:flex-end;}
+.times .goal{background:var(--accent);color:#fff;border-radius:16px;padding:16px 20px;text-align:center;}
+.times .goal small{color:#ffd9ea;font-size:13px;}
+.times .goal b{display:block;color:#fff;font-family:var(--serif);font-weight:500;font-size:32px;margin-top:2px;}
+.goals{display:grid;grid-template-columns:repeat(5,1fr);margin-top:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.goals > div{padding:12px 8px;text-align:center;border-left:1px solid var(--line);}
+.goals > div:first-child{border-left:0;}
+.goals .nm{display:flex;gap:6px;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2);}
+.goals .p{font-size:12px;color:var(--ink-3);margin-top:6px;}
+.goals .g{font-family:var(--serif);font-weight:500;font-size:20px;}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;}
+.story .card{padding:20px;}
+.story h3{font-size:20px;margin:4px 0 6px;}
+.story p{font-size:14px;color:var(--ink-2);}
+.gauge{display:flex;justify-content:center;margin:8px 0 0;position:relative;}
+.gauge .c{position:absolute;bottom:0;left:0;right:0;text-align:center;}
+.gauge .c b{font-family:var(--serif);font-weight:500;font-size:26px;display:block;line-height:1;}
+.gauge .c small{font-size:12px;color:var(--ink-3);}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;margin-top:12px;color:var(--ink-2);}
+.check i{width:20px;height:20px;border-radius:6px;background:var(--ink);flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.check i svg{width:12px;height:12px;color:#fff;}
+
+/* ---------------------------------------------------------------- 6 staircase */
+.stairs{position:relative;height:452px;margin-top:16px;}
+.stair{position:absolute;bottom:0;width:124px;border-radius:12px 12px 0 0;padding:20px 12px 12px;overflow:hidden;}
+.stair::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:rgba(255,255,255,.35);}
+.stair .n{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1;}
+.stair h4{font-size:16px;line-height:1.15;margin:8px 0 6px;color:inherit;}
+.stair p{font-size:12px;line-height:1.4;}
+.flag{position:absolute;left:584px;bottom:452px;width:64px;height:64px;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--ink-2);}
+
+/* ---------------------------------------------------------------- 7 calendar + tags */
+.cal{margin:20px -56px 0;background:var(--ink);padding:24px 56px 20px;color:#fff;}
+.cal h3{color:#fff;font-size:24px;letter-spacing:-.01em;}
+.cal p{color:#cfc6dc;font-size:14px;margin-top:2px;}
+.days{display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px;height:44px;}
+.days i{width:10px;height:10px;border-radius:50%;background:#4a3a6a;display:block;}
+.days i.mark{width:18px;height:18px;background:var(--accent);}
+.days i.edge{background:#e6e0ee;}
+.daylabels{display:flex;justify-content:space-between;font-size:12px;color:#a99dbd;margin-top:8px;}
+.daylabels b{color:#f39ac5;font-weight:600;}
+.tags{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+.tag{position:relative;filter:drop-shadow(0 1px 1px rgba(36,18,63,.08)) drop-shadow(0 6px 14px rgba(36,18,63,.05));}
+.tag .body{background:var(--card);clip-path:polygon(22px 0,100% 0,100% 100%,22px 100%,0 50%);padding:20px 20px 20px 44px;display:flex;gap:14px;min-height:132px;}
+.tag .hole{position:absolute;left:14px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);}
+.tag .n{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;color:var(--ink-soft);width:28px;flex-shrink:0;}
+.tag h3{font-size:17px;margin:2px 0 4px;}
+.tag p{font-size:13px;color:var(--ink-2);line-height:1.45;}
+
+/* ---------------------------------------------------------------- 8 certificates */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;}
+.cert{position:relative;background:var(--card);border-radius:16px;padding:8px;box-shadow:var(--shadow);}
+.cert .in{border:1px solid var(--line);border-radius:10px;padding:28px 24px;height:100%;}
+.cert h3{font-size:24px;margin-bottom:24px;letter-spacing:-.01em;}
+.cert .seal{position:absolute;right:20px;top:20px;width:64px;height:64px;}
+.rule{display:flex;gap:12px;font-size:15px;line-height:1.45;margin-bottom:18px;color:var(--ink-2);}
+.rule i{width:22px;height:22px;border-radius:50%;background:var(--raised);flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-style:normal;font-family:var(--serif);font-size:13px;color:var(--ink);}
+.rule i svg{width:12px;height:12px;color:var(--ink);}
+
+/* ---------------------------------------------------------------- 9 back */
+.back{background:var(--ink);color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px;}
+.back .art{position:absolute;left:-420px;bottom:140px;width:620px;height:620px;opacity:.9;}
+.back .art2{position:absolute;right:-180px;top:-200px;width:460px;height:460px;opacity:.9;}
+.back .badge{background:var(--card);border-radius:20px;padding:12px 22px;margin-bottom:12px;position:relative;}
+.back .scene{position:relative;margin-bottom:12px;}
+.back .badge img{height:80px;display:block;}
+.back .label{color:#f39ac5;position:relative;}
+.back h1{color:#fff;font-size:52px;line-height:1.08;letter-spacing:-.015em;margin-top:14px;position:relative;font-variation-settings:"opsz" 96;}
+.back .sub{color:#cfc6dc;font-size:17px;max-width:480px;margin-top:20px;position:relative;}
+.back .together{margin-top:36px;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.45;position:relative;}
+.back .fine{position:absolute;bottom:44px;left:96px;right:96px;color:#8f84a3;font-size:11px;}
+
+/* ---------------------------------------------------------------- monthly return chart */
+.chart{margin-top:20px;padding:20px 20px 12px;}
+.chart .cap{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink-3);margin-bottom:8px;}
+.chart .cap b{font-family:var(--serif);font-weight:500;font-size:18px;color:var(--ink);}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px;}
+.trio .card{padding:20px;}
+.trio .k{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;color:var(--ink-mid);}
+.trio h3{font-size:18px;margin:12px 0 6px;}
+.trio p{font-size:13px;color:var(--ink-2);line-height:1.5;}
+
+/* ---------------------------------------------------------------- package earnings */
+.prow .earn{font-size:14px;color:var(--ink-2);}
+.prow .earn b{font-weight:600;}
+
+/* ---------------------------------------------------------------- 5x comparison */
+.cmp{margin-top:12px;}
+.cmp .row{margin-top:14px;}
+.cmp .row div:first-child{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);margin-bottom:6px;}
+.cmp .bar{height:16px;border-radius:8px;background:var(--raised);}
+.cmp .bar i{display:block;height:100%;border-radius:8px;}
+
+/* ---------------------------------------------------------------- legs */
+.legs{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:center;margin-top:20px;padding:16px 24px;}
+.legs h3{font-size:20px;margin-bottom:6px;}
+.legs p{font-size:14px;color:var(--ink-2);}
+
+/* ---------------------------------------------------------------- real examples */
+.ex{display:grid;grid-template-columns:72px 1fr 120px;gap:20px;align-items:center;padding:16px 24px;margin-top:12px;}
+.ex h3{font-size:20px;margin-bottom:4px;}
+.ex p{font-size:14px;color:var(--ink-2);}
+.ex .lines{margin-top:10px;display:grid;gap:4px;}
+.ex .lines div{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:4px;}
+.ex .lines b{font-weight:600;}
+.ex .res{font-size:13px;color:var(--accent-ink);font-weight:600;margin-top:8px;}
+.jar{text-align:center;}
+.jar small{display:block;font-size:12px;color:var(--ink-3);margin-top:4px;}
+
+/* ---------------------------------------------------------------- internet photos (lifestyle & cashflow) */
+.bg-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.14;pointer-events:none;z-index:0;}
+.cover .badge,.cover .art,.cover .text,.cover .toc{z-index:2;}
+.back .art,.back .art2,.back .badge,.back .scene,.back .label,.back h1,.back .sub,.back .together,.back .fine{z-index:2;}
+
+.photo-strip{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;}
+.photo-card{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--ink);height:96px;}
+.photo-card img{width:100%;height:100%;object-fit:cover;display:block;}
+.photo-card .cap{position:absolute;inset:auto 0 0;padding:28px 14px 10px;background:linear-gradient(180deg,rgba(36,18,63,0) 0%,rgba(36,18,63,.68) 45%,rgba(36,18,63,.95) 100%);color:#fff;}
+.photo-card .cap small{display:block;font-size:11px;font-weight:600;color:#f7a7ce;letter-spacing:.02em;margin-bottom:2px;}
+.photo-card .cap b{display:block;color:#fff;font-family:var(--serif);font-weight:500;font-size:15px;line-height:1.2;}
+
+/* lifestyle & cashflow spread */
+.bento{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin-top:20px;}
+.bento .col{display:grid;gap:14px;}
+.bento .photo-card.tall{height:318px;}
+.bento .photo-card.med{height:152px;}
+.bento-wide{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px;}
+.bento-wide .photo-card{height:166px;}
+.bento .photo-card .cap b,.bento-wide .photo-card .cap b{font-size:16px;}
+.bento .photo-card .cap p{font-size:12px;color:#e6e0ee;margin-top:3px;line-height:1.35;}
+
+/* ---------------------------------------------------------------- blended photos */
+.cover .bg-photo{opacity:.26;
+  filter:saturate(.9) contrast(1.08);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.78) 46%,transparent 78%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.78) 46%,transparent 78%);}
+.back .bg-photo{opacity:.28;top:auto;height:64%;bottom:0;
+  -webkit-mask-image:linear-gradient(0deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.8) 20%,rgba(0,0,0,.55) 60%,transparent 100%);
+  mask-image:linear-gradient(0deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.8) 20%,rgba(0,0,0,.55) 60%,transparent 100%);}
+.photo-strip .photo-card{border:0;border-radius:16px;}
+.photo-strip .photo-card img{filter:saturate(.9) contrast(1.02);}
+.photo-strip .photo-card::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(208,18,111,.10),rgba(36,18,63,.18));pointer-events:none;}
+.photo-card .cap{z-index:1;}
+
+/* ---------------------------------------------------------------- grow together showcase */
+.show .hero{position:absolute;left:0;right:0;top:0;width:100%;height:520px;object-fit:cover;}
+.show .tint{position:absolute;left:0;right:0;top:0;height:522px;background:linear-gradient(180deg,rgba(36,18,63,.55) 0%,rgba(36,18,63,0) 36%,rgba(247,244,238,.68) 74%,#f7f4ee 96%);}
+.show .top{position:relative;}
+.show .top .chip{background:var(--card);border-radius:12px;padding:6px 12px;display:inline-flex;}
+.show .top .chip img{height:40px;}
+.show .top span{color:#fff;}
+.show .head{margin-top:340px;}
+.frames{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;margin-top:24px;}
+.frame{position:relative;height:280px;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);}
+.frame img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9);}
+.frame .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(180deg,transparent,rgba(36,18,63,.86));}
+.frame .cap b{display:block;color:#fff;font-family:var(--serif);font-weight:500;font-size:16px;}
+.frame .cap small{display:block;color:#e6e0ee;font-size:12px;margin-top:2px;}
+
+/* ---------------------------------------------------------------- photo mosaic */
+.mosaic{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:200px 200px 180px;gap:12px;margin-top:20px;}
+.tile{position:relative;margin:0;border-radius:20px;overflow:hidden;background:var(--ink);}
+.tile.big{grid-row:span 2;}
+.tile.wide{grid-column:1 / -1;}
+.tile.wide img{object-position:center 40%;}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.88) contrast(1.03);}
+.tile::before{content:"";position:absolute;inset:0;background:linear-gradient(150deg,rgba(208,18,111,.14) 0%,rgba(36,18,63,0) 45%);z-index:1;}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,18,63,0) 32%,rgba(36,18,63,.76) 66%,rgba(36,18,63,.96) 100%);z-index:1;}
+.tile figcaption{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;color:#fff;}
+.tile figcaption small{display:block;font-size:11px;font-weight:600;color:#f39ac5;margin-bottom:2px;}
+.tile figcaption b{display:block;color:#fff;font-family:var(--serif);font-weight:500;font-size:16px;line-height:1.2;}
+.tile.big figcaption{left:20px;right:20px;bottom:20px;}
+.tile.big figcaption b{font-size:24px;letter-spacing:-.01em;}
+.tile.big figcaption p{font-size:13px;color:#e6e0ee;margin-top:6px;line-height:1.45;}
+
+/* ---------------------------------------------------------------- subtle golden rule band */
+.ambient-band{position:absolute;top:0;right:0;bottom:0;width:54%;height:100%;object-fit:cover;opacity:.34;pointer-events:none;z-index:0;
+  filter:saturate(1.06) contrast(1.04);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.65) 44%,#000 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.65) 44%,#000 100%);}
+.golden{position:relative;overflow:hidden;}
+.golden > *:not(.ambient-band){position:relative;z-index:1;}
+.golden > .ambient-band{position:absolute;z-index:0;opacity:.34;}
+.golden ul{background:linear-gradient(90deg,rgba(36,18,63,.5),rgba(36,18,63,.72));border-radius:10px;padding:8px 14px 8px 20px;}
+
+/* ---------------------------------------------------------------- round photo cards (pages 3, 6) */
+.pstrip{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;}
+.pcard{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px 10px 10px;box-shadow:var(--shadow);}
+.pcard img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex-shrink:0;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--accent);}
+.pcard small{display:block;font-size:11px;font-weight:600;color:var(--accent-ink);}
+.pcard b{display:block;font-family:var(--serif);font-weight:500;font-size:15px;line-height:1.25;margin:2px 0;}
+.pcard span{display:block;font-size:12px;color:var(--ink-3);}
+
+/* ---------------------------------------------------------------- collage (page 9) */
+.collage{position:relative;height:556px;margin:20px -56px 0;background:var(--ink);overflow:hidden;}
+.collage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 26% 34%,rgba(208,18,111,.22),transparent 46%);}
+.orb{position:absolute;left:56px;top:16px;width:320px;height:320px;}
+.orb img{position:absolute;left:62px;top:62px;width:196px;height:196px;border-radius:50%;object-fit:cover;}
+.orb svg{position:absolute;inset:0;width:100%;height:100%;}
+.say{position:absolute;left:412px;top:80px;width:320px;color:#fff;}
+.say small{font-size:13px;font-weight:600;color:#f39ac5;}
+.say h3{color:#fff;font-size:32px;line-height:1.08;letter-spacing:-.015em;margin:8px 0 12px;}
+.say p{font-size:14px;color:#cfc6dc;}
+.pola{position:absolute;margin:0;width:164px;background:#fdfbf7;padding:8px 8px 0;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.35);}
+.pola img{width:100%;height:132px;object-fit:cover;display:block;border-radius:2px;}
+.pola figcaption{font-family:var(--serif);font-weight:500;font-size:14px;color:var(--ink);text-align:center;padding:10px 0 12px;}
+
+/* ---------------------------------------------------------------- New Year bonus page */
+.ways{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:12px;margin-top:28px;}
+.ways div{border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px;}
+.ways div.new{background:var(--accent);border-color:var(--accent);}
+.ways small{display:block;font-size:12px;color:#cfc6dc;}
+.ways div.new small{color:#ffd9ea;}
+.ways b{display:block;color:#fff;font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.15;margin:8px 0;}
+.ways span{display:block;font-size:12px;color:#efeaf5;line-height:1.4;}
+
+/* ---------------------------------------------------------------- topic-cleared banners */
+.banner{background:var(--ink);padding:0;color:#fff;}
+.banner .bimg{position:absolute;left:0;top:0;width:100%;height:66%;object-fit:cover;filter:saturate(.92);}
+.banner .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,18,63,.3) 0%,rgba(36,18,63,0) 22%,rgba(36,18,63,0) 42%,rgba(36,18,63,.6) 55%,#24123f 65.8%);}
+.banner .bchip{position:absolute;left:56px;top:44px;background:var(--card);border-radius:14px;padding:6px 14px;}
+.banner .bchip img{height:48px;display:block;}
+.bbody{position:absolute;left:56px;right:56px;bottom:84px;}
+.done{display:inline-flex;align-items:center;gap:10px;background:var(--accent);border-radius:20px;padding:6px 16px 6px 6px;font-size:14px;font-weight:600;}
+.done span{width:28px;height:28px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;}
+.done svg{width:14px;height:14px;color:var(--accent);}
+.bbody h2{color:#fff;font-size:60px;line-height:1.02;letter-spacing:-.02em;margin:20px 0 24px;}
+.recap{list-style:none;margin:0;padding:0;display:grid;gap:12px;}
+.recap li{display:flex;gap:14px;align-items:center;font-size:18px;color:#efeaf5;}
+.recap li span{width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.recap li svg{width:12px;height:12px;color:#fff;}
+.prog{display:flex;gap:6px;margin-top:32px;}
+.prog i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.18);}
+.prog i.on{background:var(--accent);}
+.next{display:flex;align-items:baseline;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16);}
+.next small{font-size:13px;color:#a99dbd;}
+.next b{color:#fff;font-family:var(--serif);font-weight:500;font-size:22px;}
+.next svg{width:22px;height:22px;color:#f39ac5;align-self:center;margin-left:auto;}
+.banner .footer{color:#a99dbd;border-top-color:rgba(255,255,255,.14);}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- line icons, 1.5 stroke, coloured by the surrounding text role -->
+    <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5L12 12l8-4.5M12 12v9"/></g></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></g></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.01"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+    <!-- gift box illustration, body in currentColor -->
+    <symbol id="giftbox" viewBox="0 0 100 100">
+      <rect x="10" y="40" width="80" height="58" rx="5" fill="currentColor"/>
+      <rect x="10" y="40" width="80" height="58" rx="5" fill="#000" opacity=".08"/>
+      <rect x="6" y="28" width="88" height="18" rx="4" fill="currentColor"/>
+      <rect x="44" y="28" width="12" height="70" fill="#fff" opacity=".92"/>
+      <path d="M50 28 C40 10 22 12 26 22 C29 29 42 29 50 28 Z" fill="currentColor"/>
+      <path d="M50 28 C60 10 78 12 74 22 C71 29 58 29 50 28 Z" fill="currentColor"/>
+      <path d="M50 28 C40 10 22 12 26 22 C29 29 42 29 50 28 Z M50 28 C60 10 78 12 74 22 C71 29 58 29 50 28 Z" fill="#000" opacity=".12"/>
+      <circle cx="50" cy="28" r="6" fill="#fff"/>
+    </symbol>
+
+    <!-- the logo swirl, five arcs -->
+    <symbol id="swirl" viewBox="-200 -200 400 400"><g fill="none" stroke-linecap="round" stroke-width="26">
+      <path d="M0-150 A150 150 0 0 1 130-75" stroke="#e5157a"/><path d="M143-46 A150 150 0 0 1 93 118" stroke="#7b1fa2"/>
+      <path d="M62 137 A150 150 0 0 1 -105 107" stroke="#1fa9e1"/><path d="M-128 78 A150 150 0 0 1 -140 -54" stroke="#8dc63f"/>
+      <path d="M-122 -88 A150 150 0 0 1 -30 -147" stroke="#f7a21b"/></g>
+      <circle r="10" cx="0" cy="-188" fill="#e5157a"/><circle r="9" cx="176" cy="-62" fill="#7b1fa2"/><circle r="10" cx="96" cy="158" fill="#1fa9e1"/>
+      <circle r="9" cx="-168" cy="92" fill="#8dc63f"/><circle r="9" cx="-150" cy="-118" fill="#f7a21b"/></symbol>
+  </defs>
+</svg>
+
+
+<!-- ============================================================ 1 · cover -->
+<section class="page cover">
+  <img class="bg-photo" src="img/currency-notes.jpg" alt="" aria-hidden="true"/>
+  <svg class="art" viewBox="-200 -200 400 400" aria-hidden="true">
+    <use href="#swirl" x="-200" y="-200" width="400" height="400"/>
+    <g fill="none" stroke-linecap="round" stroke-width="2" stroke="#ffffff" opacity=".14">
+      <circle r="104"/><circle r="186"/>
+    </g>
+    <text x="0" y="22" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="500" font-size="76" fill="#fff" letter-spacing="-3">2027</text>
+  </svg>
+  <div class="badge"><img src="../public/1.png" alt="Revolution" /></div>
+  <div class="text">
+    <div class="label">New Year 2027 plan</div>
+    <h1>The new plan,<br/>made simple</h1>
+    <p class="sub">The whole plan in pictures. Read it in 5 minutes.</p>
+    <div class="meta">
+      <div><small>Invest</small><b class="num">$100 – $5,000</b></div>
+      <div><small>Monthly return</small><b class="num">10%, up to 2×</b></div>
+    </div>
+  </div>
+  <div class="toc num">
+    <div><span>The plan in 4 steps</span><span>2</span></div>
+    <div><span>The 5 packages</span><span>4</span></div>
+    <div><span>10% every month</span><span>6</span></div>
+    <div><span>Level income</span><span>8</span></div>
+    <div><span>Team return bonus</span><span>10</span></div>
+    <div><span>Working Leader, the 5× rule</span><span>12</span></div>
+    <div><span>Rewards and salary</span><span>14</span></div>
+    <div><span>New Year performer bonus</span><span>16</span></div>
+    <div><span>Your 2027</span><span>18</span></div>
+    <div><span>Real examples</span><span>19</span></div>
+    <div><span>Grow together</span><span>21</span></div>
+    <div><span>Rules and risks</span><span>22</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ 2 · the path -->
+<section class="page">
+  <div class="bignum num">01</div>
+  <div class="top"><img src="../public/1.png" alt=""/><span>The big picture</span></div>
+  <div class="head">
+    <div class="label">The whole plan on one page</div>
+    <h2 class="title">The plan in 4 steps</h2>
+    <p class="lead">Read this one page and you know the whole plan.</p>
+  </div>
+
+  <div class="path">
+    <svg class="road" viewBox="0 0 682 420" aria-hidden="true">
+      <path d="M60 36 L60 76 Q60 106 90 106 L592 106 Q622 106 622 136 L622 196 Q622 226 592 226 L90 226 Q60 226 60 256 L60 316 Q60 346 90 346 L592 346 Q622 346 622 376 L622 396" fill="none" stroke="#e6dfd3" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M60 36 L60 76 Q60 106 90 106 L592 106 Q622 106 622 136 L622 196 Q622 226 592 226 L90 226 Q60 226 60 256 L60 316 Q60 346 90 346 L592 346 Q622 346 622 376 L622 396" fill="none" stroke="#fdfbf7" stroke-width="2" stroke-dasharray="6 9" stroke-linecap="round"/>
+    </svg>
+    <div class="node" style="left:60px;top:36px">1</div>
+    <div class="node" style="left:622px;top:166px">2</div>
+    <div class="node" style="left:60px;top:286px">3</div>
+    <div class="node" style="left:622px;top:396px;background:var(--accent)">4</div>
+
+    <div class="stepx" style="left:108px;top:8px;width:470px"><h3>Put money in</h3><p>Any amount from <b>$100</b> to <b>$5,000</b>.</p></div>
+    <div class="stepx" style="left:228px;top:130px;width:340px;text-align:right"><h3>Get 10% every month</h3><p>Put in $100, get <b>$10</b> every month.</p></div>
+    <div class="stepx" style="left:108px;top:250px;width:470px"><h3>Earn from your team</h3><p>When your team puts money in, and when they get paid, <b>you get a share</b>.</p></div>
+    <div class="stepx" style="left:228px;top:362px;width:340px;text-align:right"><h3>Become a leader</h3><p>Bring in <b>5×</b> your money and earn up to <b>5×</b>.</p></div>
+  </div>
+
+  <div class="golden">
+    <img class="ambient-band" src="img/gold-bullion.jpg" alt="" aria-hidden="true"/>
+    <div>
+      <small>The golden rule</small>
+      <h3>You can earn up to 2× your money</h3>
+      <p>All your income adds up. At <b style="color:#fff">2×</b> it stops, and you put money in again to restart. Leaders go up to <b style="color:#fff">5×</b>.</p>
+    </div>
+    <ul>
+      <li><svg class="icon"><use href="#i-receipt"/></svg>Monthly return</li>
+      <li><svg class="icon"><use href="#i-heart"/></svg>Level income and team bonus</li>
+      <li><svg class="icon"><use href="#i-gift"/></svg>Rewards and salary</li>
+    </ul>
+  </div>
+
+  <div class="remember"><i></i><div><small>Remember</small>Every dollar you earn counts<br/>towards your 2× limit.</div></div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">2 / 23</span></div>
+</section>
+
+<!-- ============================================================ banner · The big picture cleared -->
+<section class="page banner">
+  <img style="object-position:center 85%" class="bimg" src="img/rolls-royce.jpg" alt=""/>
+  <div class="shade"></div>
+  <div class="bchip"><img src="../public/1.png" alt="Revolution"/></div>
+  <div class="bbody">
+    <div class="done"><span><svg><use href="#i-check"/></svg></span>Topic 1 of 8 cleared</div>
+    <h2>The big picture</h2>
+    <ul class="recap"><li><span><svg><use href="#i-check"/></svg></span>You put in $100 to $5,000</li><li><span><svg><use href="#i-check"/></svg></span>You get 10% every month</li><li><span><svg><use href="#i-check"/></svg></span>Income stops at 2×, or 5× for leaders</li></ul>
+    <div class="prog"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+    <div class="next"><small>Next up</small><b>The 5 packages</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">3 / 23</span></div>
+</section>
+
+<!-- ============================================================ 3 · packages -->
+<section class="page">
+  <div class="bignum num">02</div>
+  <div class="top"><img src="../public/1.png" alt=""/><span>Packages</span></div>
+  <div class="head">
+    <div class="label">Step 1</div>
+    <h2 class="title">5 packages, pick one</h2>
+    <p class="lead">Bigger package, bigger monthly income.</p>
+  </div>
+
+  <div class="shelf num" style="height:190px;margin-top:10px">
+    <div class="item"><svg width="64" height="64" style="color:var(--starter)"><use href="#giftbox" width="64" height="64"/></svg><small>Starter</small><b>$100</b></div>
+    <div class="item"><svg width="80" height="80" style="color:var(--silver)"><use href="#giftbox" width="80" height="80"/></svg><small>Silver</small><b>$500</b></div>
+    <div class="item"><svg width="96" height="96" style="color:var(--gold)"><use href="#giftbox" width="96" height="96"/></svg><small>Gold</small><b>$1,000</b></div>
+    <div class="item"><svg width="112" height="112" style="color:var(--platinum)"><use href="#giftbox" width="112" height="112"/></svg><small>Platinum</small><b>$2,500</b></div>
+    <div class="item"><svg width="132" height="132" style="color:var(--diamond)"><use href="#giftbox" width="132" height="132"/></svg><small>Diamond</small><b>$5,000</b></div>
+  </div>
+
+  <div class="plist num" style="margin-top:14px">
+    <div class="prow" style="height:44px"><i class="sw" style="background:var(--starter)"></i><h3>Starter</h3><div class="earn"><b>$10</b> a month · up to <b>$200</b></div><div class="price">$100</div></div>
+    <div class="prow" style="height:44px"><i class="sw" style="background:var(--silver)"></i><h3>Silver</h3><div class="earn"><b>$50</b> a month · up to <b>$1,000</b></div><div class="price">$500</div></div>
+    <div class="prow" style="height:44px"><i class="sw" style="background:var(--gold)"></i><h3>Gold</h3><div class="earn"><b>$100</b> a month · up to <b>$2,000</b></div><div class="price">$1,000</div></div>
+    <div class="prow" style="height:44px"><i class="sw" style="background:var(--platinum)"></i><h3>Platinum</h3><div class="earn"><b>$250</b> a month · up to <b>$5,000</b></div><div class="price">$2,500</div></div>
+    <div class="prow" style="height:44px"><i class="sw" style="background:var(--diamond)"></i><h3>Diamond</h3><div class="earn"><b>$500</b> a month · up to <b>$10,000</b></div><div class="price">$5,000</div></div>
+  </div>
+
+  <div class="note" style="margin-top:12px"><svg class="icon"><use href="#i-info"/></svg>
+    <div><b>Good to know:</b> “up to” is the 2× limit, and it includes team income too. This is an <b>investment</b>, so your money is at risk. Read page 22 before you invest.</div></div>
+
+  <div class="pstrip">
+    <div class="pcard"><img src="img/dollar-cash.jpg" alt="A spread of dollar notes"/>
+      <div><small>Monthly return</small><b>10% a month, while the plan pays</b><span>Added to your balance on a fixed date</span></div></div>
+    <div class="pcard"><img src="img/gold-watch.jpg" alt="A gold wrist watch"/>
+      <div><small>Your limit</small><b>Up to 2× your package</b><span>Then reinvest to start again</span></div></div>
+  </div>
+
+  <div class="remember"><i></i><div><small>Remember</small>Monthly return is 10% of your package.<br/>Your limit is 2× your package.</div></div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">4 / 23</span></div>
+</section>
+
+<!-- ============================================================ banner · The 5 packages cleared -->
+<section class="page banner">
+  <img class="bimg" src="img/gold-bullion.jpg" alt=""/>
+  <div class="shade"></div>
+  <div class="bchip"><img src="../public/1.png" alt="Revolution"/></div>
+  <div class="bbody">
+    <div class="done"><span><svg><use href="#i-check"/></svg></span>Topic 2 of 8 cleared</div>
+    <h2>The 5 packages</h2>
+    <ul class="recap"><li><span><svg><use href="#i-check"/></svg></span>5 packages, from $100 to $5,000</li><li><span><svg><use href="#i-check"/></svg></span>Monthly return is 10% of your package</li><li><span><svg><use href="#i-check"/></svg></span>Your limit is 2× your package</li></ul>
+    <div class="prog"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+    <div class="next"><small>Next up</small><b>10% every month</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">5 / 23</span></div>
+</section>
+
+<!-- ============================================================ 4 · monthly return -->
+<section class="page">
+  <div class="bignum num">03</div>
+  <div class="top"><img src="../public/1.png" alt=""/><span>Monthly return</span></div>
+  <div class="head">
+    <div class="label">Step 2 · return on investment</div>
+    <h2 class="title">10% every month, up to 2×</h2>
+    <p class="lead">Like a jar filling up. Every month 10% goes in. When the jar reaches 2×, it is full.</p>
+  </div>
+
+  <div class="card chart num">
+    <div class="cap"><span>Gold package · $1,000 invested</span><span>Total received, month by month</span></div>
+    <svg viewBox="0 0 682 280" width="100%" aria-label="Total received grows by $100 each month until $2,000 in month 20">
+      <g stroke="rgba(36,18,63,.08)"><line x1="10" y1="140" x2="672" y2="140"/><line x1="10" y1="240" x2="672" y2="240"/></g>
+      <g fill="#d6cbe0">
+        <rect x="24" y="230" width="22" height="10" rx="3"/><rect x="56" y="220" width="22" height="20" rx="3"/><rect x="88" y="210" width="22" height="30" rx="3"/>
+        <rect x="120" y="200" width="22" height="40" rx="3"/><rect x="152" y="190" width="22" height="50" rx="3"/><rect x="184" y="180" width="22" height="60" rx="3"/>
+        <rect x="216" y="170" width="22" height="70" rx="3"/><rect x="248" y="160" width="22" height="80" rx="3"/><rect x="280" y="150" width="22" height="90" rx="3"/>
+        <rect x="312" y="140" width="22" height="100" rx="3"/><rect x="344" y="130" width="22" height="110" rx="3"/><rect x="376" y="120" width="22" height="120" rx="3"/>
+        <rect x="408" y="110" width="22" height="130" rx="3"/><rect x="440" y="100" width="22" height="140" rx="3"/><rect x="472" y="90" width="22" height="150" rx="3"/>
+        <rect x="504" y="80" width="22" height="160" rx="3"/><rect x="536" y="70" width="22" height="170" rx="3"/><rect x="568" y="60" width="22" height="180" rx="3"/>
+        <rect x="600" y="50" width="22" height="190" rx="3"/>
+      </g>
+      <rect x="632" y="40" width="22" height="200" rx="3" fill="#d0126f"/>
+      <line x1="10" y1="40" x2="672" y2="40" stroke="#d0126f" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <g font-family="Plus Jakarta Sans" font-size="12">
+        <text x="10" y="30" fill="#b80f62" font-weight="600">2× limit · $2,000 · income stops here</text>
+        <text x="35" y="222" text-anchor="middle" fill="#564d66">$100</text>
+        <text x="323" y="132" text-anchor="middle" fill="#564d66">$1,000</text>
+        <g fill="#7a7386" text-anchor="middle"><text x="35" y="262">Month 1</text><text x="163" y="262">5</text><text x="323" y="262">10</text><text x="483" y="262">15</text><text x="643" y="262">20</text></g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="trio">
+    <div class="card"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+  <rect x="6" y="10" width="52" height="48" rx="8" fill="#fdfbf7" stroke="#b9a9cc" stroke-width="2"/>
+  <path d="M6 18a8 8 0 0 1 8-8h36a8 8 0 0 1 8 8v6H6z" fill="#d0126f"/>
+  <rect x="18" y="5" width="5" height="12" rx="2.5" fill="#24123f"/><rect x="41" y="5" width="5" height="12" rx="2.5" fill="#24123f"/>
+  <g fill="#ddd3e6"><circle cx="18" cy="34" r="3"/><circle cx="32" cy="34" r="3"/><circle cx="46" cy="34" r="3"/><circle cx="18" cy="47" r="3"/><circle cx="46" cy="47" r="3"/></g>
+  <circle cx="32" cy="47" r="7" fill="none" stroke="#d0126f" stroke-width="2.5"/><circle cx="32" cy="47" r="3" fill="#24123f"/></svg><h3>Paid on a fixed date</h3><p>Once a month, 10% of your investment is added to your withdrawable balance.</p></div>
+    <div class="card"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+  <rect x="16" y="3" width="32" height="58" rx="7" fill="#24123f"/><rect x="19" y="9" width="26" height="46" rx="3" fill="#fdfbf7"/>
+  <rect x="23" y="14" width="12" height="3" rx="1.5" fill="#ddd3e6"/><rect x="23" y="21" width="18" height="6" rx="2" fill="#24123f"/>
+  <rect x="23" y="31" width="18" height="2" rx="1" fill="#ddd3e6"/><rect x="23" y="36" width="14" height="2" rx="1" fill="#ddd3e6"/>
+  <rect x="23" y="44" width="18" height="7" rx="3.5" fill="#d0126f"/><path d="M32 46v3.5M30.3 47.4 32 45.8l1.7 1.6" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg><h3>Withdraw when you like</h3><p>Apply to withdraw from your withdrawable balance at any time.</p></div>
+    <div class="card"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+  <rect x="16" y="6" width="22" height="7" rx="2" fill="#24123f"/>
+  <rect x="10" y="14" width="34" height="44" rx="9" fill="#fdfbf7" stroke="#b9a9cc" stroke-width="2"/>
+  <rect x="13" y="20" width="28" height="35" rx="6" fill="#d0126f"/><rect x="16" y="23" width="3" height="14" rx="1.5" fill="#fff" opacity=".5"/>
+  <circle cx="49" cy="46" r="12" fill="#fdfbf7" stroke="#24123f" stroke-width="2"/>
+  <path d="M44 46a5 5 0 1 0 1.6-3.7" fill="none" stroke="#24123f" stroke-width="2" stroke-linecap="round"/><path d="M44.6 39.8 45.6 42.5 42.8 43.2" fill="none" stroke="#24123f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Reinvest at 2×</h3><p>When your total earnings reach 2×, all income stops. Reinvest to start again.</p></div>
+  </div>
+
+  <div class="note" style="margin-top:16px"><svg class="icon"><use href="#i-info"/></svg>
+    <div>Team income also fills the jar. If you earn from your team, you reach 2× <b>sooner</b> than 20 months.</div></div>
+
+  <div class="remember"><i></i><div><small>Remember</small>10% a month until you have earned 2×.<br/>Then reinvest to keep going.</div></div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">6 / 23</span></div>
+</section>
+
+<!-- ============================================================ banner · 10% every month cleared -->
+<section class="page banner">
+  <img class="bimg" src="img/hundred-bills.jpg" alt=""/>
+  <div class="shade"></div>
+  <div class="bchip"><img src="../public/1.png" alt="Revolution"/></div>
+  <div class="bbody">
+    <div class="done"><span><svg><use href="#i-check"/></svg></span>Topic 3 of 8 cleared</div>
+    <h2>10% every month</h2>
+    <ul class="recap"><li><span><svg><use href="#i-check"/></svg></span>Paid on a fixed date each month</li><li><span><svg><use href="#i-check"/></svg></span>It goes to your withdrawable balance</li><li><span><svg><use href="#i-check"/></svg></span>At 2×, reinvest to start again</li></ul>
+    <div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+    <div class="next"><small>Next up</small><b>Level income</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">7 / 23</span></div>
+</section>
+
+<!-- ============================================================ 5 · the pond -->
+<section class="page">
+  <div class="bignum num">04</div>
+  <div class="top"><img src="../public/1.png" alt=""/><span>Level income</span></div>
+  <div class="head">
+    <div class="label">Step 3 · level income, paid once</div>
+    <h2 class="title">One investment, five people share 10%</h2>
+    <p class="lead">Someone in your team puts in money. The 5 people above them each get a one-time share.</p>
+  </div>
+
+  <div class="pond-wrap">
+    <svg width="360" height="360" viewBox="0 0 360 360" aria-label="Ripples of a $1,000 investment" class="num">
+      <circle cx="180" cy="180" r="172" fill="none" stroke="#efe9df" stroke-width="4"/>
+      <circle cx="180" cy="180" r="148" fill="none" stroke="#e6dfd3" stroke-width="5"/>
+      <circle cx="180" cy="180" r="122" fill="none" stroke="#ddd3e6" stroke-width="6"/>
+      <circle cx="180" cy="180" r="94" fill="none" stroke="#b9a9cc" stroke-width="9"/>
+      <circle cx="180" cy="180" r="62" fill="none" stroke="#d0126f" stroke-width="14"/>
+      <circle cx="180" cy="180" r="40" fill="#24123f"/>
+      <text x="180" y="180" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="500" font-size="17" fill="#fff">$1,000</text>
+      <text x="180" y="197" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" fill="#cfc6dc">invested</text>
+      <g font-family="Plus Jakarta Sans" font-size="12" font-weight="600" text-anchor="middle">
+        <rect x="142" y="106" width="76" height="24" rx="12" fill="#d0126f"/><text x="180" y="122" fill="#fff">L1 · $50</text>
+        <rect x="219" y="99" width="76" height="24" rx="12" fill="#fdfbf7" stroke="rgba(36,18,63,.12)"/><text x="257" y="115" fill="#24123f">L2 · $20</text>
+        <rect x="264" y="176" width="76" height="24" rx="12" fill="#fdfbf7" stroke="rgba(36,18,63,.12)"/><text x="302" y="192" fill="#24123f">L3 · $10</text>
+        <rect x="256" y="261" width="76" height="24" rx="12" fill="#fdfbf7" stroke="rgba(36,18,63,.12)"/><text x="294" y="277" fill="#24123f">L4 · $10</text>
+        <rect x="170" y="316" width="76" height="24" rx="12" fill="#fdfbf7" stroke="rgba(36,18,63,.12)"/><text x="208" y="332" fill="#24123f">L5 · $10</text>
+      </g>
+    </svg>
+
+    <div class="levels num">
+      <div style="font-size:13px;color:var(--ink-3);margin-bottom:4px">Who gets what from a $1,000 investment</div>
+      <div class="lrow"><div class="d" style="background:var(--accent);color:#fff">L1</div><div>Level 1 · direct<small>you brought them in</small></div><div class="a" style="color:var(--accent-ink)">$50</div><div class="p">5%</div></div>
+      <div class="lrow"><div class="d" style="background:var(--ink-mid)">L2</div><div>Level 2<small>2 steps above</small></div><div class="a">$20</div><div class="p">2%</div></div>
+      <div class="lrow"><div class="d" style="background:var(--ink-soft)">L3</div><div>Level 3<small>3 steps above</small></div><div class="a">$10</div><div class="p">1%</div></div>
+      <div class="lrow"><div class="d" style="background:var(--raised-2)">L4</div><div>Level 4<small>4 steps above</small></div><div class="a">$10</div><div class="p">1%</div></div>
+      <div class="lrow"><div class="d" style="background:var(--raised)">L5</div><div>Level 5<small>5 steps above</small></div><div class="a">$10</div><div class="p">1%</div></div>
+      <div class="ltotal"><span>Shared in total</span><b>$100 <span style="font-family:var(--sans);font-size:13px;color:var(--ink-3)">10%</span></b></div>
+    </div>
+  </div>
+
+  <div class="below">
+    <div class="card quiz">
+      <div style="font-size:13px;color:var(--accent-ink)">Quick quiz</div>
+      <div class="q">Someone you brought in invests $500. How much do you get?</div>
+      <div class="a num"><b>$25</b>, which is 5% of $500. Level 2 gets $10, and Levels 3, 4 and 5 get $5 each.</div>
+    </div>
+    <div class="note" style="align-self:stretch"><svg class="icon"><use href="#i-info"/></svg>
+      <div><b>Paid once</b>, when the investment is made, not every month. It counts towards your 2× limit, and tax is taken as the law requires.</div></div>
+  </div>
+
+  <div class="remember"><i></i><div><small>Remember</small>The closer you are to the investment,<br/>the bigger your share.</div></div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">8 / 23</span></div>
+</section>
+
+<!-- ============================================================ banner · Level income cleared -->
+<section class="page banner">
+  <img style="object-position:center" class="bimg" src="img/1529156069898-49953e39b3ac.jpg" alt=""/>
+  <div class="shade"></div>
+  <div class="bchip"><img src="../public/1.png" alt="Revolution"/></div>
+  <div class="bbody">
+    <div class="done"><span><svg><use href="#i-check"/></svg></span>Topic 4 of 8 cleared</div>
+    <h2>Level income</h2>
+    <ul class="recap"><li><span><svg><use href="#i-check"/></svg></span>Paid once, when someone invests</li><li><span><svg><use href="#i-check"/></svg></span>5%, 2%, 1%, 1% and 1% across 5 levels</li><li><span><svg><use href="#i-check"/></svg></span>The closest person gets the most</li></ul>
+    <div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+    <div class="next"><small>Next up</small><b>Team return bonus</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">9 / 23</span></div>
+</section>
+
+<!-- ============================================================ 6 · team return bonus -->
+<section class="page">
+  <div class="bignum num">05</div>
+  <div class="top"><img src="../public/1.png" alt=""/><span>Team return bonus</span></div>
+  <div class="head">
+    <div class="label">Step 3 · ROI of ROI, paid every month</div>
+    <h2 class="title">When your team earns, you earn</h2>
+    <p class="lead">Every month your team gets their 10%. You get a small share of it, up to 15 levels.</p>
+  </div>
+
+  <div class="card chart num" style="margin-top:14px;padding:16px 18px 8px">
+    <div class="cap"><span>Your share of each person's monthly return, by level</span><span>Total <b>38.6%</b></span></div>
+    <svg viewBox="0 0 682 250" width="100%" style="max-height:200px" aria-label="Level 1 gets 15%, level 2 10%, level 3 5%, level 4 2%, levels 5 to 7 1%, levels 8 to 11 0.5%, levels 12 to 15 0.4%">
+      <line x1="6" y1="210" x2="676" y2="210" stroke="rgba(36,18,63,.12)"/>
+      <rect x="14" y="30" width="30" height="180" rx="4" fill="#d0126f"/>
+      <rect x="58" y="90" width="30" height="120" rx="4" fill="#6f5f8c"/>
+      <rect x="102" y="150" width="30" height="60" rx="4" fill="#b9a9cc"/>
+      <g fill="#d6cbe0">
+        <rect x="146" y="186" width="30" height="24" rx="3"/>
+        <rect x="190" y="198" width="30" height="12" rx="3"/><rect x="234" y="198" width="30" height="12" rx="3"/><rect x="278" y="198" width="30" height="12" rx="3"/>
+        <rect x="322" y="204" width="30" height="6" rx="2"/><rect x="366" y="204" width="30" height="6" rx="2"/><rect x="410" y="204" width="30" height="6" rx="2"/><rect x="454" y="204" width="30" height="6" rx="2"/>
+        <rect x="498" y="205" width="30" height="5" rx="2"/><rect x="542" y="205" width="30" height="5" rx="2"/><rect x="586" y="205" width="30" height="5" rx="2"/><rect x="630" y="205" width="30" height="5" rx="2"/>
+      </g>
+      <g font-family="Plus Jakarta Sans" font-size="12" text-anchor="middle" fill="#24123f" font-weight="600">
+        <text x="29" y="22" fill="#b80f62">15%</text><text x="73" y="82">10%</text><text x="117" y="142">5%</text><text x="161" y="178">2%</text>
+        <text x="205" y="190">1%</text><text x="249" y="190">1%</text><text x="293" y="190">1%</text>
+        <text x="337" y="196">0.5%</text><text x="381" y="196">0.5%</text><text x="425" y="196">0.5%</text><text x="469" y="196">0.5%</text>
+        <text x="513" y="197">0.4%</text><text x="557" y="197">0.4%</text><text x="601" y="197">0.4%</text><text x="645" y="197">0.4%</text>
+      </g>
+      <g font-family="Plus Jakarta Sans" font-size="12" text-anchor="middle" fill="#7a7386">
+        <text x="29" y="232">L1</text><text x="73" y="232">L2</text><text x="117" y="232">L3</text><text x="161" y="232">L4</text><text x="205" y="232">L5</text>
+        <text x="249" y="232">L6</text><text x="293" y="232">L7</text><text x="337" y="232">L8</text><text x="381" y="232">L9</text><text x="425" y="232">L10</text>
+        <text x="469" y="232">L11</text><text x="513" y="232">L12</text><text x="557" y="232">L13</text><text x="601" y="232">L14</text><text x="645" y="232">L15</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="story" style="margin-top:14px">
+    <div class="card" style="padding:16px 18px">
+      <div style="font-size:13px;color:var(--ink-3)">A simple example</div>
+      <h3>Aman invests $1,000</h3>
+      <p class="num">You brought Aman in, so he is your <b>Level 1</b>. Each month Aman gets <b>$100</b> return. Each month you get <b style="color:var(--accent-ink)">$15</b>, which is 15% of his $100.</p>
+    </div>
+    <div class="card" style="padding:16px 18px">
+      <div style="font-size:13px;color:var(--ink-3)">Further up the line</div>
+      <h3>The same $100, shared</h3>
+      <p class="num">From Aman's $100, the person 2 levels above gets <b>$10</b>, 3 levels above <b>$5</b>, and so on up to Level 15. In total <b>$38.60</b> is shared.</p>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:12px;padding:10px 14px"><svg class="icon"><use href="#i-info"/></svg>
+    <div>Paid every month for as long as your team members receive their return. It counts towards your 2× limit.</div></div>
+
+  <div class="pstrip">
+    <div class="pcard"><img src="img/1510812431401-41d2bd2722f3.jpg" alt="A group raising a toast"/>
+      <div><small>Teamwork</small><b>Earn as your team grows</b><span>Up to 15 levels deep</span></div></div>
+    <div class="pcard"><img src="img/cash-luxury.jpg" alt="A wallet and accessories on a table"/>
+      <div><small>Every month</small><b>Paid while your team is paid</b><span>It counts towards your 2× limit</span></div></div>
+  </div>
+
+  <div class="remember"><i></i><div><small>Remember</small>Level income is paid once.<br/>The team return bonus is paid every month.</div></div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">10 / 23</span></div>
+</section>
+
+<!-- ============================================================ banner · Team return bonus cleared -->
+<section class="page banner">
+  <img style="object-position:center 70%" class="bimg" src="img/1492684223066-81342ee5ff30.jpg" alt=""/>
+  <div class="shade"></div>
+  <div class="bchip"><img src="../public/1.png" alt="Revolution"/></div>
+  <div class="bbody">
+    <div class="done"><span><svg><use href="#i-check"/></svg></span>Topic 5 of 8 cleared</div>
+    <h2>Team return bonus</h2>
+    <ul class="recap"><li><span><svg><use href="#i-check"/></svg></span>Paid every month</li><li><span><svg><use href="#i-check"/></svg></span>15% from Level 1, down to 0.4% at Level 15</li><li><span><svg><use href="#i-check"/></svg></span>It counts towards your 2× limit</li></ul>
+    <div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div>
+    <div class="next"><small>Next up</small><b>The 5× rule</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">11 / 23</span></div>
+</section>
+
+<!-- ============================================================ 7 · times five -->
+<section class="page">
+  <div class="bignum num">06</div>
+  <div class="top"><img src="../public/1.png" alt=""/><span>Become a leader</span></div>
+  <div class="head">
+    <div class="label">Step 4 · Working Leader</div>
+    <h2 class="title">The 5× rule</h2>
+    <p class="lead">Your own people put in 5× your money? You can now earn up to 5× instead of 2×.</p>
+  </div>
+
+  <div class="card times num">
+    <div class="col"><svg width="72" height="72" style="color:var(--starter)"><use href="#giftbox" width="72" height="72"/></svg><small>You invest</small><b>$100</b></div>
+    <div class="op">×</div>
+    <div class="col">
+      <div class="five">
+        <svg width="44" height="44" style="color:var(--starter)"><use href="#giftbox" width="44" height="44"/></svg>
+        <svg width="44" height="44" style="color:var(--starter)"><use href="#giftbox" width="44" height="44"/></svg>
+        <svg width="44" height="44" style="color:var(--starter)"><use href="#giftbox" width="44" height="44"/></svg>
+        <svg width="44" height="44" style="color:var(--starter)"><use href="#giftbox" width="44" height="44"/></svg>
+        <svg width="44" height="44" style="color:var(--starter)"><use href="#giftbox" width="44" height="44"/></svg>
+      </div>
+      <small>5 times</small><b>5</b>
+    </div>
+    <div class="op">=</div>
+    <div class="goal"><small>Your directs invest</small><b>$500</b></div>
+  </div>
+
+  <div class="goals num">
+    <div><div class="nm"><i class="sw" style="background:var(--starter)"></i>Starter</div><div class="p">$100 needs</div><div class="g">$500</div></div>
+    <div><div class="nm"><i class="sw" style="background:var(--silver)"></i>Silver</div><div class="p">$500 needs</div><div class="g">$2,500</div></div>
+    <div><div class="nm"><i class="sw" style="background:var(--gold)"></i>Gold</div><div class="p">$1,000 needs</div><div class="g">$5,000</div></div>
+    <div><div class="nm"><i class="sw" style="background:var(--platinum)"></i>Platinum</div><div class="p">$2,500 needs</div><div class="g">$12,500</div></div>
+    <div><div class="nm"><i class="sw" style="background:var(--diamond)"></i>Diamond</div><div class="p">$5,000 needs</div><div class="g">$25,000</div></div>
+  </div>
+  <p style="font-size:13px;color:var(--ink-3);margin-top:8px">The amount your directs must invest is also your new limit. Starter: $200 becomes $500.</p>
+
+  <div class="story" style="margin-top:12px">
+    <div class="card">
+      <div style="font-size:13px;color:var(--ink-3)">A simple story</div>
+      <h3>Meet Riya</h3>
+      <p>Riya invests <b>$500</b>. The people she brought in need to invest <b>$2,500</b> in total.</p>
+      <div class="gauge num">
+        <svg width="220" height="116" viewBox="0 0 220 116" aria-hidden="true">
+          <path d="M16 110 A94 94 0 0 1 204 110" fill="none" stroke="#efe9df" stroke-width="16" stroke-linecap="round"/>
+          <path d="M16 110 A94 94 0 0 1 204 110" fill="none" stroke="#d0126f" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="72 100"/>
+        </svg>
+        <div class="c"><b>$1,800</b><small>of $2,500 so far</small></div>
+      </div>
+      <p style="margin-top:12px">Only <b style="color:var(--accent-ink)">$700</b> to go, and Riya becomes a Working Leader.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;color:var(--ink-3)">What changes for Riya</div>
+      <h3>Her limit grows</h3>
+      <div class="cmp num">
+        <div class="row"><div><span>Now · 2×</span><b>$1,000</b></div><div class="bar"><i style="width:40%;background:var(--ink-mid)"></i></div></div>
+        <div class="row"><div><span>Working Leader · 5×</span><b style="color:var(--accent-ink)">$2,500</b></div><div class="bar"><i style="width:100%;background:var(--accent)"></i></div></div>
+      </div>
+      <p style="margin-top:16px">She can earn <b>$1,500 more</b> before she needs to reinvest.</p>
+      <div class="note" style="margin-top:16px;font-size:12.5px"><svg class="icon"><use href="#i-info"/></svg><div><b>Direct business</b> means money invested by people you brought in yourself.</div></div>
+    </div>
+  </div>
+
+  <div class="remember"><i></i><div><small>Remember</small>Bring in 5× your investment,<br/>and your limit grows from 2× to 5×.</div></div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">12 / 23</span></div>
+</section>
+
+<!-- ============================================================ banner · The 5× rule cleared -->
+<section class="page banner">
+  <img class="bimg" src="img/mercedes-gold.jpg" alt=""/>
+  <div class="shade"></div>
+  <div class="bchip"><img src="../public/1.png" alt="Revolution"/></div>
+  <div class="bbody">
+    <div class="done"><span><svg><use href="#i-check"/></svg></span>Topic 6 of 8 cleared</div>
+    <h2>The 5× rule</h2>
+    <ul class="recap"><li><span><svg><use href="#i-check"/></svg></span>Your directs invest 5× your amount</li><li><span><svg><use href="#i-check"/></svg></span>Your limit grows from 2× to 5×</li><li><span><svg><use href="#i-check"/></svg></span>Starter: $200 becomes $500</li></ul>
+    <div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></div>
+    <div class="next"><small>Next up</small><b>Rewards and salary</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">13 / 23</span></div>
+</section>
+
+<!-- ============================================================ 8 · rewards and salary -->
+<section class="page">
+  <div class="bignum num">07</div>
+  <div class="top"><img src="../public/1.png" alt=""/><span>Rewards and salary</span></div>
+  <div class="head">
+    <div class="label">Team business rewards</div>
+    <h2 class="title">Climb the reward steps</h2>
+    <p class="lead">Your team grows, you win a reward plus a daily salary for 100 days. The better you perform, the higher your salary.</p>
+  </div>
+
+  <div class="card legs num">
+    <svg width="240" height="144" viewBox="0 0 240 144" aria-label="You at the top, your power leg on the left, your other legs on the right">
+      <g stroke="#ddd3e6" stroke-width="2" fill="none"><path d="M120 34 L60 86"/><path d="M120 34 L150 96"/><path d="M120 34 L186 96"/><path d="M120 34 L222 96"/></g>
+      <circle cx="120" cy="22" r="18" fill="#24123f"/><text x="120" y="26" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="600" fill="#fff">You</text>
+      <circle cx="60" cy="92" r="30" fill="#d0126f"/>
+      <circle cx="150" cy="100" r="12" fill="#b9a9cc"/><circle cx="186" cy="100" r="12" fill="#b9a9cc"/><circle cx="222" cy="100" r="12" fill="#b9a9cc"/>
+      <g font-family="Plus Jakarta Sans" font-size="11" text-anchor="middle"><text x="60" y="96" fill="#fff" font-weight="600">biggest</text><text x="186" y="128" fill="#564d66">other legs · 50%</text><text x="60" y="140" fill="#564d66">power leg · 50%</text></g>
+    </svg>
+    <div>
+      <h3>Half from each side</h3>
+      <p>Each step needs business from both sides. Half comes from your <b>power leg</b>, your biggest team. The other half comes from <b>all your other legs</b> added together.</p>
+    </div>
+  </div>
+
+  <div class="stairs" style="height:320px;margin-top:28px">
+    <svg class="flag" style="bottom:320px" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 62V6" stroke="#24123f" stroke-width="3" stroke-linecap="round"/><path d="M16 8h34l-8 10 8 10H16z" fill="#d0126f"/></svg>
+    <div class="stair num" style="left:0;height:160px;background:#ece6f1;color:var(--ink)"><div class="n">1</div><h4>$2,500 + $2,500</h4><p>$50 reward<br/>$2 a day</p></div>
+    <div class="stair num" style="left:136px;height:200px;background:#d6cbe0;color:var(--ink)"><div class="n">2</div><h4>$5,000 + $5,000</h4><p>$100 reward<br/>$4 a day</p></div>
+    <div class="stair num" style="left:272px;height:240px;background:#6f5f8c;color:#fff"><div class="n">3</div><h4>$10,000 + $10,000</h4><p>$200 reward<br/>$8 a day</p></div>
+    <div class="stair num" style="left:408px;height:280px;background:#3e2c60;color:#fff"><div class="n">4</div><h4>$20,000 + $20,000</h4><p>$400 reward<br/>$16 a day</p></div>
+    <div class="stair num" style="left:544px;height:320px;background:var(--accent);color:#fff"><div class="n">5</div><h4>$50,000 + $50,000</h4><p>$1,000 reward<br/>$40 a day</p></div>
+  </div>
+
+  <div class="note" style="margin-top:20px"><svg class="icon"><use href="#i-info"/></svg>
+    <div>Salary is paid for <b>100 days</b>. Salaries <b>don't add up</b>: on a new step, the new salary replaces the old one. Rewards and salary count towards your 2× limit. More steps above $50,000 will be announced.</div></div>
+
+  <div class="remember"><i></i><div><small>Remember</small>Half from your biggest team,<br/>half from all the rest.</div></div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">14 / 23</span></div>
+</section>
+
+
+<!-- ============================================================ performance salary and New Year bonus -->
+<section class="page">
+  <div class="top"><img src="../public/1.png" alt=""/><span>Salary growth</span></div>
+  <div class="head">
+    <div class="label">Perform more, earn more</div>
+    <h2 class="title">Your salary grows with you</h2>
+    <p class="lead">Grow your team business, move up a step, and your daily salary goes up.</p>
+  </div>
+
+  <div class="num" style="margin-top:20px">
+    <div style="display:grid;grid-template-columns:36px 1.5fr 1fr 1fr 1fr;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:12px;color:var(--ink-3)"><div>Step</div><div>Power leg + other legs</div><div>Reward, once</div><div>Salary</div><div style="text-align:right">Salary in 100 days</div></div>
+    <div style="display:grid;grid-template-columns:36px 1.5fr 1fr 1fr 1fr;gap:12px;align-items:center;border-bottom:1px solid var(--line);height:44px;font-size:14px">
+      <div style="width:28px;height:28px;border-radius:8px;background:#ece6f1;color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">1</div>
+      <div>$2,500 + $2,500</div><div>$50</div><div><b>$2</b> a day</div><div style="font-family:var(--serif);font-weight:500;font-size:18px;text-align:right">$200</div></div>
+    <div style="display:grid;grid-template-columns:36px 1.5fr 1fr 1fr 1fr;gap:12px;align-items:center;border-bottom:1px solid var(--line);height:44px;font-size:14px">
+      <div style="width:28px;height:28px;border-radius:8px;background:#d6cbe0;color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">2</div>
+      <div>$5,000 + $5,000</div><div>$100</div><div><b>$4</b> a day</div><div style="font-family:var(--serif);font-weight:500;font-size:18px;text-align:right">$400</div></div>
+    <div style="display:grid;grid-template-columns:36px 1.5fr 1fr 1fr 1fr;gap:12px;align-items:center;border-bottom:1px solid var(--line);height:44px;font-size:14px">
+      <div style="width:28px;height:28px;border-radius:8px;background:#6f5f8c;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">3</div>
+      <div>$10,000 + $10,000</div><div>$200</div><div><b>$8</b> a day</div><div style="font-family:var(--serif);font-weight:500;font-size:18px;text-align:right">$800</div></div>
+    <div style="display:grid;grid-template-columns:36px 1.5fr 1fr 1fr 1fr;gap:12px;align-items:center;border-bottom:1px solid var(--line);height:44px;font-size:14px">
+      <div style="width:28px;height:28px;border-radius:8px;background:#3e2c60;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">4</div>
+      <div>$20,000 + $20,000</div><div>$400</div><div><b>$16</b> a day</div><div style="font-family:var(--serif);font-weight:500;font-size:18px;text-align:right">$1,600</div></div>
+    <div style="display:grid;grid-template-columns:36px 1.5fr 1fr 1fr 1fr;gap:12px;align-items:center;border-bottom:1px solid var(--line);height:44px;font-size:14px">
+      <div style="width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">5</div>
+      <div>$50,000 + $50,000</div><div>$1,000</div><div><b>$40</b> a day</div><div style="font-family:var(--serif);font-weight:500;font-size:18px;text-align:right">$4,000</div></div>
+  </div>
+
+  <div class="note" style="margin-top:12px"><svg class="icon"><use href="#i-info"/></svg>
+    <div>The new salary <b>replaces</b> the old one, so the last column is for one step on its own. Rewards and salary count towards your 2× limit.</div></div>
+
+  <div class="card chart num" style="margin-top:20px">
+    <div class="cap"><span>Your daily salary at each step</span><b>Higher step, higher salary</b></div>
+    <svg viewBox="0 0 682 220" width="100%" aria-label="Daily salary rises from $2 at step 1 to $40 at step 5">
+      <line x1="10" y1="190" x2="672" y2="190" stroke="rgba(36,18,63,.12)"/>
+      <g font-family="Plus Jakarta Sans" font-size="13" text-anchor="middle">
+      <rect x="40" y="182" width="90" height="8" rx="6" fill="#d6cbe0"/><text x="85" y="174" font-weight="600" fill="#24123f">$2 a day</text><text x="85" y="210" fill="#7a7386">Step 1</text>
+      <rect x="168" y="174" width="90" height="16" rx="6" fill="#b9a9cc"/><text x="213" y="166" font-weight="600" fill="#24123f">$4 a day</text><text x="213" y="210" fill="#7a7386">Step 2</text>
+      <rect x="296" y="158" width="90" height="32" rx="6" fill="#6f5f8c"/><text x="341" y="150" font-weight="600" fill="#24123f">$8 a day</text><text x="341" y="210" fill="#7a7386">Step 3</text>
+      <rect x="424" y="126" width="90" height="64" rx="6" fill="#3e2c60"/><text x="469" y="118" font-weight="600" fill="#24123f">$16 a day</text><text x="469" y="210" fill="#7a7386">Step 4</text>
+      <rect x="552" y="30" width="90" height="160" rx="6" fill="#d0126f"/><text x="597" y="22" font-weight="600" fill="#24123f">$40 a day</text><text x="597" y="210" fill="#7a7386">Step 5</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="remember"><i></i><div><small>Remember</small>Better performance, higher salary,<br/>and a chance at the New Year bonus.</div></div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">15 / 23</span></div>
+</section>
+
+
+<!-- ============================================================ New Year bonus for top performers -->
+<section class="page banner">
+  <img class="bimg" src="img/1518962098858-f6088155897a.jpg" alt="A person surrounded by sparkler light at dusk"/>
+  <div class="shade"></div>
+  <div class="bchip"><img src="../public/1.png" alt="Revolution"/></div>
+  <div class="bbody">
+    <div class="done"><span><svg><use href="#i-gift"/></svg></span>New Year 2027</div>
+    <h2>A New Year bonus<br/>for top performers</h2>
+    <p style="font-size:18px;color:#efeaf5;max-width:520px">Perform well and you can win an extra New Year reward or bonus, on top of your step reward and salary.</p>
+    <div class="ways num">
+      <div><small>Step reward</small><b>Up to $1,000</b><span>Paid once when you reach a step</span></div>
+      <div><small>Salary</small><b>Up to $40 a day</b><span>For 100 days, rising with your step</span></div>
+      <div class="new"><small>New Year extra</small><b>Performer bonus</b><span>For the best performers. Amounts and rules: to be announced</span></div>
+    </div>
+  </div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">16 / 23</span></div>
+</section>
+
+
+<!-- ============================================================ banner · Rewards and salary cleared -->
+<section class="page banner">
+  <img class="bimg" src="img/mansion-pool.jpg" alt=""/>
+  <div class="shade"></div>
+  <div class="bchip"><img src="../public/1.png" alt="Revolution"/></div>
+  <div class="bbody">
+    <div class="done"><span><svg><use href="#i-check"/></svg></span>Topic 7 of 8 cleared</div>
+    <h2>Rewards and salary</h2>
+    <ul class="recap"><li><span><svg><use href="#i-check"/></svg></span>Half from your power leg, half from the rest</li><li><span><svg><use href="#i-check"/></svg></span>A one-time reward plus 100 days of salary</li><li><span><svg><use href="#i-check"/></svg></span>Salary rises as your performance grows</li><li><span><svg><use href="#i-check"/></svg></span>The new salary replaces the old one</li></ul>
+    <div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div>
+    <div class="next"><small>Next up</small><b>Your 2027</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">17 / 23</span></div>
+</section>
+
+<!-- ============================================================ 9 · your 2027 -->
+<section class="page">
+  <div class="bignum num">08</div>
+  <div class="top"><img src="../public/1.png" alt=""/><span>Your 2027</span></div>
+  <div class="head">
+    <div class="label">Life beyond the numbers</div>
+    <h2 class="title">Learn, meet and grow in 2027</h2>
+    <p class="lead">Join training, meet your team, and keep an eye on your balance.</p>
+  </div>
+
+  <div class="collage">
+    <div class="orb">
+      <img src="img/mumbai-skyline.jpg" alt="Mumbai waterfront and palace hotel"/>
+      <svg viewBox="-200 -200 400 400" aria-hidden="true"><use href="#swirl" x="-200" y="-200" width="400" height="400"/></svg>
+    </div>
+    <div class="say">
+      <small>Training and events</small>
+      <h3>Learn the plan from leaders</h3>
+      <p>Seminars and meetups where you can ask every question, before and after you invest.</p>
+    </div>
+    <figure class="pola" style="left:48px;top:352px;transform:rotate(-5deg)"><img src="img/1515187029135-18ee286d815b.jpg" alt="A small group in a discussion"/><figcaption>Learn together</figcaption></figure>
+    <figure class="pola" style="left:226px;top:364px;transform:rotate(3deg)"><img src="img/1528605248644-14dd04022da1.jpg" alt="Friends sharing a meal"/><figcaption>Meet your team</figcaption></figure>
+    <figure class="pola" style="left:404px;top:348px;transform:rotate(-2deg)"><img src="img/hundred-bills.jpg" alt="Hundred dollar notes"/><figcaption>Check your balance</figcaption></figure>
+    <figure class="pola" style="left:582px;top:360px;transform:rotate(5deg)"><img src="img/villa-pool.jpg" alt="A modern villa with a pool"/><figcaption>Dream bigger</figcaption></figure>
+  </div>
+
+  <div class="note" style="margin-top:16px"><svg class="icon"><use href="#i-info"/></svg>
+    <div>Monthly returns are paid only while the plan pays. Only invest what you can afford to lose.</div></div>
+
+  <div class="remember"><i></i><div><small>Remember</small>Learn first, ask questions,<br/>and grow with your team.</div></div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">18 / 23</span></div>
+</section>
+
+
+<!-- ============================================================ 10 · real examples -->
+<section class="page">
+  <div class="bignum num">09</div>
+  <div class="top"><img src="../public/1.png" alt=""/><span>Real examples</span></div>
+  <div class="head">
+    <div class="label">See it with real numbers</div>
+    <h2 class="title">3 people, 3 stories</h2>
+    <p class="lead">Each person has a jar. Their income fills it. When it is full, income stops.</p>
+  </div>
+
+  <div class="card ex num">
+    <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#8dc63f" opacity=".16"/>
+      <circle cx="36" cy="28" r="12" fill="#8dc63f"/><path d="M14 64c2-14 12-20 22-20s20 6 22 20" fill="#8dc63f"/></svg>
+    <div><h3>Sita · Starter $100</h3><p>Sita puts in $100. She doesn't bring anyone in.</p>
+      <div class="lines"><div><span>Every month</span><b>$10</b></div></div>
+      <div class="res">Jar full at $200 in month 20</div></div>
+    <div class="jar"><svg width="96" height="120" viewBox="0 0 120 150" aria-hidden="true">
+      <defs><clipPath id="j1"><rect x="14" y="28" width="92" height="114" rx="16"/></clipPath></defs>
+      <rect x="32" y="4" width="56" height="16" rx="4" fill="#24123f"/>
+      <rect x="10" y="22" width="100" height="124" rx="20" fill="#fdfbf7" stroke="#b9a9cc" stroke-width="3"/>
+      <g clip-path="url(#j1)"><rect x="14" y="28.0" width="92" height="114.0" fill="#d0126f"/>
+        <rect x="14" y="28.0" width="92" height="6" fill="#fff" opacity=".25"/></g>
+      
+      <rect x="22" y="34" width="8" height="40" rx="4" fill="#fff" opacity=".6"/>
+    </svg><small>full · $200</small></div>
+  </div>
+
+  <div class="card ex num">
+    <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#f7a21b" opacity=".16"/>
+      <circle cx="36" cy="28" r="12" fill="#f7a21b"/><path d="M14 64c2-14 12-20 22-20s20 6 22 20" fill="#f7a21b"/></svg>
+    <div><h3>Aman · Gold $1,000</h3><p>Aman puts in $1,000. He brings in 2 friends, who each put in $1,000.</p>
+      <div class="lines"><div><span>One time, 5% of their $2,000</span><b>$100</b></div><div><span>Every month, his $100 + $30 from friends</span><b>$130</b></div></div>
+      <div class="res">Jar full at $2,000 in month 15, not 20</div></div>
+    <div class="jar"><svg width="96" height="120" viewBox="0 0 120 150" aria-hidden="true">
+      <defs><clipPath id="j2"><rect x="14" y="28" width="92" height="114" rx="16"/></clipPath></defs>
+      <rect x="32" y="4" width="56" height="16" rx="4" fill="#24123f"/>
+      <rect x="10" y="22" width="100" height="124" rx="20" fill="#fdfbf7" stroke="#b9a9cc" stroke-width="3"/>
+      <g clip-path="url(#j2)"><rect x="14" y="28.0" width="92" height="114.0" fill="#d0126f"/>
+        <rect x="14" y="28.0" width="92" height="6" fill="#fff" opacity=".25"/></g>
+      
+      <rect x="22" y="34" width="8" height="40" rx="4" fill="#fff" opacity=".6"/>
+    </svg><small>full · $2,000</small></div>
+  </div>
+
+  <div class="card ex num">
+    <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#1fa9e1" opacity=".16"/>
+      <circle cx="36" cy="28" r="12" fill="#1fa9e1"/><path d="M14 64c2-14 12-20 22-20s20 6 22 20" fill="#1fa9e1"/></svg>
+    <div><h3>Riya · Silver $500</h3><p>Riya puts in $500. The people she brings in put in $2,500 in total, so she is a Working Leader.</p>
+      <div class="lines"><div><span>One time, 5% of their $2,500</span><b>$125</b></div><div><span>Every month, her $50 + $37.50 from her team</span><b>$87.50</b></div></div>
+      <div class="res">Her jar is bigger: $2,500 instead of $1,000</div></div>
+    <div class="jar"><svg width="96" height="120" viewBox="0 0 120 150" aria-hidden="true">
+      <defs><clipPath id="j3"><rect x="14" y="28" width="92" height="114" rx="16"/></clipPath></defs>
+      <rect x="32" y="4" width="56" height="16" rx="4" fill="#24123f"/>
+      <rect x="10" y="22" width="100" height="124" rx="20" fill="#fdfbf7" stroke="#b9a9cc" stroke-width="3"/>
+      <g clip-path="url(#j3)"><rect x="14" y="71.32000000000001" width="92" height="70.67999999999999" fill="#d0126f"/>
+        <rect x="14" y="71.32000000000001" width="92" height="6" fill="#fff" opacity=".25"/></g>
+      <line x1="14" y1="96.4" x2="106" y2="96.4" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/><text x="60" y="110.4" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="600" fill="#fff">old limit</text>
+      <rect x="22" y="34" width="8" height="40" rx="4" fill="#fff" opacity=".6"/>
+    </svg><small>holds $2,500</small></div>
+  </div>
+
+  <div class="note" style="margin-top:16px"><svg class="icon"><use href="#i-info"/></svg>
+    <div>Examples only. They assume everyone is paid on time and nobody leaves. Real results can be lower, and you can lose money.</div></div>
+
+  <div class="remember"><i></i><div><small>Remember</small>Team income fills your jar faster.<br/>A full jar means income stops.</div></div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">19 / 23</span></div>
+</section>
+
+
+<!-- ============================================================ banner · Real examples cleared -->
+<section class="page banner">
+  <img style="object-position:center" class="bimg" src="img/1510812431401-41d2bd2722f3.jpg" alt=""/>
+  <div class="shade"></div>
+  <div class="bchip"><img src="../public/1.png" alt="Revolution"/></div>
+  <div class="bbody">
+    <div class="done"><span><svg><use href="#i-check"/></svg></span>Topic 8 of 8 cleared</div>
+    <h2>Real examples</h2>
+    <ul class="recap"><li><span><svg><use href="#i-check"/></svg></span>Team income fills your jar faster</li><li><span><svg><use href="#i-check"/></svg></span>A full jar means income stops</li><li><span><svg><use href="#i-check"/></svg></span>Real results can be lower than examples</li></ul>
+    <div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <div class="next"><small>Next up</small><b>Grow together</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">20 / 23</span></div>
+</section>
+
+<!-- ============================================================ 11 · grow together
+     Stock photos for now. Swap each img src for a real photo of your own team or events. -->
+<section class="page show">
+  <img style="object-position:center 70%" class="hero" src="img/1529156069898-49953e39b3ac.jpg" alt="A group of friends sitting arm in arm"/>
+  <div class="tint"></div>
+  <div class="top"><span class="chip"><img src="../public/1.png" alt=""/></span><span>Grow together</span></div>
+  <div class="head">
+    <div class="label">More than money</div>
+    <h2 class="title">Learn, share and celebrate together</h2>
+    <p class="lead">Meet your team, learn from leaders, and celebrate each step of 2027 together.</p>
+  </div>
+
+  <div class="frames">
+    <div class="frame"><img src="img/mumbai-palace.jpg" alt="Taj Mahal Palace Mumbai illuminated at night"/>
+      <div class="cap"><b>Grand gala nights</b><small>Mumbai &amp; palace retreats</small></div></div>
+    <div class="frame"><img src="img/1528605248644-14dd04022da1.jpg" alt="Team members sharing a meal"/>
+      <div class="cap"><b>Team workshops</b><small>Learn the plan together</small></div></div>
+    <div class="frame"><img src="img/1510812431401-41d2bd2722f3.jpg" alt="Friends raising a toast"/>
+      <div class="cap"><b>Share the moment</b><small>Every step, together</small></div></div>
+  </div>
+
+  <div class="remember"><i></i><div><small>Remember</small>Nobody grows alone.<br/>Help your team, and grow together.</div></div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span class="num">21 / 23</span></div>
+</section>
+
+<!-- ============================================================ 12 · rules and risks -->
+<section class="page">
+  <div class="bignum num">11</div>
+  <div class="top"><img src="../public/1.png" alt=""/><span>Rules and risks</span></div>
+  <div class="head">
+    <div class="label">Read this before you invest</div>
+    <h2 class="title">Clear rules, honest risks</h2>
+    <p class="lead">How you get paid, and what can go wrong.</p>
+  </div>
+
+  <div class="rules">
+    <div class="cert"><div class="in">
+      <h3>How payments work</h3>
+      <div class="rule num"><i>1</i><span>The monthly return is paid on a fixed date each month.</span></div>
+      <div class="rule num"><i>2</i><span>All earnings go to your withdrawable balance.</span></div>
+      <div class="rule num"><i>3</i><span>You apply to withdraw from that balance.</span></div>
+      <div class="rule num"><i>4</i><span>Everything you earn counts towards 2×, or 5× for Working Leaders.</span></div>
+      <div class="rule num"><i>5</i><span>At your limit, all income stops. Reinvest to start again.</span></div>
+      <div class="rule num"><i>6</i><span>Tax is deducted as the law says.</span></div>
+      <div class="rule num"><i>7</i><span>All payouts follow the approved company policy.</span></div>
+    </div></div>
+    <div class="cert"><div class="in">
+      <svg class="seal" viewBox="-30 -30 60 60" aria-hidden="true">
+        <circle r="28" fill="#24123f"/><circle r="23" fill="none" stroke="#fff" stroke-opacity=".25" stroke-dasharray="2 3"/>
+        <use href="#swirl" x="-15" y="-15" width="30" height="30"/>
+      </svg>
+      <h3>Know the risks</h3>
+      <div class="rule"><i><svg><use href="#i-info"/></svg></i><span>This is an investment. You can lose some or all of your money.</span></div>
+      <div class="rule"><i><svg><use href="#i-info"/></svg></i><span>Returns are not guaranteed. They depend on the company being able to pay.</span></div>
+      <div class="rule"><i><svg><use href="#i-info"/></svg></i><span>Team income depends on new people investing.</span></div>
+      <div class="rule"><i><svg><use href="#i-info"/></svg></i><span>Only invest money you can afford to lose.</span></div>
+      <div class="rule"><i><svg><use href="#i-check"/></svg></i><span>Joining is your own choice. Nobody is forced to bring anyone in.</span></div>
+      <div class="rule"><i><svg><use href="#i-check"/></svg></i><span>Read the full terms, and ask questions before you invest.</span></div>
+    </div></div>
+  </div>
+
+  <div class="remember"><i></i><div><small>The whole plan in one sentence</small>Invest, get 10% a month, grow your team,<br/>and reinvest when you reach 2×.</div></div>
+  <div class="footer"><span>Revolution Group · New Year 2027 plan</span><span>Terms and conditions apply</span><span class="num">22 / 23</span></div>
+</section>
+
+<!-- ============================================================ 13 · back cover -->
+<section class="page back">
+  <img class="bg-photo" src="img/dollar-cash.jpg" alt="" aria-hidden="true"/>
+  <svg class="art" viewBox="-200 -200 400 400" aria-hidden="true"><use href="#swirl" x="-200" y="-200" width="400" height="400"/></svg>
+  <svg class="art2" viewBox="-200 -200 400 400" aria-hidden="true"><use href="#swirl" x="-200" y="-200" width="400" height="400"/></svg>
+  <div class="badge"><img src="../public/1.png" alt="Revolution"/></div>
+  <svg class="scene" viewBox="0 0 640 310" width="560" aria-label="Five people cheering under New Year fireworks">
+    <g stroke="#f7a21b" stroke-width="4" stroke-linecap="round"><line x1="128.2" y1="80.0" x2="162.0" y2="80.0"/><circle cx="170.0" cy="80.0" r="3" fill="#f7a21b" stroke="none"/><line x1="125.8" y1="89.1" x2="155.0" y2="106.0"/><circle cx="162.0" cy="110.0" r="3" fill="#f7a21b" stroke="none"/><line x1="119.1" y1="95.8" x2="136.0" y2="125.0"/><circle cx="140.0" cy="132.0" r="3" fill="#f7a21b" stroke="none"/><line x1="110.0" y1="98.2" x2="110.0" y2="132.0"/><circle cx="110.0" cy="140.0" r="3" fill="#f7a21b" stroke="none"/><line x1="100.9" y1="95.8" x2="84.0" y2="125.0"/><circle cx="80.0" cy="132.0" r="3" fill="#f7a21b" stroke="none"/><line x1="94.2" y1="89.1" x2="65.0" y2="106.0"/><circle cx="58.0" cy="110.0" r="3" fill="#f7a21b" stroke="none"/><line x1="91.8" y1="80.0" x2="58.0" y2="80.0"/><circle cx="50.0" cy="80.0" r="3" fill="#f7a21b" stroke="none"/><line x1="94.2" y1="70.9" x2="65.0" y2="54.0"/><circle cx="58.0" cy="50.0" r="3" fill="#f7a21b" stroke="none"/><line x1="100.9" y1="64.2" x2="84.0" y2="35.0"/><circle cx="80.0" cy="28.0" r="3" fill="#f7a21b" stroke="none"/><line x1="110.0" y1="61.8" x2="110.0" y2="28.0"/><circle cx="110.0" cy="20.0" r="3" fill="#f7a21b" stroke="none"/><line x1="119.1" y1="64.2" x2="136.0" y2="35.0"/><circle cx="140.0" cy="28.0" r="3" fill="#f7a21b" stroke="none"/><line x1="125.8" y1="70.9" x2="155.0" y2="54.0"/><circle cx="162.0" cy="50.0" r="3" fill="#f7a21b" stroke="none"/></g><g stroke="#e5157a" stroke-width="4" stroke-linecap="round"><line x1="335.4" y1="56.0" x2="364.0" y2="56.0"/><circle cx="372.0" cy="56.0" r="3" fill="#e5157a" stroke="none"/><line x1="333.3" y1="63.7" x2="358.1" y2="78.0"/><circle cx="365.0" cy="82.0" r="3" fill="#e5157a" stroke="none"/><line x1="327.7" y1="69.3" x2="342.0" y2="94.1"/><circle cx="346.0" cy="101.0" r="3" fill="#e5157a" stroke="none"/><line x1="320.0" y1="71.4" x2="320.0" y2="100.0"/><circle cx="320.0" cy="108.0" r="3" fill="#e5157a" stroke="none"/><line x1="312.3" y1="69.3" x2="298.0" y2="94.1"/><circle cx="294.0" cy="101.0" r="3" fill="#e5157a" stroke="none"/><line x1="306.7" y1="63.7" x2="281.9" y2="78.0"/><circle cx="275.0" cy="82.0" r="3" fill="#e5157a" stroke="none"/><line x1="304.6" y1="56.0" x2="276.0" y2="56.0"/><circle cx="268.0" cy="56.0" r="3" fill="#e5157a" stroke="none"/><line x1="306.7" y1="48.3" x2="281.9" y2="34.0"/><circle cx="275.0" cy="30.0" r="3" fill="#e5157a" stroke="none"/><line x1="312.3" y1="42.7" x2="298.0" y2="17.9"/><circle cx="294.0" cy="11.0" r="3" fill="#e5157a" stroke="none"/><line x1="320.0" y1="40.6" x2="320.0" y2="12.0"/><circle cx="320.0" cy="4.0" r="3" fill="#e5157a" stroke="none"/><line x1="327.7" y1="42.7" x2="342.0" y2="17.9"/><circle cx="346.0" cy="11.0" r="3" fill="#e5157a" stroke="none"/><line x1="333.3" y1="48.3" x2="358.1" y2="34.0"/><circle cx="365.0" cy="30.0" r="3" fill="#e5157a" stroke="none"/></g><g stroke="#1fa9e1" stroke-width="4" stroke-linecap="round"><line x1="549.6" y1="86.0" x2="586.0" y2="86.0"/><circle cx="594.0" cy="86.0" r="3" fill="#1fa9e1" stroke="none"/><line x1="547.0" y1="95.8" x2="578.5" y2="114.0"/><circle cx="585.4" cy="118.0" r="3" fill="#1fa9e1" stroke="none"/><line x1="539.8" y1="103.0" x2="558.0" y2="134.5"/><circle cx="562.0" cy="141.4" r="3" fill="#1fa9e1" stroke="none"/><line x1="530.0" y1="105.6" x2="530.0" y2="142.0"/><circle cx="530.0" cy="150.0" r="3" fill="#1fa9e1" stroke="none"/><line x1="520.2" y1="103.0" x2="502.0" y2="134.5"/><circle cx="498.0" cy="141.4" r="3" fill="#1fa9e1" stroke="none"/><line x1="513.0" y1="95.8" x2="481.5" y2="114.0"/><circle cx="474.6" cy="118.0" r="3" fill="#1fa9e1" stroke="none"/><line x1="510.4" y1="86.0" x2="474.0" y2="86.0"/><circle cx="466.0" cy="86.0" r="3" fill="#1fa9e1" stroke="none"/><line x1="513.0" y1="76.2" x2="481.5" y2="58.0"/><circle cx="474.6" cy="54.0" r="3" fill="#1fa9e1" stroke="none"/><line x1="520.2" y1="69.0" x2="502.0" y2="37.5"/><circle cx="498.0" cy="30.6" r="3" fill="#1fa9e1" stroke="none"/><line x1="530.0" y1="66.4" x2="530.0" y2="30.0"/><circle cx="530.0" cy="22.0" r="3" fill="#1fa9e1" stroke="none"/><line x1="539.8" y1="69.0" x2="558.0" y2="37.5"/><circle cx="562.0" cy="30.6" r="3" fill="#1fa9e1" stroke="none"/><line x1="547.0" y1="76.2" x2="578.5" y2="58.0"/><circle cx="585.4" cy="54.0" r="3" fill="#1fa9e1" stroke="none"/></g>
+    <rect x="211" y="37" width="8" height="4" rx="1" fill="#8dc63f" transform="rotate(13 211 37)"/><rect x="342" y="76" width="8" height="4" rx="1" fill="#8dc63f" transform="rotate(164 342 76)"/><rect x="143" y="25" width="8" height="4" rx="1" fill="#7b1fa2" transform="rotate(13 143 25)"/><rect x="66" y="86" width="8" height="4" rx="1" fill="#e5157a" transform="rotate(22 66 86)"/><rect x="148" y="123" width="8" height="4" rx="1" fill="#8dc63f" transform="rotate(104 148 123)"/><rect x="256" y="186" width="8" height="4" rx="1" fill="#8dc63f" transform="rotate(100 256 186)"/><rect x="93" y="85" width="8" height="4" rx="1" fill="#e5157a" transform="rotate(21 93 85)"/><rect x="201" y="157" width="8" height="4" rx="1" fill="#1fa9e1" transform="rotate(19 201 157)"/><rect x="364" y="44" width="8" height="4" rx="1" fill="#8dc63f" transform="rotate(99 364 44)"/><rect x="49" y="21" width="8" height="4" rx="1" fill="#1fa9e1" transform="rotate(89 49 21)"/><rect x="340" y="150" width="8" height="4" rx="1" fill="#7b1fa2" transform="rotate(105 340 150)"/><rect x="291" y="64" width="8" height="4" rx="1" fill="#1fa9e1" transform="rotate(126 291 64)"/><rect x="161" y="113" width="8" height="4" rx="1" fill="#e5157a" transform="rotate(89 161 113)"/><rect x="223" y="91" width="8" height="4" rx="1" fill="#e5157a" transform="rotate(176 223 91)"/><rect x="83" y="85" width="8" height="4" rx="1" fill="#f7a21b" transform="rotate(27 83 85)"/><rect x="313" y="17" width="8" height="4" rx="1" fill="#8dc63f" transform="rotate(138 313 17)"/><rect x="365" y="168" width="8" height="4" rx="1" fill="#f7a21b" transform="rotate(61 365 168)"/><rect x="227" y="99" width="8" height="4" rx="1" fill="#7b1fa2" transform="rotate(12 227 99)"/><rect x="68" y="59" width="8" height="4" rx="1" fill="#8dc63f" transform="rotate(11 68 59)"/><rect x="445" y="126" width="8" height="4" rx="1" fill="#7b1fa2" transform="rotate(51 445 126)"/><rect x="249" y="130" width="8" height="4" rx="1" fill="#8dc63f" transform="rotate(169 249 130)"/><rect x="230" y="120" width="8" height="4" rx="1" fill="#7b1fa2" transform="rotate(11 230 120)"/><rect x="486" y="33" width="8" height="4" rx="1" fill="#1fa9e1" transform="rotate(72 486 33)"/><rect x="578" y="99" width="8" height="4" rx="1" fill="#1fa9e1" transform="rotate(81 578 99)"/><rect x="351" y="169" width="8" height="4" rx="1" fill="#7b1fa2" transform="rotate(156 351 169)"/><rect x="183" y="85" width="8" height="4" rx="1" fill="#f7a21b" transform="rotate(123 183 85)"/><rect x="246" y="52" width="8" height="4" rx="1" fill="#8dc63f" transform="rotate(32 246 52)"/><rect x="154" y="52" width="8" height="4" rx="1" fill="#7b1fa2" transform="rotate(150 154 52)"/><rect x="123" y="61" width="8" height="4" rx="1" fill="#1fa9e1" transform="rotate(75 123 61)"/><rect x="239" y="112" width="8" height="4" rx="1" fill="#1fa9e1" transform="rotate(124 239 112)"/><rect x="330" y="121" width="8" height="4" rx="1" fill="#8dc63f" transform="rotate(82 330 121)"/><rect x="550" y="181" width="8" height="4" rx="1" fill="#e5157a" transform="rotate(71 550 181)"/><rect x="257" y="29" width="8" height="4" rx="1" fill="#7b1fa2" transform="rotate(11 257 29)"/><rect x="52" y="48" width="8" height="4" rx="1" fill="#1fa9e1" transform="rotate(20 52 48)"/><rect x="382" y="28" width="8" height="4" rx="1" fill="#e5157a" transform="rotate(27 382 28)"/><rect x="73" y="75" width="8" height="4" rx="1" fill="#8dc63f" transform="rotate(13 73 75)"/><rect x="139" y="78" width="8" height="4" rx="1" fill="#f7a21b" transform="rotate(172 139 78)"/><rect x="383" y="95" width="8" height="4" rx="1" fill="#8dc63f" transform="rotate(153 383 95)"/><rect x="626" y="94" width="8" height="4" rx="1" fill="#7b1fa2" transform="rotate(56 626 94)"/><rect x="99" y="145" width="8" height="4" rx="1" fill="#f7a21b" transform="rotate(86 99 145)"/><rect x="439" y="103" width="8" height="4" rx="1" fill="#1fa9e1" transform="rotate(171 439 103)"/><rect x="338" y="36" width="8" height="4" rx="1" fill="#e5157a" transform="rotate(165 338 36)"/><rect x="480" y="64" width="8" height="4" rx="1" fill="#8dc63f" transform="rotate(125 480 64)"/><rect x="172" y="76" width="8" height="4" rx="1" fill="#1fa9e1" transform="rotate(64 172 76)"/><rect x="148" y="107" width="8" height="4" rx="1" fill="#e5157a" transform="rotate(59 148 107)"/><rect x="148" y="156" width="8" height="4" rx="1" fill="#1fa9e1" transform="rotate(145 148 156)"/>
+    <ellipse cx="320" cy="302" rx="250" ry="7" fill="#fff" opacity=".08"/>
+    <g transform="translate(150 300) scale(0.78)">
+      <rect x="-12" y="-62" width="10" height="62" rx="5" fill="#cfc6dc"/><rect x="2" y="-62" width="10" height="62" rx="5" fill="#cfc6dc"/>
+      <g stroke="#8dc63f" stroke-width="10" stroke-linecap="round" fill="none"><path d="M-13 -118 L-36 -168" /><path d="M13 -118 L36 -168" /></g>
+      <g fill="#e8b48c"><circle cx="-37" cy="-171" r="6.5"/><circle cx="37" cy="-171" r="6.5"/></g>
+      <rect x="-19" y="-128" width="38" height="74" rx="15" fill="#8dc63f"/>
+      <path d="M-17 -152 q-4 26 4 34 l26 0 q8 -8 4 -34z" fill="#2a1b12"/>
+      <rect x="-5" y="-138" width="10" height="12" fill="#e8b48c"/>
+      <circle cx="0" cy="-152" r="17" fill="#e8b48c"/>
+      <path d="M-17 -153 a17 17 0 0 1 34 0 q-17 -9 -34 0z" fill="#2a1b12"/>
+    </g><g transform="translate(235 300) scale(0.9)">
+      <rect x="-12" y="-62" width="10" height="62" rx="5" fill="#cfc6dc"/><rect x="2" y="-62" width="10" height="62" rx="5" fill="#cfc6dc"/>
+      <g stroke="#1fa9e1" stroke-width="10" stroke-linecap="round" fill="none"><path d="M-13 -118 L-36 -168" /><path d="M13 -118 L36 -168" /></g>
+      <g fill="#b97a4f"><circle cx="-37" cy="-171" r="6.5"/><circle cx="37" cy="-171" r="6.5"/></g>
+      <rect x="-19" y="-128" width="38" height="74" rx="15" fill="#1fa9e1"/>
+      
+      <rect x="-5" y="-138" width="10" height="12" fill="#b97a4f"/>
+      <circle cx="0" cy="-152" r="17" fill="#b97a4f"/>
+      <path d="M-17 -153 a17 17 0 0 1 34 0 q-17 -9 -34 0z" fill="#2a1b12"/>
+    </g><g transform="translate(320 300) scale(1.0)">
+      <rect x="-12" y="-62" width="10" height="62" rx="5" fill="#cfc6dc"/><rect x="2" y="-62" width="10" height="62" rx="5" fill="#cfc6dc"/>
+      <g stroke="#e5157a" stroke-width="10" stroke-linecap="round" fill="none"><path d="M-13 -118 L-36 -168" /><path d="M13 -118 L36 -168" /></g>
+      <g fill="#f1c7a3"><circle cx="-37" cy="-171" r="6.5"/><circle cx="37" cy="-171" r="6.5"/></g>
+      <rect x="-19" y="-128" width="38" height="74" rx="15" fill="#e5157a"/>
+      <path d="M-17 -152 q-4 26 4 34 l26 0 q8 -8 4 -34z" fill="#2a1b12"/>
+      <rect x="-5" y="-138" width="10" height="12" fill="#f1c7a3"/>
+      <circle cx="0" cy="-152" r="17" fill="#f1c7a3"/>
+      <path d="M-17 -153 a17 17 0 0 1 34 0 q-17 -9 -34 0z" fill="#2a1b12"/>
+    </g><g transform="translate(405 300) scale(0.9)">
+      <rect x="-12" y="-62" width="10" height="62" rx="5" fill="#cfc6dc"/><rect x="2" y="-62" width="10" height="62" rx="5" fill="#cfc6dc"/>
+      <g stroke="#f7a21b" stroke-width="10" stroke-linecap="round" fill="none"><path d="M-13 -118 L-36 -168" /><path d="M13 -118 L36 -168" /></g>
+      <g fill="#a86a43"><circle cx="-37" cy="-171" r="6.5"/><circle cx="37" cy="-171" r="6.5"/></g>
+      <rect x="-19" y="-128" width="38" height="74" rx="15" fill="#f7a21b"/>
+      
+      <rect x="-5" y="-138" width="10" height="12" fill="#a86a43"/>
+      <circle cx="0" cy="-152" r="17" fill="#a86a43"/>
+      <path d="M-17 -153 a17 17 0 0 1 34 0 q-17 -9 -34 0z" fill="#2a1b12"/>
+    </g><g transform="translate(490 300) scale(0.78)">
+      <rect x="-12" y="-62" width="10" height="62" rx="5" fill="#cfc6dc"/><rect x="2" y="-62" width="10" height="62" rx="5" fill="#cfc6dc"/>
+      <g stroke="#7b1fa2" stroke-width="10" stroke-linecap="round" fill="none"><path d="M-13 -118 L-36 -168" /><path d="M13 -118 L36 -168" /></g>
+      <g fill="#d9a074"><circle cx="-37" cy="-171" r="6.5"/><circle cx="37" cy="-171" r="6.5"/></g>
+      <rect x="-19" y="-128" width="38" height="74" rx="15" fill="#7b1fa2"/>
+      <path d="M-17 -152 q-4 26 4 34 l26 0 q8 -8 4 -34z" fill="#2a1b12"/>
+      <rect x="-5" y="-138" width="10" height="12" fill="#d9a074"/>
+      <circle cx="0" cy="-152" r="17" fill="#d9a074"/>
+      <path d="M-17 -153 a17 17 0 0 1 34 0 q-17 -9 -34 0z" fill="#2a1b12"/>
+    </g>
+  </svg>
+  <div class="label">Happy New Year from Revolution Group</div>
+  <h1>2027 is the year of<br/>new beginnings</h1>
+  <p class="sub">New goals, new skills and new opportunities. Let's build a community based on trust, teamwork and leadership.</p>
+  <div class="together">Together we grow<br/>Together we lead<br/>Together we succeed</div>
+  <p class="fine">Terms and conditions apply. This is an investment plan: returns are not guaranteed and you may lose some or all of your money. All payouts follow the final approved company policy.</p>
+</section>
+
+</body>
+</html>

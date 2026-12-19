@@ -1,5 +1,6 @@
 "use server";
 
+import { newOnboardingOpen, ONBOARDING_CLOSED_MESSAGE, ROI_INVEST_CLOSED_MESSAGE } from "@/lib/onboarding";
 import { revalidatePath } from "next/cache";
 import { eq, and, or, gt, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
@@ -439,6 +440,9 @@ export async function initiateActivationDepositAction(): Promise<ActionState<{ i
     if (user.status !== "registered") {
       return { ok: false, error: "Account is already active" };
     }
+    if (!newOnboardingOpen()) {
+      return { ok: false, error: ONBOARDING_CLOSED_MESSAGE };
+    }
 
     // Dynamic fee computation from settings & slab 1
     const [cfg] = await db.select().from(schema.settings).where(eq(schema.settings.id, 1));
@@ -518,6 +522,9 @@ export async function initiateRoiInvestDepositAction(
     const cfg = await getRoiSettings();
     if (!cfg.enabled) {
       return { ok: false, error: "The ROI plan isn't open yet" };
+    }
+    if (!newOnboardingOpen()) {
+      return { ok: false, error: ROI_INVEST_CLOSED_MESSAGE };
     }
     if (!Number.isInteger(amount) || amount < cfg.minInvest || amount > cfg.maxInvest || amount % cfg.investStep !== 0) {
       return {
