@@ -524,8 +524,8 @@ export async function initiateRoiInvestDepositAction(
 
     const { getRoiSettings } = await import("@/lib/roiPlan");
     const cfg = await getRoiSettings();
-    if (!cfg.enabled) {
-      return { ok: false, error: "The ROI plan isn't open yet" };
+    if (!cfg.investingOpen) {
+      return { ok: false, error: "New ROI investments are closed right now" };
     }
     if (!newOnboardingOpen()) {
       return { ok: false, error: ROI_INVEST_CLOSED_MESSAGE };

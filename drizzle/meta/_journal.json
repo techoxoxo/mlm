@@ -120,6 +120,13 @@
       "when": 1798745965255,
       "tag": "0016_thick_turbo",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1798750598773,
+      "tag": "0017_material_gamma_corps",
+      "breakpoints": true
     }
   ]
 }

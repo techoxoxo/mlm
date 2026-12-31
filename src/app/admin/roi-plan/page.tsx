@@ -1,8 +1,9 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { desc, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { memberCode } from "@/db/schema";
-import { getRoiOverview, getRoiInvestorsOverview, getRoiDistributionGaps, getRoiDistributionRunLog } from "@/lib/roiPlan";
+import { getRoiOverview, getRoiInvestorsOverview, getRoiDistributionGaps, getRoiDistributionRunLog, getRoiDailyBreakdown } from "@/lib/roiPlan";
 import { RoiRunButton } from "@/components/RoiRunButton";
 import { RoiToggleButton } from "@/components/RoiToggleButton";
 import { RoiReverseButton } from "@/components/RoiReverseButton";
@@ -16,6 +17,13 @@ export default async function RoiPlanAdmin() {
   const investors = await getRoiInvestorsOverview();
   const gaps = await getRoiDistributionGaps();
   const runLog = await getRoiDistributionRunLog();
+  // a run that caught up several days: show what each of those days paid
+  const dayBreakdown = new Map<string, Awaited<ReturnType<typeof getRoiDailyBreakdown>>>();
+  await Promise.all(
+    runLog.filter((r) => r.fromDateKey && r.toDateKey && r.fromDateKey !== r.toDateKey).map(async (r) => {
+      dayBreakdown.set(r.id, await getRoiDailyBreakdown(r.fromDateKey!, r.toDateKey!));
+    }),
+  );
 
   const [{ totalInvested }] = await db
     .select({ totalInvested: sql<number>`coalesce(sum(${schema.roiInvestments.amount}),0)::int` })
@@ -42,13 +50,16 @@ export default async function RoiPlanAdmin() {
     <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
       <div className="card" style={{ padding: 20, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 14 }}>
         <div>
-          <h3 style={{ fontSize: 16, margin: "0 0 4px" }}>ROI Plan on / off</h3>
-          <p style={{ color: "var(--muted)", fontSize: 13, margin: 0, maxWidth: 520 }}>
-            While off: users see &quot;Coming Soon&quot;, no investment is accepted anywhere in the app, and the
-            <b> daily ROI payout to existing investors stops</b>. Days missed while off are paid once it is turned on again.
+          <h3 style={{ fontSize: 16, margin: "0 0 4px" }}>ROI plan switches</h3>
+          <p style={{ color: "var(--muted)", fontSize: 13, margin: 0, maxWidth: 560 }}>
+            Two separate switches. <b>New investments</b> decides whether anyone can invest. <b>Daily ROI payout</b> decides whether existing investors keep
+            getting paid. Close investing and leave the payout on to keep paying current investors only. Days missed while the payout is off are paid when it is turned on again.
           </p>
         </div>
-        <RoiToggleButton enabled={settings.enabled} />
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <RoiToggleButton enabled={settings.investingOpen} kind="investing" />
+          <RoiToggleButton enabled={settings.enabled} kind="payout" />
+        </div>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 14 }}>
@@ -179,7 +190,8 @@ export default async function RoiPlanAdmin() {
               </thead>
               <tbody>
                 {runLog.map((r) => (
-                  <tr key={r.id} style={{ borderBottom: "1px solid var(--border)" }}>
+                  <Fragment key={r.id}>
+                  <tr style={{ borderBottom: dayBreakdown.has(r.id) ? "none" : "1px solid var(--border)" }}>
                     <td style={{ padding: "8px" }}>{new Date(r.createdAt).toLocaleString("en-US")}</td>
                     <td style={{ padding: "8px", textAlign: "right" }}>
                       <span className={`pill ${r.triggeredBy === "cron" ? "pill-gold" : ""}`} style={{ fontSize: 10 }}>
@@ -195,6 +207,21 @@ export default async function RoiPlanAdmin() {
                     <td style={{ padding: "8px", textAlign: "right" }} className="mono">${r.levelPaid.toFixed(2)}</td>
                     <td style={{ padding: "8px", textAlign: "right" }} className="mono">{r.dailyRecipients}</td>
                   </tr>
+                  {dayBreakdown.has(r.id) && (
+                    <tr style={{ borderBottom: "1px solid var(--border)" }}>
+                      <td colSpan={8} style={{ padding: "0 8px 10px" }}>
+                        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", fontSize: 11.5, color: "var(--muted)" }}>
+                          <span style={{ color: "var(--faint)" }}>Caught up, day by day:</span>
+                          {dayBreakdown.get(r.id)!.map((d) => (
+                            <span key={d.date} className="mono" style={{ border: "1px solid var(--border)", borderRadius: 8, padding: "2px 8px" }}>
+                              {d.date}: {d.paid} paid · ${d.total.toFixed(2)}
+                            </span>
+                          ))}
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                  </Fragment>
                 ))}
               </tbody>
             </table>

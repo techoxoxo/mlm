@@ -18,8 +18,9 @@ const TIER_COLORS = [
 ];
 
 export default async function AdminOverview() {
-  const [roiRow] = await db.select({ enabled: schema.roiSettings.enabled }).from(schema.roiSettings).limit(1);
+  const [roiRow] = await db.select({ enabled: schema.roiSettings.enabled, investingOpen: schema.roiSettings.investingOpen }).from(schema.roiSettings).limit(1);
   const roiEnabled = roiRow?.enabled ?? false;
+  const roiInvesting = roiRow?.investingOpen ?? false;
   const [[userAgg], [txAgg], bySlab, activeBySlab, autopoolProgress] = await Promise.all([
     db
       .select({
@@ -139,10 +140,13 @@ export default async function AdminOverview() {
         <div>
           <h3 style={{ fontSize: 15, margin: "0 0 3px" }}>ROI plan: investing and daily payout</h3>
           <p style={{ color: "var(--muted)", fontSize: 12.5, margin: 0, maxWidth: 520 }}>
-            Turning it off closes new investing and stops the daily ROI payout to existing investors. Turn it on to resume.
+            Two separate switches: whether new investments are accepted, and whether the daily ROI payout runs for existing investors.
           </p>
         </div>
-        <RoiToggleButton enabled={roiEnabled} />
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <RoiToggleButton enabled={roiInvesting} kind="investing" />
+          <RoiToggleButton enabled={roiEnabled} kind="payout" />
+        </div>
       </div>
 
       {/* admin header */}

@@ -597,29 +597,30 @@ export async function reverseRoiInvestmentAction(investmentId: string, masterPas
   }
 }
 
-/**
- * One-click on/off switch for the whole ROI plan — while off, the dashboard
- * shows "coming soon" and every investment path (manual, form, direct
- * payment) is blocked at the engine level, not just hidden in the UI.
- */
+/** Daily ROI payout on/off. Does NOT touch whether new investments are accepted. */
 export async function toggleRoiPlanEnabledAction() {
   await requireAdmin();
   const [cur] = await db.select().from(schema.roiSettings).where(eq(schema.roiSettings.id, 1));
   const enabled = !cur.enabled;
-
   await db.update(schema.roiSettings).set({ enabled, updatedAt: new Date() }).where(eq(schema.roiSettings.id, 1));
-
-  await logAudit({
-    action: "toggle_roi_plan_enabled",
-    targetType: "roi_settings",
-    targetId: "1",
-    before: { enabled: cur.enabled },
-    after: { enabled },
-  });
-
+  await logAudit({ action: "toggle_roi_payout_enabled", targetType: "roi_settings", targetId: "1", before: { enabled: cur.enabled }, after: { enabled } });
   revalidatePath("/admin/roi-plan");
+  revalidatePath("/admin");
   revalidatePath("/dashboard/roi-plan");
   return { enabled };
+}
+
+/** New ROI investments open/closed. Does NOT touch the daily payout to existing investors. */
+export async function toggleRoiInvestingAction() {
+  await requireAdmin();
+  const [cur] = await db.select().from(schema.roiSettings).where(eq(schema.roiSettings.id, 1));
+  const investingOpen = !cur.investingOpen;
+  await db.update(schema.roiSettings).set({ investingOpen, updatedAt: new Date() }).where(eq(schema.roiSettings.id, 1));
+  await logAudit({ action: "toggle_roi_investing_open", targetType: "roi_settings", targetId: "1", before: { investingOpen: cur.investingOpen }, after: { investingOpen } });
+  revalidatePath("/admin/roi-plan");
+  revalidatePath("/admin");
+  revalidatePath("/dashboard/roi-plan");
+  return { investingOpen };
 }
 
 export async function updateRoiSettingsAction(form: FormData) {

@@ -43,7 +43,7 @@ export default async function RoiPlanPage() {
   const withdrawableBalance = me?.withdrawableBalance ?? 0;
 
   // Feature is off and this user has no history with it — full coming-soon takeover.
-  if (!settings.enabled && invested === 0) {
+  if (!settings.investingOpen && !settings.enabled && invested === 0) {
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         <div className="card" style={{ padding: 48, textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
@@ -311,7 +311,7 @@ export default async function RoiPlanPage() {
             <Clock size={14} /> Your account isn&apos;t active right now, so new investments and any pending daily/level
             income are paused — contact support if you believe this is wrong.
           </p>
-        ) : settings.enabled ? (
+        ) : settings.investingOpen ? (
           <RoiInvestForm
             minInvest={settings.minInvest}
             maxInvest={settings.maxInvest}

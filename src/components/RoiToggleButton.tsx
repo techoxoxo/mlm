@@ -3,19 +3,32 @@
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, Power } from "lucide-react";
-import { toggleRoiPlanEnabledAction } from "@/app/actions/admin";
+import { toggleRoiInvestingAction, toggleRoiPlanEnabledAction } from "@/app/actions/admin";
 
-export function RoiToggleButton({ enabled }: { enabled: boolean }) {
+const COPY = {
+  payout: {
+    confirmOff: "Turn the DAILY ROI PAYOUT off?\n\nExisting investors stop receiving daily ROI and level income until you turn it back on (missed days are paid when it is on again). New investing is not affected.",
+    confirmOn: "Turn the DAILY ROI PAYOUT on?\n\nThe daily ROI runs again at the next scheduled time and pays any missed days.",
+    on: "Daily ROI payout: ON. Click to turn off",
+    off: "Daily ROI payout: OFF. Click to turn on",
+  },
+  investing: {
+    confirmOff: "Close NEW investments?\n\nNobody can invest in the ROI plan any more. Existing investors keep getting their daily ROI.",
+    confirmOn: "Open the ROI plan to NEW investments?",
+    on: "New investments: OPEN. Click to close",
+    off: "New investments: CLOSED. Click to open",
+  },
+} as const;
+
+export function RoiToggleButton({ enabled, kind = "payout" }: { enabled: boolean; kind?: "payout" | "investing" }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const t = COPY[kind];
 
   const toggle = () => {
-    const msg = enabled
-      ? "Turn the ROI plan OFF?\n\nNew investments will be refused AND the daily ROI payout to existing investors will stop until you turn it back on (missed days are paid when it is on again)."
-      : "Turn the ROI plan ON?\n\nUsers can invest again and the daily ROI payout runs again at the next scheduled time.";
-    if (!window.confirm(msg)) return;
+    if (!window.confirm(enabled ? t.confirmOff : t.confirmOn)) return;
     startTransition(async () => {
-      await toggleRoiPlanEnabledAction();
+      await (kind === "payout" ? toggleRoiPlanEnabledAction() : toggleRoiInvestingAction());
       router.refresh();
     });
   };
@@ -37,7 +50,7 @@ export function RoiToggleButton({ enabled }: { enabled: boolean }) {
       }}
     >
       {pending ? <Loader2 size={16} className="spin" /> : <Power size={16} />}
-      {enabled ? "ON: investing open, daily ROI is paid. Click to turn off" : "OFF: investing closed, daily ROI NOT paid. Click to turn on"}
+      {enabled ? t.on : t.off}
     </button>
   );
 }

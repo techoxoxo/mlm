@@ -148,8 +148,8 @@ export async function investInRoiPlanTx(
   opts: { source?: "wallet" | "external" } = {},
 ): Promise<InvestResult> {
   const cfg = await getRoiSettings(tx);
-  if (!cfg.enabled) {
-    throw new Error("The ROI plan isn't open yet");
+  if (!cfg.investingOpen) {
+    throw new Error("New ROI investments are closed right now");
   }
   if (amount < cfg.minInvest || amount > cfg.maxInvest || amount % cfg.investStep !== 0) {
     throw new Error(
@@ -410,7 +410,7 @@ export async function runRoiDailyDistribution(
       levelPaid: 0,
       dailyRecipients: 0,
       levelPayouts: 0,
-      skippedReason: "The ROI plan is currently disabled — enable it above before running distribution.",
+      skippedReason: "The daily ROI payout is switched off. Turn on Daily ROI payout in the card at the top of this page first.",
     };
   }
   const tiers = await getRoiLevelTiers();
@@ -600,6 +600,22 @@ export async function getRoiDistributionGaps(): Promise<RoiDistributionGap[]> {
       investmentsPending,
       investmentsExpected: expectedCountByDate.get(date) ?? investmentsPending,
     }));
+}
+
+export type RoiDayBreakdown = { date: string; evaluated: number; paid: number; total: number };
+
+/** What each calendar day in a (catch-up) range actually paid, read from the daily ledger rows. */
+export async function getRoiDailyBreakdown(fromKey: string, toKey: string): Promise<RoiDayBreakdown[]> {
+  const res = await db.execute(sql`
+    SELECT split_part(idempotency_key, ':', 3) AS date,
+           count(*)::int AS evaluated,
+           (count(*) FILTER (WHERE points > 0))::int AS paid,
+           COALESCE(sum(points), 0)::float8 AS total
+    FROM roi_transactions
+    WHERE type = 'daily_payout' AND idempotency_key LIKE 'roi_daily:%'
+      AND split_part(idempotency_key, ':', 3) BETWEEN ${fromKey} AND ${toKey}
+    GROUP BY 1 ORDER BY 1`);
+  return res.rows as unknown as RoiDayBreakdown[];
 }
 
 export type RoiDistributionRunLog = {

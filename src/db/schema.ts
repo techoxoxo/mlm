@@ -422,7 +422,10 @@ export const roiSettings = pgTable("roi_settings", {
   id: integer("id").primaryKey().default(1),
   // master switch — while off, the dashboard shows "coming soon" and no
   // investment (manual, direct-payment, or otherwise) is accepted
+  // "enabled" now means the DAILY PAYOUT runs (ROI + level income to existing investors).
+  // Opening the plan to NEW investments is the separate investingOpen switch below.
   enabled: boolean("enabled").notNull().default(false),
+  investingOpen: boolean("investing_open").notNull().default(false),
   minInvest: integer("min_invest").notNull().default(100),
   maxInvest: integer("max_invest").notNull().default(2000),
   investStep: integer("invest_step").notNull().default(100),
