@@ -1,0 +1,405 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "icon_stroke_width": 1.4,
+    "button_border_radius": 0,
+    "block_border_radius": "small",
+    "vertical_spacing": "medium",
+    "heading_color": "#333333",
+    "text_color": "#767676",
+    "background": "#EEEBE9",
+    "secondary_background": "#F8F5F2",
+    "success_color": "#708a7d",
+    "error_color": "#d2545a",
+    "header_background": "#ffffff",
+    "header_text_color": "#333333",
+    "footer_background": "#2d2d2d",
+    "footer_text_color": "#f8f5f2",
+    "primary_button_background": "#b8a379",
+    "primary_button_text_color": "#ffffff",
+    "secondary_button_background": "#b8a379",
+    "secondary_button_text_color": "#ffffff",
+    "product_rating_color": "#a48156",
+    "product_on_sale_accent": "#d2545a",
+    "product_sold_out_accent": "#6f719b",
+    "product_custom_label_background": "#405de6",
+    "product_custom_label_2_background": "#f3ff34",
+    "product_in_stock_text_color": "#2e9e7b",
+    "product_low_stock_text_color": "#d2545a",
+    "heading_font": "playfair_display_n4",
+    "heading_font_size": "medium",
+    "heading_text_transform": "normal",
+    "text_font": "poppins_n4",
+    "text_font_size": 14,
+    "currency_code_enabled": false,
+    "stagger_products_apparition": true,
+    "round_color_swatches": true,
+    "color_swatch_config": "Amethyst:amethyst.jpg\nChalcedony:aqua_chalcedony.jpg\nGenuine Black Onyx:Genuine_Black_Onyx.jpg\nCitrine Stone:Citrine_Stone.jpg\nGenuine Blue Topaz:blue-topaz.jpg\nMoonstone:moonstone_s.jpg\nAqua Chalcedony:aqua_chalcedony.jpg\nBlack Onyx:Genuine_Black_Onyx.jpg\nGarnet:garnet.jpg\nBlue Sapphire:blue_sapphire.jpg\nPink Tourmaline:pink-tourmaline.jpg\nTurquoise:turquoise_2.jpg\nCitrine:Citrine_Stone.jpg\nPeridot:peridot.jpg\nRuby:ruby.jpg\nEmerald:emerald.jpg\nCrystal:crystal.jpg\nJanuary - Garnet:garnet.jpg\nFebruary - Amethyst:amethyst.jpg\nMarch - Aqua Chalcedony:aqua_chalcedony.jpg\nApril - Crystal:crystal.jpg\nMay - Emerald:emerald.jpg\nJune - Moonstone:moonstone_s.jpg\nJuly - Ruby:ruby.jpg\nAugust - Periodot:peridot.jpg\nSeptember - Blue Sapphire:blue_sapphire.jpg\nOctober - Pink Tourmaline:pink-tourmaline.jpg\nNovember - Citrine:Citrine_Stone.jpg\nDecember - Turquoise:turquoise_2.jpg\n925 Sterling Silver:sterling-silver-metal.jpg\nGold Vermeil:gold_vermeil2.jpg\nMalachite:malachite2.jpg\nGreen Onyx:green-onyx.jpg\nLabradorite:labradorite.jpg\nSmoky Quartz:smokey-quartz.jpg\nButterfly:butterfly.jpg\nSongbird:songbird.jpg\nBouquet:bouquet.jpg\nChristmas Flower:christmas-flower.jpg\nPeacock:peacock.jpg\nTulip:tulip.jpg\nBlue Topaz:blue-topaz.jpg\nLapis Lazuli:lapis-lazuli2.jpg\nLight Blue:#0dc8dd\nWhite Topaz:white-topaz.jpg\nTiger's Eye:tigers-eye.jpg\nAugust - Peridot:peridot.jpg",
+    "show_vendor": false,
+    "show_secondary_image": true,
+    "show_product_rating": false,
+    "product_color_display": "hide",
+    "product_image_size": "natural",
+    "cart_type": "drawer",
+    "cart_icon": "shopping_cart",
+    "cart_show_free_shipping_threshold": true,
+    "social_facebook": "https://www.facebook.com/tjslondon",
+    "social_instagram": "https://www.instagram.com/tjs.london/",
+    "social_youtube": "https://www.youtube.com/@TheJewelleryStoreLondon",
+    "favicon": "shopify://shop_images/tjs-logo.png",
+    "tiffany_grid_gap": 10,
+    "tiffany_row_gap": 22,
+    "tiffany_grid_bg_color": "#E6DFD8",
+    "tiffany_image_bg_color": "#F4F3F3",
+    "tiffany_image_border_color": "#FFFFFF",
+    "tiffany_image_border_width": 0,
+    "tiffany_image_border_radius": 15,
+    "enable_christmas_theme": true,
+    "xmas_show_snow": true,
+    "xmas_show_garland": true,
+    "xmas_show_decorations": true,
+    "xmas_show_parallax_bg": true,
+    "xmas_decorations_opacity": 75,
+    "checkout_sidebar_background_color": "#f5f5f5",
+    "checkout_accent_color": "#282828",
+    "checkout_button_color": "#405de6",
+    "checkout_error_color": "#de2a2a",
+    "accent_color": "#405de6",
+    "sections": {
+      "mini-cart": {
+        "type": "mini-cart",
+        "settings": {
+          "show_order_note": true,
+          "show_checkout_button": true,
+          "empty_button_link": "shopify://collections/all",
+          "show_recommendations": true,
+          "recommendations_title": "You may also like"
+        }
+      },
+      "quick-links-drawer": {
+        "type": "quick-links-drawer",
+        "blocks": {
+          "menu_item_Gr36EE": {
+            "type": "menu_item",
+            "settings": {
+              "title": "About Us",
+              "url": "shopify://pages/about-us",
+              "icon": "heart"
+            }
+          },
+          "menu_item_er468h": {
+            "type": "menu_item",
+            "settings": {
+              "title": "Charity",
+              "url": "shopify://pages/the-horatio-s-garden-impact-partnership",
+              "icon": "gift"
+            }
+          },
+          "menu_item_L6XLNM": {
+            "type": "menu_item",
+            "settings": {
+              "title": "Sustainability",
+              "url": "shopify://pages/sustainability",
+              "icon": "heart"
+            }
+          },
+          "menu_item_LGhBEg": {
+            "type": "menu_item",
+            "settings": {
+              "title": "Blogs",
+              "url": "shopify://blogs/blog",
+              "icon": "compass"
+            }
+          }
+        },
+        "block_order": [
+          "menu_item_Gr36EE",
+          "menu_item_er468h",
+          "menu_item_L6XLNM",
+          "menu_item_LGhBEg"
+        ],
+        "settings": {
+          "show_trigger": false,
+          "menu": "quick-links",
+          "bg_opacity": 65,
+          "drawer_title": "Quick Menu",
+          "drawer_intro": "Access exclusive guides, customer support, and current campaigns instantly.",
+          "footer_text": "<p>© The Jewellery Store London. Need help? Contact us.</p>",
+          "sidebar_icon_size": 22,
+          "sidebar_label_size": 9,
+          "drawer_icon_size": 17,
+          "drawer_label_size": 14,
+          "bg_color": "#e6dfd8",
+          "text_color": "#111111",
+          "text_muted_color": "#393636",
+          "accent_color": "#b8a379"
+        }
+      }
+    },
+    "content_for_index": [],
+    "blocks": {
+      "7902831097370503076": {
+        "type": "shopify://apps/delivery-date-eta/blocks/estimated-delivery-days/d8155dd1-6598-4174-aaeb-cbcf85a857bc",
+        "disabled": false,
+        "settings": {}
+      },
+      "14060646107696862457": {
+        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {}
+      },
+      "2567389343055140935": {
+        "type": "shopify://apps/microsoft-clarity/blocks/clarity_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea",
+        "disabled": false,
+        "settings": {}
+      },
+      "2200952712151285029": {
+        "type": "shopify://apps/microsoft-clarity/blocks/brandAgents_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea",
+        "disabled": false,
+        "settings": {}
+      },
+      "1513253815146976218": {
+        "type": "shopify://apps/omnisend-email-marketing-sms/blocks/app-embed/44704aa2-794f-4c5d-8c8e-039c841158e9",
+        "disabled": false,
+        "settings": {}
+      },
+      "16237003337219470499": {
+        "type": "shopify://apps/appstle-loyalty/blocks/appstle-loyalty/1886c0f8-77b6-4a85-af11-b43cc17ae1c1",
+        "disabled": true,
+        "settings": {}
+      },
+      "15683396631634586217": {
+        "type": "shopify://apps/inbox/blocks/chat/841fc607-4181-4ad1-842d-e24d7f8bad6b",
+        "disabled": false,
+        "settings": {
+          "greeting_message": "",
+          "show_featured_products": true,
+          "featured_products": [],
+          "background_color": "#ffffff",
+          "font_color": "#000000",
+          "agent_invert_activator_colors": true,
+          "button_color": "#000000",
+          "button_icon": "chat_bubble",
+          "button_text": "no_text",
+          "button_horizontal_position": "bottom_right",
+          "button_vertical_position": "lowest",
+          "agent_inherit_fonts": true,
+          "agent_font": "system_ui_n4",
+          "agent_font_size": 14,
+          "agent_activator_font_size": 16,
+          "agent_border_radius": 24
+        }
+      },
+      "10164839151858296315": {
+        "type": "shopify://apps/gopixel/blocks/embaded/23453d9d-c664-4b2a-8bbb-c4daa238ed92",
+        "disabled": false,
+        "settings": {}
+      },
+      "9398818225310167545": {
+        "type": "shopify://apps/getsale-discounts/blocks/qty-break-embed-v3/dae9396b-6892-475e-8260-9c39c0a67574",
+        "disabled": true,
+        "settings": {}
+      },
+      "7913310566140222867": {
+        "type": "shopify://apps/getsale-discounts/blocks/cart-savings-embed-v3/dae9396b-6892-475e-8260-9c39c0a67574",
+        "disabled": false,
+        "settings": {}
+      },
+      "9498845458295061716": {
+        "type": "shopify://apps/getsale-discounts/blocks/banner-embed-v3/dae9396b-6892-475e-8260-9c39c0a67574",
+        "disabled": false,
+        "settings": {}
+      },
+      "16703339255274331331": {
+        "type": "shopify://apps/getsale-discounts/blocks/app-embed-v3/dae9396b-6892-475e-8260-9c39c0a67574",
+        "disabled": false,
+        "settings": {}
+      }
+    }
+  },
+  "presets": {
+    "Carbon": {
+      "button_border_radius": 0,
+      "block_border_radius": "none",
+      "heading_color": "#282828",
+      "text_color": "#282828",
+      "secondary_background": "#f5f5f5",
+      "success_color": "#2e9e7b",
+      "error_color": "#de2a2a",
+      "header_background": "#282828",
+      "footer_background": "#282828",
+      "footer_text_color": "#ffffff",
+      "primary_button_background": "#405de6",
+      "secondary_button_background": "#f3ff34",
+      "secondary_button_text_color": "#282828",
+      "product_on_sale_accent": "#de2a2a",
+      "product_custom_label_background": "#405de6",
+      "product_custom_label_2_background": "#f3ff34",
+      "product_in_stock_text_color": "#2e9e7b",
+      "product_low_stock_text_color": "#de2a2a",
+      "heading_font": "tomorrow_n7",
+      "heading_font_size": "medium",
+      "heading_text_transform": "uppercase",
+      "text_font": "rubik_n4",
+      "text_font_size": 15,
+      "currency_code_enabled": false,
+      "stagger_products_apparition": true,
+      "round_color_swatches": true,
+      "show_vendor": false,
+      "show_secondary_image": true,
+      "product_color_display": "count",
+      "product_image_size": "natural",
+      "show_product_rating": false,
+      "cart_type": "message",
+      "cart_show_free_shipping_threshold": true,
+      "accent_color": "#405de6",
+      "checkout_sidebar_background_color": "#f5f5f5",
+      "checkout_accent_color": "#282828",
+      "checkout_button_color": "#405de6",
+      "checkout_error_color": "#de2a2a"
+    },
+    "Ivory": {
+      "button_border_radius": 4,
+      "block_border_radius": "small",
+      "heading_color": "#1a1a1a",
+      "text_color": "#1a1a1a",
+      "secondary_background": "#f5f1ec",
+      "success_color": "#2e9e7b",
+      "error_color": "#de2a2a",
+      "header_background": "#56112a",
+      "header_text_color": "#ffffff",
+      "footer_background": "#56112a",
+      "footer_text_color": "#ffffff",
+      "primary_button_background": "#56112a",
+      "primary_button_text_color": "#ffffff",
+      "secondary_button_background": "#f7aea6",
+      "secondary_button_text_color": "#56112a",
+      "product_on_sale_accent": "#913b59",
+      "product_custom_label_background": "#405de6",
+      "product_custom_label_2_background": "#f3e5b6",
+      "product_in_stock_text_color": "#2e9e7b",
+      "product_low_stock_text_color": "#de2a2a",
+      "heading_font": "lora_n4",
+      "heading_font_size": "medium",
+      "heading_text_transform": "normal",
+      "text_font": "figtree_n4",
+      "text_font_size": 15,
+      "stagger_products_apparition": true,
+      "round_color_swatches": true,
+      "show_vendor": false,
+      "show_secondary_image": true,
+      "product_color_display": "count",
+      "product_image_size": "natural",
+      "cart_type": "drawer",
+      "accent_color": "#405de6",
+      "checkout_sidebar_background_color": "#f6f3ed",
+      "checkout_accent_color": "#353535",
+      "checkout_button_color": "#353535",
+      "checkout_error_color": "#de2a2a"
+    },
+    "Quartz": {
+      "icon_stroke_width": 1.3,
+      "button_border_radius": 0,
+      "block_border_radius": "none",
+      "vertical_spacing": "medium",
+      "heading_color": "#0d0d0d",
+      "text_color": "#2e2e2e",
+      "background": "#ffffff",
+      "secondary_background": "#f5f5f5",
+      "success_color": "#3c6e71",
+      "error_color": "#de2a2a",
+      "header_background": "#ffffff",
+      "header_text_color": "#2e2e2e",
+      "footer_background": "#ffffff",
+      "footer_text_color": "#2e2e2e",
+      "primary_button_background": "#051e38",
+      "primary_button_text_color": "#ffffff",
+      "secondary_button_background": "#dfdfdf",
+      "secondary_button_text_color": "#2e2e2e",
+      "product_on_sale_accent": "#de2b2b",
+      "product_sold_out_accent": "#5b5b5b",
+      "product_custom_label_background": "#051e38",
+      "product_custom_label_2_background": "#2e9e7b",
+      "product_in_stock_text_color": "#2e9e7b",
+      "product_low_stock_text_color": "#de2b2b",
+      "heading_font": "jost_n3",
+      "heading_font_size": "medium",
+      "heading_text_transform": "uppercase",
+      "text_font": "barlow_n4",
+      "text_font_size": 15,
+      "stagger_products_apparition": true,
+      "round_color_swatches": true,
+      "show_vendor": false,
+      "show_secondary_image": true,
+      "product_color_display": "hide",
+      "product_image_size": "natural",
+      "cart_type": "drawer",
+      "cart_icon": "tote_bag",
+      "checkout_sidebar_background_color": "#f5f5f5",
+      "checkout_accent_color": "#051e38",
+      "checkout_button_color": "#051e38",
+      "checkout_error_color": "#de2a2a",
+      "accent_color": "#405de6"
+    },
+    "Sapphire": {
+      "icon_stroke_width": 1.2,
+      "button_border_radius": 0,
+      "block_border_radius": "none",
+      "heading_color": "#0c1b54",
+      "text_color": "#0c1b54",
+      "background": "#ffffff",
+      "secondary_background": "#f7f7f7",
+      "success_color": "#708a7d",
+      "error_color": "#d2545a",
+      "header_background": "#0c1b54",
+      "footer_background": "#0c1b54",
+      "footer_text_color": "#ffffff",
+      "primary_button_background": "#0c1b54",
+      "secondary_button_background": "#f7f7f7",
+      "secondary_button_text_color": "#0c1b54",
+      "product_rating_color": "#a48156",
+      "product_on_sale_accent": "#d2545a",
+      "product_custom_label_background": "#405de6",
+      "product_custom_label_2_background": "#f3ff34",
+      "product_in_stock_text_color": "#2e9e7b",
+      "product_low_stock_text_color": "#d2545a",
+      "heading_font": "libre_bodoni_n4",
+      "heading_font_size": "large",
+      "heading_text_transform": "normal",
+      "text_font": "roboto_condensed_n4",
+      "text_font_size": 15,
+      "stagger_products_apparition": true,
+      "round_color_swatches": true,
+      "show_vendor": true,
+      "show_secondary_image": true,
+      "show_product_rating": true,
+      "product_color_display": "hide",
+      "product_image_size": "natural",
+      "cart_type": "message",
+      "checkout_sidebar_background_color": "#f5f5f5",
+      "checkout_accent_color": "#282828",
+      "checkout_button_color": "#405de6",
+      "checkout_error_color": "#de2a2a",
+      "accent_color": "#405de6"
+    }
+  },
+  "platform_customizations": {
+    "custom_css": [
+      ".product-sticky-form--bottom {top: auto !important; bottom: 0 !important; position: fixed !important; width: 100% !important; z-index: 999 !important; border-top: 1px solid #e0d5c5 !important; border-bottom: none !important; box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08) !important;}",
+      ".jm-review-widget__header.jm-review-widget-header {text-align: center;}",
+      ".jm-review-widget-header__summary-section {display: flex; flex-direction: column; align-items: center; justify-content: center;}",
+      ".jm-review-widget-header__main-content {display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;}",
+      ".jm-review-widget-header__title-and-rating {display: flex; flex-direction: column; align-items: center; justify-content: center;}",
+      ".jm-medals {display: flex; justify-content: center; margin-top: 16px;}",
+      ".jm-review-widget-header__bar-chart {margin: 0 auto;}"
+    ]
+  }
+}

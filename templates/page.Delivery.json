@@ -1,0 +1,56 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-terms-and-conditions",
+      "blocks": {
+        "box_1": {
+          "type": "box",
+          "settings": {
+            "title": "UK Delivery Information",
+            "content": "<p>We offer fast and reliable delivery options across the United Kingdom.</p><p>Orders over or equal to £75 have free delivery using Royal Mail Tracked 48.</p><p>There is a shipping fee of £3.95 for UK orders under £75. We use Royal Mail Tracked 48.</p><p>You have the options to get Royal Mail Tracked 24, for £5.25 or Next Day Express delivery in UK for a £9.95 charge.</p>",
+            "custom_html": ""
+          }
+        },
+        "box_2": {
+          "type": "box",
+          "settings": {
+            "title": "International Delivery Information",
+            "content": "<p><strong>International Shipping:</strong></p><p>We ship worldwide through Shopify Managed Markets, which automatically calculates all shipping rates, import duties, and taxes at checkout so you'll never have to worry about surprise fees upon delivery.</p><p>&nbsp;</p><p>• <strong>Delivery Time:</strong> International orders typically arrive within 3-10 working days (excluding weekends and bank holidays).• <strong>Shipping Rates:</strong> Delivery costs are calculated automatically at checkout based on your specific destination and package weight, utilizing our discounted international courier rates.• <strong>Dispatch:</strong> Orders placed before 12pm (UK time) are dispatched the same day. If an item is out of stock, we will notify you immediately with an expected delivery date, and you retain the option to cancel your order if you prefer not to wait.• <strong>Duties & Taxes:</strong> For your convenience, all applicable import duties and taxes are calculated and collected at checkout. The final price you see at payment is all-inclusive; there are no hidden customs fees or additional charges upon delivery.</p><p>&nbsp;</p>",
+            "custom_html": ""
+          }
+        }
+      },
+      "block_order": [
+        "box_1",
+        "box_2"
+      ],
+      "settings": {
+        "content_mode": "blocks",
+        "show_contact_form": true,
+        "form_title": "Contact Us",
+        "form_intro": "",
+        "form_button_label": "SUBMIT →",
+        "max_width": 1200,
+        "accent_color": "#8c725e",
+        "heading_color": "#8c725e",
+        "text_color": "#4a3e3c",
+        "box_background": "#ffffff",
+        "form_background": "#ffffff",
+        "button_background": "#8c725e",
+        "button_text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

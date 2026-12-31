@@ -132,14 +132,14 @@ export default async function PrivacyPage() {
           <Logo size={19} />
           <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
             <nav className="landing-nav-links" style={{ display: "flex", gap: 26, alignItems: "center" }}>
-              {[["How it works", "/#how"], ["The 2-Pool", "/#ladder"], ["Earnings", "/#earn"], ["FAQ", "/#faq"], ["About", "/#benefits"]].map(([l, h]) => (
+              {[["How it works", "/#how"], ["Ways to earn", "/#incomes"], ["Calculator", "/#earn"], ["Rewards", "/#ladder"], ["FAQ", "/#faq"]].map(([l, h]) => (
                 <Link key={l} href={h} className="lp-nav-link">{l}</Link>
               ))}
             </nav>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <ThemeToggle />
               {session ? (
-                <Link href={session.role === "admin" ? "/admin" : "/dashboard"} className="btn btn-primary landing-nav-auth-btn" style={{ padding: "8px 16px", fontSize: 13.5 }}>
+                <Link href={session.role === "admin" ? "/admin/np" : "/dashboard"} className="btn btn-primary landing-nav-auth-btn" style={{ padding: "8px 16px", fontSize: 13.5 }}>
                   <Wallet size={15} /> Dashboard
                 </Link>
               ) : (
@@ -168,7 +168,7 @@ export default async function PrivacyPage() {
                 1. Introduction
               </h2>
               <p className="doc-text">
-                Welcome to Revolutionary Group. We respect your privacy and are committed to protecting it. This Privacy Policy explains how we collect, use, and protect your information when you access our matrix and auto pool platform.
+                Welcome to Revolutionary Group. We respect your privacy and are committed to protecting it. This Privacy Policy explains how we collect, use, and protect your information when you access our income plan platform.
               </p>
               <p className="doc-text">
                 By using our platform, you acknowledge and agree to the practices outlined in this policy. If you do not agree with any part of this policy, you must immediately discontinue using our services.
@@ -185,7 +185,7 @@ export default async function PrivacyPage() {
               </p>
               <ul className="doc-list">
                 <li className="doc-list-item">
-                  <strong>Blockchain Wallet Addresses:</strong> We process public cryptographic wallet addresses used for verifying slot activations and distributing auto pool payouts.
+                  <strong>Blockchain Wallet Addresses:</strong> We process public cryptographic wallet addresses used for verifying package payments and sending withdrawals.
                 </li>
                 <li className="doc-list-item">
                   <strong>Email Addresses:</strong> If you sign up for newsletter updates or reach out to support, we retain your email address to correspond with you.
@@ -205,7 +205,7 @@ export default async function PrivacyPage() {
                 3. Ledger Transparency
               </h2>
               <p className="doc-text">
-                Our platform operates in connection with cryptographic networks and decentralized ledgers. Please note that transactions, direct referrals, auto pool slot sequences, and reward distributions are recorded publicly on the blockchain or within our central database to verify the matrix model rules fairly.
+                Our platform operates in connection with cryptographic networks and decentralized ledgers. Please note that transactions, direct referrals, income credits and reward distributions are recorded publicly on the blockchain or within our central database to apply the plan rules fairly.
               </p>
               <p className="doc-text">
                 This data is permanent and cannot be deleted or modified, which is a fundamental property of decentralized queue systems.
@@ -218,7 +218,7 @@ export default async function PrivacyPage() {
                 4. Third-Party Integrations
               </h2>
               <p className="doc-text">
-                We integrate with Web3 wallet providers and payment processing networks (such as Oxapay, Cryptomus, or nowpayments) to process slot activations. 
+                We integrate with Web3 wallet providers and payment processing networks (such as Oxapay, Cryptomus, or nowpayments) to process package payments. 
               </p>
               <p className="doc-text">
                 These third-party gateways operate under their own privacy policies. We do not control or accept liability for how these third parties handle your data.
@@ -257,7 +257,7 @@ export default async function PrivacyPage() {
           <div>
             <Logo size={18} color="rgba(255,255,255,0.88)" />
             <p style={{ color: "rgba(255,255,255,0.32)", fontSize: 13, marginTop: 14, lineHeight: 1.7, maxWidth: 200 }}>
-              A global matrix + auto pool platform based on fair algorithms. Built to create long-term value for everyone.
+              A team-based income platform with clear rules, clear limits and weekly payouts.
             </p>
             <div style={{ display: "flex", gap: 8, marginTop: 18 }}>
               {[
@@ -273,7 +273,7 @@ export default async function PrivacyPage() {
             </div>
           </div>
           {[
-            { head: "Navigate", links: [["How it works", "/#how"], ["The 2-Pool", "/#ladder"], ["Earnings", "/#earn"], ["FAQ", "/#faq"], ["About", "/#benefits"]] },
+            { head: "Navigate", links: [["How it works", "/#how"], ["Ways to earn", "/#incomes"], ["Calculator", "/#earn"], ["Rewards", "/#ladder"], ["FAQ", "/#faq"]] },
             { head: "Account", links: [["Log in", "/login"], ["Create account", "/register"], ["My dashboard", "/dashboard"], ["My referrals", "/dashboard"], ["Support", "/login"]] },
             { head: "Resources", links: [["Privacy Policy", "/privacy"], ["Terms of Service", "/terms"], ["Refund Policy", "#"], ["Contact Us", "#"]] },
           ].map((col) => (

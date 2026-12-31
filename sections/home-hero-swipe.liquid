@@ -1,0 +1,240 @@
+<section class="hero-swipe" data-section-id="{{ section.id }}">
+  <div class="swiper hero-swiper" id="hero-swiper-{{ section.id }}">
+    <div class="swiper-wrapper">
+      {% for block in section.blocks %}
+        <div class="swiper-slide hero-swipe__slide">
+          {% if block.settings.image %}
+            <img src="{{ block.settings.image | image_url: width: 2000 }}" alt="{{ block.settings.title | strip_html }}" class="hero-swipe__img">
+          {% else %}
+            {% assign placeholder = 'lifestyle-' | append: forloop.index %}
+            {{ placeholder | placeholder_svg_tag: 'hero-swipe__img' }}
+          {% endif %}
+          <div class="hero-swipe__overlay" style="background-color: rgba(0,0,0,{{ block.settings.overlay_opacity | divided_by: 100.0 }});"></div>
+          <div class="hero-swipe__content">
+            <h2 class="hero-swipe__title">{{ block.settings.title }}</h2>
+            <p class="hero-swipe__subtitle">{{ block.settings.subtitle }}</p>
+            {% if block.settings.button_text != blank %}
+              <a href="{{ block.settings.button_link }}" class="hero-swipe__button">{{ block.settings.button_text }}</a>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <!-- Pagination -->
+    <div class="swiper-pagination hero-swiper-pagination"></div>
+  </div>
+</section>
+
+<style>
+  .hero-swipe {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+  }
+  .hero-swiper {
+    width: 100%;
+    height: 100%;
+  }
+  .hero-swipe__slide {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-swipe__img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+  .hero-swipe__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+  }
+  .hero-swipe__content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    color: #fff;
+    padding: 0 20px;
+    max-width: 900px;
+  }
+  .hero-swipe__title {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 400;
+    margin-bottom: 20px;
+    line-height: 1.1;
+    color: #fff;
+  }
+  .hero-swipe__title em {
+    font-style: italic;
+  }
+  .hero-swipe__subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+  }
+  .hero-swipe__button {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  .hero-swipe__button:hover {
+    background-color: #fff;
+    color: #000;
+  }
+  .hero-swiper-pagination .swiper-pagination-bullet {
+    background: #fff;
+    opacity: 0.5;
+  }
+  .hero-swiper-pagination .swiper-pagination-bullet-active {
+    opacity: 1;
+  }
+
+  @media (max-width: 768px) {
+    .hero-swipe__title {
+      font-size: clamp(2.5rem, 10vw, 5rem);
+    }
+    .hero-swipe__subtitle {
+      font-size: 1rem;
+      margin-bottom: 25px;
+    }
+    .hero-swipe__button {
+      padding: 12px 30px;
+      font-size: 0.85rem;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof Swiper !== 'undefined') {
+      const heroSwiper = new Swiper('#hero-swiper-{{ section.id }}', {
+        direction: '{{ section.settings.direction }}',
+        speed: 1000,
+        mousewheel: {
+          forceToAxis: true,
+          sensitivity: 1,
+          releaseOnEdges: true,
+        },
+        pagination: {
+          el: '.hero-swiper-pagination',
+          clickable: true,
+        },
+        effect: 'slide',
+      });
+    }
+    
+    // GSAP Animations
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      const section = document.querySelector('#hero-swiper-{{ section.id }}').closest('.hero-swipe');
+      if (section) {
+        const contents = section.querySelectorAll('.hero-swipe__content');
+        if (contents.length > 0) {
+          gsap.from(contents, {
+            scrollTrigger: {
+              trigger: section,
+              start: "top 70%",
+              toggleActions: "play none none reverse"
+            },
+            y: 40,
+            opacity: 0,
+            duration: 1,
+            ease: "power2.out"
+          });
+        }
+      }
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Full-Screen Hero",
+  "settings": [
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Swipe Direction",
+      "options": [
+        {
+          "value": "horizontal",
+          "label": "Horizontal"
+        },
+        {
+          "value": "vertical",
+          "label": "Vertical"
+        }
+      ],
+      "default": "vertical"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background Image"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "label": "Overlay Opacity",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 30
+        },
+        {
+          "type": "html",
+          "id": "title",
+          "label": "Heading",
+          "default": "The Pinnacle of Elegance"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subheading",
+          "default": "Discover our newest collection"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Full-Screen Hero"
+    }
+  ]
+}
+{% endschema %}

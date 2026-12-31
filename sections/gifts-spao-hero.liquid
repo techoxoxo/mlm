@@ -1,0 +1,128 @@
+{{ 'gifting.css' | asset_url | stylesheet_tag }}
+
+<section class="spao-hero-section" style="background-image: url('{% if section.settings.bg_image != blank %}{{ section.settings.bg_image | img_url: '1920x1080' }}{% else %}{{ 'gifts_hero_banner.png' | asset_url }}{% endif %}'); color: {{ section.settings.text_color | default: '#ffffff' }};">
+  <div class="spao-hero-overlay" style="background-color: {{ section.settings.overlay_color | default: '#000000' }}; opacity: {{ section.settings.overlay_opacity | default: 25 | divided_by: 100.0 }};"></div>
+  
+  <div class="spao-hero-container">
+    <!-- Main Foreground Content -->
+    <div class="spao-hero-content" style="color: {{ section.settings.text_color | default: '#ffffff' }};">
+      <h1 class="spao-hero-main-title">
+        {%- if section.settings.title_sub != blank -%}
+          <span class="spao-title-sub" style="color: {{ section.settings.text_color | default: '#ffffff' }};">{{ section.settings.title_sub }}</span>
+        {%- endif -%}
+        {%- if section.settings.title_main != blank -%}
+          <span class="spao-title-main" style="-webkit-text-stroke-color: {{ section.settings.text_color | default: '#ffffff' }};">{{ section.settings.title_main }}</span>
+        {%- endif -%}
+      </h1>
+      <div class="spao-hero-divider" style="background-color: {{ section.settings.text_color | default: '#ffffff' }};"></div>
+      {%- if section.settings.description != blank -%}
+        <p class="spao-hero-desc" style="color: {{ section.settings.text_color | default: '#ffffff' }};">{{ section.settings.description }}</p>
+      {%- endif -%}
+    </div>
+
+    <!-- Bottom Metadata Row -->
+    <div class="spao-hero-bottom-row" style="color: {{ section.settings.text_color | default: '#ffffff' }};">
+      {%- if section.settings.bottom_left != blank -%}
+        <span class="spao-bottom-left">{{ section.settings.bottom_left }}</span>
+      {%- endif -%}
+      {%- if section.settings.bottom_right != blank -%}
+        <span class="spao-bottom-right">{{ section.settings.bottom_right }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SPAO Hero Section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay Opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "default": 25,
+      "unit": "%"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "date_left",
+      "label": "Left Date Label",
+      "default": "10.08"
+    },
+    {
+      "type": "text",
+      "id": "date_right",
+      "label": "Right Date Label",
+      "default": "10.18"
+    },
+    {
+      "type": "text",
+      "id": "giant_left",
+      "label": "Giant Background Left",
+      "default": "70"
+    },
+    {
+      "type": "text",
+      "id": "giant_right",
+      "label": "Giant Background Right",
+      "default": "%"
+    },
+    {
+      "type": "text",
+      "id": "title_sub",
+      "label": "Title Subtitle",
+      "default": "SPAO"
+    },
+    {
+      "type": "text",
+      "id": "title_main",
+      "label": "Title Main",
+      "default": "OUTER WEEK"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Responsibly sourced premium pieces. Elegant silhouettes designed to become part of your everyday stories."
+    },
+    {
+      "type": "text",
+      "id": "bottom_left",
+      "label": "Bottom Left Label",
+      "default": "ONLY ONLINE"
+    },
+    {
+      "type": "text",
+      "id": "bottom_right",
+      "label": "Bottom Right Label",
+      "default": "20 F/W NEW COLLECTION"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SPAO Hero Section",
+      "category": "Gifting"
+    }
+  ]
+}
+{% endschema %}

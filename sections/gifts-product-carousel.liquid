@@ -1,0 +1,205 @@
+{{ 'gifting.css' | asset_url | stylesheet_tag }}
+
+<section id="gifts-carousel-{{ section.id }}" class="gifts-carousel-section" style="background-color: {% if section.settings.bg_color != blank and section.settings.bg_color != 'rgba(0,0,0,0)' %}{{ section.settings.bg_color }}{% else %}transparent{% endif %}; color: {{ section.settings.text_color | default: '#111111' }};">
+  {%- if section.settings.collection != blank -%}
+    {%- if section.settings.collection.handle != blank -%}
+      {%- assign collection = section.settings.collection -%}
+    {%- else -%}
+      {%- assign collection = collections[section.settings.collection] -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if section.settings.title != blank -%}
+    <div class="gifts-carousel-title">
+      <h2 class="gifting-serif-title" style="color: {{ section.settings.text_color | default: '#111111' }};">{{ section.settings.title }}</h2>
+    </div>
+  {%- endif -%}
+
+  {%- if collection != blank and collection.products.size > 0 -%}
+    {%- assign smallest_image_aspect_ratio = 0 -%}
+    {%- assign products_to_show = 8 -%}
+
+    <product-list {% if settings.stagger_products_apparition %}stagger-apparition{% endif %} class="product-list product-list--center" style="--text-color: {{ section.settings.text_color.red | default: 17 }}, {{ section.settings.text_color.green | default: 17 }}, {{ section.settings.text_color.blue | default: 17 }};">
+      <div class="scroller">
+        <div class="product-list__inner product-list__inner--scroller hide-scrollbar" style="gap: 24px;">
+          {%- assign sorted_products = collection.products | sort: 'published_at' | reverse -%}
+          {%- for product in sorted_products limit: products_to_show -%}
+            {%- if product.featured_media -%}
+              {%- assign smallest_image_aspect_ratio = smallest_image_aspect_ratio | at_least: product.featured_media.aspect_ratio -%}
+            {%- endif -%}
+            {%- render 'product-item', product: product, reveal: settings.stagger_products_apparition -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      {%- if collection.products_count > 4 -%}
+        {%- if smallest_image_aspect_ratio == 0 -%}
+          {%- assign smallest_image_aspect_ratio = 1 -%}
+        {%- endif -%}
+
+        <prev-next-buttons class="product-list__prev-next" style="--smallest-image-aspect-ratio: {{ smallest_image_aspect_ratio }}">
+          <button class="product-list__arrow prev-next-button prev-next-button--prev" disabled style="background-color: {{ section.settings.bg_color | default: '#faf9f7' }}; color: {{ section.settings.text_color | default: '#111111' }};">
+            <span class="visually-hidden">{{ 'general.accessibility.previous' | t }}</span>
+            {%- render 'icon' with 'nav-arrow-left', block: true, direction_aware: true -%}
+          </button>
+
+          <button class="product-list__arrow prev-next-button prev-next-button--next" style="background-color: {{ section.settings.bg_color | default: '#faf9f7' }}; color: {{ section.settings.text_color | default: '#111111' }};">
+            <span class="visually-hidden">{{ 'general.accessibility.next' | t }}</span>
+            {%- render 'icon' with 'nav-arrow-right', block: true, direction_aware: true -%}
+          </button>
+        </prev-next-buttons>
+      {%- endif -%}
+    </product-list>
+  {%- else -%}
+    <!-- Fallback empty state -->
+    <div style="text-align: center; padding: 40px; color: {{ section.settings.text_color | default: '#111111' }}; opacity: 0.8;">
+      <p>No products to display. Please select a collection in the section settings.</p>
+    </div>
+  {%- endif -%}
+
+  {%- if collection != blank and section.settings.show_view_all -%}
+    <div class="gifts-carousel-view-all">
+      <a href="{{ collection.url }}" class="gifts-view-all-btn" style="color: {{ section.settings.text_color | default: '#111111' }}; border-color: {{ section.settings.text_color | default: '#111111' }};">{{ section.settings.view_all_text | default: "View All" }}</a>
+    </div>
+  {%- endif -%}
+
+  <script>
+    (function() {
+      function initCarousel() {
+        const section = document.querySelector('#gifts-carousel-{{ section.id }}');
+        if (!section) return;
+        
+        const scroller = section.querySelector('.product-list__inner--scroller');
+        if (!scroller) return;
+        
+        let speed = 0.5; // Adjust speed (lower = slower)
+        let active = true;
+        let scrollPos = scroller.scrollLeft;
+        let resumeTimeout = null;
+        
+        function scrollMarquee() {
+          if (active) {
+            scrollPos += speed;
+            scroller.scrollLeft = scrollPos;
+            
+            // Loop back seamlessly to start
+            if (scroller.scrollLeft >= (scroller.scrollWidth - scroller.clientWidth - 4)) {
+              scrollPos = 0;
+              scroller.scrollLeft = 0;
+            }
+          }
+          requestAnimationFrame(scrollMarquee);
+        }
+        
+        // Start loop
+        requestAnimationFrame(scrollMarquee);
+        
+        // Pause on interaction so users can hover/tap products
+        const productCards = section.querySelectorAll('.product-item');
+        productCards.forEach(card => {
+          card.addEventListener('mouseenter', () => {
+            active = false;
+            clearTimeout(resumeTimeout);
+          });
+          card.addEventListener('mouseleave', () => {
+            active = true;
+            scrollPos = scroller.scrollLeft;
+          });
+        });
+        
+        // Touch interaction pause/resume
+        scroller.addEventListener('touchstart', () => {
+          active = false;
+          clearTimeout(resumeTimeout);
+        }, {passive: true});
+        
+        scroller.addEventListener('touchend', () => {
+          resumeTimeout = setTimeout(() => {
+            active = true;
+            scrollPos = scroller.scrollLeft;
+          }, 1500);
+        });
+
+        // Pause marquee when clicking navigation arrows to prevent conflicts
+        const arrows = section.querySelectorAll('.product-list__arrow');
+        arrows.forEach(arrow => {
+          arrow.addEventListener('click', () => {
+            active = false;
+            clearTimeout(resumeTimeout);
+            resumeTimeout = setTimeout(() => {
+              active = true;
+              scrollPos = scroller.scrollLeft;
+            }, 3000); // Resume auto-scroll after 3 seconds of idle time
+          });
+        });
+      }
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        initCarousel();
+      } else {
+        document.addEventListener('DOMContentLoaded', initCarousel);
+      }
+      
+      document.addEventListener('shopify:section:load', function(e) {
+        if (e.target.id.includes('gifts-carousel-{{ section.id }}')) {
+          initCarousel();
+        }
+      });
+    })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Gifts Product Grid",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#faf9f7"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#BA9806"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "X Marks the Spot"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show View All button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_text",
+      "label": "Button Text",
+      "default": "View All"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gifts Product Grid",
+      "category": "Gifting"
+    }
+  ]
+}
+{% endschema %}

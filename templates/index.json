@@ -1,0 +1,695 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "tjs_hero": {
+      "type": "home-tjs-hero",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "layout": "three_images",
+            "bg_color": "#e6dfd8",
+            "image_left": "shopify://shop_images/RIGHT_SIDE_copy_2.jpg",
+            "image_center": "shopify://shop_images/main-image_copy.jpg",
+            "video_url": "",
+            "video_url_mobile": "",
+            "image_right": "shopify://shop_images/LEFT_SIDE.jpg",
+            "eyebrow": "NEW COLLECTION LIVE",
+            "title": "Jewellery with Meaning. Designed to Last!",
+            "subtitle": "Discover thoughtfully designed jewellery, crafted to celebrate your individuality and the moments that matter.",
+            "button_text": "EXPLORE THE COLLECTION",
+            "button_link": "shopify://collections/sovereign-the-power-of-self"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "layout": "full_image",
+            "bg_color": "#ffffff",
+            "video": "shopify://files/videos/lv_0_20260614211837.mp4",
+            "video_url": "",
+            "video_url_mobile": "",
+            "eyebrow": "NEW COLLECTION LIVE",
+            "title": "",
+            "subtitle": "Effortless Everyday Style Ethically Crafted to Become Part of Your Story.",
+            "button_text": "EXPLORE",
+            "button_link": "shopify://collections/summer-collection"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2"
+      ],
+      "settings": {}
+    },
+    "black_friday_banner": {
+      "type": "home-black-friday-banner",
+      "disabled": true,
+      "settings": {
+        "logo": "shopify://shop_images/the-jewellery-store-london-main-logo-removebg-preview.png",
+        "logo_width": 170,
+        "eyebrow": "ANNUAL BLACK FRIDAY PRIVATE SALE",
+        "heading": "THE BLACK FRIDAY SALE",
+        "subheading": "Celebrate the season with exclusive private savings across our handcrafted London fine jewellery. Up to 30% off signature collections and 15% off sitewide essentials — discounts automatically applied at checkout.",
+        "show_timer": true,
+        "sale_start_date": "2026-11-27T00:00:00Z",
+        "sale_end_date": "2026-12-01T00:00:00Z"
+      }
+    },
+    "christmas_curation": {
+      "type": "home-christmas-curation",
+      "disabled": true,
+      "settings": {
+        "bg_color": "#e6dfd8",
+        "edge_fade_bottom_color": "#e6dfd8",
+        "show_glow": true,
+        "min_height_desktop": "640px",
+        "min_height_mobile": "540px",
+        "promo_badge": "✦ THE 2026 HOLIDAY ✦",
+        "badge_bg": "#ffffff",
+        "badge_text_color": "#4a3e35",
+        "top_subheading": "MERRY",
+        "show_top_dashes": true,
+        "top_subheading_color": "#4a3e35",
+        "top_subheading_size": 15,
+        "heading": "CHRISTMAS",
+        "heading_font": "playfair",
+        "heading_size": 68,
+        "heading_color": "#2e251e",
+        "ampersand_text": "&",
+        "show_amp_dashes": true,
+        "ampersand_color": "#7a6a5b",
+        "dash_color": "#5a4b3f",
+        "bottom_subheading": "happy new year",
+        "bottom_subheading_color": "#524337",
+        "bottom_subheading_size": 22,
+        "tagline": "Thoughtfully handcrafted fine jewellery and festive treasures, made to be layered, treasured, and loved for a lifetime.",
+        "tagline_color": "#5c4d40",
+        "btn_1_text": "EXPLORE CHRISTMAS Gifts",
+        "btn_1_url": "/pages/holiday-gift-guide?view=christmas",
+        "btn_primary_bg": "#2e251e",
+        "btn_primary_text": "#ffffff",
+        "btn_primary_hover_bg": "#c5a880",
+        "btn_primary_hover_text": "#ffffff",
+        "btn_2_text": "",
+        "btn_2_url": "",
+        "btn_sec_border": "#4a3e35",
+        "btn_sec_text": "#4a3e35",
+        "content_width": "920px",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "shop_by_metals": {
+      "type": "home-shop-by-metals",
+      "blocks": {
+        "metal_silver": {
+          "type": "metal",
+          "settings": {
+            "card_layout": "split_vertical",
+            "metal_tone": "silver",
+            "image": "shopify://shop_images/arrowadj.webp",
+            "image_alt": "",
+            "detail_image_1_alt": "",
+            "detail_image_2_alt": "",
+            "enable_macro_crops": true,
+            "hallmark_code": "COOL & LUMINOUS",
+            "title_line_1": "925",
+            "title_line_2": "Sterling",
+            "title_line_3": "Silver",
+            "title": "925 Sterling Silver",
+            "description": "Ethically sourced fine silver offering crisp mirror brilliance and effortless versatility from morning to evening.",
+            "link_label": "Explore Silver",
+            "link_url": "/pages/sterling-silver",
+            "compare_composition": "92.5% pure recycled silver alloyed for enduring strength.",
+            "compare_wear": "Easy everyday wear; polish occasionally to restore crisp gleam.",
+            "compare_ideal": "Cool undertones, sculptural stacking rings, and clean architectural hoops."
+          }
+        },
+        "metal_vermeil": {
+          "type": "metal",
+          "settings": {
+            "card_layout": "split_top_mosaic",
+            "metal_tone": "vermeil",
+            "image": "shopify://shop_images/gold-vermeil-necklace-and-bracelet_3d52e936-b2fa-4657-970c-2e869dc8f720.jpg",
+            "image_alt": "",
+            "detail_image_1_alt": "",
+            "detail_image_2_alt": "",
+            "enable_macro_crops": true,
+            "hallmark_code": "SIGNATURE RADIANCE",
+            "title_line_1": "18ct Gold",
+            "title_line_2": "Vermeil",
+            "title_line_3": "",
+            "title": "18ct Gold Vermeil",
+            "description": "A generous 2.5-micron layer of 18ct gold over solid sterling silver — crafted for rich warmth and gentle comfort.",
+            "link_label": "Explore Gold Vermeil",
+            "link_url": "/pages/gold-vermeil",
+            "compare_composition": "Thick 2.5-micron 18ct gold coat fused atop solid 925 sterling silver.",
+            "compare_wear": "Remove before showers or lotions to preserve rich lustrous tone.",
+            "compare_ideal": "Warm skin tones, radiant medallions, and luminous thoughtful gifts."
+          }
+        },
+        "metal_solid_gold": {
+          "type": "metal",
+          "settings": {
+            "card_layout": "collage_bento",
+            "metal_tone": "solid_gold",
+            "image": "shopify://shop_images/keshi-emerald-model.jpg",
+            "image_alt": "",
+            "detail_image_1": "shopify://shop_images/Photo-013.jpg",
+            "detail_image_1_alt": "",
+            "detail_image_2": "shopify://shop_images/keshi-emerald-main.jpg",
+            "detail_image_2_alt": "",
+            "enable_macro_crops": true,
+            "hallmark_code": "FOREVER HEIRLOOM",
+            "title_line_1": "Solid",
+            "title_line_2": "Gold",
+            "title_line_3": "",
+            "title": "Solid Gold",
+            "description": "Pure solid gold jewellery crafted never to fade or tarnish — destined to be worn every day and passed down.",
+            "link_label": "Explore Solid Gold",
+            "link_url": "shopify://collections/solid-gold-jewellery",
+            "compare_composition": "Solid genuine gold through and through — never hollow plated.",
+            "compare_wear": "Truly carefree: shower, swim, and live in it without fading.",
+            "compare_ideal": "Milestone keepsakes, heirloom pendants, and lifelong daily staples."
+          }
+        }
+      },
+      "block_order": [
+        "metal_silver",
+        "metal_vermeil",
+        "metal_solid_gold"
+      ],
+      "settings": {
+        "bg_top": "#e6dfd8",
+        "bg_mid": "#d3c8bb",
+        "bg_bottom": "#e6dfd8",
+        "card_bg": "#f5efe6",
+        "card_border": "#d4b788",
+        "ink_dark": "#231f1c",
+        "ink_muted": "#4a423a",
+        "eyebrow_color": "#5c4936",
+        "subtitle_color": "#3d352e",
+        "accent_gold": "#a47843",
+        "heading_size_desktop": 40,
+        "card_height_desktop": 450,
+        "card_radius": 10,
+        "padding_top": 32,
+        "padding_bottom": 68,
+        "show_eyebrow_rules": true,
+        "eyebrow": "THE PRECIOUS METALS",
+        "heading_prefix": "Choose Your",
+        "heading_accent": "Precious Finish",
+        "subtitle": "Hand-crafted in ethically recycled 925 sterling silver, thick 2.5-micron 18ct gold vermeil, and timeless solid gold.",
+        "script_note": "Unsure which finish suits you?",
+        "show_compare_guide": false,
+        "compare_toggle_label": "Compare Metal Finishes & Care",
+        "ledger_eyebrow": "ATELIER ASSAY GUIDE",
+        "ledger_title": "Finding the Finish Made for You",
+        "ledger_label_composition": "Composition",
+        "ledger_label_wear": "Wear & Care",
+        "ledger_label_ideal": "Best For"
+      }
+    },
+    "christmas_dispatch": {
+      "type": "home-christmas-dispatch",
+      "blocks": {
+        "perk_1": {
+          "type": "perk",
+          "settings": {
+            "icon": "truck",
+            "text": "Tracked UK Delivery"
+          }
+        },
+        "perk_2": {
+          "type": "perk",
+          "settings": {
+            "icon": "gift",
+            "text": "Branded Gift Box"
+          }
+        }
+      },
+      "block_order": [
+        "perk_1",
+        "perk_2"
+      ],
+      "disabled": true,
+      "settings": {
+        "bg_top": "#e6dfd8",
+        "bg_mid": "#f4ede4",
+        "ink_dark": "#231f1c",
+        "ink_muted": "#5c5044",
+        "accent_gold": "#a47843",
+        "btn_bg": "#2e251e",
+        "btn_hover": "#c5a880",
+        "padding_top": 76,
+        "padding_bottom": 84,
+        "eyebrow": "UNITED KINGDOM CHRISTMAS DISPATCH",
+        "heading_prefix": "In Time for",
+        "heading_accent": "Christmas Morning",
+        "cutoff_note": "Every order is hand-finished and lovingly gift-wrapped in our London studio. Place your UK order before our final Christmas cut-off for guaranteed festive delivery.",
+        "cutoff_kicker": "LAST SHIPPING DATE FOR CHRISTMAS",
+        "cutoff_datetime": "18th Dec · 12:00 PM (UK Time)",
+        "show_countdown": true,
+        "cutoff_iso": "2026-12-18T12:00:00Z",
+        "expired_message": "UK Christmas postage deadline has closed — Instant Digital Gift Cards arrive in seconds",
+        "script_note": "Dispatched from London.",
+        "image_alt": "Cream cotton jewellery gift box tied in champagne satin ribbon on sunlit linen",
+        "show_keepsake_card": true,
+        "card_note_kicker": "UK POSTAGE CUT-OFF",
+        "card_note_script": "18th Dec · 12 PM",
+        "card_note_sub": "Hand-packed in London",
+        "cta_label": "Shop Christmas Gifts",
+        "cta_url": "/pages/holiday-gift-guide?view=christmas",
+        "secondary_label": "Instant Digital Gift Cards",
+        "secondary_url": "/pages/gift-cards"
+      }
+    },
+    "luxury_hero": {
+      "type": "home-luxury-hero",
+      "blocks": {
+        "detail_1": {
+          "type": "detail_card",
+          "settings": {
+            "image": "shopify://shop_images/04Studs-700x700.webp",
+            "title": "Earrings",
+            "text": "Designed to catch the light and every unforgettable moment.",
+            "link": "shopify://collections/earrings"
+          }
+        },
+        "detail_2": {
+          "type": "detail_card",
+          "settings": {
+            "image": "shopify://shop_images/Neckles-01.webp",
+            "title": "Necklaces",
+            "text": "Thoughtfully crafted pieces that rest close to the heart.",
+            "link": "shopify://collections/necklaces"
+          }
+        },
+        "detail_3": {
+          "type": "detail_card",
+          "settings": {
+            "image": "shopify://shop_images/02aa-700x700.webp",
+            "title": "Rings",
+            "text": "Quiet symbols of love, strength, and everything worth remembering.",
+            "link": "shopify://collections/rings"
+          }
+        }
+      },
+      "block_order": [
+        "detail_1",
+        "detail_2",
+        "detail_3"
+      ],
+      "settings": {
+        "title": "Style That Becomes Part of Your Routine!",
+        "subtitle": "Every piece is drawn, cast, and finished by hand.",
+        "main_image": "shopify://shop_images/crown_earring_turquoise.png",
+        "footer_text": "",
+        "bg_color": "#e6dfd8",
+        "text_color": "#1a1a1a",
+        "card_bg_color": "#d0c5ba",
+        "card_text_color": "#1a1a1a"
+      }
+    },
+    "home_pill_carousel_nR6n7j": {
+      "type": "home-pill-carousel",
+      "blocks": {
+        "collection_WNgXgQ": {
+          "type": "collection",
+          "settings": {
+            "collection": "necklace",
+            "title": "",
+            "subtitle": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_WNgXgQ"
+      ],
+      "name": "Pill Carousel Slider",
+      "settings": {
+        "title": "Our Collection",
+        "tagline": "Discover our beautiful selection",
+        "heading_alignment": "center",
+        "button_label": "",
+        "button_link": "",
+        "source": "collections",
+        "source_collections": [
+          "sovereign-the-power-of-self",
+          "you-are-loved",
+          "istanbul-romance",
+          "venus-pearl-collection",
+          "mystic",
+          "horatios-garden-collection",
+          "desert-dream"
+        ],
+        "source_products": [],
+        "bg_color": "#e6dfd8",
+        "footer_bg_color": "#e6dfd8",
+        "view_all_btn_color": "#1a1a1a",
+        "view_all_btn_hover_bg": "#656360",
+        "view_all_btn_hover_color": "#ffffff",
+        "speed": 1,
+        "enable_loop": true
+      }
+    },
+    "home_gift_card_banner": {
+      "type": "home-gift-card-banner",
+      "settings": {
+        "min_height_desktop": 520,
+        "eyebrow": "E-GIFT CARD",
+        "heading": "Give The Gift Of Choice",
+        "subheading": "Let them choose their favourite piece from our timeless jewellery collections.",
+        "button_label": "EXPLORE GIFT CARDS",
+        "button_link": "/products/e-gift-card",
+        "show_button_arrow": true,
+        "button_style": "pill",
+        "button_size": "medium",
+        "btn_bg": "#231f1c",
+        "btn_text": "#ffffff",
+        "btn_hover_bg": "#3d3631",
+        "btn_hover_text": "#ffffff",
+        "btn_border_color": "rgba(0,0,0,0)",
+        "bg_color_top": "#e6dfd8",
+        "bg_color_mid": "#f4ede4",
+        "bg_color_bottom": "#f4f4f4",
+        "text_color": "#231f1c",
+        "subtext_color": "#5c5044",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "curated_clippings": {
+      "type": "home-curated-clippings",
+      "blocks": {
+        "c_1": {
+          "type": "clipping",
+          "settings": {
+            "image": "shopify://shop_images/04Studs-700x700.webp",
+            "title": "EARRINGS",
+            "link": "shopify://collections/earrings"
+          }
+        },
+        "c_2": {
+          "type": "clipping",
+          "settings": {
+            "image": "shopify://shop_images/Neckles-01.webp",
+            "title": "NECKLACES",
+            "link": "shopify://collections/necklaces"
+          }
+        },
+        "c_3": {
+          "type": "clipping",
+          "settings": {
+            "image": "shopify://shop_images/02aa-700x700.webp",
+            "title": "RINGS",
+            "link": "shopify://collections/rings"
+          }
+        },
+        "c_4": {
+          "type": "clipping",
+          "settings": {
+            "image": "shopify://shop_images/004-Bracelet-Gold-700x700.webp",
+            "title": "BRACELETS",
+            "link": "shopify://collections/bracelets"
+          }
+        },
+        "c_5": {
+          "type": "clipping",
+          "settings": {
+            "image": "shopify://shop_images/001a-e1629744345126.webp",
+            "title": "JEWELLERY SETS",
+            "stamp_image": "shopify://shop_images/evil.jpg",
+            "link": "shopify://collections/all-jewellery"
+          }
+        }
+      },
+      "block_order": [
+        "c_1",
+        "c_2",
+        "c_3",
+        "c_4",
+        "c_5"
+      ],
+      "settings": {
+        "title": "The <em>Jewellery</em> Catalog",
+        "subtitle": "Discover by Category",
+        "bg_color": "#f4f4f4",
+        "text_color": "#1a1a1a",
+        "card_bg_color": "#fbfbfa",
+        "card_text_color": "#333333"
+      }
+    },
+    "brand_statement": {
+      "type": "home-brand-statement",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "THE JEWELLERY STORE LONDON",
+        "title": "Because Everyday Style Deserves <span class=\"tjs-brand-statement__italic-gold\">Extraordinary</span> Jewellery!",
+        "content": "<p>We created <strong>The Jewellery Store London</strong> to simplify the way women experience luxury jewellery. No overwhelming choices. No pieces are destined to stay hidden away. Just thoughtfully designed collections that are easy to wear, effortless to style, and crafted to become part of your daily routine.</p><p>Whether you layer, stack, or wear a single favourite piece, we're here to help you discover jewellery that feels beautifully, authentically yours.</p>",
+        "main_image": "shopify://shop_images/white-model.png",
+        "polaroid_image": "shopify://shop_images/04Studs-700x700.webp",
+        "card_1_title": "100% Recycled Precious Metals",
+        "card_1_desc": "Ethically sourced sterling silver, gold vermeil & conflict-free stones.",
+        "card_2_title": "Effortless Everyday Wear",
+        "card_2_desc": "Lightweight, versatile silhouettes crafted to layer, stack, and live in.",
+        "card_3_title": "Giving Back to Horatio's Garden",
+        "card_3_desc": "25% of purchases support healing gardens for NHS spinal injury patients.",
+        "button_text": "DISCOVER OUR STORY",
+        "button_link": "shopify://pages/about-the-cause",
+        "bg_color": "#faf8f5"
+      }
+    },
+    "dynamic_grid": {
+      "type": "home-dynamic-grid",
+      "settings": {
+        "title": "New Arrivals",
+        "subtitle": "",
+        "collection": "just-in",
+        "speed": 3,
+        "grid_cols": 4,
+        "items_per_page": 8,
+        "max_pages": 2,
+        "grid_gap": 0,
+        "bg_color": "#e6dfd8",
+        "text_color": "#1a1a1a",
+        "overlay_color": "#ffffff",
+        "overlay_opacity": 0.4,
+        "overlay_text_color": "#1a1a1a",
+        "btn_bg_color": "#1a1a1a",
+        "btn_text_color": "#ffffff",
+        "footer_bg_color": "#e6dfd8",
+        "view_all_btn_color": "#1a1a1a",
+        "view_all_btn_hover_bg": "#1a1a1a",
+        "view_all_btn_hover_color": "#ffffff"
+      }
+    },
+    "gsap_slider": {
+      "type": "home-gsap-slider",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "bg_color": "#ffffff",
+            "title": "Birthstone <br><em>Jewellery</em>",
+            "subtitle": "Step into stillness. Carry it with you. Wear it with grace.",
+            "button_link": "shopify://pages/birthstone-jewellery",
+            "image_1": "shopify://shop_images/JUNE.gif",
+            "image_2": "shopify://shop_images/mobil-Birthstone-Jewellery.webp"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "bg_color": "#faf9f6",
+            "title": "Vitality <br><em>Collection</em>",
+            "subtitle": "Every piece tells a story of devotion and design.",
+            "button_link": "shopify://collections/chakra-jewellery",
+            "image_1": "shopify://shop_images/CHAKRA.gif",
+            "image_2": "shopify://shop_images/mobil-you-are-loved.webp"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "bg_color": "#ffffff",
+            "title": "Solid <br><em>Gold</em>",
+            "subtitle": "Pure brilliance in every curve.",
+            "button_link": "shopify://collections/solid-gold-jewellery-findings",
+            "image_1": "shopify://shop_images/SOLID_GOLD.gif",
+            "image_2": "shopify://shop_images/mobile-solid-gold-jewellery.webp"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ],
+      "settings": {}
+    },
+    "impact_mission": {
+      "type": "home-impact-mission",
+      "settings": {
+        "image": "shopify://shop_images/007-768x768.jpg",
+        "title": "When Beauty Creates Something Greater",
+        "text": "<p>25% of every purchase from this collection goes directly to Horatio's Garden, funding healing gardens inside NHS spinal injury centres. Beautiful, and built to matter.</p>",
+        "subtitle": "OUR IMPACT PARTNERSHIP",
+        "carousel_collection": "horatios-garden-collection",
+        "enable_loop": true,
+        "carousel_speed": 1,
+        "content_bg_color": "#fcfcfc",
+        "heading_color": "#1a1a1a",
+        "text_color": "#444444",
+        "accent_color": "#b5a494",
+        "footer_bg_color": "#f5f0eb",
+        "view_all_btn_bg": "#ffffff",
+        "view_all_btn_color": "#1a1a1a",
+        "view_all_btn_hover_bg": "#1a1a1a",
+        "view_all_btn_hover_color": "#ffffff"
+      }
+    },
+    "book_showcase": {
+      "type": "home-book-showcase",
+      "settings": {
+        "title": "The <em>Lookbook</em>",
+        "subtitle": "Flip through our curated edit of masterfully crafted pieces.",
+        "bg_color": "#e6dfd8",
+        "text_color": "#1a1a1a",
+        "book_cover_color": "#8c6239",
+        "page_color": "#ffffff",
+        "product_list": [
+          "adjustable-april-strength-birthstone-ring-in-sterling-silver-crystal",
+          "adjustable-january-protection-birthstone-ring-in-sterling-silver-garnet",
+          "adjustable-ring-with-star-and-moon-in-sterling-silver-with-sun-and-moon",
+          "april-birthstone-hoop-earrings-with-crystal-charm-in-sterling-silver",
+          "big-fish-pendant-necklace-in-solid-gold",
+          "the-equilibrium-bar-charm-necklace-in-gold-vermeil",
+          "adjustable-arrow-ring-with-turquoise-and-moonstone-in-gold-vermeil",
+          "adjustable-august-beauty-birthstone-ring-in-sterling-silver-peridot",
+          "april-birthstone-jewellery-set-with-crystal-studs-and-pendant-necklace",
+          "champagne-baroque-pearl-earrings-in-sterling-silver",
+          "clip-on-earring-findings-for-non-pierced-ears-in-gold-vermeil",
+          "citrine-chain-bracelet-in-sterling-silver",
+          "clip-on-earring-findings-for-non-pierced-ears-in-925-sterling-silver"
+        ]
+      }
+    },
+    "homepage_faq": {
+      "type": "faq",
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "title": "What makes The Jewellery Store London different?",
+            "answer": "<p>The Jewellery Store London creates thoughtfully designed jewellery for everyday life, combining ethically sourced materials, effortless style, and lasting craftsmanship. Each piece is made to be worn, layered, and lived in - not simply saved for special occasions.</p>"
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "title": "How is The Jewellery Store London jewellery crafted?",
+            "answer": "<p>Each piece is thoughtfully crafted, with designs that are drawn, cast, and finished by hand. This hands-on approach allows attention to detail and individuality to remain at the heart of every piece, creating jewellery made to be treasured beyond seasonal trends.</p>"
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "title": "How do I choose jewellery that feels right for me?",
+            "answer": "<p>Start with how you naturally like to wear jewellery. Choose a single signature piece for understated elegance, layer necklaces for a more expressive look, or stack rings to create something uniquely yours. Our collections are designed to make personal styling feel effortless.</p>"
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "title": "Does The Jewellery Store London support any charitable causes?",
+            "answer": "<p>Yes. Through our Horatio’s Garden Collection, 25% of every purchase goes directly to Horatio’s Garden, helping fund therapeutic gardens within NHS spinal injury centres. It is our way of creating jewellery that not only feels beautiful, but contributes to something greater.</p>"
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "title": "What makes jewellery suitable for everyday wear?",
+            "answer": "<p>Everyday jewellery should be versatile, comfortable, and easy to style. Our pieces are thoughtfully designed to work with your daily wardrobe, whether worn individually, layered with other favourites, or styled for a special occasion.</p>"
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "title": "Is The Jewellery Store London Jewellery Ideal for Gifting?",
+            "answer": "<p>Absolutely. Jewellery makes a beautiful gift because it carries meaning long after the moment has passed. At The Jewellery Store London, our pieces are thoughtfully designed to mark birthdays, anniversaries, milestones, celebrations, or simply the moments when you want to say, “I thought of you.” From timeless everyday pieces to meaningful designs with a story behind them, each piece is made to be worn, cherished, and become part of someone’s own story.</p>"
+          }
+        },
+        "q_7": {
+          "type": "question",
+          "settings": {
+            "title": "What Materials Are Used in The Jewellery Store London Jewellery?",
+            "answer": "<p>Our jewellery is crafted using sterling silver, 14-karat gold, and gold vermeil, with thoughtfully selected materials at the heart of our collections. We take a conscious approach to sourcing and craftsmanship, creating pieces that balance quality, beauty, everyday wearability, and longevity. From understated everyday essentials to distinctive statement pieces, every material is chosen to support our belief in jewellery that is made with integrity and designed to be treasured.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7"
+      ],
+      "settings": {
+        "show_navigation": false,
+        "title": "Frequently Asked Questions",
+        "content": "",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "newsletter_split": {
+      "type": "newsletter-split",
+      "settings": {
+        "video_url": "https://www.youtube.com/watch?v=YgNUiSbJkK4",
+        "title": "<span class=\"ns-sans\">An Invitation</span> <em class=\"ns-serif\">to our</em><br><em class=\"ns-serif\">Conscious</em> <span class=\"ns-sans\">Community</span>",
+        "text": "More than jewellery, every piece tells a story. A story of individuality, meaningful moments and the memories we carry with us.\n\nJoin our community for inspiring stories, the inspiration behind our collections, thoughtful styling ideas, behind-the-scenes craftsmanship and early access to new designs.\n\n<p>Enjoy 10% off your first order as a welcome gift.\n</p>",
+        "email_placeholder": "Enter Your Email",
+        "footer_text": "No Spam, only quality articles to help you be more radiant. You can opt out anytime.",
+        "overlay_color": "#e6dfd8",
+        "overlay_opacity": 60,
+        "card_bg_color": "#333230",
+        "text_color": "#ffffff",
+        "subtext_color": "#a8a8a8",
+        "btn_bg_color": "#8c8c8c",
+        "btn_text_color": "#1a1a1a"
+      }
+    }
+  },
+  "order": [
+    "tjs_hero",
+    "black_friday_banner",
+    "christmas_curation",
+    "shop_by_metals",
+    "christmas_dispatch",
+    "luxury_hero",
+    "home_pill_carousel_nR6n7j",
+    "home_gift_card_banner",
+    "curated_clippings",
+    "brand_statement",
+    "dynamic_grid",
+    "gsap_slider",
+    "impact_mission",
+    "book_showcase",
+    "homepage_faq",
+    "newsletter_split"
+  ]
+}

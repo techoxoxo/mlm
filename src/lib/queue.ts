@@ -90,7 +90,7 @@ export type PaymentCreditJob = {
   amountPoints: number;
   // when set, the credit worker also invests the credited amount into the
   // ROI plan (atomically, inside the same transaction as the credit)
-  purpose?: "roi_invest";
+  purpose?: "roi_invest" | "np_package";
 };
 export type PaymentPayoutJob = { cryptoTxId: string };
 
@@ -195,6 +195,34 @@ if (process.env.NODE_ENV !== "production") global.__mlmRoiQueue = roiQueue;
 /** Register (idempotently) the recurring ROI plan distribution. Called by the worker. */
 export async function ensureRoiSchedule() {
   await roiQueue.add("distribute", {}, { repeat: { pattern: ROI_CRON }, jobId: "roi-recurring" });
+}
+
+/* ------------------------------------------------------------------ New income plan schedule */
+
+export const NP_QUEUE = "np-plan";
+// every day 00:10: release due Monday payouts, then accrue that day's salary (weekdays only; the job checks)
+export const NP_DAILY_CRON = process.env.NP_DAILY_CRON ?? "10 0 * * *";
+// every Monday: weekly royalty, then the pool share
+export const NP_ROYALTY_CRON = process.env.NP_ROYALTY_CRON ?? "20 0 * * 1";
+export const NP_POOL_CRON = process.env.NP_POOL_CRON ?? "30 0 * * 1";
+
+declare global {
+  // eslint-disable-next-line no-var
+  var __mlmNpQueue: Queue | undefined;
+}
+
+export const npQueue =
+  global.__mlmNpQueue ??
+  new Queue(NP_QUEUE, {
+    connection,
+    defaultJobOptions: { attempts: 3, backoff: { type: "exponential", delay: 2000 }, removeOnComplete: 50, removeOnFail: 50 },
+  });
+if (process.env.NODE_ENV !== "production") global.__mlmNpQueue = npQueue;
+
+export async function ensureNpSchedule() {
+  await npQueue.add("daily", {}, { repeat: { pattern: NP_DAILY_CRON }, jobId: "np-daily" });
+  await npQueue.add("royalty", {}, { repeat: { pattern: NP_ROYALTY_CRON }, jobId: "np-royalty" });
+  await npQueue.add("pool", {}, { repeat: { pattern: NP_POOL_CRON }, jobId: "np-pool" });
 }
 
 export { queueEvents };

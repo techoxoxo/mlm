@@ -1,0 +1,614 @@
+<section class="gsap-slider" data-section-id="{{ section.id }}">
+  <div class="gsap-slider__pin-container">
+    <div class="gsap-slider__track">
+      {% for block in section.blocks %}
+        {%- assign is_birthstone_slide = false -%}
+        {%- if block.settings.title contains 'Birthstone' or block.settings.title contains 'birthstone' or block.settings.button_link contains 'birthstone' -%}
+          {%- assign is_birthstone_slide = true -%}
+        {%- endif -%}
+
+        <div class="gsap-slider__panel" style="background-color: {{ block.settings.bg_color }};" {{ block.shopify_attributes }}>
+          <div class="gsap-slider__content">
+            <h2 class="gsap-slider__title">{{ block.settings.title }}</h2>
+            <p class="gsap-slider__subtitle">{{ block.settings.subtitle }}</p>
+            {% if block.settings.button_link != blank %}
+              <a href="{{ block.settings.button_link }}" class="gsap-slider__button" aria-label="Explore {{ block.settings.title | strip_html | strip }}">
+                <span class="gsap-slider__arrow">⟶</span>
+              </a>
+            {% endif %}
+          </div>
+
+          <div class="gsap-slider__images{% if is_birthstone_slide %} gsap-slider__images--birthstone{% endif %}">
+            {%- if is_birthstone_slide -%}
+              {%- assign current_month_idx = 'now' | date: '%m' | plus: 0 | minus: 1 -%}
+              {%- assign bs_months_cfg = '0|January|Garnet|januarygarnet,1|February|Amethyst|februaryamethyst,2|March|Aqua Chalcedony|march-aqua-chalcedony,3|April|Crystal|april-crystal,4|May|Emerald|mayemerald,5|June|Moonstone & Pearl|june-moonstone-pearl,6|July|Ruby|july-ruby,7|August|Peridot|august-peridot,8|September|Blue Sapphire|september-blue-sapphire,9|October|Pink Tourmaline|october-pink-tourmaline,10|November|Citrine|november-citrine,11|December|Turquoise|december-turquoise' | split: ',' -%}
+
+              {%- capture bs_months_json -%}[
+                {%- for m_entry in bs_months_cfg -%}
+                  {%- assign m_parts = m_entry | split: '|' -%}
+                  {%- assign m_idx = m_parts[0] | plus: 0 -%}
+                  {%- assign m_name = m_parts[1] -%}
+                  {%- assign m_gem = m_parts[2] -%}
+                  {%- assign m_handle = m_parts[3] -%}
+                  {%- assign m_coll = collections[m_handle] -%}
+                  {
+                    "monthIndex": {{ m_idx }},
+                    "month": {{ m_name | json }},
+                    "gem": {{ m_gem | json }},
+                    "handle": {{ m_handle | json }},
+                    "collectionUrl": {{ '/collections/' | append: m_handle | append: '?from=birthstone' | json }},
+                    "items": [
+                      {%- assign item_emitted = false -%}
+                      {%- if m_coll != blank and m_coll.products.size > 0 -%}
+                        {%- for prod in m_coll.products limit: 12 -%}
+                          {%- if prod.featured_image != blank -%}
+                            {%- if item_emitted -%},{%- endif -%}
+                            {
+                              "title": {{ prod.title | json }},
+                              "url": {{ prod.url | json }},
+                              "image": {{ prod.featured_image | image_url: width: 1000 | json }}
+                            }
+                            {%- assign item_emitted = true -%}
+                          {%- endif -%}
+                        {%- endfor -%}
+                      {%- endif -%}
+                    ]
+                  }{% unless forloop.last %},{% endunless %}
+                {%- endfor -%}
+              ]{%- endcapture -%}
+
+              {%- assign init_entry = bs_months_cfg[current_month_idx] | split: '|' -%}
+              {%- assign init_month_name = init_entry[1] | default: 'December' -%}
+              {%- assign init_gem_name = init_entry[2] | default: 'Turquoise' -%}
+              {%- assign init_handle = init_entry[3] | default: 'december-turquoise' -%}
+              {%- assign init_coll = collections[init_handle] -%}
+
+              <div class="gsap-bs-showcase" data-birthstone-showcase>
+                <a href="/collections/{{ init_handle }}?from=birthstone" class="gsap-bs-badge" data-bs-badge>
+                  <span class="gsap-bs-badge__dot" aria-hidden="true"></span>
+                  <span data-bs-badge-text>{{ init_month_name }} &bull; {{ init_gem_name }}</span>
+                </a>
+
+                <div class="gsap-bs-stage" data-bs-stage>
+                  {%- assign has_init_img = false -%}
+                  {%- if init_coll != blank and init_coll.products.size > 0 -%}
+                    {%- for prod in init_coll.products limit: 1 -%}
+                      {%- if prod.featured_image != blank -%}
+                        <a href="{{ prod.url }}" class="gsap-bs-slide is-active" aria-label="{{ prod.title | escape }}">
+                          <img
+                            src="{{ prod.featured_image | image_url: width: 1000 }}"
+                            alt="{{ prod.title | escape }}"
+                            class="gsap-slider__img gsap-slider__img--contain"
+                            loading="eager"
+                          >
+                        </a>
+                        {%- assign has_init_img = true -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endif -%}
+
+                  {%- unless has_init_img -%}
+                    {% if block.settings.image_1 %}
+                      <div class="gsap-bs-slide is-active">
+                        <img src="{{ block.settings.image_1 | image_url: width: 1200 }}" class="gsap-slider__img gsap-slider__img--contain" alt="{{ block.settings.title | strip_html | escape }}">
+                      </div>
+                    {% else %}
+                      <div class="gsap-bs-slide is-active">
+                        {{ 'collection-1' | placeholder_svg_tag: 'gsap-slider__img' }}
+                      </div>
+                    {% endif %}
+                  {%- endunless -%}
+                </div>
+
+                <div class="gsap-bs-footer">
+                  <a href="/collections/{{ init_handle }}?from=birthstone" class="gsap-bs-caption" data-bs-caption>
+                    {{ init_month_name }} Birthstone Collection
+                  </a>
+                  <div class="gsap-bs-dots" data-bs-dots aria-hidden="true"></div>
+                </div>
+
+                <script type="application/json" data-bs-months-json>{{ bs_months_json }}</script>
+              </div>
+            {%- else -%}
+              {% if block.settings.image_1 %}
+                <img src="{{ block.settings.image_1 | image_url: width: 1200 }}" class="gsap-slider__img" alt="{{ block.settings.title | strip_html | escape }}">
+              {% else %}
+                {{ 'collection-1' | placeholder_svg_tag: 'gsap-slider__img' }}
+              {% endif %}
+            {%- endif -%}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  html, body {
+    overflow-x: hidden; /* Prevent GSAP pin-spacer from causing global horizontal scroll */
+    max-width: 100%;
+  }
+  .gsap-slider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+  .gsap-slider__pin-container {
+    height: 70vh;
+    min-height: 550px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  .gsap-slider__track {
+    display: flex;
+    height: 70vh;
+    min-height: 550px;
+    width: max-content;
+  }
+  .gsap-slider__panel {
+    position: relative;
+    width: 100vw;
+    height: 70vh;
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5%;
+    padding: 0 5%;
+    flex-shrink: 0;
+    box-sizing: border-box;
+  }
+  .gsap-slider__content {
+    flex: 1;
+    max-width: 500px;
+  }
+  .gsap-slider__title {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: #1a1a1a;
+    font-weight: 600;
+  }
+  .gsap-slider__title em {
+    font-style: italic;
+    display: block;
+    font-weight: 400;
+  }
+  .gsap-slider__subtitle {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 40px;
+    font-family: 'Inter', sans-serif;
+  }
+  .gsap-slider__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #e8e4dc; /* Warm beige */
+    color: #1a1a1a;
+    text-decoration: none;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+  .gsap-slider__button:hover {
+    background: #d4cfc5;
+    transform: translateX(5px);
+  }
+  .gsap-slider__arrow {
+    font-size: 1.5rem;
+  }
+  .gsap-slider__images {
+    flex: 2; /* Increased from 1.5 to make image larger */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90%; /* Increased height to fill the panel vertically */
+    max-width: 1100px; /* Increased max-width */
+  }
+  .gsap-slider__img {
+    width: 100%;
+    height: 100%; /* Force image to fill the new container height */
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  }
+
+  /* Dynamic Current-Month Birthstone Jewellery Shuffler */
+  .gsap-bs-showcase {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .gsap-bs-badge {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(246, 243, 238, 0.94);
+    border: 1px solid rgba(197, 160, 89, 0.35);
+    color: #2b2723;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    backdrop-filter: blur(6px);
+    transition: border-color 0.25s ease, background 0.25s ease;
+  }
+  .gsap-bs-badge:hover {
+    border-color: #c5a059;
+    background: #f0ebe2;
+  }
+  .gsap-bs-badge__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c5a059;
+    flex-shrink: 0;
+  }
+  .gsap-bs-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  .gsap-bs-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 46px 42px 58px;
+    box-sizing: border-box;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.97);
+    transition: opacity 0.65s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.65s cubic-bezier(0.25, 0.1, 0.25, 1), visibility 0.65s ease;
+    text-decoration: none;
+  }
+  .gsap-bs-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    z-index: 2;
+  }
+  .gsap-slider__img--contain {
+    object-fit: contain;
+    background: #ffffff;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .gsap-bs-footer {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 16px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    pointer-events: none;
+  }
+  .gsap-bs-caption {
+    pointer-events: auto;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #5a544e;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 70%;
+    transition: color 0.2s ease;
+  }
+  .gsap-bs-caption:hover {
+    color: #1a1a1a;
+  }
+  .gsap-bs-dots {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .gsap-bs-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background: rgba(26, 26, 26, 0.18);
+    cursor: pointer;
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+  .gsap-bs-dot.is-active {
+    width: 18px;
+    border-radius: 999px;
+    background: #c5a059;
+  }
+
+  @media (max-width: 990px) {
+    .gsap-slider__title { font-size: 3.5rem; }
+  }
+
+  @media (max-width: 768px) {
+    .gsap-slider,
+    .gsap-slider__pin-container,
+    .gsap-slider__track,
+    .gsap-slider__panel {
+      height: 100dvh;
+      min-height: 100dvh;
+    }
+    .gsap-slider__panel {
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .gsap-slider__content {
+      flex: 0 0 auto;
+      padding-right: 0;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    .gsap-slider__title {
+      font-size: clamp(2.5rem, 10vw, 3.5rem);
+    }
+    .gsap-slider__images {
+      width: 100%;
+      height: 45dvh;
+    }
+    .gsap-bs-badge {
+      top: 12px;
+      left: 12px;
+      padding: 5px 11px;
+      font-size: 10px;
+    }
+    .gsap-bs-slide {
+      padding: 40px 24px 44px;
+    }
+    .gsap-bs-footer {
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+    }
+    .gsap-bs-caption {
+      font-size: 11px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", (event) => {
+    // 1. Dynamic Current-Month Birthstone Jewellery Shuffler
+    document.querySelectorAll('[data-birthstone-showcase]').forEach(function(showcase) {
+      var jsonEl = showcase.querySelector('[data-bs-months-json]');
+      var stageEl = showcase.querySelector('[data-bs-stage]');
+      var badgeEl = showcase.querySelector('[data-bs-badge]');
+      var badgeTextEl = showcase.querySelector('[data-bs-badge-text]');
+      var captionEl = showcase.querySelector('[data-bs-caption]');
+      var dotsEl = showcase.querySelector('[data-bs-dots]');
+      if (!jsonEl || !stageEl) return;
+
+      var monthsData = [];
+      try {
+        monthsData = JSON.parse(jsonEl.textContent.trim());
+      } catch (e) {
+        return;
+      }
+
+      var currentMonthIdx = new Date().getMonth(); // 0 = Jan .. 11 = Dec
+      var monthObj = monthsData.find(function(m) { return m.monthIndex === currentMonthIdx; }) || monthsData[0];
+      if (!monthObj || !monthObj.items || !monthObj.items.length) return;
+
+      // Update month badge to match current calendar month
+      if (badgeTextEl) {
+        badgeTextEl.textContent = monthObj.month + ' \u2022 ' + monthObj.gem;
+      }
+      if (badgeEl && monthObj.collectionUrl) {
+        badgeEl.setAttribute('href', monthObj.collectionUrl);
+      }
+
+      // Fisher-Yates shuffle ONLY within the current month's jewellery items
+      var items = monthObj.items.slice();
+      for (var i = items.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = items[i];
+        items[i] = items[j];
+        items[j] = tmp;
+      }
+
+      // Build clean crossfading slide elements
+      stageEl.innerHTML = '';
+      if (dotsEl) dotsEl.innerHTML = '';
+
+      var slides = [];
+      var dots = [];
+      items.forEach(function(item, idx) {
+        var link = document.createElement('a');
+        link.className = 'gsap-bs-slide' + (idx === 0 ? ' is-active' : '');
+        link.setAttribute('href', item.url || monthObj.collectionUrl);
+        link.setAttribute('aria-label', item.title || (monthObj.month + ' Birthstone Jewellery'));
+
+        var img = document.createElement('img');
+        img.className = 'gsap-slider__img gsap-slider__img--contain';
+        img.setAttribute('src', item.image);
+        img.setAttribute('alt', item.title || (monthObj.month + ' Birthstone Jewellery'));
+        img.setAttribute('loading', 'eager');
+
+        link.appendChild(img);
+        stageEl.appendChild(link);
+        slides.push(link);
+
+        if (dotsEl && items.length > 1) {
+          var dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'gsap-bs-dot' + (idx === 0 ? ' is-active' : '');
+          dot.setAttribute('aria-label', 'Show ' + (item.title || ('piece ' + (idx + 1))));
+          dot.addEventListener('click', function() {
+            goToSlide(idx);
+            restartTimer();
+          });
+          dotsEl.appendChild(dot);
+          dots.push(dot);
+        }
+      });
+
+      var activeIdx = 0;
+      function updateCaption(idx) {
+        if (!captionEl) return;
+        var item = items[idx];
+        captionEl.textContent = item.title || (monthObj.month + ' Birthstone');
+        captionEl.setAttribute('href', item.url || monthObj.collectionUrl);
+      }
+      updateCaption(0);
+
+      function goToSlide(nextIdx) {
+        if (nextIdx === activeIdx || !slides.length) return;
+        slides[activeIdx].classList.remove('is-active');
+        if (dots[activeIdx]) dots[activeIdx].classList.remove('is-active');
+        activeIdx = nextIdx;
+        slides[activeIdx].classList.add('is-active');
+        if (dots[activeIdx]) dots[activeIdx].classList.add('is-active');
+        updateCaption(activeIdx);
+      }
+
+      var timer = null;
+      function startTimer() {
+        if (items.length <= 1 || timer) return;
+        timer = setInterval(function() {
+          goToSlide((activeIdx + 1) % items.length);
+        }, 1800);
+      }
+      function stopTimer() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      }
+      function restartTimer() {
+        stopTimer();
+        startTimer();
+      }
+
+      showcase.addEventListener('mouseenter', stopTimer);
+      showcase.addEventListener('mouseleave', startTimer);
+      startTimer();
+    });
+
+    // 2. GSAP Horizontal ScrollTrigger
+    if (typeof gsap !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+
+      const panels = gsap.utils.toArray('.gsap-slider__panel');
+      
+      const track = document.querySelector('.gsap-slider__track');
+      
+      if (track && panels.length > 1) {
+        let mm = gsap.matchMedia();
+
+        // Desktop: Pin in the center of the viewport
+        mm.add("(min-width: 769px)", () => {
+          gsap.to(track, {
+            x: () => -(window.innerWidth * (panels.length - 1)),
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".gsap-slider",
+              pin: true,
+              start: "center center",
+              end: () => "+=" + (window.innerHeight * 1.5),
+              scrub: true,
+              invalidateOnRefresh: true
+            }
+          });
+        });
+
+        // Mobile: Keep original top-pinning behavior
+        mm.add("(max-width: 768px)", () => {
+          gsap.to(track, {
+            x: () => -(window.innerWidth * (panels.length - 1)),
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".gsap-slider",
+              pin: true,
+              start: "top top",
+              end: () => "+=" + (window.innerHeight * 1.2),
+              scrub: true,
+              invalidateOnRefresh: true
+            }
+          });
+        });
+      }
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "GSAP Slider",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "html",
+          "id": "title",
+          "label": "Title",
+          "default": "Pure <br><em>Brilliance</em>"
+        },
+        {
+          "type": "textarea",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Step into stillness. Carry it with you."
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "First Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Second Image (Optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GSAP Slider"
+    }
+  ]
+}
+{% endschema %}

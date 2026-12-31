@@ -1,0 +1,86 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-list-collections",
+      "blocks": {
+        "collection_GFbJYe": {
+          "type": "collection",
+          "settings": {
+            "collection": "venus-collection",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_XNpLyd": {
+          "type": "collection",
+          "settings": {
+            "collection": "you-are-loved",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_DPTqDH": {
+          "type": "collection",
+          "settings": {
+            "collection": "horatios-garden-collection",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_fXxQq6": {
+          "type": "collection",
+          "settings": {
+            "collection": "istanbul-romance",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_iPn3bn": {
+          "type": "collection",
+          "settings": {
+            "collection": "desert-dream",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_dkHW9y": {
+          "type": "collection",
+          "settings": {
+            "collection": "mystic-collection",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "collection_GFbJYe",
+        "collection_XNpLyd",
+        "collection_DPTqDH",
+        "collection_fXxQq6",
+        "collection_iPn3bn",
+        "collection_dkHW9y"
+      ],
+      "settings": {
+        "collections_to_show": "selected"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

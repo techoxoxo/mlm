@@ -1,0 +1,158 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "collab-base-hero",
+      "settings": {
+        "bg_image": "shopify://shop_images/DSC_0642.jpg",
+        "bg_color": "#f4efea",
+        "arch_image": "shopify://shop_images/DSC_0642.jpg",
+        "script_text": "The Art of Wandering",
+        "script_color": "#ffffff",
+        "box_bg_color": "#d1bbb0",
+        "branding_text": "A Collaboration with",
+        "branding_color": "#ffffff",
+        "heading_text": "Mirza Grošič",
+        "heading_color": "#ffffff",
+        "subtitle_text": "For Mirza Grosic life isn’t lived between four walls—it is gathered along the open road, steeped in culture, and forged in metal. As a designer, traveller, and artisan, Mirza believes life itself is the ultimate canvas, where the greatest masterpieces are the friendships we build and the cultures we honour along the way.",
+        "subtitle_bg_color": "#9c6855",
+        "subtitle_text_color": "#ffffff",
+        "button_text": "",
+        "button_link": "",
+        "btn_bg_color": "#ffffff",
+        "btn_text_color": "#8b624c"
+      }
+    },
+    "about": {
+      "type": "collab-base-about",
+      "settings": {
+        "bg_color": "#d8c5b3",
+        "heading_text": "\"For me, life is art—valuing friendship and respecting cultures.\"",
+        "heading_color": "#ffffff",
+        "description_text": "Every design born from this partnership is a chapter from Mirza’s journeys. Whether he is travelling or at his kitchen table—his true design studio—he draws inspiration from the same source: a love for bold, sensory experiences.<br>\nJust as he balances rich spices and fresh ingredients to create a perfect meal, he translates that same passion into unexpected gemstone combinations. This signature flow, from the warmth of his turkish coffee to the precision of his craft, defines our exclusive partnership.",
+        "text_color": "#ffffff",
+        "button_text": "View Collection",
+        "button_link": "",
+        "btn_bg_color": "#a07c64",
+        "btn_text_color": "#ffffff",
+        "image_1": "shopify://shop_images/DSC_3837.jpg",
+        "image_2": "shopify://shop_images/DSC_3659.jpg"
+      }
+    },
+    "services": {
+      "type": "collab-base-services",
+      "blocks": {
+        "collection_block_zyBwHj": {
+          "type": "collection_block",
+          "settings": {
+            "collection": "desert-dream"
+          }
+        },
+        "collection_block_EEfa3X": {
+          "type": "collection_block",
+          "settings": {
+            "collection": "istanbul-romance"
+          }
+        }
+      },
+      "block_order": [
+        "collection_block_zyBwHj",
+        "collection_block_EEfa3X"
+      ],
+      "settings": {
+        "bg_color": "#f7f3ef",
+        "title_text": "choose your wave",
+        "title_color": "#604738",
+        "collection": "desert-dream",
+        "products_to_show": 6,
+        "banner_bg_color": "#e5dcd1",
+        "card_title_color": "#3a322e",
+        "color_1": "#dccdbb",
+        "color_2": "#a3745a",
+        "color_3": "#46332a"
+      }
+    },
+    "collections": {
+      "type": "collab-base-collections",
+      "blocks": {
+        "block-1": {
+          "type": "collection_row",
+          "settings": {
+            "collection": "istanbul-romance",
+            "tab_label": "Istanbul Romance",
+            "icon_emoji": "✨",
+            "products_to_show": 4,
+            "show_view_all": true
+          }
+        },
+        "block-2": {
+          "type": "collection_row",
+          "settings": {
+            "collection": "desert-dream",
+            "tab_label": "The Desert Dream",
+            "icon_emoji": "💎",
+            "products_to_show": 4,
+            "show_view_all": true
+          }
+        }
+      },
+      "block_order": [
+        "block-1",
+        "block-2"
+      ],
+      "settings": {
+        "section_title": "our collections",
+        "section_subtitle": "Explore our curated jewellery ranges",
+        "bg_color": "#fbf9f7",
+        "heading_color": "#3a322e",
+        "collection_name_color": "#604738",
+        "accent_color": "#8b624c",
+        "btn_text_color": "#ffffff"
+      }
+    },
+    "overlay": {
+      "type": "collab-base-overlay",
+      "settings": {
+        "bg_color": "#e5d5c6",
+        "left_tag": "THE CAMPAIGN",
+        "tag_color": "#8b624c",
+        "left_heading": "A celebration of the ocean's raw beauty.",
+        "heading_color": "#3a322e",
+        "left_link_text": "",
+        "left_link_url": "",
+        "link_color": "#8b624c",
+        "image_1": "shopify://shop_images/IMG_20170120_113153_153.jpg",
+        "image_2": "shopify://shop_images/IMG_20170120_112614_665.jpg",
+        "image_3": "shopify://shop_images/IMG_20161225_205717_199.jpg",
+        "image_4": "shopify://shop_images/IMG_20161228_165107_379.jpg",
+        "right_tag": "FROM MIRZA",
+        "right_description": "This collection is a love letter to the open road and the shapes it creates. I hope these pieces become a part of your story.",
+        "desc_color": "#3a322e",
+        "signature_text": "Mirza Grošič",
+        "signature_color": "#8b624c"
+      }
+    },
+    "cards": {
+      "type": "collab-base-cards",
+      "settings": {
+        "bg_color": "#f4efea"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "about",
+    "services",
+    "collections",
+    "overlay",
+    "cards"
+  ]
+}

@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_LrtiMk": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<h3>Let Colour Become Part of Your Story</h3><p>Gemstones have a way of making jewellery feel instantly more personal. Their natural colour, character, and individuality bring depth to a bracelet, turning a simple piece of wristwear into something that feels expressive, considered, and entirely your own.</p><p>Our Gemstone Bracelets collection brings together designs where colour takes centre stage. Discover gemstone details that add subtle richness to everyday jewellery alongside more distinctive pieces for those moments when you want your wristwear to make an impression.</p><p>Whether you are drawn to a particular colour, choosing a stone for its symbolism or simply love the individuality of natural gemstones, there is something deeply personal about finding the one that feels right. Wear a single gemstone bracelet as a quiet signature or layer several pieces to create a collection of colours, textures, and meanings.</p><p>Created with thoughtful attention to materials and craftsmanship, these bracelets are designed to bring beauty into everyday wear rather than being reserved for rare occasions. Find a gemstone piece that complements your style today and continues to feel meaningful long after you first put it on.</p><p>Find the colour that speaks to you.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_LrtiMk"
+  ]
+}

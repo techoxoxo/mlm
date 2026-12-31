@@ -118,14 +118,14 @@ export default async function DisclaimerPage() {
           <Logo size={19} />
           <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
             <nav className="landing-nav-links" style={{ display: "flex", gap: 26, alignItems: "center" }}>
-              {[["How it works", "/#how"], ["The 2-Pool", "/#ladder"], ["Earnings", "/#earn"], ["FAQ", "/#faq"], ["About", "/#benefits"]].map(([l, h]) => (
+              {[["How it works", "/#how"], ["Ways to earn", "/#incomes"], ["Calculator", "/#earn"], ["Rewards", "/#ladder"], ["FAQ", "/#faq"]].map(([l, h]) => (
                 <Link key={l} href={h} className="lp-nav-link">{l}</Link>
               ))}
             </nav>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <ThemeToggle />
               {session ? (
-                <Link href={session.role === "admin" ? "/admin" : "/dashboard"} className="btn btn-primary landing-nav-auth-btn" style={{ padding: "8px 16px", fontSize: 13.5 }}>
+                <Link href={session.role === "admin" ? "/admin/np" : "/dashboard"} className="btn btn-primary landing-nav-auth-btn" style={{ padding: "8px 16px", fontSize: 13.5 }}>
                   <Wallet size={15} /> Dashboard
                 </Link>
               ) : (
@@ -154,23 +154,23 @@ export default async function DisclaimerPage() {
                 No Guarantees of Earnings
               </h2>
               <p className="doc-text">
-                Every effort has been made to accurately represent our matrix auto pool and its potential. However, there is <strong>no guarantee</strong> that you will earn any cryptocurrency or points using the techniques and ideas on this website.
+                Every effort has been made to accurately represent our income plan and its potential. However, there is <strong>no guarantee</strong> that you will earn any cryptocurrency or income using the techniques and ideas on this website.
               </p>
               <p className="doc-text">
-                Examples, cycle estimates, and historical calculations shown on the landing page or within matrix simulation panels are for educational and illustrative purposes only. They are not to be interpreted as a promise, representation, or guarantee of actual earnings. Your level of success depends entirely on community participation, downline recruitment, and matrix activity.
+                Examples and calculations shown on the landing page, such as the package calculator, are for educational and illustrative purposes only. They are not to be interpreted as a promise, representation, or guarantee of actual earnings. Your level of success depends entirely on community participation, team building, and your own activity. Daily spin results vary and are not guaranteed.
               </p>
             </div>
 
             <div className="doc-section">
               <h2 className="doc-section-title">
                 <LineChart size={20} />
-                Matrix Queue Velocity Risks
+                Team Income Risks
               </h2>
               <p className="doc-text">
-                The auto pool matrix and slab completion structures operate sequentially. Advancement velocity is non-linear and relies directly on collective pool volume and slot fills. 
+                Income from your team, reward steps and the shared pool depends on how many members join and stay active. 
               </p>
               <p className="doc-text">
-                If the rate of new slot activations in the community slows down, the rate of slot completions and auto pool cycles will slow down correspondingly. There is a risk that slots may take a long time to cycle, or may not cycle at all if new network participation is insufficient.
+                If new package purchases slow down, team income, rewards and pool shares will slow down correspondingly. Your total income is also limited to 2× or 5× of your package, so there is no guarantee that you will recover your package.
               </p>
             </div>
 
@@ -183,7 +183,7 @@ export default async function DisclaimerPage() {
                 Cryptocurrency and token transactions carry significant volatility and regulatory risks. Values can fluctuate widely in short periods. 
               </p>
               <p className="doc-text">
-                By participating in slot activations, you acknowledge that you are comfortable holding and transacting in digital assets, and that you assume all risks associated with smart contracts, payment processing networks, and blockchain ledger operations.
+                By buying a package, you acknowledge that you are comfortable holding and transacting in digital assets, and that you assume all risks associated with smart contracts, payment processing networks, and blockchain ledger operations.
               </p>
             </div>
 
@@ -196,7 +196,7 @@ export default async function DisclaimerPage() {
                 The information provided on this website, in the whitepapers, and through support channels does not constitute investment advice, financial advice, trading advice, or legal advice. 
               </p>
               <p className="doc-text">
-                We recommend that you conduct your own independent research and consult with a qualified financial or legal advisor before activating packages or participating in any matrix network.
+                We recommend that you conduct your own independent research and consult with a qualified financial or legal advisor before buying a package or joining any team-income plan.
               </p>
             </div>
           </div>
@@ -209,7 +209,7 @@ export default async function DisclaimerPage() {
           <div>
             <Logo size={18} color="rgba(255,255,255,0.88)" />
             <p style={{ color: "rgba(255,255,255,0.32)", fontSize: 13, marginTop: 14, lineHeight: 1.7, maxWidth: 200 }}>
-              A global matrix + auto pool platform based on fair algorithms. Built to create long-term value for everyone.
+              A team-based income platform with clear rules, clear limits and weekly payouts.
             </p>
             <div style={{ display: "flex", gap: 8, marginTop: 18 }}>
               {[
@@ -225,7 +225,7 @@ export default async function DisclaimerPage() {
             </div>
           </div>
           {[
-            { head: "Navigate", links: [["How it works", "/#how"], ["The 2-Pool", "/#ladder"], ["Earnings", "/#earn"], ["FAQ", "/#faq"], ["About", "/#benefits"]] },
+            { head: "Navigate", links: [["How it works", "/#how"], ["Ways to earn", "/#incomes"], ["Calculator", "/#earn"], ["Rewards", "/#ladder"], ["FAQ", "/#faq"]] },
             { head: "Account", links: [["Log in", "/login"], ["Create account", "/register"], ["My dashboard", "/dashboard"], ["My referrals", "/dashboard"], ["Support", "/login"]] },
             { head: "Resources", links: [["Privacy Policy", "/privacy"], ["Terms of Service", "/terms"], ["Refund Policy", "/refund"], ["Disclaimer", "/disclaimer"]] },
           ].map((col) => (

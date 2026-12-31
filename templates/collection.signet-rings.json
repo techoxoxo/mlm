@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_LNykqY": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>A signet ring carries character in its shape. Once associated with tradition and personal identity, the silhouette continues to evolve through contemporary proportions, refined finishes, and modern ways of wearing it. Our Signet Rings collection brings that distinctive character into the present.</p><p>Explore considered designs in gold vermeil and sterling silver, from clean, understated faces to more pronounced silhouettes with a stronger visual presence. Each ring offers a different interpretation of the classic signet while leaving space for your own sense of style.</p><p>Wear yours as a personal signature, pair it with other rings or let it stand alone as the defining detail on your hand. Its structured form gives even a simple outfit a sense of intention, making the signet an effortless choice for those who appreciate jewellery with personality.</p><p>Discover the collection and find a signet that feels connected to you. Classic enough to endure and distinctive enough to feel individual, these are rings made to become part of your everyday identity.</p><p>Find a signature that feels entirely your own.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_LNykqY"
+  ]
+}

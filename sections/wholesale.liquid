@@ -1,0 +1,598 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+  /* Breakout of theme container constraints on the wholesale page */
+  #MainContent .shopify-section--wholesale,
+  #MainContent .wholesale-page-section {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .wholesale-page {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    background-color: rgb(var(--background)) !important; /* Dynamically matches homepage background */
+    color: rgb(var(--text-color)) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .wholesection {
+    display: flex !important;
+    align-items: stretch !important; /* Stretch columns to match height */
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .image_wholesale_box {
+    flex: 1 1 50% !important;
+    width: 50% !important;
+    min-height: 550px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    position: relative !important;
+  }
+
+  .image_wholesale_box img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    border-radius: 0 !important;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1) !important;
+  }
+
+  .image_wholesale_box:hover img {
+    transform: scale(1.03) !important;
+  }
+
+  .content_wholesalebox {
+    flex: 1 1 50% !important;
+    width: 50% !important;
+    background-color: rgb(var(--secondary-background)) !important; /* Off-white/cream panel */
+    padding: 6% 8% !important; /* Generous padding for high-end editorial look */
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+
+  .content_wholesalebox h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 2.5px !important;
+    text-transform: uppercase !important;
+    color: rgb(var(--primary-button-background)) !important; /* Brand gold accent */
+    margin-bottom: 12px !important;
+  }
+
+  .content_wholesalebox h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+    font-size: 42px !important;
+    font-weight: 300 !important;
+    color: rgb(var(--heading-color)) !important; /* Heading color */
+    line-height: 1.3 !important;
+    margin-bottom: 24px !important;
+    letter-spacing: 0.5px !important;
+  }
+
+  .content_wholesalebox p {
+    font-size: 15px !important;
+    line-height: 1.9 !important;
+    color: rgb(var(--text-color)) !important;
+    margin-bottom: 22px !important;
+    font-weight: 300 !important;
+  }
+
+  .content_wholesalebox p strong {
+    color: rgb(var(--heading-color)) !important;
+    font-weight: 400 !important;
+  }
+
+  /* Section 2 (Middle Section) alternate background block matching main bg */
+  section.wholesection.wholesale_background .content_wholesalebox {
+    background-color: rgb(var(--background)) !important; /* Alternating beige/grey panel */
+  }
+
+  /* Modern Icons Grid Layout */
+  .iconbox-wholesale {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 30px !important;
+    margin-top: 35px !important;
+    margin-bottom: 35px !important;
+  }
+
+  /* Buttons */
+  a.btn.color-btn {
+    background: rgb(var(--primary-button-background)) !important;
+    color: rgb(var(--primary-button-text-color)) !important;
+    padding: 15px 36px !important;
+    text-transform: uppercase !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: 1.5px !important;
+    border-radius: 6px !important;
+    box-shadow: 0 6px 20px rgba(179, 146, 101, 0.2) !important;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1) !important;
+    display: inline-block !important;
+    text-align: center !important;
+  }
+
+  a.btn.color-btn:hover {
+    filter: brightness(0.9) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(179, 146, 101, 0.3) !important;
+  }
+
+  a.btn.white_color-btn {
+    background: rgb(var(--secondary-background)) !important;
+    color: rgb(var(--heading-color)) !important;
+    padding: 15px 36px !important;
+    text-transform: uppercase !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: 1.5px !important;
+    border-radius: 6px !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1) !important;
+    display: inline-block !important;
+    text-align: center !important;
+  }
+
+  a.btn.white_color-btn:hover {
+    background: rgb(var(--background)) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .swholesalebtnbox {
+    margin-top: 25px !important;
+  }
+
+  @media only screen and (max-width: 991px) {
+    .content_wholesalebox {
+      padding: 6% 6% !important;
+    }
+    .content_wholesalebox h2 {
+      font-size: 34px !important;
+    }
+    .image_wholesale_box {
+      min-height: 450px !important;
+    }
+  }
+
+  @media only screen and (max-width: 768px) {
+    .wholesection {
+      flex-direction: column !important;
+    }
+    .image_wholesale_box, .content_wholesalebox {
+      width: 100% !important;
+      flex: 1 1 100% !important;
+    }
+    .image_wholesale_box {
+      min-height: 350px !important;
+      height: 350px !important;
+    }
+    .content_wholesalebox {
+      padding: 50px 30px !important;
+    }
+    .iconbox-wholesale {
+      grid-template-columns: 1fr !important;
+      gap: 20px !important;
+    }
+    /* Section 2 (Middle Section) Alternate layout reverse on mobile so text always sits above image */
+    section.wholesection.wholesale_background {
+      flex-direction: column-reverse !important;
+    }
+  }
+</style>
+<div class="wholesale-page">
+  <!-- Section 1 -->
+  <section class="wholesection">
+    <div class="image_wholesale_box">
+      <img src="{{ 'https://cdn.shopify.com/s/files/1/0920/2194/8800/files/responsible-jewellery-sourcing2-1.png?v=1750225081'  }}" alt="Jewellery Making" />
+    </div>
+    <div class="content_wholesalebox">
+      <h2>Partner with a Trusted UK Jewellery Supplier</h2>
+      <p><strong>For fifteen years, our journey has been woven together with a remarkable family in India. This partnership is the heart of our story, a testament to the beauty that blossoms when ethical values meet exceptional artistry.</strong></p> 
+      <p>Their workshop, a haven of skilled hands and shared passion, is where our designs truly come to life. It’s more than just a collaboration; it’s a deep-rooted friendship built on mutual respect and unwavering commitment to ethical craftsmanship.
+        They blend time-honored traditions with modern innovation, always ensuring their team works in a safe and nurturing environment. We’re proud to share that their dedication extends to:</p>
+
+      <div class="iconbox-wholesale">
+        {% include 'icon-box', title: 'Fair Wages & Treatment', description: 'Every artisan is valued and treated with dignity', icon_url: 'https://cdn.shopify.com/s/files/1/0920/2194/8800/files/healthcare-1.svg?v=1750226083' %}
+        {% include 'icon-box', title: 'Use of Non-Toxic Materials', description: 'Ensuring a healthy environment for everyone', icon_url: 'https://cdn.shopify.com/s/files/1/0920/2194/8800/files/membrane.svg?v=1750226084' %}
+        {% include 'icon-box', title: 'Safe and Well-Lit Workspaces', description: 'Prioritizing the well-being of their team', icon_url: 'https://cdn.shopify.com/s/files/1/0920/2194/8800/files/healthcare-1.svg?v=1750226083' %}
+        {% include 'icon-box', title: 'Constant Skill Development', description: 'Investing in artisan growth & safety', icon_url: 'https://cdn.shopify.com/s/files/1/0920/2194/8800/files/earning-1.svg?v=1750226084' %}
+      </div>
+      <div class="swholesalebtnbox">
+        <a href="#wholesale-form" title="" class="btn color-btn">Partner with tjs london</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="wholesection wholesale_background">
+    <div class="content_wholesalebox">
+      <h1>For Retailers</h1>
+      <h2>Enrich Your Collection with Our Designs</h2>
+      <p><strong>Looking to add a touch of handcrafted elegance to your store? We invite you to explore our curated collection of jewellery, crafted with passion and precision.</strong></p>
+      <p>We believe in building lasting relationships, and we’re committed to providing you with the support you need to thrive. Let’s create something beautiful together. 
+        By opening a trade account, you gain access to:</p>
+
+      <div class="iconbox-wholesale">
+        {% include 'icon-box', title: 'Exclusive Trade Prices', description: 'Offer competitive quality to your customers', icon_url: 'https://cdn.shopify.com/s/files/1/0920/2194/8800/files/earning_black.svg?v=1750226311' %}
+        {% include 'icon-box', title: 'UK-Based Customer Support', description: 'We’re here to assist you at every step', icon_url: 'https://cdn.shopify.com/s/files/1/0920/2194/8800/files/edit-tools-1.svg?v=1750226311' %}
+        {% include 'icon-box', title: 'Reliable Supply & Quality', description: 'Partner with a team dedicated to your success', icon_url: 'https://cdn.shopify.com/s/files/1/0920/2194/8800/files/quality-1.svg?v=1750226312' %}
+        {% include 'icon-box', title: 'Trendsetting Designs', description: 'Discover pieces that captivate and inspire', icon_url: 'https://cdn.shopify.com/s/files/1/0920/2194/8800/files/healthcare_black-1.svg?v=1750226310' %}
+      </div>
+      <div class="swholesalebtnbox">
+        <a href="#wholesale-form" title="" class="btn white_color-btn">Open a Trade Account</a>
+      </div>
+    </div>
+    <div class="image_wholesale_box">
+      <img src="{{ 'https://cdn.shopify.com/s/files/1/0920/2194/8800/files/responsible-jewellery-sourcing2-2.png?v=1750225081' }}" alt="Jewellery Artisan" />
+    </div>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="wholesection">
+    <div class="image_wholesale_box">
+      <img src="{{ 'https://cdn.shopify.com/s/files/1/0920/2194/8800/files/tjs-london-jaipur-workshop-3.jpg?v=1750225079'  }}" alt="Jewellery Crafting" />
+    </div>
+    <div class="content_wholesalebox">
+      <h2>Craft Your Exclusive Vision</h2>
+      <p><strong>Do you have a unique jewellery vision you want to bring to life? We’re passionate about helping brands create jewellery that resonates. Let’s collaborate and turn your vision into a reality.</strong></p>
+      <p>We understand the passion and dedication that goes into creating a brand, and we’re here to be your trusted production partner. With our expertise and skilled artisans in India, we can help you:</p>
+
+      <div class="iconbox-wholesale">
+        {% include 'icon-box', title: 'Brand Exclusivity', description: 'Secure & confidential manufacturing', icon_url: 'https://cdn.shopify.com/s/files/1/0920/2194/8800/files/edit-tools_maro.svg?v=1750226515' %}
+        {% include 'icon-box', title: 'Expert Craftsmanship', description: 'Benefit from generations of skill and artistry', icon_url: 'https://cdn.shopify.com/s/files/1/0920/2194/8800/files/quality_maro.svg?v=1750226515' %}
+        {% include 'icon-box', title: 'Hassle-Free Sourcing', description: 'We handle complexities so you can grow', icon_url: 'https://cdn.shopify.com/s/files/1/0920/2194/8800/files/production.svg?v=1750226515' %}
+        {% include 'icon-box', title: 'Premium Quality Materials', description: 'Only the finest materials for your brand', icon_url: 'https://cdn.shopify.com/s/files/1/0920/2194/8800/files/shield-1.svg?v=1750226515' %}
+      </div>
+      <div class="swholesalebtnbox">
+        <a href="#wholesale-form" title="" class="btn color-btn">Discuss Your Exclusive Production</a>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- Popup HTML -->
+
+
+<style>
+  .popup {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(30, 20, 15, 0.6) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+
+  .popup-content {
+    background-color: #faf6f0 !important;
+    border: 1px solid rgba(140, 114, 94, 0.1) !important;
+    margin: 8% auto !important;
+    padding: 48px 40px 40px 40px !important;
+    border-radius: 16px !important;
+    width: 95% !important;
+    max-width: 620px !important;
+    text-align: center !important;
+    box-shadow: 0 25px 60px rgba(30, 20, 15, 0.15) !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+  }
+
+  .close-popup {
+    position: absolute !important;
+    top: 14px !important;
+    right: 20px !important;
+    color: #8c725e !important;
+    font-size: 28px !important;
+    font-weight: 300 !important;
+    cursor: pointer !important;
+    transition: color 0.3s ease !important;
+    line-height: 1 !important;
+  }
+
+  .close-popup:hover {
+    color: #5c4434 !important;
+  }
+  .popup-content .section__color-wrapper {
+    background: transparent !important;
+    background-color: transparent !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+  .popup-content .contact {
+    padding: 0 !important;
+  }
+  .popup-content .container {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+</style>
+
+
+
+
+
+        {%- if section.settings.background != settings.background and section.settings.background != 'rgba(0,0,0,0)' -%}
+  {%- assign blends_with_background = false -%}
+{%- else -%}
+  {%- assign blends_with_background = true -%}
+{%- endif -%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    {%- if section.settings.background == 'rgba(0,0,0,0)' -%}
+      {%- assign section_background = settings.background -%}
+    {%- else -%}
+      {%- assign section_background = section.settings.background -%}
+    {%- endif -%}
+
+    {%- if section.settings.text_color == 'rgba(0,0,0,0)' -%}
+      {%- assign heading_color = settings.heading_color -%}
+      {%- assign text_color = settings.text_color -%}
+    {%- else -%}
+      {%- assign heading_color = section.settings.text_color -%}
+      {%- assign text_color = section.settings.text_color -%}
+    {%- endif -%}
+
+    {%- if section.settings.button_background == 'rgba(0,0,0,0)' -%}
+      {%- assign button_background = settings.primary_button_background -%}
+    {%- else -%}
+      {%- assign button_background = section.settings.button_background -%}
+    {%- endif -%}
+
+    {%- if section.settings.button_text_color == 'rgba(0,0,0,0)' -%}
+      {%- assign button_text_color = settings.primary_button_text_color -%}
+    {%- else -%}
+      {%- assign button_text_color = section.settings.button_text_color -%}
+    {%- endif -%}
+
+    --heading-color: {{ heading_color.red }}, {{ heading_color.green }}, {{ heading_color.blue }};
+    --text-color: {{ text_color.red }}, {{ text_color.green }}, {{ text_color.blue }};
+    --primary-button-background: {{ button_background.red }}, {{ button_background.green }}, {{ button_background.blue }};
+    --primary-button-text-color: {{ button_text_color.red }}, {{ button_text_color.green }}, {{ button_text_color.blue }};
+
+    --section-background: {{ section_background.red }}, {{ section_background.green }}, {{ section_background.blue }};
+  }
+
+  .popup-content .contact-form-title {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+    font-size: 32px !important;
+    font-weight: 300 !important;
+    color: #8c725e !important;
+    text-transform: uppercase !important;
+    letter-spacing: 2px !important;
+    margin-bottom: 8px !important;
+    line-height: 1.2 !important;
+  }
+  .popup-content .contact-form-subtitle {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 14px !important;
+    color: #7c6a5e !important;
+    margin-bottom: 24px !important;
+    letter-spacing: 0.5px !important;
+    text-transform: none !important;
+    font-weight: 400 !important;
+  }
+  .popup-content .contact-form-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px !important;
+    margin-bottom: 20px !important;
+  }
+  .popup-content .contact__form {
+    max-width: 100% !important;
+  }
+  .popup-content .input {
+    position: relative !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  .popup-content .input__field {
+    background-color: #ffffff !important;
+    border: 1px solid rgba(140, 114, 94, 0.25) !important;
+    border-radius: 6px !important;
+    color: #333333 !important;
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    transition: all 0.3s ease !important;
+  }
+  .popup-content .input__field:focus {
+    border-color: #8c725e !important;
+    box-shadow: 0 0 0 1px #8c725e !important;
+    outline: none !important;
+  }
+  .popup-content .input__label {
+    background-color: #faf6f0 !important;
+    color: #8c725e !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    padding: 0 6px !important;
+    z-index: 5 !important;
+  }
+  .popup-content textarea.input__field {
+    min-height: 100px !important;
+    resize: vertical !important;
+  }
+  .popup-content .button--primary {
+    background-color: #8c725e !important;
+    color: #ffffff !important;
+    border-radius: 6px !important;
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase !important;
+    padding: 14px 40px !important;
+    transition: all 0.3s ease !important;
+    border: none !important;
+    cursor: pointer !important;
+    width: auto !important;
+    min-width: 220px !important;
+    display: inline-block !important;
+  }
+  .popup-content .button--primary:hover {
+    background-color: #5c4434 !important;
+    letter-spacing: 3px !important;
+  }
+
+  @media screen and (max-width: 600px) {
+    .popup-content {
+      padding: 40px 24px 32px 24px !important;
+    }
+    .popup-content .contact-form-row {
+      grid-template-columns: 1fr !important;
+      gap: 16px !important;
+      margin-bottom: 16px !important;
+    }
+    .popup-content .button--primary {
+      width: 100% !important;
+      min-width: 100% !important;
+    }
+  }
+</style>
+<div id="popupModal" class="popup">
+  <div class="popup-content">
+    <span class="close-popup">&times;</span>
+  <div class="section__color-wrapper">
+
+        <div class="contact__main">
+          <header class="section__header text-container">
+            <h1 class="contact-form-title">Message Us</h1>
+            <p class="contact-form-subtitle">We'll Handle the Rest!</p>
+          </header>
+
+          {%- form 'contact', class: 'contact__form form' -%}
+            {%- if form.posted_successfully? -%}
+              <div class="banner banner--success form__banner">
+                <span class="banner__ribbon">{% render 'icon' with 'form-success' %}</span>
+                <p class="banner__content">{{ 'contact.form.successfully_sent' | t }}</p>
+              </div>
+            {%- endif -%}
+
+            {%- if form.errors -%}
+              <div class="form__banner banner banner--error">
+                <span class="banner__ribbon">{% render 'icon' with 'form-error' %}</span>
+                <div class="banner__content">
+                  {{- form.errors | default_errors -}}
+                </div>
+              </div>
+            {%- endif -%}
+
+            <div class="contact-form-row">
+              <div class="input">
+                <input id="contact-form-name" type="text" class="input__field {% if customer.name != blank %}is-filled{% endif %}" name="contact[name]" aria-label="Your full name" required {% if customer %}value="{{ customer.name }}"{% endif %}>
+                <label for="contact-form-name" class="input__label">Your full name*</label>
+              </div>
+
+              <div class="input">
+                <input id="contact-form-email" type="email" class="input__field {% if customer.email != blank %}is-filled{% endif %}" name="contact[email]" aria-label="Your email" required {% if customer %}value="{{ customer.email }}"{% endif %}>
+                <label for="contact-form-email" class="input__label">Your email</label>
+              </div>
+            </div>
+
+            <div class="contact-form-row">
+              <div class="input">
+                <input id="contact-form-phone" type="tel" class="input__field" name="contact[phone]" aria-label="Phone number" required>
+                <label for="contact-form-phone" class="input__label">Phone number*</label>
+              </div>
+
+              <div class="input">
+                <input id="contact-form-company" type="text" class="input__field" name="contact[company]" aria-label="Company Name">
+                <label for="contact-form-company" class="input__label">Company Name</label>
+              </div>
+            </div>
+
+            <div class="input">
+              <textarea id="contact-form-message" name="contact[body]" rows="2" class="input__field input__field--textarea" aria-label="Give us more details" required></textarea>
+              <label for="contact-form-message" class="input__label">Give us more details*</label>
+            </div>
+
+            <!-- <div class="input">
+              <input id="contact-form-product" type="text" class="input__field" name="contact[product]" aria-label="Enter Product">
+              <label for="contact-form-product" class="input__label">Enter Product</label>
+            </div> -->
+
+            <button is="loader-button" type="submit" class="form__submit button button--primary button--full">Send Enquiry</button>
+          {%- endform -%}
+        </div>
+    </div>
+  </div>
+
+</div>
+<!-- JavaScript -->
+<script>
+  window.addEventListener('load', function () {
+    document.getElementById('popupModal').style.display = 'block';
+  });
+
+  document.querySelector('.close-popup').addEventListener('click', function () {
+    document.getElementById('popupModal').style.display = 'none';
+  });
+</script>
+{% schema %}
+{
+  "name": "Wholesale",
+  "class": "shopify-section--contact-form",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#B8A379"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button background",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "rgba(0,0,0,0)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wholesale",
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}

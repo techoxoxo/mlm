@@ -1,0 +1,164 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-terms-and-conditions",
+      "blocks": {
+        "box_1": {
+          "type": "box",
+          "settings": {
+            "title": "1. General Terms & Conditions",
+            "content": "<p>Welcome to The Jewellery Store London LTD (\"we\", \"our\", or \"us\"). These Terms and Conditions govern your use of our website and the purchase of products from us. By accessing or using our website, you agree to comply with and be bound by these Terms.</p><p><strong>Company Details:</strong><br/>The Jewellery Store London LTD<br/>Ground Floor, 11 Station Road<br/>Office 24, WD17 1AP<br/>Registered Address: Boundary House, Cricket Field Road, Uxbridge, Middlesex UB8 1QG<br/>Trade Register No.: 8799673<br/>VAT Number: GB241811140</p>",
+            "custom_html": ""
+          }
+        },
+        "box_2": {
+          "type": "box",
+          "settings": {
+            "title": "2. Website Content",
+            "content": "<h4>2.1 Copyright & Intellectual Property</h4><p>All copyright, trademarks and other intellectual property rights for the entire content of the TJS London website – images, texts, graphics, symbols, web graphics, emails, scripts, programs, and other data – are the property of The Jewellery Store London LTD and is protected by the Law for the protection of copyright and the laws on intellectual and industrial property.</p><p>TJS London warrants the user limited access, in their personal interest (online ordering, information), to the TJS London website and does not grant them the right to download or modify the site in whole or in part, to reproduce the website in whole or in part, to copy, sell/resell or operate the site in any other manner, for commercial purposes or contrary to the interests of The Jewellery Store London LTD without its prior written consent.</p><p>The user may print or download any page(s) for their own personal and non-commercial use only.</p><p>Use without the consent of The Jewellery Store London LTD of any of the elements listed above shall be punished in accordance with the legislation in force. The use of the TJS London website is permitted only within the limits specified in this document.</p><h4>2.2 Content Accuracy & Availability</h4><p>We do not guarantee that the product description or other content of the TJS London website is accurate, complete, current or error-free. The images of the products on the website are for illustrative purposes only. Although we have made every effort to display the colours accurately, we cannot guarantee that your device’s display of the colours accurately reflects the colour of the products.</p><p>We reserve the right to modify the content of the website at any time without prior notice. We do not guarantee that our website will always be available or uninterrupted.</p><h4>2.3 User-Generated Content</h4><p>Users who post comments or reviews on our website or social media agree that the content becomes the property of The Jewellery Store London LTD and may be used, reproduced, modified, published, or distributed by us in any form.</p><p>Users must not post content that is illegal, defamatory, obscene, invasive of privacy, or infringing on intellectual property rights.</p>",
+            "custom_html": ""
+          }
+        },
+        "box_3": {
+          "type": "box",
+          "settings": {
+            "title": "3. The contract of sale-purchase",
+            "content": "<p>By placing an order on our website, you make an offer to purchase products under these Terms.</p><p>The contract between you and The Jewellery Store London LTD is concluded only when we send you an email confirming the dispatch of the ordered products (\"Dispatch Confirmation\").</p><p>We reserve the right to cancel any order before dispatch for reasons including, but not limited to, product unavailability, pricing errors, or suspicion of fraudulent activity. If we cancel your order, we will notify you and refund any payment made.</p>",
+            "custom_html": ""
+          }
+        },
+        "box_4": {
+          "type": "box",
+          "settings": {
+            "title": "4. Prices & Availability",
+            "content": "<p>All prices displayed on our website are in British Pounds (GBP) and include VAT where applicable, unless stated otherwise. Prices do not include delivery charges, which are shown at checkout.</p><p>We reserve the right to change prices at any time without notice. Products are subject to availability.</p><p>In the event of a pricing error on our website, we are not obligated to provide the product at the incorrect price and will contact you to confirm whether you wish to proceed at the correct price or cancel the order.</p>",
+            "custom_html": ""
+          }
+        },
+        "box_5": {
+          "type": "box",
+          "settings": {
+            "title": "5. Compliance of the product",
+            "content": "<p>We take great care to ensure that all jewellery is crafted to the highest standards. In the unlikely event that a product is defective or does not comply with your order, please contact us immediately at <a href=\"mailto:hello@thejewellerystorelondon.co.uk\">hello@thejewellerystorelondon.co.uk</a>.</p><p>Our products comply with UK statutory rights and consumer regulations.</p><h4>5.1 Product Safety &amp; EU Compliance</h4><p>The health and safety of our customers is of paramount importance to us, which is why all our products placed on the European Union and Northern Ireland markets are compliant with the General Product Safety Regulation — Regulation (EU) 2023/988. Where a product carries safety warnings on its packaging, the same safety warning is also shown on the product listing on our website.</p><p>For any health and safety issues regarding our products, please contact us directly via post or email at <a href=\"mailto:GPSR@thejewellerystorelondon.co.uk\">GPSR@thejewellerystorelondon.co.uk</a>, or alternatively contact our authorised EU Representative at <a href=\"mailto:GPSR@euify.eu\">GPSR@euify.eu</a>:</p><p><strong>Manufacturer Contact Details:</strong><br/>The Jewellery Store London<br/>Boundary House, Cricket Field Road, Uxbridge, UB8 1QG, United Kingdom<br/>Email: <a href=\"mailto:hello@thejewellerystorelondon.co.uk\">hello@thejewellerystorelondon.co.uk</a></p><p><strong>Authorised EU Product Representative:</strong><br/>Euify OSS B.V.<br/>Prinses Margrietplantsoen 33 2595 AM,<br/>Den Haag<br/>The Netherlands<br/>Email: <a href=\"mailto:GPSR@euify.eu\">GPSR@euify.eu</a></p>",
+            "custom_html": ""
+          }
+        },
+        "box_6": {
+          "type": "box",
+          "settings": {
+            "title": "6. Hallmarking & Precious Metal Compliance",
+            "content": "<h4>6.1 Assay Office Verification</h4><p>In compliance with the UK Hallmarking Act 1973, all precious metal items offered by The Jewellery Store London LTD that meet or exceed statutory weight thresholds are independently tested, hallmarked, and verified by the London Assay Office (Goldsmiths' Company Assay Office) before being offered for sale.</p><h4>6.2 Statutory Hallmarking Exemptions by Weight</h4><p>Articles made of precious metals fall under mandatory UK hallmarking requirements only when they exceed specific statutory weight thresholds. Items below these weight limits are legally exempt from mandatory hallmarking:</p><ul><li><strong>Silver:</strong> Items with a total precious metal weight under 7.78 grams are exempt from mandatory hallmarking.</li><li><strong>Gold:</strong> Items with a total precious metal weight under 1.0 gram are exempt from mandatory hallmarking.</li></ul><h4>6.3 Guaranteed Purity & Workshop Fineness Stamps</h4><p>For items that fall below these statutory weight limits and do not require a full Assay Office hallmark, our master workshop applies an internal fineness stamp directly to the piece—such as 925 for Sterling Silver or the corresponding fineness stamp for Gold (e.g., 750, 585, or 375)—to guarantee metal quality and purity. The Jewellery Store London LTD guarantees that all pieces strictly conform to their stated precious metal standards.</p>",
+            "custom_html": ""
+          }
+        },
+        "box_7": {
+          "type": "box",
+          "settings": {
+            "title": "7. Payment Methods",
+            "content": "<p>We accept payment via major credit/debit cards, PayPal, Klarna, Clearpay, and Apple Pay/Google Pay. All payments are processed securely through certified payment gateways. Your financial details are never stored on our servers.</p>",
+            "custom_html": ""
+          }
+        },
+        "box_8": {
+          "type": "box",
+          "settings": {
+            "title": "8. Delivery",
+            "content": "<p><strong>United Kingdom:</strong></p><p>Orders over or equal to £75 have free delivery using Royal Mail Tracked 48.</p><p>There is a shipping fee of £3.95 for UK orders under £75. We use Royal Mail Tracked 48.</p><p>You have the options to get Royal Mail Tracked 24, for £5.25 or Next Day Express delivery in UK for a £9.95 charge.</p><p>We try to ship goods the same day if ordered before 12 pm. Shipping time is another 1-2 business days. In total, you should have your jewellery with you within 2-3 business days (if you're located in the UK, excluding weekends &amp; bank holidays).</p><p><strong>International Shipping:</strong></p><p>We ship worldwide through Shopify Managed Markets, which automatically calculates all shipping rates, import duties, and taxes at checkout so you'll never have to worry about surprise fees upon delivery.</p><ul><li><strong>Delivery Time:</strong> International orders typically arrive within 3-10 working days (excluding weekends and bank holidays).</li><li><strong>Shipping Rates:</strong> Delivery costs are calculated automatically at checkout based on your specific destination and package weight, utilizing our discounted international courier rates.</li><li><strong>Dispatch:</strong> Orders placed before 12pm (UK time) are dispatched the same day. If an item is out of stock, we will notify you immediately with an expected delivery date, and you retain the option to cancel your order if you prefer not to wait.</li><li><strong>Duties &amp; Taxes:</strong> For your convenience, all applicable import duties and taxes are calculated and collected at checkout. The final price you see at payment is all-inclusive; there are no hidden customs fees or additional charges upon delivery.</li></ul>",
+            "custom_html": ""
+          }
+        },
+        "box_9": {
+          "type": "box",
+          "settings": {
+            "title": "9. Errors & Quality of hosting services",
+            "content": "<p>We take all reasonable precautions to keep our website secure and free of errors. However, we cannot be held responsible for technical errors or interruptions caused by internet service providers, host servers, or third-party platforms.</p>",
+            "custom_html": ""
+          }
+        },
+        "box_10": {
+          "type": "box",
+          "settings": {
+            "title": "10. Privacy & Data processing",
+            "content": "<p>Your privacy is important to us. Please refer to our <a href=\"/pages/privacy-policy\">Privacy Policy</a> for information on how we collect, use, and protect your personal data in compliance with the UK GDPR and Data Protection Act 2018.</p>",
+            "custom_html": ""
+          }
+        },
+        "box_11": {
+          "type": "box",
+          "settings": {
+            "title": "11. Limitation of liability",
+            "content": "<p>The Jewellery Store London LTD will not be liable for any indirect, incidental, special, or consequential damages resulting from the use or inability to use our products or website.</p><p>Nothing in these terms limits our liability for death or personal injury caused by negligence, fraud, or any liability that cannot be excluded under English law.</p>",
+            "custom_html": ""
+          }
+        },
+        "box_12": {
+          "type": "box",
+          "settings": {
+            "title": "12. Disputes and conflicts",
+            "content": "<p>Any attempt at unauthorized access to the TJS London website and any fraud attempt will be reported to the competent authorities.</p><p>Any conflict between the company and the customers is tried to be resolved amicably by agreement between the two parties. In case this is not possible, the UK legal provisions for this area will be applied, and the settlement of conflicts is within the competence of the English Justice Courts.</p>",
+            "custom_html": ""
+          }
+        },
+        "box_13": {
+          "type": "box",
+          "settings": {
+            "title": "13. Gift Card Terms & Conditions",
+            "content": "<h4>13.1 Purchase & Denominations</h4><p>The Jewellery Store London E-Gift Cards are available in preset denominations (£25, £50, £75, and £100) and are delivered digitally via email with step-by-step instructions for redemption at checkout.</p><h4>13.2 Validity & Expiration</h4><p>Every digital gift card code remains active and valid for 12 months (1 year) from the exact date of purchase. The expiration date is specified in the confirmation email. Gift cards carry no maintenance or expiration fees.</p><h4>13.3 Usage & Combinability</h4><p>Gift cards function as a form of payment at checkout. They can be applied to any item across our website, including sale, promotional, and outlet pieces. Customers may also combine a gift card with any valid promotional or discount code on the same order.</p><h4>13.4 Partial Redemptions & Balances</h4><p>If the full balance of the gift card is not spent in a single transaction, any unspent portion remains stored securely on the digital card and can be applied toward future orders prior to the expiration date.</p><h4>13.5 Refunds on Gift Card Purchases</h4><p>If an item purchased using a gift card is returned in accordance with our return policies, the refund will be issued back as store credit or re-credited to the original gift card balance rather than refunded as a cash/credit card payout.</p><h4>13.6 Loss & Security</h4><p>Gift cards are treated like cash. Once issued, The Jewellery Store London LTD is not responsible for lost, stolen, shared, or misplaced digital codes, and we are unable to issue replacements or cash refunds for lost gift cards.</p>",
+            "custom_html": ""
+          }
+        },
+        "box_14": {
+          "type": "box",
+          "settings": {
+            "title": "14. Final provisions",
+            "content": "<p>Any other problem caused by the products and services presented on the TJS London website and which is not already addressed by any article in this document will be resolved amicably within 30 working days from the date of written notification of the problems, by user/customer.</p><p>In case the problem encountered is not resolved within a reasonable time (within the maximum period of 30 days), or in a satisfactory way, please send a message for an amicable reconciliation to the email address <a href=\"mailto:hello@thejewellerystorelondon.co.uk\">hello@thejewellerystorelondon.co.uk</a>.</p><p>In case the conflict has not been resolved amicably, the jurisdiction rests with the UK justice court or an alternative dispute resolution body, agreed by both parties. By agreeing to these Terms and Conditions of Use of the TJS London website, the customer assumes all the consequences arising from the use in these conditions of the site.</p><p>The maximum amount of damages that can be paid by The Jewellery Store London LTD towards any client is the amount received by us from this client.</p>",
+            "custom_html": ""
+          }
+        }
+      },
+      "block_order": [
+        "box_1",
+        "box_2",
+        "box_3",
+        "box_4",
+        "box_5",
+        "box_6",
+        "box_7",
+        "box_8",
+        "box_9",
+        "box_10",
+        "box_11",
+        "box_12",
+        "box_13",
+        "box_14"
+      ],
+      "settings": {
+        "content_mode": "blocks",
+        "show_contact_form": true,
+        "form_title": "Contact Us",
+        "form_intro": "",
+        "form_button_label": "SUBMIT →",
+        "max_width": 1200,
+        "accent_color": "#8c725e",
+        "heading_color": "#8c725e",
+        "text_color": "#4a3e3c",
+        "box_background": "#ffffff",
+        "form_background": "#ffffff",
+        "button_background": "#8c725e",
+        "button_text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

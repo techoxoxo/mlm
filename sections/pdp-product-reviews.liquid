@@ -1,0 +1,98 @@
+{%- assign has_product_reviews = false -%}
+{%- assign rating_count_num = product.metafields.reviews.rating_count.value | default: 0 | plus: 0 -%}
+{%- if product.metafields.reviews.rating.value != blank and rating_count_num > 0 -%}
+  {%- assign has_product_reviews = true -%}
+{%- elsif product.metafields.judgeme.badge != blank -%}
+  {%- unless product.metafields.judgeme.badge contains "data-number-of-reviews='0'" or product.metafields.judgeme.badge contains 'data-number-of-reviews="0"' or product.metafields.judgeme.badge contains "0 reviews" or product.metafields.judgeme.badge contains "No reviews" -%}
+    {%- assign has_product_reviews = true -%}
+  {%- endunless -%}
+{%- elsif product.metafields.judgeme.widget != blank -%}
+  {%- unless product.metafields.judgeme.widget contains "jdgm--empty" or product.metafields.judgeme.widget contains "data-number-of-reviews='0'" or product.metafields.judgeme.widget contains 'data-number-of-reviews="0"' -%}
+    {%- assign has_product_reviews = true -%}
+  {%- endunless -%}
+{%- endif -%}
+
+{%- if has_product_reviews or request.design_mode -%}
+  <section class="pdp-item-reviews-section" id="pdp-item-reviews-section" data-product-id="{{ product.id }}">
+    <div class="pdp-reviews-container">
+      {%- if request.design_mode and has_product_reviews == false -%}
+        <div style="text-align: center; padding: 20px; color: #888; font-size: 13px;">
+          Product-Specific Reviews Section (Visible only when reviews/ratings exist for this specific product)
+        </div>
+      {%- endif -%}
+      <div id='judgeme_product_reviews' class='jdgm-widget jdgm-review-widget' data-product-title="{{ product.title | escape }}" data-id='{{ product.id }}'>
+        {{ product.metafields.judgeme.widget }}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      function evaluateReviewVisibility() {
+        var section = document.getElementById('pdp-item-reviews-section');
+        if (!section) return;
+        var widget = section.querySelector('#judgeme_product_reviews, .jdgm-widget, .jdgm-rev-widg');
+        if (widget) {
+          var numReviews = widget.getAttribute('data-number-of-reviews');
+          var revs = widget.querySelectorAll('.jdgm-rev');
+          var hasNoReviewsBadge = widget.classList.contains('jdgm--empty') || widget.querySelector('.jdgm--empty');
+          if (numReviews === '0' || (hasNoReviewsBadge && revs.length === 0)) {
+            section.style.display = 'none';
+          } else if (revs.length > 0 || (numReviews && parseInt(numReviews, 10) > 0)) {
+            section.style.display = '';
+          }
+        }
+      }
+      
+      document.addEventListener('DOMContentLoaded', evaluateReviewVisibility);
+      window.addEventListener('load', evaluateReviewVisibility);
+      if (window.jdgm && typeof window.jdgm.on === 'function') {
+        window.jdgm.on('widgetLoaded', evaluateReviewVisibility);
+      }
+      window.addEventListener('jdgm.widgetLoaded', evaluateReviewVisibility);
+      var targetSec = document.getElementById('pdp-item-reviews-section');
+      if (targetSec && window.MutationObserver) {
+        var observer = new MutationObserver(function() {
+          evaluateReviewVisibility();
+        });
+        observer.observe(targetSec, { childList: true, subtree: true });
+      }
+    })();
+  </script>
+{%- endif -%}
+
+<style>
+.pdp-item-reviews-section {
+  background-color: #e6dfd8;
+  padding: 60px 20px 80px 20px;
+  font-family: var(--text-font-family, sans-serif);
+  border-top: 1px solid rgba(197, 160, 89, 0.25);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+}
+
+.pdp-item-reviews-section .pdp-reviews-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.pdp-item-reviews-section #judgeme_product_reviews,
+.pdp-item-reviews-section .jdgm-rev-widg,
+.pdp-item-reviews-section .jdgm-widget-container,
+.pdp-item-reviews-section .jdgm-review-widget {
+  background-color: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Product Reviews (Item)",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Product Reviews (Item)"
+    }
+  ]
+}
+{% endschema %}

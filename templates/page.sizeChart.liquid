@@ -1,0 +1,187 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+  .ring-size-wrapper {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    color: #4a3e3d;
+  }
+
+  .ring-info {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .ring-info h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #8c725e;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .ring-info p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #665b59;
+    margin-bottom: 20px;
+  }
+
+  .ring-illustration {
+    margin-top: 30px;
+    text-align: center;
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    border: 1px solid rgba(140, 114, 94, 0.1);
+    display: inline-block;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .ring-illustration img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .ring-table-container {
+    flex: 1 1 450px;
+    background-color: #faf8f5;
+    padding: 30px 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(140, 114, 94, 0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    overflow-x: auto;
+  }
+
+  table.ring-size-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  table.ring-size-table thead {
+    border-bottom: 2px solid #8c725e;
+  }
+
+  table.ring-size-table th {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #8c725e;
+    text-transform: uppercase;
+    padding: 14px 10px;
+    border: none;
+    text-align: center;
+  }
+
+  table.ring-size-table td {
+    padding: 16px 10px;
+    border-bottom: 1px solid rgba(140, 114, 94, 0.15);
+    color: #4a3e3d;
+    font-weight: 400;
+    text-align: center;
+  }
+
+  table.ring-size-table tbody tr {
+    transition: background-color 0.25s ease;
+  }
+
+  table.ring-size-table tbody tr:hover {
+    background-color: rgba(140, 114, 94, 0.06);
+  }
+
+  table.ring-size-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  @media (max-width: 768px) {
+    .ring-size-wrapper {
+      flex-direction: column;
+      gap: 40px;
+      margin: 30px auto;
+    }
+    .ring-table-container {
+      padding: 20px 16px;
+    }
+  }
+</style>
+
+<div class="ring-size-wrapper">
+
+  
+  <!-- Ring Info Section -->
+  <div class="ring-info">
+    <h2>TJS Ring Sizes</h2>
+    <p>Note: All our rings are measured and standardized with a ring size mandrel bar stick. The reading is taken as center with a tolerance of one quarter of a size.</p>
+    <div class="ring-illustration">
+      <img src="https://cdn.shopify.com/s/files/1/0920/2194/8800/files/ring-chart.jpg?v=1750074326" alt="Ring Size Illustration" width="250" />
+    </div>
+  </div>
+
+  <!-- Table Section -->
+  <div class="ring-table-container">
+    <table class="ring-size-table">
+      <thead>
+        <tr>
+          <th>Our Size</th>
+          <th>Diameter (mm)</th>
+          <th>Circumference (mm)</th>
+          <th>USA / Canada</th>
+          <th>U.K.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Extra Small</td>
+          <td>15.70</td>
+          <td>48.7</td>
+          <td>5</td>
+          <td>J ½</td>
+        </tr>
+        <tr>
+          <td>Small</td>
+          <td>16.51</td>
+          <td>51.2</td>
+          <td>6</td>
+          <td>M</td>
+        </tr>
+        <tr>
+          <td>Medium</td>
+          <td>17.35</td>
+          <td>53.8</td>
+          <td>7</td>
+          <td>O</td>
+        </tr>
+        <tr>
+          <td>Large</td>
+          <td>18.19</td>
+          <td>56.3</td>
+          <td>8</td>
+          <td>Q</td>
+        </tr>
+        <tr>
+          <td>Extra Large</td>
+          <td>18.89</td>
+          <td>58.9</td>
+          <td>9</td>
+          <td>R ½</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

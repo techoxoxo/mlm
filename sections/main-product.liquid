@@ -1,0 +1,1198 @@
+<style>
+  #shopify-section-{{ section.id }} {
+    {%- assign buy_buttons_block = section.blocks | where: 'type', 'buy_buttons' | first -%}
+
+    {%- if buy_buttons_block.settings.show_payment_button -%}
+      {%- if buy_buttons_block.settings.atc_button_background == 'rgba(0,0,0,0)' -%}
+        {%- assign secondary_button_background = settings.secondary_button_background -%}
+      {%- else -%}
+        {%- assign secondary_button_background = buy_buttons_block.settings.atc_button_background -%}
+      {%- endif -%}
+
+      {%- if buy_buttons_block.settings.atc_button_text_color == 'rgba(0,0,0,0)' -%}
+        {%- assign secondary_button_text_color = settings.secondary_button_text_color -%}
+      {%- else -%}
+        {%- assign secondary_button_text_color = buy_buttons_block.settings.atc_button_text_color -%}
+      {%- endif -%}
+
+      {%- if buy_buttons_block.settings.buy_now_button_background == 'rgba(0,0,0,0)' -%}
+        {%- assign primary_button_background = settings.primary_button_background -%}
+      {%- else -%}
+        {%- assign primary_button_background = buy_buttons_block.settings.buy_now_button_background -%}
+      {%- endif -%}
+
+      {%- if buy_buttons_block.settings.buy_now_button_text_color == 'rgba(0,0,0,0)' -%}
+        {%- assign primary_button_text_color = settings.primary_button_text_color -%}
+      {%- else -%}
+        {%- assign primary_button_text_color = buy_buttons_block.settings.buy_now_button_text_color -%}
+      {%- endif -%}
+    {%- else -%}
+      {%- if buy_buttons_block.settings.atc_button_background == 'rgba(0,0,0,0)' -%}
+        {%- assign primary_button_background = settings.primary_button_background -%}
+      {%- else -%}
+        {%- assign primary_button_background = buy_buttons_block.settings.atc_button_background -%}
+      {%- endif -%}
+
+      {%- if buy_buttons_block.settings.atc_button_text_color == 'rgba(0,0,0,0)' -%}
+        {%- assign primary_button_text_color = settings.primary_button_text_color -%}
+      {%- else -%}
+        {%- assign primary_button_text_color = buy_buttons_block.settings.atc_button_text_color -%}
+      {%- endif -%}
+    {%- endif -%}
+
+    --primary-button-background: {{ primary_button_background.red }}, {{ primary_button_background.green }}, {{ primary_button_background.blue }};
+    --primary-button-text-color: {{ primary_button_text_color.red }}, {{ primary_button_text_color.green }}, {{ primary_button_text_color.blue }};
+    --secondary-button-background: {{ secondary_button_background.red }}, {{ secondary_button_background.green }}, {{ secondary_button_background.blue }};
+    --secondary-button-text-color: {{ secondary_button_text_color.red }}, {{ secondary_button_text_color.green }}, {{ secondary_button_text_color.blue }};
+  }
+</style>
+
+{%- capture product_form_id -%}product-form-main-{{ product.id }}-{{ section.id }}{%- endcapture -%}
+
+{{ 'hermes-product.css' | asset_url | stylesheet_tag }}
+
+{%- if product.gift_card? or template.suffix == 'gift-card' or product.handle contains 'gift-card' or product.type contains 'Gift Card' or product.tags contains 'gift-card' -%}
+  <style>
+    /* Suppress delivery, dispatch, and shipping estimates on gift card products only */
+    .delivery_date_shortcode,
+    [class*="delivery_date"],
+    [class*="delivery-date"],
+    [class*="estimated-delivery"],
+    [class*="estimated_delivery"],
+    [class*="dispatch"],
+    [id*="delivery_date"],
+    [id*="delivery-date"],
+    [id*="estimated-delivery"],
+    .omega-delivery-date,
+    .omega-estimated-shipping,
+    .product-form__custom-liquid,
+    [data-block-type="liquid"] {
+      display: none !important;
+    }
+  </style>
+  <script>
+    (function() {
+      function hideGiftCardShippingNotices() {
+        var selectors = [
+          '.delivery_date_shortcode',
+          '[class*="delivery_date"]',
+          '[class*="delivery-date"]',
+          '[class*="estimated-delivery"]',
+          '[class*="estimated_delivery"]',
+          '[class*="dispatch"]',
+          '[id*="delivery_date"]',
+          '[id*="delivery-date"]',
+          '.omega-delivery-date',
+          '.omega-estimated-shipping',
+          '.product-form__custom-liquid',
+          '[data-block-type="liquid"]'
+        ];
+
+        try {
+          var elements = document.querySelectorAll(selectors.join(','));
+          for (var i = 0; i < elements.length; i++) {
+            elements[i].style.setProperty('display', 'none', 'important');
+            elements[i].setAttribute('aria-hidden', 'true');
+          }
+
+          var searchRoots = document.querySelectorAll('.product-form, .hermes-product-form, .product__info-container, .main-product, .product');
+          for (var r = 0; r < searchRoots.length; r++) {
+            var walker = document.createTreeWalker(searchRoots[r], NodeFilter.SHOW_TEXT, null, false);
+            var textNode;
+            var targets = [];
+            while ((textNode = walker.nextNode())) {
+              var text = (textNode.nodeValue || '').trim().toUpperCase();
+              if (text.indexOf('DISPATCHED ON') !== -1 || 
+                  (text.indexOf('FREE UK SHIPPING') !== -1 && text.indexOf('DISPATCHED') !== -1) ||
+                  text.indexOf('THIS ITEM WILL BE DISPATCHED') !== -1) {
+                targets.push(textNode.parentElement);
+              }
+            }
+            for (var t = 0; t < targets.length; t++) {
+              if (targets[t]) {
+                var container = targets[t].closest('[data-block-type]') || 
+                                targets[t].closest('[class*="delivery"]') || 
+                                targets[t].closest('[class*="shipping"]') || 
+                                targets[t].closest('div') || 
+                                targets[t];
+                if (container) {
+                  container.style.setProperty('display', 'none', 'important');
+                  container.setAttribute('aria-hidden', 'true');
+                }
+              }
+            }
+          }
+        } catch (e) {
+          // Silent fallback
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', hideGiftCardShippingNotices);
+      } else {
+        hideGiftCardShippingNotices();
+      }
+      window.addEventListener('load', hideGiftCardShippingNotices);
+
+      var observer = new MutationObserver(function() {
+        hideGiftCardShippingNotices();
+      });
+      if (document.body) {
+        observer.observe(document.body, { childList: true, subtree: true });
+      } else {
+        document.addEventListener('DOMContentLoaded', function() {
+          if (document.body) observer.observe(document.body, { childList: true, subtree: true });
+        });
+      }
+
+      var delays = [150, 300, 600, 1200, 2500, 4000];
+      for (var d = 0; d < delays.length; d++) {
+        setTimeout(hideGiftCardShippingNotices, delays[d]);
+      }
+    })();
+  </script>
+{%- endif -%}
+
+{%- comment -%}
+  Critical product gallery CSS is inlined here to bypass CDN caching.
+  External asset URLs don't update hash on dev-mode syncs, causing stale CSS on regular refresh.
+{%- endcomment -%}
+<style>
+  /* ── Critical: Product Gallery wrapper sizing ── */
+  .hermes-product-media-wrapper {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  .hermes-product-media-wrapper .product__media,
+  .hermes-product-layout .product__media {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: block !important;
+  }
+</style>
+
+<script>
+  /* Reserve the (absolute, dynamic-height) floating card's height on desktop so the
+     bottom info section always sits below it. Images layout is unchanged. */
+  (function () {
+    function setupCardReserve() {
+      var top = document.querySelector('.hermes-product-top');
+      var card = top && top.querySelector('.hermes-floating-card');
+      if (!top || !card) return;
+
+      function update() {
+        // Only on desktop — on mobile the card is in normal flow (relative)
+        if (window.innerWidth <= 999) {
+          top.style.minHeight = '';
+          var desc = document.querySelector('.hermes-bottom-left');
+          if (desc) desc.style.marginTop = '';
+          return;
+        }
+        var reserve = card.offsetTop + card.offsetHeight + 40;
+        top.style.minHeight = reserve + 'px';
+
+        // Pull description up on the left side to eliminate empty space under thumbnails
+        var gallery = top.querySelector('.tjs-gallery');
+        var desc = document.querySelector('.hermes-bottom-left');
+        if (gallery && desc) {
+          var galleryBottom = gallery.offsetTop + gallery.offsetHeight;
+          var cardBottom = card.offsetTop + card.offsetHeight;
+          
+          if (cardBottom > galleryBottom) {
+            var emptySpace = cardBottom - galleryBottom;
+            // Pull description up, leaving a 40px gap below thumbnails
+            var pullUp = Math.max(0, emptySpace - 40);
+            desc.style.marginTop = '-' + pullUp + 'px';
+          } else {
+            desc.style.marginTop = '';
+          }
+        }
+      }
+
+      update();
+      if (!top.dataset.reserveBound) {
+        top.dataset.reserveBound = '1';
+        window.addEventListener('resize', update);
+        if (window.ResizeObserver) {
+          // Re-measure when the card content changes (e.g. variant switch re-render)
+          new ResizeObserver(update).observe(card);
+        }
+      }
+    }
+
+    setupCardReserve();
+    document.addEventListener('DOMContentLoaded', setupCardReserve);
+    window.addEventListener('load', setupCardReserve);
+    document.addEventListener('shopify:section:load', setupCardReserve);
+  })();
+</script>
+
+
+<section style="overflow-x: hidden; max-width: 100%; width: 100%; --pg-bg: {{ section.settings.page_background }}; --card-bg: {{ section.settings.card_background }}; --card-text: {{ section.settings.card_text_color }}; --card-shadow: {{ section.settings.card_shadow_opacity | divided_by: 100.0 }}; --bottom-bg: {{ section.settings.bottom_background }}; --bottom-text: {{ section.settings.bottom_text_color }}; --accordion-border: {{ section.settings.accordion_border_color }}; --story-bg: {{ section.settings.story_background }}; background-color: var(--pg-bg);">
+
+  {%- assign is_gift_card = false -%}
+  {%- if product.gift_card? or product.handle contains 'gift-card' or product.type contains 'Gift Card' or template.suffix == 'gift-card' -%}
+    {%- assign is_gift_card = true -%}
+  {%- endif -%}
+
+  {%- if section.settings.show_sticky_add_to_cart -%}
+    {%- render 'product-sticky-form', product: product, product_form_id: product_form_id -%}
+  {%- endif -%}
+
+  <div class="hermes-product-layout">
+    <!-- Top Section: Images and Floating Card -->
+    <div class="hermes-product-top">
+      <div class="hermes-product-media-wrapper">
+        <product-rerender id="product-info-{{ product.id }}-{{ section.id }}-media" observe-form="{{ product_form_id }}" allow-partial-rerender>
+          {%- render 'product-media', product: product, product_form_id: product_form_id -%}
+        </product-rerender>
+      </div>
+      
+      <div class="hermes-floating-card">
+        <product-rerender id="product-info-{{ product.id }}-{{ section.id }}" observe-form="{{ product_form_id }}" allow-partial-rerender>
+          {%- render 'product-info', product: product, product_form_id: product_form_id, update_url: true -%}
+        </product-rerender>
+      </div>
+    </div>
+
+    <!-- Bottom Section: Info and Accordions -->
+    <div class="hermes-product-bottom">
+      <div class="hermes-bottom-left">
+        <div class="hermes-description-wrapper" id="hermes-description-container">
+          {%- if is_gift_card -%}
+            <p><strong>The Jewellery Store London E-Gift Card</strong></p>
+            <p>Looking for the perfect gift but not sure which piece to choose? Give them the freedom of choice with a The Jewellery Store London E-Gift Card. Select your preferred amount and let your loved one explore our handcrafted jewellery collections.</p>
+            <p>Delivered instantly via email with step-by-step instructions for easy checkout redemption—making it an effortless, thoughtful gift for any occasion. Every digital gift card code remains active for 12 months from the date of purchase.</p>
+            <br>
+            <p>Like to know more? <a href="mailto:nidhi@thejewellerystorelondon.co.uk">Contact Customer Service</a></p>
+          {%- elsif product.metafields.custom.short_description != blank -%}
+            <p><strong>{{ product.title }}</strong></p>
+            <p>{{ product.metafields.custom.short_description }}</p>
+            <br>
+            <p>Product reference: {{ product.selected_or_first_available_variant.sku }}</p>
+            <p>Like to know more? <a href="mailto:nidhi@thejewellerystorelondon.co.uk">Contact Customer Service</a></p>
+          {%- else -%}
+            <p><strong>{{ product.title }}</strong></p>
+            {{ product.description }}
+            <br>
+            <p>Product reference: {{ product.selected_or_first_available_variant.sku }}</p>
+            <p>Like to know more? <a href="mailto:nidhi@thejewellerystorelondon.co.uk">Contact Customer Service</a></p>
+          {%- endif -%}
+          
+          <div class="hermes-description-fade"></div>
+        </div>
+        <button id="hermes-read-more-btn" class="hermes-read-more-btn" style="display: none; margin-top: 10px;">Read more</button>
+
+        <script>
+          (function() {
+            function initReadMore() {
+              const container = document.getElementById('hermes-description-container');
+              const btn = document.getElementById('hermes-read-more-btn');
+              const fade = container ? container.querySelector('.hermes-description-fade') : null;
+              
+              if (container && btn) {
+                // Check if content height is larger than the new 520px threshold
+                if (container.scrollHeight > 540) {
+                  btn.style.display = 'inline-block';
+                  
+                  // Use onclick to avoid duplicate listeners if initialized multiple times
+                  btn.onclick = function() {
+                    if (container.classList.contains('is-expanded')) {
+                      container.classList.remove('is-expanded');
+                      btn.textContent = 'Read more';
+                    } else {
+                      container.classList.add('is-expanded');
+                      btn.textContent = 'Read less';
+                    }
+                  };
+                } else {
+                  container.style.maxHeight = 'none';
+                  if(fade) fade.style.display = 'none';
+                  btn.style.display = 'none';
+                }
+              }
+            }
+            
+            // Run immediately
+            initReadMore();
+            
+            // Also run on window load to catch delayed rendering
+            window.addEventListener('load', initReadMore);
+            
+            // Shopify specific re-init
+            document.addEventListener('shopify:section:load', initReadMore);
+          })();
+        </script>
+      </div>
+
+      <div class="hermes-bottom-right">
+        {%- if is_gift_card -%}
+          <div class="hermes-accordion active">
+            <div class="hermes-accordion-header" onclick="this.parentElement.classList.toggle('active')">
+              GIFT CARD TERMS & CONDITIONS
+              <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+            </div>
+            <div class="hermes-accordion-content" style="display: block; max-height: none; padding-top: 12px;">
+              <style>
+                .hermes-faq-accordion-group {
+                  display: flex;
+                  flex-direction: column;
+                  width: 100%;
+                }
+                .hermes-faq-item {
+                  border-top: 1px solid rgba(0, 0, 0, 0.08);
+                  padding: 11px 0;
+                }
+                .hermes-faq-item:first-child {
+                  border-top: none;
+                  padding-top: 2px;
+                }
+                .hermes-faq-trigger {
+                  width: 100%;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  gap: 12px;
+                  background: none;
+                  border: none;
+                  padding: 3px 0;
+                  cursor: pointer;
+                  text-align: left;
+                  font-family: inherit;
+                  font-size: 13.5px;
+                  font-weight: 500;
+                  color: #1a1a1a;
+                  line-height: 1.45;
+                }
+                .hermes-faq-trigger:hover .hermes-faq-q {
+                  color: #8c725e;
+                }
+                .hermes-faq-icon {
+                  display: inline-flex;
+                  align-items: center;
+                  justify-content: center;
+                  width: 18px;
+                  height: 18px;
+                  flex-shrink: 0;
+                  color: #777;
+                  transition: transform 0.25s ease, color 0.2s ease;
+                }
+                .hermes-faq-item.is-open .hermes-faq-icon {
+                  transform: rotate(45deg);
+                  color: #8c725e;
+                }
+                .hermes-faq-body {
+                  display: none;
+                  padding-top: 7px;
+                  padding-bottom: 4px;
+                  padding-right: 14px;
+                }
+                .hermes-faq-item.is-open .hermes-faq-body {
+                  display: block;
+                  animation: hermesFaqFadeIn 0.2s ease;
+                }
+                .hermes-faq-ans {
+                  font-size: 13px;
+                  line-height: 1.6;
+                  color: #555;
+                  margin: 0;
+                }
+                @keyframes hermesFaqFadeIn {
+                  from { opacity: 0; transform: translateY(-3px); }
+                  to { opacity: 1; transform: translateY(0); }
+                }
+              </style>
+
+              <div class="hermes-faq-accordion-group" itemscope itemtype="https://schema.org/FAQPage">
+                <div class="hermes-faq-item is-open" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                  <button type="button" class="hermes-faq-trigger" onclick="toggleHermesFaq(this)" aria-expanded="true" itemprop="name">
+                    <span class="hermes-faq-q">What values can I choose from?</span>
+                    <span class="hermes-faq-icon">
+                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1V9M1 5H9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                    </span>
+                  </button>
+                  <div class="hermes-faq-body" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div class="hermes-faq-ans" itemprop="text">
+                      Available in denominations of £25, £50, £75, and £100.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hermes-faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                  <button type="button" class="hermes-faq-trigger" onclick="toggleHermesFaq(this)" aria-expanded="false" itemprop="name">
+                    <span class="hermes-faq-q">How will the recipient receive their gift card?</span>
+                    <span class="hermes-faq-icon">
+                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1V9M1 5H9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                    </span>
+                  </button>
+                  <div class="hermes-faq-body" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div class="hermes-faq-ans" itemprop="text">
+                      It is sent digitally via email. You can have it delivered straight to your own inbox to print or forward, or send it directly to the recipient's email address at checkout.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hermes-faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                  <button type="button" class="hermes-faq-trigger" onclick="toggleHermesFaq(this)" aria-expanded="false" itemprop="name">
+                    <span class="hermes-faq-q">When does the gift voucher expire?</span>
+                    <span class="hermes-faq-icon">
+                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1V9M1 5H9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                    </span>
+                  </button>
+                  <div class="hermes-faq-body" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div class="hermes-faq-ans" itemprop="text">
+                      Your gift card is valid for 12 months (1 year) from the exact purchase date. You will find the expiration date noted in your confirmation email.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hermes-faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                  <button type="button" class="hermes-faq-trigger" onclick="toggleHermesFaq(this)" aria-expanded="false" itemprop="name">
+                    <span class="hermes-faq-q">Can I apply a promo code alongside my gift card?</span>
+                    <span class="hermes-faq-icon">
+                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1V9M1 5H9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                    </span>
+                  </button>
+                  <div class="hermes-faq-body" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div class="hermes-faq-ans" itemprop="text">
+                      Yes! Because a gift card functions just like cash at checkout, you are free to combine it with any valid promotional or discount code on the same order.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hermes-faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                  <button type="button" class="hermes-faq-trigger" onclick="toggleHermesFaq(this)" aria-expanded="false" itemprop="name">
+                    <span class="hermes-faq-q">Can I spend it on sale or promotional items?</span>
+                    <span class="hermes-faq-icon">
+                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1V9M1 5H9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                    </span>
+                  </button>
+                  <div class="hermes-faq-body" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div class="hermes-faq-ans" itemprop="text">
+                      Absolutely. Your gift card balance can be applied to any item across our website, including discounted and outlet pieces.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hermes-faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                  <button type="button" class="hermes-faq-trigger" onclick="toggleHermesFaq(this)" aria-expanded="false" itemprop="name">
+                    <span class="hermes-faq-q">What if I don't use the full amount in one order?</span>
+                    <span class="hermes-faq-icon">
+                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1V9M1 5H9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                    </span>
+                  </button>
+                  <div class="hermes-faq-body" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div class="hermes-faq-ans" itemprop="text">
+                      Any unspent portion remains stored safely on your digital card and can be redeemed toward future orders until the expiration date.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hermes-faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                  <button type="button" class="hermes-faq-trigger" onclick="toggleHermesFaq(this)" aria-expanded="false" itemprop="name">
+                    <span class="hermes-faq-q">How are refunds processed if I return an item paid for with a gift card?</span>
+                    <span class="hermes-faq-icon">
+                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1V9M1 5H9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                    </span>
+                  </button>
+                  <div class="hermes-faq-body" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div class="hermes-faq-ans" itemprop="text">
+                      Refunds for items purchased using a gift card will be issued back as store credit or re-credited to the gift card balance rather than refunded to a credit/debit card.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hermes-faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                  <button type="button" class="hermes-faq-trigger" onclick="toggleHermesFaq(this)" aria-expanded="false" itemprop="name">
+                    <span class="hermes-faq-q">What happens if I lose my digital code?</span>
+                    <span class="hermes-faq-icon">
+                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1V9M1 5H9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                    </span>
+                  </button>
+                  <div class="hermes-faq-body" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div class="hermes-faq-ans" itemprop="text">
+                      Gift cards are treated like cash. Once a card is claimed or redeemed, we are unable to issue replacements or refunds for lost, shared, or misplaced codes.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <script>
+                function toggleHermesFaq(btn) {
+                  const item = btn.closest('.hermes-faq-item');
+                  if (!item) return;
+                  const isOpen = item.classList.contains('is-open');
+                  if (isOpen) {
+                    item.classList.remove('is-open');
+                    btn.setAttribute('aria-expanded', 'false');
+                  } else {
+                    item.classList.add('is-open');
+                    btn.setAttribute('aria-expanded', 'true');
+                  }
+                }
+              </script>
+            </div>
+          </div>
+
+          <div class="hermes-accordion">
+            <div class="hermes-accordion-header" onclick="this.parentElement.classList.toggle('active')">
+              DELIVERY & REDEMPTION
+              <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+            </div>
+            <div class="hermes-accordion-content rte">
+              <p>Delivered instantly via email with step-by-step instructions for easy checkout redemption—making it an effortless, thoughtful gift for any occasion. Every digital gift card code remains active for 12 months from the date of purchase.</p>
+              <p>Like to know more? <a href="mailto:nidhi@thejewellerystorelondon.co.uk">Contact Customer Service</a></p>
+            </div>
+          </div>
+        {%- else -%}
+          <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom: 25px;">
+            <!-- 8000+ Happy Customers Button -->
+            <button is="toggle-button" class="premium-trust-badge hidden-tablet-and-up" aria-controls="product-{{ section.id }}-customers-popover" aria-expanded="false">
+              <svg width="18" height="18" viewBox="0 0 665 686" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M330.574 0.541992C330.574 0.90332 328.947 8.49121 326.869 17.5244C307.892 102.617 283.855 170.276 257.921 212.1C239.938 241.006 216.353 264.402 187.617 281.655C155.447 301.077 102.042 320.679 34.1781 337.932C6.52655 344.978 -0.431522 346.965 0.0203008 347.327C0.20103 347.417 4.53853 348.501 9.77968 349.585C40.0518 355.999 87.4029 368.826 117.765 378.943C213.281 410.74 251.415 442.266 281.596 514.531C296.597 550.303 313.405 607.212 329.218 676.135C331.116 684.265 331.929 686.523 332.472 685.168C332.923 684.175 335.905 671.98 339.159 658.069C365.635 545.244 385.877 490.955 414.432 455.906C420.487 448.499 433.318 435.762 440.819 429.709C467.747 408.03 514.285 387.615 578.173 369.458C596.065 364.399 640.163 353.108 658.597 348.862C666.911 346.965 666.911 346.875 656.79 344.617C619.56 336.396 550.25 315.53 521.243 303.967C454.645 277.229 419.945 245.432 389.311 182.922C372.413 148.596 360.214 113.818 345.574 58.2642C340.062 37.6685 332.381 4.5166 332.381 1.71631C332.381 0.812988 332.02 0 331.478 0C331.026 0 330.574 0.270996 330.574 0.541992Z" fill="url(#sparkleGoldM0)"/><path d="M534.889 97.2876C533.353 106.592 528.202 123.574 524.949 129.897C518.533 142.634 508.864 151.577 496.032 156.816C491.514 158.623 465.669 165.94 462.597 166.301C462.326 166.301 466.302 167.295 471.543 168.56C494.405 173.799 506.876 179.219 515.189 187.62C524.226 196.653 528.292 205.054 533.443 225.378C535.069 231.792 536.606 236.489 536.877 235.767C537.148 235.044 538.865 228.721 540.672 221.765C545.19 204.331 549.528 195.569 557.751 187.349C562.45 182.651 566.065 180.032 570.944 177.683C577.722 174.431 597.602 168.469 605.192 167.385C610.072 166.663 608.897 166.03 599.409 163.953C581.698 160.068 566.968 153.203 558.745 144.983C549.709 135.95 542.389 119.148 538.684 98.9136C537.78 94.2163 536.877 90.3321 536.606 90.3321C536.244 90.3321 535.521 93.4937 534.889 97.2876Z" fill="url(#sparkleGoldM1)"/><path d="M126.169 457.983C125.898 458.706 124.542 464.578 123.187 471.082C120.114 485.715 117.313 493.755 112.253 501.885C103.397 516.338 93.0051 522.481 66.4379 529.255L53.1543 532.688L68.2452 536.392C85.9566 540.728 95.716 545.154 103.216 551.929C112.524 560.51 118.669 572.524 123.639 592.127C125.085 597.546 126.44 601.431 126.711 600.708C126.982 599.985 128.247 595.198 129.512 590.049C137.826 556.807 149.754 544.973 182.827 536.934C190.328 535.217 197.195 533.411 198.099 533.049C199.274 532.598 195.659 531.333 186.352 528.984C163.67 523.203 153.278 517.964 145.597 508.66C137.916 499.356 130.597 480.747 127.795 463.584C127.163 459.79 126.44 457.261 126.169 457.983Z" fill="url(#sparkleGoldM2)"/><defs><linearGradient id="sparkleGoldM0" x1="265.729" y1="521.942" x2="479.229" y2="286.942" gradientUnits="userSpaceOnUse"><stop stop-color="#A78B5A"/><stop offset="0.538251" stop-color="#EDD08E"/><stop offset="0.956434" stop-color="#A78B5A"/></linearGradient><linearGradient id="sparkleGoldM1" x1="520.727" y1="201.116" x2="565.891" y2="149.869" gradientUnits="userSpaceOnUse"><stop stop-color="#A78B5A"/><stop offset="0.538251" stop-color="#EDD08E"/><stop offset="0.956434" stop-color="#A78B5A"/></linearGradient><linearGradient id="sparkleGoldM2" x1="111.192" y1="566.685" x2="155.462" y2="515.641" gradientUnits="userSpaceOnUse"><stop stop-color="#A78B5A"/><stop offset="0.538251" stop-color="#EDD08E"/><stop offset="0.956434" stop-color="#A78B5A"/></linearGradient></defs></svg>
+            <span>8000+ Happy Customers</span>
+          </button>
+          <button is="toggle-button" class="premium-trust-badge hidden-phone" aria-controls="product-{{ section.id }}-customers-drawer" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 665 686" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M330.574 0.541992C330.574 0.90332 328.947 8.49121 326.869 17.5244C307.892 102.617 283.855 170.276 257.921 212.1C239.938 241.006 216.353 264.402 187.617 281.655C155.447 301.077 102.042 320.679 34.1781 337.932C6.52655 344.978 -0.431522 346.965 0.0203008 347.327C0.20103 347.417 4.53853 348.501 9.77968 349.585C40.0518 355.999 87.4029 368.826 117.765 378.943C213.281 410.74 251.415 442.266 281.596 514.531C296.597 550.303 313.405 607.212 329.218 676.135C331.116 684.265 331.929 686.523 332.472 685.168C332.923 684.175 335.905 671.98 339.159 658.069C365.635 545.244 385.877 490.955 414.432 455.906C420.487 448.499 433.318 435.762 440.819 429.709C467.747 408.03 514.285 387.615 578.173 369.458C596.065 364.399 640.163 353.108 658.597 348.862C666.911 346.965 666.911 346.875 656.79 344.617C619.56 336.396 550.25 315.53 521.243 303.967C454.645 277.229 419.945 245.432 389.311 182.922C372.413 148.596 360.214 113.818 345.574 58.2642C340.062 37.6685 332.381 4.5166 332.381 1.71631C332.381 0.812988 332.02 0 331.478 0C331.026 0 330.574 0.270996 330.574 0.541992Z" fill="url(#sparkleGoldD0)"/><path d="M534.889 97.2876C533.353 106.592 528.202 123.574 524.949 129.897C518.533 142.634 508.864 151.577 496.032 156.816C491.514 158.623 465.669 165.94 462.597 166.301C462.326 166.301 466.302 167.295 471.543 168.56C494.405 173.799 506.876 179.219 515.189 187.62C524.226 196.653 528.292 205.054 533.443 225.378C535.069 231.792 536.606 236.489 536.877 235.767C537.148 235.044 538.865 228.721 540.672 221.765C545.19 204.331 549.528 195.569 557.751 187.349C562.45 182.651 566.065 180.032 570.944 177.683C577.722 174.431 597.602 168.469 605.192 167.385C610.072 166.663 608.897 166.03 599.409 163.953C581.698 160.068 566.968 153.203 558.745 144.983C549.709 135.95 542.389 119.148 538.684 98.9136C537.78 94.2163 536.877 90.3321 536.606 90.3321C536.244 90.3321 535.521 93.4937 534.889 97.2876Z" fill="url(#sparkleGoldD1)"/><path d="M126.169 457.983C125.898 458.706 124.542 464.578 123.187 471.082C120.114 485.715 117.313 493.755 112.253 501.885C103.397 516.338 93.0051 522.481 66.4379 529.255L53.1543 532.688L68.2452 536.392C85.9566 540.728 95.716 545.154 103.216 551.929C112.524 560.51 118.669 572.524 123.639 592.127C125.085 597.546 126.44 601.431 126.711 600.708C126.982 599.985 128.247 595.198 129.512 590.049C137.826 556.807 149.754 544.973 182.827 536.934C190.328 535.217 197.195 533.411 198.099 533.049C199.274 532.598 195.659 531.333 186.352 528.984C163.67 523.203 153.278 517.964 145.597 508.66C137.916 499.356 130.597 480.747 127.795 463.584C127.163 459.79 126.44 457.261 126.169 457.983Z" fill="url(#sparkleGoldD2)"/><defs><linearGradient id="sparkleGoldD0" x1="265.729" y1="521.942" x2="479.229" y2="286.942" gradientUnits="userSpaceOnUse"><stop stop-color="#A78B5A"/><stop offset="0.538251" stop-color="#EDD08E"/><stop offset="0.956434" stop-color="#A78B5A"/></linearGradient><linearGradient id="sparkleGoldD1" x1="520.727" y1="201.116" x2="565.891" y2="149.869" gradientUnits="userSpaceOnUse"><stop stop-color="#A78B5A"/><stop offset="0.538251" stop-color="#EDD08E"/><stop offset="0.956434" stop-color="#A78B5A"/></linearGradient><linearGradient id="sparkleGoldD2" x1="111.192" y1="566.685" x2="155.462" y2="515.641" gradientUnits="userSpaceOnUse"><stop stop-color="#A78B5A"/><stop offset="0.538251" stop-color="#EDD08E"/><stop offset="0.956434" stop-color="#A78B5A"/></linearGradient></defs></svg>
+            <span>8000+ Happy Customers</span>
+          </button>
+          <!-- 1-Year Warranty Button -->
+          <button is="toggle-button" class="premium-trust-badge hidden-tablet-and-up" aria-controls="product-{{ section.id }}-warranty-popover" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 100 120"><defs><linearGradient id="shieldGoldM" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#C9A84C"/><stop offset="50%" style="stop-color:#F0D080"/><stop offset="100%" style="stop-color:#A0722A"/></linearGradient></defs><path d="M50,5 L92,22 L92,60 C92,85 50,115 50,115 C50,115 8,85 8,60 L8,22 Z" fill="url(#shieldGoldM)"/><path d="M50,13 L85,28 L85,60 C85,80 50,107 50,107 C50,107 15,80 15,60 L15,28 Z" fill="none" stroke="white" stroke-width="2.5" opacity="0.6"/><path d="M50,78 C50,78 30,63 30,51 C30,43 36,37 43,39 C47,40 50,45 50,45 C50,45 53,40 57,39 C64,37 70,43 70,51 C70,63 50,78 50,78 Z" fill="white"/></svg>
+            <span>1-Year Warranty</span>
+          </button>
+          <button is="toggle-button" class="premium-trust-badge hidden-phone" aria-controls="product-{{ section.id }}-warranty-drawer" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 100 120"><defs><linearGradient id="shieldGoldD" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#C9A84C"/><stop offset="50%" style="stop-color:#F0D080"/><stop offset="100%" style="stop-color:#A0722A"/></linearGradient></defs><path d="M50,5 L92,22 L92,60 C92,85 50,115 50,115 C50,115 8,85 8,60 L8,22 Z" fill="url(#shieldGoldD)"/><path d="M50,13 L85,28 L85,60 C85,80 50,107 50,107 C50,107 15,80 15,60 L15,28 Z" fill="none" stroke="white" stroke-width="2.5" opacity="0.6"/><path d="M50,78 C50,78 30,63 30,51 C30,43 36,37 43,39 C47,40 50,45 50,45 C50,45 53,40 57,39 C64,37 70,43 70,51 C70,63 50,78 50,78 Z" fill="white"/></svg>
+            <span>1-Year Warranty</span>
+          </button>
+        </div>
+
+        <div class="hermes-accordion">
+          <div class="hermes-accordion-header" onclick="this.parentElement.classList.toggle('active')">
+            ADDITIONAL INFO
+            <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+          </div>
+          <div class="hermes-accordion-content rte">
+            {% render "additional-information" %}
+          </div>
+        </div>
+        
+        <div class="hermes-accordion">
+          <div class="hermes-accordion-header" onclick="this.parentElement.classList.toggle('active')">
+            SUSTAINABILITY
+            <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+          </div>
+          <div class="hermes-accordion-content rte">
+            <ul class="sustainability-list">
+              <li>
+                <h5><i class="far fa-gem"></i> Responsible Jewellery Sourcing</h5>
+                <p>Our jewellery is designed here in UK and is handcrafted by local artisans in a small Jaipur workshop. The materials that we use are also locally sourced from our trusted suppliers. All our gemstones come from sustainable and ethical sources and we use recycled sterling silver.</p>
+              </li>
+              <li>
+                <h5><i class="fa-regular fa-circle-check"></i> Slow Fashion</h5>
+                <p>We believe that jewellery should bring joy and should be made to last and that's why we opt for producing in small batches, handcrafting each piece with attention to detail using traditional polishing techniques.</p>
+              </li>
+              <li>
+                <h5><i class="fa-regular fa-handshake"></i> Ethical Labour Practices</h5>
+                <p>We are proud to work with local artisans who are treated with respect and dignity, in safe working conditions, and with fair wages. Find out <a href="{{ pages['sustainability'].url }}" target="_blank" rel="noopener">more</a></p>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hermes-accordion">
+          <div class="hermes-accordion-header" onclick="this.parentElement.classList.toggle('active')">
+            CARE
+            <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+          </div>
+          <div class="hermes-accordion-content rte">
+            <p>This piece should be stored in a cool, dry place and cleaned carefully with a soft non-abrasive cloth to maintain shine.</p>
+            <p>Read our <a href="{{ pages['jewellery-care-guide'].url }}" target="_blank" rel="noopener">jewellery care guide</a> to find out how best to care for your jewellery.</p>
+          </div>
+        </div>
+
+        <div class="hermes-accordion">
+          <div class="hermes-accordion-header" onclick="this.parentElement.classList.toggle('active')">
+            DELIVERY & RETURNS
+            <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+          </div>
+          <div class="hermes-accordion-content rte">
+            <p>We try to ship the goods the same day if ordered before 12 pm.</p>
+            <p><strong>UK Customers</strong></p>
+            <ul>
+              <li>Orders over or equal to £75 have free delivery using <strong>Royal Mail Tracked 48</strong>.</li>
+              <li>There is a shipping fee of £3.95 for UK orders under £75. We use <strong>Royal Mail Tracked 48</strong>.</li>
+              <li>You have the options to get <strong>Royal Mail Tracked 24</strong>, for £5.25 or <strong>Next Day Express delivery</strong> in UK for a £9.95 charge.</li>
+            </ul>
+
+            
+            <p><strong>International Shipping</strong></p>
+            <ul>
+              <li><strong>Delivery:</strong> 3–10 working days.</li>
+              <li><strong>Dispatch:</strong> Same-day for orders before 12pm (UK time).</li>
+              <li><strong>Rates:</strong> Calculated at checkout based on weight and destination.</li>
+              <li><strong>Duties & Taxes:</strong> Fully prepaid at checkout; no surprise fees upon delivery.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hermes-accordion">
+          <div class="hermes-accordion-header" onclick="this.parentElement.classList.toggle('active')">
+            GIFTING
+            <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+          </div>
+          <div class="hermes-accordion-content rte">
+            <p>Every order is beautifully presented in our signature branded jewellery box. During checkout, you may add a personalized gift message and choose to omit pricing details from the invoice. If the recipient would like to exchange their gift, our team is here to help.</p>
+            <p>Like to know more? <a href="mailto:nidhi@thejewellerystorelondon.co.uk">Contact Customer Service</a></p>
+          </div>
+        </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Story Behind -->
+    <div class="hermes-story-section">
+      <h3 class="hermes-story-title">The story behind</h3>
+      <div class="hermes-story-text">
+        <p>At The Jewellery Store London, we believe jewellery is a language of love. Handcrafted by local artisans in a small Jaipur workshop. The materials that we use are also locally sourced from our trusted suppliers. We believe that jewellery should bring joy and should be made to last and that's why we opt for producing in small batches, handcrafting each piece with attention to detail using traditional polishing techniques.</p>
+      </div>
+    </div>
+    {%- comment -%} Gift card FAQ is now cleanly rendered inside the hermes-accordion in the product details area {%- endcomment -%}
+
+  </div>
+  {% render 'product-modals', product: product, section: section %}
+</section>
+
+
+{%- comment -%}
+The quick shop HTML being very different, we render it here. On mobile and tablet/desktop, the product renders also
+quite differently, as it is in a drawer on tablet/desktop, and a popover on mobile.
+{%- endcomment -%}
+
+{%- render 'product-quick-buy', product: product -%}
+
+<script src="{{ 'hermes-animations.js' | asset_url }}" defer></script>
+
+<script>
+  /* Show the Judge.me reviews section only when the product actually has reviews.
+     Judge.me loads asynchronously, so we watch for the widget and hide its
+     enclosing Shopify section when the review count is zero. */
+  (function () {
+    function applyReviewVisibility() {
+      var widg = document.querySelector('.jdgm-rev-widg, .jdgm-widget');
+      if (!widg) return false;
+      var count = parseInt(widg.getAttribute('data-number-of-reviews'), 10);
+      if (isNaN(count)) { count = widg.querySelectorAll('.jdgm-rev').length; }
+      var section = widg.closest('.shopify-section');
+      if (section) { section.style.display = count > 0 ? '' : 'none'; }
+      return true;
+    }
+
+    applyReviewVisibility();
+    var obs = new MutationObserver(applyReviewVisibility);
+    obs.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['data-number-of-reviews']
+    });
+    // Stop watching once Judge.me has settled
+    setTimeout(function () { obs.disconnect(); }, 15000);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product page",
+  "class": "shopify-section--main-product",
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "hide_sold_out_variants",
+          "label": "Hide sold out variants",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "selector_mode",
+          "label": "Selector type",
+          "options": [
+            {
+              "value": "block",
+              "label": "Block"
+            },
+            {
+              "value": "dropdown",
+              "label": "Dropdown"
+            }
+          ],
+          "default": "block"
+        },
+        {
+          "type": "select",
+          "id": "color_mode",
+          "label": "Color selector type",
+          "info": "Enable [swatches](https://help.shopify.com/en/manual/online-store/themes/theme-structure/theme-settings#options-with-swatches) on product options.",
+          "options": [
+            {
+              "value": "swatch",
+              "label": "Swatch"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ],
+          "default": "swatch"
+        },
+        {
+          "type": "text",
+          "id": "variant_image_options",
+          "label": "Show variant image for options"
+        },
+        {
+          "type": "page",
+          "id": "size_chart_page",
+          "label": "Size chart page",
+          "info": "Feature a page for size option"
+        }
+      ]
+    },
+    {
+      "type": "quantity_selector",
+      "name": "Quantity selector",
+      "limit": 1
+    },
+    {
+      "type": "volume_pricing",
+      "name": "Volume pricing table",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Volume pricing is only available to Shopify Plus merchants. [Learn more](https://help.shopify.com/en/manual/b2b/catalogs/quantity-pricing#volume-pricing)"
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_payment_button",
+          "label": "Show dynamic checkout button",
+          "info": "Each customer will see their preferred payment method from those available on your store, such as PayPal or Apple Pay. [Learn more](https://help.shopify.com/manual/using-themes/change-the-layout/dynamic-checkout)",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_gift_card_recipient",
+          "label": "Show recipient information form for gift card products",
+          "info": "Gift card products can optionally be sent directly to a recipient along with a personal message. [Learn more](https://help.shopify.com/manual/online-store/themes/customizing-themes/add-gift-card-recipient-fields)",
+          "default": true
+        },
+        {
+          "type": "color",
+          "id": "atc_button_background",
+          "label": "Add to cart background",
+          "default": "rgba(0,0,0,0)"
+        },
+        {
+          "type": "color",
+          "id": "atc_button_text_color",
+          "label": "Add to cart color",
+          "default": "rgba(0,0,0,0)"
+        },
+        {
+          "type": "color",
+          "id": "buy_now_button_background",
+          "label": "Buy now background",
+          "default": "rgba(0,0,0,0)"
+        },
+        {
+          "type": "color",
+          "id": "buy_now_button_text_color",
+          "label": "Buy now color",
+          "default": "rgba(0,0,0,0)"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1
+    },
+    {
+      "type": "inventory",
+      "name": "Inventory",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "low_inventory_threshold",
+          "label": "Low inventory threshold",
+          "info": "Use low stock color when quantity is below the threshold. Choose 0 to always show in stock.",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "select",
+          "id": "image_alignment",
+          "label": "Alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "range",
+          "id": "image_width",
+          "min": 50,
+          "max": 500,
+          "step": 10,
+          "unit": "px",
+          "label": "Width",
+          "default": 150
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Create link to your contact page, external marketplace..."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "checkbox",
+          "id": "stretch",
+          "label": "Stretch button",
+          "default": true
+        },
+        {
+          "type": "color",
+          "id": "background",
+          "label": "Background",
+          "default": "rgba(0,0,0,0)"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "rgba(0,0,0,0)"
+        }
+      ]
+    },
+    {
+      "type": "liquid",
+      "name": "Custom Liquid",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "liquid",
+          "label": "Liquid",
+          "info": "Add app snippets or other Liquid code to create advanced customizations."
+        }
+      ]
+    },
+    {
+      "type": "line_item_property",
+      "name": "Line item property",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Line item properties are used to collect customization information for an item added to the cart."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Your label"
+        },
+        {
+          "type": "select",
+          "id": "type",
+          "label": "Type",
+          "options": [
+            {
+              "value": "text",
+              "label": "Text"
+            },
+            {
+              "value": "checkbox",
+              "label": "Checkbox"
+            }
+          ],
+          "default": "text"
+        },
+        {
+          "type": "header",
+          "content": "Text",
+          "info": "Only applicable for line item property of type Text."
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "Required",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "allow_long_text",
+          "label": "Allow long text",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Checkbox",
+          "info": "Only applicable for line item property of type Checkbox."
+        },
+        {
+          "type": "text",
+          "id": "checked_value",
+          "label": "Checked value",
+          "default": "Yes"
+        },
+        {
+          "type": "text",
+          "id": "unchecked_value",
+          "label": "Unchecked value",
+          "default": "No"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sku",
+      "label": "Show SKU",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_taxes_included",
+      "label": "Show taxes included",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_rating",
+      "label": "Show product rating",
+      "info": "To display a rating, add a product rating app. [Learn more](https://help.shopify.com/en/manual/products/product-reviews/installation)",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sticky_add_to_cart",
+      "label": "Show sticky add to cart",
+      "info": "Will be hidden if no Buy buttons block is added onto the page.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_share_buttons",
+      "label": "Show share buttons",
+      "default": true
+    },
+    {
+      "type": "page",
+      "id": "help_page",
+      "label": "Help page",
+      "info": "Feature a page to help your customers"
+    },
+    {
+      "type": "header",
+      "content": "Page colors"
+    },
+    {
+      "type": "color",
+      "id": "page_background",
+      "label": "Page background",
+      "default": "#faf9f5"
+    },
+    {
+      "type": "header",
+      "content": "Floating card"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Card text color",
+      "default": "#1a1208"
+    },
+    {
+      "type": "range",
+      "id": "card_shadow_opacity",
+      "label": "Card shadow opacity",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "%",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Bottom section"
+    },
+    {
+      "type": "color",
+      "id": "bottom_background",
+      "label": "Bottom background",
+      "default": "#faf9f5"
+    },
+    {
+      "type": "color",
+      "id": "bottom_text_color",
+      "label": "Bottom text color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "accordion_border_color",
+      "label": "Accordion border color",
+      "default": "#e0d9ce"
+    },
+    {
+      "type": "color",
+      "id": "story_background",
+      "label": "Story section background",
+      "default": "#faf9f5"
+    },
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "paragraph",
+      "content": "Learn more about [media types](https://help.shopify.com/en/manual/products/product-media)"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_autoplay",
+      "label": "Enable video autoplay",
+      "info": "Video are muted automatically to allow autoplay",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_looping",
+      "label": "Enable video looping",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_image_zoom",
+      "label": "Enable image zoom",
+      "info": "Zoom does not show video nor 3D models.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_thumbnails_on_mobile",
+      "label": "Show thumbnails on mobile",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "desktop_thumbnails_position",
+      "label": "Desktop thumbnails position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "bottom"
+    },
+    {
+      "type": "select",
+      "id": "transition_effect",
+      "label": "Transition effect",
+      "options": [
+        {
+          "value": "slide",
+          "label": "Slide"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        }
+      ],
+      "default": "slide"
+    }
+  ]
+}
+{% endschema %}

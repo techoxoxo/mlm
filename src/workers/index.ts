@@ -8,6 +8,8 @@ import {
   PAYMENT_PAYOUT_QUEUE,
   RECONCILIATION_QUEUE,
   ROI_QUEUE,
+  NP_QUEUE,
+  ensureNpSchedule,
   PaymentCreditJob,
   PaymentPayoutJob,
   ensureReconciliationSchedule,
@@ -17,6 +19,9 @@ import {
 } from "@/lib/queue";
 import { activate, decideChoice, post } from "@/lib/distribution";
 import { reconcileBalances } from "@/lib/reconciliation";
+import { activatePackageTx, releaseDueIncome } from "@/lib/newPlan/engine";
+import { accrueSalary, accrueRoyalty } from "@/lib/newPlan/rewards";
+import { distributePool } from "@/lib/newPlan/pool";
 import { runRoiDailyDistribution, investInRoiPlanTx, type InvestResult } from "@/lib/roiPlan";
 import { db, schema } from "@/db";
 import type { DB } from "@/db";
@@ -97,11 +102,41 @@ const paymentCreditWorker = new Worker<PaymentCreditJob>(
   async (job) => {
     const { userId, paymentId, amountPoints, purpose } = job.data;
 
-    // Re-verify payment status with RazCrypto before crediting
+    // The row we wrote when the invoice was created is the only source of truth for WHO paid and
+    // HOW MUCH. Nothing taken from a webhook payload or job may credit a different person.
+    const [expected] = await db
+      .select()
+      .from(schema.cryptoTransactions)
+      .where(eq(schema.cryptoTransactions.paymentId, paymentId))
+      .limit(1);
+    if (!expected) {
+      console.error(`Payment ${paymentId}: no invoice of ours matches it, not credited`);
+      return null;
+    }
+    if (expected.status === "completed") return null;
+    if (expected.userId !== userId || expected.amountPoints !== amountPoints) {
+      console.error(`Payment ${paymentId}: job (${userId}, ${amountPoints}) does not match the invoice (${expected.userId}, ${expected.amountPoints}), not credited`);
+      return null;
+    }
+
+    // Re-verify with RazCrypto: it must be finished, it must be the order we created for this
+    // member and amount, and the money received must cover the invoice.
     try {
       const paymentCheck = await getPaymentStatus(paymentId);
       if (paymentCheck.status !== "completed" && paymentCheck.status !== "success") {
         throw new Error(`Payment ${paymentId} not finished (status: ${paymentCheck.status}), skipping credit`);
+      }
+      if (paymentCheck.orderId !== undefined) {
+        const [, oUser, oAmount] = String(paymentCheck.orderId).split(":");
+        if (oUser !== expected.userId || Number(oAmount) !== expected.amountPoints) {
+          console.error(`Payment ${paymentId}: gateway order "${paymentCheck.orderId}" does not belong to ${expected.userId}, not credited`);
+          return null;
+        }
+        const due = Number(expected.amountUsdt);
+        if (!(Number(paymentCheck.paidUsdt) >= due * 0.999)) {
+          console.error(`Payment ${paymentId}: received ${paymentCheck.paidUsdt} but ${due} was due, not credited`);
+          return null;
+        }
       }
     } catch (verifyErr) {
       // If verification fails due to API error, let BullMQ retry
@@ -110,6 +145,7 @@ const paymentCreditWorker = new Worker<PaymentCreditJob>(
     }
 
     let isActivation = false;
+    let npSponsorId: string | null = null;
 
     const roiResult = await db.transaction(async (tx): Promise<InvestResult | null> => {
       const [ctx] = await tx
@@ -132,24 +168,18 @@ const paymentCreditWorker = new Worker<PaymentCreditJob>(
         throw new Error(`User ${userId} not found`);
       }
 
-      if (ctx) {
-        await tx
-          .update(schema.cryptoTransactions)
-          .set({ status: "completed", updatedAt: new Date() })
-          .where(eq(schema.cryptoTransactions.id, ctx.id));
-      } else {
-        // Fallback insert with onConflictDoNothing to prevent duplicate inserts
-        await tx.insert(schema.cryptoTransactions).values({
-          userId,
-          type: "deposit",
-          status: "completed",
-          amountUsdt: (amountPoints * 1).toFixed(6),
-          amountPoints,
-          network: "bep20",
-          gateway: "razcrypto",
-          paymentId,
-          updatedAt: new Date(),
-        }).onConflictDoNothing();
+      if (!ctx) return null; // checked above; never create a record for an unknown payment
+      await tx
+        .update(schema.cryptoTransactions)
+        .set({ status: "completed", updatedAt: new Date() })
+        .where(eq(schema.cryptoTransactions.id, ctx.id));
+
+      // New income plan: the payment buys a package directly. It never touches the
+      // old points wallet or the old slab activation below.
+      if (purpose === "np_package") {
+        const r = await activatePackageTx(tx, userId, amountPoints);
+        npSponsorId = r.directCredited > 0 ? r.sponsorId : null;
+        return null;
       }
 
       if (user.status === "registered") {
@@ -191,6 +221,9 @@ const paymentCreditWorker = new Worker<PaymentCreditJob>(
     }
     if (roiResult && roiResult.directPaid > 0 && roiResult.sponsorId) {
       await publishEvent(roiResult.sponsorId, { type: "royalty_payout" });
+    }
+    if (npSponsorId) {
+      await publishEvent(npSponsorId, { type: "royalty_payout" });
     }
     await publishEvent(userId, { type: "payment_update", status: "completed" });
   },
@@ -330,7 +363,36 @@ const roiWorker = new Worker(
 );
 roiWorker.on("failed", (job, err) => console.error(`✗ roi-plan ${job?.id}: ${err.message}`));
 
-console.log("Distribution, Payment, Reconciliation, and ROI Plan workers started. Waiting for jobs…");
+// New income plan worker (release Monday payouts, salary, royalty, pool)
+ensureNpSchedule()
+  .then(() => console.log("New income plan schedule registered."))
+  .catch((e) => console.error("Failed to register new income plan schedule:", e.message));
+const npWorker = new Worker(
+  NP_QUEUE,
+  async (job) => {
+    if (job.name === "daily") {
+      const released = await releaseDueIncome();
+      const salary = await accrueSalary();
+      console.log(`✓ np daily: released ${released.total} to ${released.members} members, salary ${salary.paid} to ${salary.members}`);
+      return { released, salary };
+    }
+    if (job.name === "royalty") {
+      const res = await accrueRoyalty();
+      console.log(`✓ np royalty: ${res.paid} to ${res.members} members`);
+      return res;
+    }
+    if (job.name === "pool") {
+      const res = await distributePool();
+      console.log(`✓ np pool: ${res.distributed} shared by ${res.members} members`);
+      return res;
+    }
+    throw new Error(`Unknown np job ${job.name}`);
+  },
+  { connection, concurrency: 1 },
+);
+npWorker.on("failed", (job, err) => console.error(`✗ np ${job?.name} ${job?.id}: ${err.message}`));
+
+console.log("Distribution, Payment, Reconciliation, ROI Plan and New Income Plan workers started. Waiting for jobs…");
 
 const shutdown = async () => {
   console.log("Shutting down workers…");
@@ -340,6 +402,7 @@ const shutdown = async () => {
     paymentPayoutWorker.close(),
     reconciliationWorker.close(),
     roiWorker.close(),
+    npWorker.close(),
   ]);
   process.exit(0);
 };

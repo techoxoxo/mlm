@@ -1,0 +1,323 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": false,
+        "page_width": "medium"
+      }
+    },
+    "birthstone_staggered_block": {
+      "type": "birthstone-staggered",
+      "blocks": {
+        "month_jan": {
+          "type": "month",
+          "settings": {
+            "month_name": "January - PROTECTION",
+            "description": "The Garnet is a beautiful red gemstone, representative of people born in January.",
+            "image": "shopify://shop_images/garnet-1.png",
+            "month_link": "shopify://collections/januarygarnet"
+          }
+        },
+        "month_feb": {
+          "type": "month",
+          "settings": {
+            "month_name": "February - WISDOM",
+            "description": "Amethyst Gemstone is viewed as a stone of peace and her calming presence produces soothing dreams.",
+            "image": "shopify://shop_images/ametist-1.png",
+            "month_link": "shopify://collections/februaryamethyst"
+          }
+        },
+        "month_mar": {
+          "type": "month",
+          "settings": {
+            "month_name": "March - SERENITY",
+            "description": "Aqua Chalcedony is March's serene gemstone, bringing emotional balance, courage, and hope to those born in this month.",
+            "image": "shopify://shop_images/march-1.png",
+            "month_link": "shopify://collections/march-aqua-chalcedony"
+          }
+        },
+        "month_apr": {
+          "type": "month",
+          "settings": {
+            "month_name": "April - STRENGTH",
+            "description": "Represented by Crystal Quartz, those born in April carry a gemstone of pure clarity, light, and spiritual strength.",
+            "image": "shopify://shop_images/april-1.png",
+            "month_link": "shopify://collections/april-crystal"
+          }
+        },
+        "month_may": {
+          "type": "month",
+          "settings": {
+            "month_name": "May - HOPE",
+            "description": "The vibrant green Emerald is the jewel of May, symbolizing faithful love, renewal, and good fortune.",
+            "image": "shopify://shop_images/may-1.png",
+            "month_link": "shopify://collections/mayemerald"
+          }
+        },
+        "month_jun": {
+          "type": "month",
+          "settings": {
+            "month_name": "June - love",
+            "description": "Moonstone is the magical birthstone of June, nurturing inner intuition and bringing balance to its wearers.",
+            "image": "shopify://shop_images/june-1.png",
+            "month_link": "shopify://collections/june-moonstone-pearl"
+          }
+        },
+        "month_jul": {
+          "type": "month",
+          "settings": {
+            "month_name": "July - Vitality",
+            "description": "Prized as the King of Gemstones, Ruby is July's fiery birthstone, representing passion, vitality, and courage.",
+            "image": "shopify://shop_images/july-1.png",
+            "month_link": "shopify://collections/july-ruby"
+          }
+        },
+        "month_aug": {
+          "type": "month",
+          "settings": {
+            "month_name": "August - Beauty",
+            "description": "Sparkling with bright olive-green, Peridot is August's volcanic gemstone of compassion, strength, and healing.",
+            "image": "shopify://shop_images/august-1.png",
+            "month_link": "shopify://collections/august-peridot"
+          }
+        },
+        "month_sep": {
+          "type": "month",
+          "settings": {
+            "month_name": "September - Truth",
+            "description": "Sapphire is September's celestial blue stone, representing deep wisdom, loyalty, and serene guidance.",
+            "image": "shopify://shop_images/september-1.png",
+            "month_link": "shopify://collections/september-blue-sapphire"
+          }
+        },
+        "month_oct": {
+          "type": "month",
+          "settings": {
+            "month_name": "October - Healing",
+            "description": "Pink Tourmaline is October's stone of healing, creativity, and hope, glowing with warm and rosy undertones.",
+            "image": "shopify://shop_images/october-1.png",
+            "month_link": "shopify://collections/october-pink-tourmaline"
+          }
+        },
+        "month_nov": {
+          "type": "month",
+          "settings": {
+            "month_name": "November - Joy",
+            "description": "Those born in November are represented by the soothing, light orange Citrine gemstone.",
+            "image": "shopify://shop_images/citrine-2.png",
+            "month_link": "shopify://collections/november-citrine"
+          }
+        },
+        "month_dec": {
+          "type": "month",
+          "settings": {
+            "month_name": "December - Friendship",
+            "description": "This stunning, Turquoise birthstone is a symbol of luck, peace, and protection. This gemstone goes above and beyond the beauty of the blue color they provide.",
+            "image": "shopify://shop_images/turqoise-1.png",
+            "month_link": "shopify://collections/december-turquoise"
+          }
+        }
+      },
+      "block_order": [
+        "month_jan",
+        "month_feb",
+        "month_mar",
+        "month_apr",
+        "month_may",
+        "month_jun",
+        "month_jul",
+        "month_aug",
+        "month_sep",
+        "month_oct",
+        "month_nov",
+        "month_dec"
+      ],
+      "settings": {
+        "bg_color": "#faf6f0",
+        "subheading": "BIRTHSTONE COLLECTION",
+        "title": "12 Months. 12 Gems.",
+        "text": "<p>Choose a thoughtful gift with the <strong>Birthstone Collection</strong> and shop the gemstone that represents her the most. For an extra touch, you can also <strong>personalize the birthstone necklaces</strong> with initials pendants.</p>",
+        "link_earrings_text": "Shop Earrings",
+        "link_earrings": "shopify://collections/birthstones-earrings",
+        "link_necklaces_text": "Shop Necklaces",
+        "link_necklaces": "shopify://collections/birthstone-necklaces",
+        "link_rings_text": "Shop Rings",
+        "link_rings": "shopify://collections/birthstones-rings",
+        "link_sets_text": "Shop Sets",
+        "link_sets": "shopify://collections/birthstone-sets"
+      }
+    },
+    "birthstone_explorer_block": {
+      "type": "birthstone-explorer",
+      "blocks": {
+        "exp_jan": {
+          "type": "month_detail",
+          "settings": {
+            "month_name": "January",
+            "gemstone_name": "Garnet",
+            "properties": "Devotion • Energy • Protection",
+            "description": "<p>Garnet, the birthstone of January, is prized for its fiery red tones and energy-boosting qualities. Historically, Garnets were worn by travelers to protect against accidents and light the way in the dark.</p>",
+            "image": "shopify://shop_images/JAN-GIF.gif",
+            "collection": "januarygarnet"
+          }
+        },
+        "exp_feb": {
+          "type": "month_detail",
+          "settings": {
+            "month_name": "February",
+            "gemstone_name": "Amethyst",
+            "properties": "Peace • Calm • Protection",
+            "description": "<p>Amethyst, the birthstone of February, represents tranquility, clarity, and peace. Its soothing lavender and purple hues calm the mind and encourage deep, restful sleep.</p>",
+            "image": "shopify://shop_images/FEB-GIF.gif",
+            "collection": "februaryamethyst"
+          }
+        },
+        "exp_mar": {
+          "type": "month_detail",
+          "settings": {
+            "month_name": "March",
+            "gemstone_name": "Aqua Chalcedony",
+            "properties": "Hope • Friendship • Courage",
+            "description": "<p>Aqua Chalcedony, associated with March, brings calm waters and clear communication. Its serene, sky-blue color symbolizes hope and emotional balance.</p>",
+            "image": "shopify://shop_images/MARCH-GIF.gif",
+            "collection": "march-aqua-chalcedony"
+          }
+        },
+        "exp_apr": {
+          "type": "month_detail",
+          "settings": {
+            "month_name": "April",
+            "gemstone_name": "Crystal Quartz",
+            "properties": "Clarity • Strength • Eternity",
+            "description": "<p>Crystal Quartz is the April gemstone, representing pure clarity, light, and spiritual strength. This light-refracting quartz amplifies positive energies.</p>",
+            "image": "shopify://shop_images/APRIL-GIF.gif",
+            "collection": "april-crystal"
+          }
+        },
+        "exp_may": {
+          "type": "month_detail",
+          "settings": {
+            "month_name": "May",
+            "gemstone_name": "Emerald",
+            "properties": "Rebirth • Love • Prosperity",
+            "description": "<p>Emerald, the jewel of May, signifies renewal, spring growth, and faithful love. Mined in vibrant forest-greens, Demeter's stone symbolizes good fortune and wisdom.</p>",
+            "image": "shopify://shop_images/MAY-GIF.gif",
+            "collection": "mayemerald"
+          }
+        },
+        "exp_jun": {
+          "type": "month_detail",
+          "settings": {
+            "month_name": "June",
+            "gemstone_name": "Moonstone",
+            "properties": "Intuition • Balance • Good Luck",
+            "description": "<p>Moonstone shines with a magical play of light. Associated with the moon and tides, it nurtures inner intuition and balances emotions for June birthdays.</p>",
+            "image": "shopify://shop_images/JUNE.gif",
+            "collection": "june-moonstone-pearl"
+          }
+        },
+        "exp_jul": {
+          "type": "month_detail",
+          "settings": {
+            "month_name": "July",
+            "gemstone_name": "Ruby",
+            "properties": "Passion • Vitality • Courage",
+            "description": "<p>Ruby, the fiery heart of July, has been prized for centuries as the King of Gemstones. It represents passionate love, vital health, and bold protection.</p>",
+            "image": "shopify://shop_images/JULY-GIF.gif",
+            "collection": "july-ruby"
+          }
+        },
+        "exp_aug": {
+          "type": "month_detail",
+          "settings": {
+            "month_name": "August",
+            "gemstone_name": "Peridot",
+            "properties": "Compassion • Strength • Healing",
+            "description": "<p>Peridot is born of volcanic fires and sparkles with a bright olive-green. August's stone inspires warm compassion, physical healing, and positive energy.</p>",
+            "image": "shopify://shop_images/AUGUST-GIF.gif",
+            "collection": "august-peridot"
+          }
+        },
+        "exp_sep": {
+          "type": "month_detail",
+          "settings": {
+            "month_name": "September",
+            "gemstone_name": "Sapphire",
+            "properties": "Wisdom • Loyalty • Serenity",
+            "description": "<p>Sapphire represents royalty, deep cosmic wisdom, and celestial trust. Its deep blue color brings serene guidance and focus to September borns.</p>",
+            "image": "shopify://shop_images/SEP-GIF.gif",
+            "collection": "september-blue-sapphire"
+          }
+        },
+        "exp_oct": {
+          "type": "month_detail",
+          "settings": {
+            "month_name": "October",
+            "gemstone_name": "Tourmaline",
+            "properties": "Healing • Creativity • Hope",
+            "description": "<p>Pink Tourmaline is October's stone of healing, creativity, and self-love. It glows with warm rosy undertones, bringing joy and comfort to the wearer.</p>",
+            "image": "shopify://shop_images/OCT-GIF.gif",
+            "collection": "october-pink-tourmaline"
+          }
+        },
+        "exp_nov": {
+          "type": "month_detail",
+          "settings": {
+            "month_name": "November",
+            "gemstone_name": "Citrine",
+            "properties": "Abundance • Energy • Joy",
+            "description": "<p>Citrine represents the golden solar light of autumn. A stone of abundance and pure joy, its warm amber colors bring warmth and energy to November borns.</p>",
+            "image": "shopify://shop_images/NOV-GIF.gif",
+            "collection": "november-citrine"
+          }
+        },
+        "exp_dec": {
+          "type": "month_detail",
+          "settings": {
+            "month_name": "December",
+            "gemstone_name": "Turquoise",
+            "properties": "Luck • Wisdom • Friendship",
+            "description": "<p>Turquoise is December's ancient stone of protection, truth, and cosmic luck. Worn as a talisman of deep friendship, it inspires peaceful clarity.</p>",
+            "image": "shopify://shop_images/DEC-GIF.gif",
+            "collection": "december-turquoise"
+          }
+        }
+      },
+      "block_order": [
+        "exp_jan",
+        "exp_feb",
+        "exp_mar",
+        "exp_apr",
+        "exp_may",
+        "exp_jun",
+        "exp_jul",
+        "exp_aug",
+        "exp_sep",
+        "exp_oct",
+        "exp_nov",
+        "exp_dec"
+      ],
+      "settings": {
+        "bg_color": "#fdfcfb",
+        "subheading": "EXPLORE THE MEANINGS",
+        "title": "Gemstone Guide & Symbolism"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "birthstone_staggered_block",
+    "birthstone_explorer_block"
+  ]
+}

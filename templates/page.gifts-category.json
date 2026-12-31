@@ -1,0 +1,29 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "gifts-details-category",
+      "settings": {
+        "collection": "gifts",
+        "meta_tag": "Curated Selection",
+        "title": "Gifts for Her",
+        "description": "Find a perfect sizeless gift with our beautiful earrings, necklaces, and jewelry sets.",
+        "products_count": 48,
+        "bg_color": "#e6dfd8",
+        "text_color": "#111111",
+        "accent_color": "#ba9806"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

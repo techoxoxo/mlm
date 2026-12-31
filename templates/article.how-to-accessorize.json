@@ -1,0 +1,382 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "blog-post-banner": {
+      "type": "blog-post-banner",
+      "settings": {
+        "show_category": true,
+        "blog_header_background": "#b8a379",
+        "blog_header_text_color": "#ffffff"
+      }
+    },
+    "main": {
+      "type": "main-article",
+      "settings": {
+        "show_on_scroll_navigation": true,
+        "show_author": false,
+        "show_date": false,
+        "show_share_buttons": true
+      }
+    },
+    "blog-post-prev-next": {
+      "type": "blog-post-prev-next",
+      "settings": {}
+    },
+    "blog-post-comments": {
+      "type": "blog-post-comments",
+      "settings": {
+        "show_gravatar": true
+      }
+    },
+    "image_with_text_aQy9EQ": {
+      "type": "image-with-text",
+      "blocks": {
+        "item_3UKV7M": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/summer-look-with-desert-dream-jewellery-collection1.jpg",
+            "tab_label": "",
+            "subheading": "",
+            "title": "A summer look inspired by a Desert Dream",
+            "content": "<p>The Desert Dream collection is a great choice to accessorize a fresh, summer look. The gemstones used in this collection will allow you to observe the endless dance of the sun, sea and sand in the desert, letting yourself be carried away by the beauty of nature. The Quartz stones will balance your energy, while the Amethyst will unveil your spiritual side.</p><p>We’ve put together a list of tips on how to use every type of item. But keep in mind: don’t be boring, always let your imagination go wild and have some fun.</p>",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_3UKV7M"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "background_overlap": "image",
+        "image_position": "right",
+        "text_alignment": "left",
+        "cycle_speed": 8,
+        "accent_background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "multi_column_GfnRLa": {
+      "type": "multi-column",
+      "blocks": {
+        "item_qiKF88": {
+          "type": "item",
+          "settings": {
+            "image_width": 80,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "A summer look inspired by a Desert Dream",
+            "content": "<p>The Desert Dream collection is a great choice to accessorize a fresh, summer look. The gemstones used in this collection will allow you to observe the endless dance of the sun, sea and sand in the desert, letting yourself be carried away by the beauty of nature. The Quartz stones will balance your energy, while the Amethyst will unveil your spiritual side.</p><p>We’ve put together a list of tips on how to use every type of item. But keep in mind: don’t be boring, always let your imagination go wild and have some fun.</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "left",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_NapFPM": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/summer-look-with-desert-dream-jewellery-collection1.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_tgykcR": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/summer-look-with-desert-dream-jewellery-collection2.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "item_qiKF88",
+        "item_NapFPM",
+        "item_tgykcR"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "stack_items": true,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "large",
+        "spacing": "tight",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "multi_column_UcFY9A": {
+      "type": "multi-column",
+      "blocks": {
+        "item_DKRekY": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/tjs-london-desert-dream-collection-rings-1.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_j8XTLw": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/tjs-london-rings-summer-outfit.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "center"
+          }
+        },
+        "item_HVirnB": {
+          "type": "item",
+          "settings": {
+            "image_width": 80,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "Get creative with rings",
+            "content": "<ol><li>Wear more than one ring on the fingers of your hand. Wear your favorite white tee, your 90s ripped jeans, and a combination of rings that have different gemstones cuts. A subtle, lovely detail. Combine <a href=\"https://thejewellerystorelondon.co.uk/product/desert-sun-quartz-ring-in-sterling-silver/\">Desert Sun</a> with <a href=\"https://thejewellerystorelondon.co.uk/product/desert-night-quartz-ring-in-sterling-silver/\">Desert Night</a> and <a href=\"https://thejewellerystorelondon.co.uk/product/desert-sunrise-quartz-ring-in-sterling-silver/\">Desert Sunrise</a>. Wear them on your thumb, index, and middle fingers of your right/left hand.</li><li>Wear the rings on a silver necklace or a bracelet. Imagine wearing a linen shirt dress and the <a href=\"https://thejewellerystorelondon.co.uk/product/desert-mirage-amethyst-ring-in-sterling-silver/\">Desert Mirage</a> ring on a long silver necklace.</li><li>Bring joy to your favorite Converse pair. Tie your lace through the ring for an urban, contemporary effect.</li></ol>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "left",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "item_DKRekY",
+        "item_j8XTLw",
+        "item_HVirnB"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "stack_items": true,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "large",
+        "spacing": "tight",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "multi_column_r9d7Fj": {
+      "type": "multi-column",
+      "blocks": {
+        "item_EPMNLU": {
+          "type": "item",
+          "settings": {
+            "image_width": 80,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "Chandelier earrings: achieve that effortless elegance",
+            "content": "<p>Don’t be afraid of wearing chandelier earrings during the day. Wear a ruffled crop top and a pair of high waisted denim shorts and combine the outfit with <a href=\"https://thejewellerystorelondon.co.uk/product/desert-mystery-chandelier-earrings-in-sterling-silver/\">Desert Mystery</a> or <a href=\"https://thejewellerystorelondon.co.uk/product/desert-sunlight-chandelier-earrings-in-sterling-silver/\">Desert Sunlight</a> earrings. That would look gorgeous!</p><p>Another idea would be to combine the <a href=\"https://thejewellerystorelondon.co.uk/product/desert-moonlight-chandelier-earrings-in-sterling-silver/\">Desert Moonlight</a> earrings with a lovely oversized silk shirt for an impressive look.</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "left",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_tdW3Px": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/tjs-london-desert-dream-collection-earrings2.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_WxjdGB": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/tjs-london-desert-dream-collection-earrings.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "item_EPMNLU",
+        "item_tdW3Px",
+        "item_WxjdGB"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "stack_items": true,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "large",
+        "spacing": "tight",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "multi_column_khakF9": {
+      "type": "multi-column",
+      "blocks": {
+        "item_6eHJFD": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/tjs-london-desert-dream-collection-necklace.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_hQktEW": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/tjs-london-desert-dream-collection-necklace-2.jpg",
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "center"
+          }
+        },
+        "item_zUfhp3": {
+          "type": "item",
+          "settings": {
+            "image_width": 80,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "Bold combinations with necklaces",
+            "content": "<p>The <a href=\"https://thejewellerystorelondon.co.uk/product/desert-light-goddess-necklace-in-sterling-silver/\">Desert Light Goddess Necklace</a> in Sterling Silver would look absolutely stunning matched with a lyocell dress or with a decollete jumpsuit. But don’t add other accessories. Less is always more. For an urban, modern look, you can wear it as a belt for your jeans. Quite interesting, right?</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "left",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "item_6eHJFD",
+        "item_hQktEW",
+        "item_zUfhp3"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "stack_items": true,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "large",
+        "spacing": "tight",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "featured_collections_pkRz4e": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_DqRbcF": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "label": "",
+            "button_text": "",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_DqRbcF"
+      ],
+      "settings": {
+        "subheading": "",
+        "title": "Shop the summer look",
+        "content": "<p>So, remember, accessories are the salt and pepper of a chic, relaxed summer look. Have fun and stay safe!</p>",
+        "products_count": 8,
+        "products_per_row": 4,
+        "stack_products": true,
+        "show_cta": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "blog-post-banner",
+    "main",
+    "blog-post-prev-next",
+    "blog-post-comments",
+    "image_with_text_aQy9EQ",
+    "multi_column_GfnRLa",
+    "multi_column_UcFY9A",
+    "multi_column_r9d7Fj",
+    "multi_column_khakF9",
+    "featured_collections_pkRz4e"
+  ]
+}

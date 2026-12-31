@@ -1,0 +1,410 @@
+<desktop-navigation>
+  <ul
+    class="header__linklist list--unstyled {% unless bottom_navigation %}hidden-pocket hidden-lap{% endunless %}"
+    role="list"
+  >
+    {%- for link in menu.links -%}
+      {%- assign link_title_downcase = link.title | strip | downcase -%}
+      {%- assign mega_menu_block = '' -%}
+      {%- assign mega_menu_images = '' -%}
+
+      {%- for block in section.blocks -%}
+        {%- assign menu_item_downcase = block.settings.menu_item | strip | downcase -%}
+
+        {%- if menu_item_downcase == link_title_downcase -%}
+          {%- assign mega_menu_block = block -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- assign is_shop_by_metals = false -%}
+      {%- if link_title_downcase contains 'shop by metal' or link_title_downcase == 'metals' or link_title_downcase == 'shop by metals' -%}
+        {%- assign is_shop_by_metals = true -%}
+      {%- endif -%}
+
+      <li
+        class="header__linklist-item {% if link.links.size > 0 or mega_menu_block != '' or is_shop_by_metals %}has-dropdown{% endif %}"
+        data-item-title="{{ link.title | escape }}"
+      >
+        <a
+          class="header__linklist-link link--animated"
+          href="{{ link.url }}"
+          {% if link.links.size > 0 or mega_menu_block != '' or is_shop_by_metals %}
+            aria-controls="desktop-menu-{{ forloop.index }}" aria-expanded="false"
+          {% endif %}
+        >
+          {{- link.title -}}
+        </a>
+
+        {%- if is_shop_by_metals -%}
+          <style>
+            .mega-menu--shop-by-metals {
+              background-color: #e6dfd8 !important;
+              border-top: none !important;
+              border-bottom: none !important;
+              box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04) !important;
+            }
+            .mega-menu--shop-by-metals .container {
+              padding-left: 20px !important;
+              padding-right: 20px !important;
+              max-width: 100% !important;
+            }
+            .mega-menu--shop-by-metals .shop-by-metals__inner {
+              display: flex !important;
+              flex-direction: row !important;
+              justify-content: center !important;
+              align-items: center !important;
+              gap: 50px !important;
+              padding-top: 24px !important;
+              padding-bottom: 24px !important;
+              max-height: none !important;
+              overflow: visible !important;
+            }
+            @media screen and (min-width: 1200px) {
+              .mega-menu--shop-by-metals .shop-by-metals__inner {
+                gap: 70px !important;
+                padding-top: 28px !important;
+                padding-bottom: 28px !important;
+              }
+            }
+            .mega-menu--shop-by-metals .shop-by-metals__column {
+              margin: 0 !important;
+              padding: 0 !important;
+              flex: 0 0 auto !important;
+              text-align: center !important;
+            }
+            .mega-menu--shop-by-metals .shop-by-metals__link {
+              font-family: var(--text-font-family, 'Poppins', sans-serif) !important;
+              font-size: 13.5px !important;
+              font-weight: 600 !important;
+              letter-spacing: 1.5px !important;
+              text-transform: uppercase !important;
+              color: #2a2622 !important;
+              text-decoration: none !important;
+              display: inline-block !important;
+              padding: 6px 12px !important;
+              position: relative !important;
+              transition: color 0.25s ease, opacity 0.25s ease, transform 0.25s ease !important;
+            }
+            .mega-menu--shop-by-metals .shop-by-metals__link:hover {
+              color: #b8a379 !important;
+              transform: translateY(-1px) !important;
+            }
+          </style>
+          <div
+            hidden
+            id="desktop-menu-{{ forloop.index }}"
+            class="mega-menu mega-menu--shop-by-metals"
+            {% if mega_menu_block != '' %}{{ mega_menu_block.shopify_attributes }}{% endif %}
+          >
+            <div class="container">
+              <div class="mega-menu__inner shop-by-metals__inner">
+                {%- if link.links.size > 0 -%}
+                  {%- for sub_link in link.links -%}
+                    {%- assign sub_url = sub_link.url | replace: '/pages/gold-vermeil-findings', '/pages/gold-vermeil' | replace: '/pages/sterling-silver-findings', '/pages/sterling-silver' -%}
+                    <div class="mega-menu__column shop-by-metals__column">
+                      <a href="{{ sub_url }}" class="shop-by-metals__link">
+                        {{- sub_link.title | remove: ' Findings' | remove: ' findings' | remove: ' FINDINGS' | upcase -}}
+                      </a>
+                    </div>
+                  {%- endfor -%}
+                {%- else -%}
+                  <div class="mega-menu__column shop-by-metals__column">
+                    <a href="/collections/solid-gold-jewellery" class="shop-by-metals__link">GOLD</a>
+                  </div>
+                  <div class="mega-menu__column shop-by-metals__column">
+                    <a href="/pages/gold-vermeil" class="shop-by-metals__link">GOLD VERMEIL</a>
+                  </div>
+                  <div class="mega-menu__column shop-by-metals__column">
+                    <a href="/pages/sterling-silver" class="shop-by-metals__link">STERLING SILVER</a>
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        {%- elsif mega_menu_block != '' -%}
+          {%- assign images_count = 0 -%}
+
+          {%- capture mega_menu_images -%}
+            {%- for i in (1..6) -%}
+              {%- capture image_setting -%}image_{{ i }}{%- endcapture -%}
+
+              {%- if mega_menu_block.settings[image_setting] != blank -%}
+                {%- assign images_count = images_count | plus: 1 -%}
+
+                {%- capture image_heading_setting -%}image_{{ i }}_heading{%- endcapture -%}
+                {%- capture image_text_setting -%}image_{{ i }}_text{%- endcapture -%}
+                {%- capture image_link_setting -%}image_{{ i }}_link{%- endcapture -%}
+
+                {%- capture image_push -%}
+                  <div class="mega-menu__image-wrapper">
+                    {%- assign menu_image = mega_menu_block.settings[image_setting] -%}
+                    {{ menu_image | image_url: width: menu_image.width | image_tag: loading: 'lazy', sizes: '240px', sizes: '240,480,720', class: 'mega-menu__image' }}
+                  </div>
+
+                  {%- if mega_menu_block.settings[image_heading_setting] != '' -%}
+                    <p class="mega-menu__heading heading heading--small">{{ mega_menu_block.settings[image_heading_setting] }}</p>
+                  {%- endif -%}
+
+                  {%- if mega_menu_block.settings[image_text_setting] != '' -%}
+                    <span class="mega-menu__text">{{ mega_menu_block.settings[image_text_setting] }}</span>
+                  {%- endif -%}
+                {%- endcapture -%}
+
+                {%- if mega_menu_block.settings[image_link_setting] != blank -%}
+                  <a href="{{ mega_menu_block.settings[image_link_setting] }}" class="mega-menu__image-push image-zoom">
+                    {{- image_push -}}
+                  </a>
+                {%- else -%}
+                  <div class="mega-menu__image-push image-zoom">
+                    {{- image_push -}}
+                  </div>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+
+          {%- if link.links.size > 0 or mega_menu_images != blank -%}
+            <div
+              hidden
+              id="desktop-menu-{{ forloop.index }}"
+              class="mega-menu"
+              {{ mega_menu_block.shopify_attributes }}
+            >
+              <div class="container">
+                <div class="mega-menu__inner">
+                  {%- if mega_menu_block.settings.images_position == 'left' and mega_menu_images != blank -%}
+                    <div class="mega-menu__images-wrapper {% if images_count >= 3 %}mega-menu__images-wrapper--tight{% endif %}">
+                      {{- mega_menu_images -}}
+                    </div>
+                  {%- endif -%}
+
+                  {%- if link.links.size > 0 -%}
+                    {%- if link.title == 'Collections' -%}
+                      <style>
+                        .mega-menu-collections-link:hover {
+                          transform: translateX(4px);
+                        }
+                        .mega-menu-collections-link:hover .collections-main-title {
+                          color: #b8a379 !important;
+                        }
+                        .mega-menu-collections-link:hover .mega-menu-collections-img-wrapper {
+                          border-color: #b8a379 !important;
+                          transform: scale(1.05);
+                        }
+                        .mega-menu-collections-link:hover .mega-menu-collections-img-wrapper img {
+                          transform: scale(1.1);
+                        }
+                      </style>
+                      <div class="mega-menu__columns-wrapper" style="gap: 60px; flex-wrap: nowrap; padding-top: 15px;">
+                        <!-- Column 1: BY STYLE -->
+                        <div class="mega-menu__column" style="margin: 0; min-width: 250px;">
+                          <ul class="linklist list--unstyled" role="list" style="display: flex; flex-direction: column; gap: 12px;">
+                            {%- for sub_link in link.links limit: 4 -%}
+                              {%- assign url_parts = sub_link.url | split: '/' -%}
+                              {%- assign handle = url_parts[2] -%}
+                              {%- assign collection = collections[handle] -%}
+                              {%- assign metafield_image = '' -%}
+                              {%- if collection != blank -%}
+                                {%- if collection.metafields.custom.menu_icon != blank -%}
+                                  {%- assign metafield_image = collection.metafields.custom.menu_icon | image_url: width: 100 -%}
+                                {%- elsif collection.products_count > 0 and collection.products.first.featured_image != blank -%}
+                                  {%- assign metafield_image = collection.products.first.featured_image | image_url: width: 100 -%}
+                                {%- endif -%}
+                              {%- endif -%}
+                              <li class="linklist__item">
+                                <a href="{{ sub_link.url }}" class="mega-menu-collections-link" style="display: flex; align-items: center; gap: 16px; text-decoration: none; padding: 4px 0; transition: transform 0.3s ease;">
+                                  {%- if metafield_image != '' -%}
+                                    <div class="mega-menu-collections-img-wrapper" style="width: 48px; height: 48px; border-radius: 50%; overflow: hidden; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.08); transition: transform 0.3s ease, border-color 0.3s ease;">
+                                      <img
+                                        src="{{ metafield_image }}"
+                                        alt="{{ sub_link.title | escape }}"
+                                        style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;"
+                                      >
+                                    </div>
+                                  {%- endif -%}
+                                  {%- assign title_parts = sub_link.title | split: ' - ' -%}
+                                  <div style="display: flex; flex-direction: column; gap: 2px;">
+                                    <span class="collections-main-title" style="font-family: var(--text-font-family); font-size: 14px; font-weight: 400; letter-spacing: normal; color: #2a2622; transition: color 0.3s ease;">{{ title_parts[0] }}</span>
+                                    {%- if title_parts[1] != blank -%}
+                                      <span style="font-family: var(--text-font-family); font-size: 11px; color: #8a8279; text-transform: none; font-style: italic; font-weight: 300;">{{ title_parts[1] }}</span>
+                                    {%- endif -%}
+                                  </div>
+                                </a>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        </div>
+
+                        <!-- Column 2: BY MATERIAL -->
+                        <div class="mega-menu__column" style="margin: 0; min-width: 250px;">
+                          <ul class="linklist list--unstyled" role="list" style="display: flex; flex-direction: column; gap: 12px;">
+                            {%- for sub_link in link.links offset: 4 -%}
+                              {%- assign url_parts = sub_link.url | split: '/' -%}
+                              {%- assign handle = url_parts[2] -%}
+                              {%- assign collection = collections[handle] -%}
+                              {%- assign metafield_image = '' -%}
+                              {%- if collection != blank -%}
+                                {%- if collection.metafields.custom.menu_icon != blank -%}
+                                  {%- assign metafield_image = collection.metafields.custom.menu_icon | image_url: width: 100 -%}
+                                {%- elsif collection.products_count > 0 and collection.products.first.featured_image != blank -%}
+                                  {%- assign metafield_image = collection.products.first.featured_image | image_url: width: 100 -%}
+                                {%- endif -%}
+                              {%- endif -%}
+                              <li class="linklist__item">
+                                <a href="{{ sub_link.url }}" class="mega-menu-collections-link" style="display: flex; align-items: center; gap: 16px; text-decoration: none; padding: 4px 0; transition: transform 0.3s ease;">
+                                  {%- if metafield_image != '' -%}
+                                    <div class="mega-menu-collections-img-wrapper" style="width: 48px; height: 48px; border-radius: 50%; overflow: hidden; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.08); transition: transform 0.3s ease, border-color 0.3s ease;">
+                                      <img
+                                        src="{{ metafield_image }}"
+                                        alt="{{ sub_link.title | escape }}"
+                                        style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;"
+                                      >
+                                    </div>
+                                  {%- endif -%}
+                                  {%- assign title_parts = sub_link.title | split: ' - ' -%}
+                                  <div style="display: flex; flex-direction: column; gap: 2px;">
+                                    <span class="collections-main-title" style="font-family: var(--text-font-family); font-size: 14px; font-weight: 400; letter-spacing: normal; color: #2a2622; transition: color 0.3s ease;">{{ title_parts[0] }}</span>
+                                    {%- if title_parts[1] != blank -%}
+                                      <span style="font-family: var(--text-font-family); font-size: 11px; color: #8a8279; text-transform: none; font-style: italic; font-weight: 300;">{{ title_parts[1] }}</span>
+                                    {%- endif -%}
+                                  </div>
+                                </a>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        </div>
+                      </div>
+                    {%- else -%}
+                      <div class="mega-menu__columns-wrapper hide_for_{{ link.title }}">
+                        {%- for sub_link in link.links -%}
+                          <div class="mega-menu__column">
+                            {%- if sub_link.url == '#' -%}
+                              <span class="mega-menu__title heading heading--small">{{ sub_link.title }}</span>
+                            {%- else -%}
+                              <a href="{{ sub_link.url }}" class="mega-menu__title heading heading--small">
+                                {{- sub_link.title -}}
+                              </a>
+                            {%- endif -%}
+
+                            {%- if sub_link.links.size > 0 -%}
+                              <ul class="linklist list--unstyled" role="list">
+                                {%- for sub_sub_link in sub_link.links -%}
+                                  {%- assign url_parts = sub_sub_link.url | split: '/' -%}
+                                  {%- assign resource_type = url_parts[1] -%}
+                                  {%- assign handle = url_parts[2] -%}
+
+                                  {%- assign collection = null -%}
+                                  {%- assign page = null -%}
+                                  {%- assign product = null -%}
+                                  {%- assign metafield_image = '' -%}
+
+                                  {%- if resource_type == 'collections' -%}
+                                    {%- assign collection = collections[handle] -%}
+                                    {%- if collection.metafields.custom.menu_icon != blank -%}
+                                      {%- assign metafield_image = collection.metafields.custom.menu_icon
+                                        | image_url: width: 40
+                                      -%}
+                                    {%- elsif collection.products_count > 0
+                                      and collection.products.first.featured_image != blank
+                                    -%}
+                                      {%- assign metafield_image = collection.products.first.featured_image
+                                        | image_url: width: 40
+                                      -%}
+                                    {%- endif -%}
+
+                                  {%- elsif resource_type == 'pages' -%}
+                                    {%- assign page = pages[handle] -%}
+                                    {%- if page.metafields.custom.menu_icon != blank -%}
+                                      {%- assign metafield_image = page.metafields.custom.menu_icon
+                                        | image_url: width: 40
+                                      -%}
+                                    {%- endif -%}
+
+                                  {%- elsif resource_type == 'products' -%}
+                                    {%- assign product = all_products[handle] -%}
+                                    {%- if product.featured_image != blank -%}
+                                      {%- assign metafield_image = product.featured_image | image_url: width: 40 -%}
+                                    {%- endif -%}
+                                  {%- endif -%}
+
+                                  <li class="linklist__item">
+                                    <a href="{{ sub_sub_link.url | replace: '/collections/gold-vermeil-1', '/collections/gold-vermeil-findings' | replace: '/collections/925-sterling-silver', '/collections/sterling-silver-findings' }}" class="link--faded">
+                                      {%- if metafield_image != '' -%}
+                                        <img
+                                          src="{{ metafield_image }}"
+                                          alt="{{ sub_sub_link.title }}"
+                                          style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; margin-right: 6px;"
+                                        >
+                                      {%- endif -%}
+                                      {{ sub_sub_link.title }}
+                                    </a>
+                                  </li>
+                                {%- endfor -%}
+                              </ul>
+                            {%- endif -%}
+                          </div>
+                        {%- endfor -%}
+                      </div>
+                    {%- endif -%}
+                  {%- endif -%}
+
+                  {%- if mega_menu_block.settings.images_position == 'right' and mega_menu_images != blank -%}
+                    <div class="mega-menu__images-wrapper {% if images_count >= 3 %}mega-menu__images-wrapper--tight{% endif %}">
+                      {{- mega_menu_images -}}
+                    </div>
+                  {%- endif -%}
+
+
+                </div>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- elsif link.links.size > 0 -%}
+          <ul
+            hidden
+            id="desktop-menu-{{ forloop.index }}"
+            class="nav-dropdown {% if link.levels == 1 %}nav-dropdown--restrict{% endif %} list--unstyled"
+            role="list"
+          >
+            {%- for sub_link in link.links -%}
+              <li class="nav-dropdown__item {% if sub_link.links.size > 0 %}has-dropdown{% endif %}">
+                <a
+                  class="nav-dropdown__link link--faded"
+                  href="{{ sub_link.url }}"
+                  {% if sub_link.links.size > 0 %}
+                    aria-controls="desktop-menu-{{ forloop.parentloop.index }}-{{ forloop.index }}"
+                    aria-expanded="false"
+                  {% endif %}
+                >
+                  {{- sub_link.title -}}
+
+                  {%- if sub_link.links.size > 0 -%}
+                    {% render 'icon' with 'dropdown-arrow-right', direction_aware: true %}
+                  {%- endif -%}
+                </a>
+
+                {%- if sub_link.links.size > 0 -%}
+                  <ul
+                    hidden
+                    id="desktop-menu-{{ forloop.parentloop.index }}-{{ forloop.index }}"
+                    class="nav-dropdown list--unstyled"
+                    role="list"
+                  >
+                    {%- for sub_sub_link in sub_link.links -%}
+                      <li class="nav-dropdown__item">
+                        <a class="nav-dropdown__link link--faded" href="{{ sub_sub_link.url }}">
+                          {{- sub_sub_link.title -}}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</desktop-navigation>

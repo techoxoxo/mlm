@@ -1,0 +1,305 @@
+<section class="curated-clippings" data-section-id="{{ section.id }}">
+  <div class="curated-clippings__container">
+    <div class="curated-clippings__header">
+      <h2 class="curated-clippings__title">{{ section.settings.title }}</h2>
+      <p class="curated-clippings__subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+
+    <div class="curated-clippings__grid">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.link | default: '#' }}" class="curated-clippings__card" {{ block.shopify_attributes }} style="text-decoration: none; color: inherit; display: block;">
+          <div class="curated-clippings__card-inner">
+            <div class="curated-clippings__image-wrap">
+              {% if block.settings.image %}
+                <img src="{{ block.settings.image | img_url: '600x' }}" alt="{{ block.settings.title | escape }}" class="curated-clippings__image" loading="lazy">
+              {% else %}
+                {{ 'product-' | append: forloop.index | placeholder_svg_tag: 'curated-clippings__image' }}
+              {% endif %}
+              
+              {% if block.settings.stamp_image %}
+                <img src="{{ block.settings.stamp_image | img_url: '100x' }}" alt="Stamp" class="curated-clippings__stamp" loading="lazy">
+              {% elsif section.settings.global_stamp != blank %}
+                <img src="{{ section.settings.global_stamp | img_url: '100x' }}" alt="Stamp" class="curated-clippings__stamp" loading="lazy">
+              {% endif %}
+            </div>
+            
+            <div class="curated-clippings__card-content">
+              <h3 class="curated-clippings__card-title">{{ block.settings.title }}</h3>
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .curated-clippings {
+    background-color: {{ section.settings.bg_color }}; /* Match off-white background */
+    padding: 100px 20px 140px;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .curated-clippings__container {
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  
+  .curated-clippings__header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+  
+  .curated-clippings__title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: {{ section.settings.text_color }};
+    margin-bottom: 25px;
+    font-weight: 400;
+  }
+  
+  .curated-clippings__title em {
+    font-family: 'Italiana', serif;
+    font-style: italic;
+  }
+  
+  .curated-clippings__subtitle {
+    font-size: 1rem;
+    color: {{ section.settings.text_color }};
+    opacity: 0.8;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  
+  .curated-clippings__grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    align-items: start;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  
+  /* Stagger the even columns downward */
+  .curated-clippings__card:nth-child(even) {
+    margin-top: 80px;
+  }
+  
+  .curated-clippings__card-inner {
+    background: {{ section.settings.card_bg_color }};
+    padding: 15px 15px 30px 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+    transition: transform 0.3s ease;
+  }
+  
+  .curated-clippings__card-inner:hover {
+    transform: translateY(-10px);
+  }
+  
+  .curated-clippings__image-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    margin-bottom: 25px;
+  }
+  
+  .curated-clippings__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  
+  .curated-clippings__stamp {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: transparent;
+    z-index: 2;
+  }
+  
+  .curated-clippings__card-title {
+    font-size: 0.75rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: {{ section.settings.card_text_color }};
+    font-weight: 500;
+  }
+  
+  @media screen and (max-width: 990px) {
+    .curated-clippings__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    
+    .curated-clippings__card { grid-column: auto !important; margin-top: 0 !important; }
+    
+    /* Stagger even items on tablet */
+    .curated-clippings__card:nth-child(even) {
+      margin-top: 60px !important;
+    }
+  }
+  
+  @media screen and (max-width: 600px) {
+    .curated-clippings {
+      padding: 60px 20px 80px;
+    }
+    .curated-clippings__grid {
+      grid-template-columns: 1fr;
+    }
+    .curated-clippings__card {
+      grid-column: auto !important;
+      margin-top: 0 !important;
+      max-width: 100%;
+    }
+    .curated-clippings__card:nth-child(even) {
+      margin-top: 0 !important;
+    }
+    .curated-clippings__title {
+      font-size: clamp(2.5rem, 8vw, 3.5rem);
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      const section = document.querySelector('#CuratedClippings-{{ section.id }}') || document.querySelector('.curated-clippings');
+      if (!section) return;
+      
+      const header = section.querySelector('.curated-clippings__header');
+      if (header) {
+        gsap.from(header, {
+          scrollTrigger: {
+            trigger: section,
+            start: "top 80%",
+            toggleActions: "play none none reverse"
+          },
+          y: 30,
+          opacity: 0,
+          duration: 0.8,
+          ease: "power2.out"
+        });
+      }
+      
+      const cards = section.querySelectorAll('.curated-clippings__card');
+      if (cards.length > 0) {
+        gsap.from(cards, {
+          scrollTrigger: {
+            trigger: section,
+            start: "top 70%",
+            toggleActions: "play none none reverse"
+          },
+          y: 60,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: "power3.out"
+        });
+      }
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Curated Clippings",
+  "settings": [
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Heading",
+      "default": "Curated Clippings"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "A capsule collection inspired by the botanicals of the garden sanctuaries we support."
+    },
+    {
+      "type": "image_picker",
+      "id": "global_stamp",
+      "label": "Global Stamp Image",
+      "info": "This will show on all cards unless overridden by a specific block."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#fbfbfa"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Card Text Color",
+      "default": "#333333"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "clipping",
+      "name": "Clipping Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "BOTANICAL PENDANT"
+        },
+        {
+          "type": "image_picker",
+          "id": "stamp_image",
+          "label": "Specific Stamp Override (Optional)",
+          "info": "Overrides the global stamp for this specific card."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Card Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Curated Clippings",
+      "blocks": [
+        { "type": "clipping" },
+        { "type": "clipping" },
+        { "type": "clipping" },
+        { "type": "clipping" }
+      ]
+    }
+  ]
+}
+{% endschema %}

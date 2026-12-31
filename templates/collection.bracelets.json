@@ -1,0 +1,126 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": false,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_RCq4EB": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<h3>A Signature You Can Wear</h3><p>A bracelet can be subtle enough to become part of your daily routine and distinctive enough to make that routine feel a little more considered. Our Bracelets collection brings together versatile designs created for effortless styling, personal expression, and the moments in between.</p><p>From delicate silhouettes to more defined designs, explore bracelets that can be worn alone or brought together through thoughtful layering. Choose a piece that quietly complements your everyday jewellery or build a stack by mixing different proportions, textures, and finishes.</p><p>There is no single way to wear a bracelet. Keep it understated for a refined everyday look, combine several pieces for added personality, or let one distinctive design become your signature. The right bracelet should feel natural against your style - easy to reach for, easy to wear, and never restricted to one occasion.</p><p>With considered craftsmanship and materials selected with intention, every piece is created to bring lasting beauty to your jewellery wardrobe. Whether you are marking a moment, choosing a thoughtful present, or simply adding something new to your collection, discover a bracelet that feels distinctly yours.</p><p>Find the piece that becomes part of every day.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "collection_list_DDqJbd": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_FWkYGV": {
+          "type": "collection",
+          "settings": {
+            "collection": "bracelets",
+            "subheading": "",
+            "title": "Bracelet",
+            "link_text": "",
+            "link_url": "shopify://collections/bracelets",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 25
+          }
+        },
+        "collection_ggXbRp": {
+          "type": "collection",
+          "settings": {
+            "collection": "bangles",
+            "subheading": "",
+            "title": "Bangles",
+            "link_text": "",
+            "link_url": "shopify://collections/bangles",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 25
+          }
+        },
+        "collection_rTgpqP": {
+          "type": "collection",
+          "settings": {
+            "collection": "anklets",
+            "subheading": "",
+            "title": "Anklets",
+            "link_text": "",
+            "link_url": "shopify://collections/anklets",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 25
+          }
+        }
+      },
+      "block_order": [
+        "collection_FWkYGV",
+        "collection_ggXbRp",
+        "collection_rTgpqP"
+      ],
+      "disabled": true,
+      "settings": {
+        "reveal_on_scroll": true,
+        "layout": "grid",
+        "subheading": "EXPLORE OUR COLLECTIONS",
+        "title": "",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_RCq4EB",
+    "collection_list_DDqJbd"
+  ]
+}

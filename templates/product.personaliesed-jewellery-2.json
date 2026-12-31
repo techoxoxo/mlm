@@ -1,0 +1,366 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "selector_mode": "block",
+            "color_mode": "swatch",
+            "variant_image_options": "",
+            "size_chart_page": ""
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "liquid_yd94mx": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{{ product.selected_or_first_available_variant.metafields.custom.product_additional_info | metafield_tag }}"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": true,
+            "show_gift_card_recipient": true,
+            "atc_button_background": "rgba(0,0,0,0)",
+            "atc_button_text_color": "rgba(0,0,0,0)",
+            "buy_now_button_background": "rgba(0,0,0,0)",
+            "buy_now_button_text_color": "rgba(0,0,0,0)"
+          }
+        },
+        "description_49mTmK": {
+          "type": "description",
+          "disabled": true,
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "variant_picker",
+        "quantity_selector",
+        "liquid_yd94mx",
+        "buy_buttons",
+        "description_49mTmK"
+      ],
+      "settings": {
+        "show_vendor": false,
+        "show_sku": true,
+        "show_taxes_included": false,
+        "show_product_rating": true,
+        "show_sticky_add_to_cart": true,
+        "show_share_buttons": true,
+        "help_page": "size-guide",
+        "enable_video_autoplay": true,
+        "enable_video_looping": false,
+        "enable_image_zoom": true,
+        "show_thumbnails_on_mobile": false,
+        "desktop_thumbnails_position": "bottom",
+        "transition_effect": "slide"
+      }
+    },
+    "product-content": {
+      "type": "product-content",
+      "blocks": {
+        "description_tNQYfP": {
+          "type": "description",
+          "settings": {}
+        },
+        "content_xBTbbz": {
+          "type": "content",
+          "disabled": true,
+          "settings": {
+            "title": "Additional information (Not in use)",
+            "content": "",
+            "page": "addtional-information"
+          }
+        },
+        "liquid_9n4yfM": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "title": "Additional Information",
+            "liquid": "{{ product.selected_or_first_available_variant.metafields.custom.product_additional_info | metafield_tag }}"
+          }
+        },
+        "content_CiPWwa": {
+          "type": "content",
+          "settings": {
+            "title": "Shipping & Delivery",
+            "content": "<p>We try to ship the goods the same day if ordered before 12 pm.</p><p><strong>UK Customers</strong></p><ul><li><strong>Free shipping</strong> with <strong>Royal mail 24</strong> for Orders over £75  - delivery in 1 to 2 working day/s.</li><li><strong>Royal Mail Tracked 24</strong>, cost £3.95;</li><li><strong>Next Day Express delivery,</strong> cost £7.9.</li></ul><p><strong>US, Canada and Australia<br/></strong>We charge £25, using International Courier Service and can take up to 5-10 working days (excluding weekends & bank holidays).</p>",
+            "page": ""
+          }
+        },
+        "content_aTGHi9": {
+          "type": "content",
+          "settings": {
+            "title": "",
+            "content": "",
+            "page": ""
+          }
+        },
+        "trust_AnknHn": {
+          "type": "trust",
+          "settings": {
+            "icon_1": "picto-lock",
+            "title_1": "Secure payment",
+            "content_1": "<p>Secure payment</p>",
+            "icon_2": "picto-like",
+            "title_2": "Refund policy",
+            "content_2": "<p>Add text about your product warranty</p>",
+            "icon_3": "picto-secure-payment",
+            "title_3": "",
+            "content_3": ""
+          }
+        }
+      },
+      "block_order": [
+        "description_tNQYfP",
+        "content_xBTbbz",
+        "liquid_9n4yfM",
+        "content_CiPWwa",
+        "content_aTGHi9",
+        "trust_AnknHn"
+      ],
+      "settings": {}
+    },
+    "pdp_product_reviews": {
+      "type": "pdp-product-reviews",
+      "settings": {}
+    },
+    "pdp_custom_reviews": {
+      "type": "pdp-custom-reviews",
+      "settings": {}
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "subheading": "",
+        "title": "You may also like",
+        "recommendations_count": 4,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "faq_iFkVan": {
+      "type": "faq",
+      "blocks": {
+        "category_Tbn4Dq": {
+          "type": "category",
+          "settings": {
+            "title": "Shipping"
+          }
+        },
+        "question_T3DGwb": {
+          "type": "question",
+          "settings": {
+            "title": "Do you ship overseas?",
+            "answer": "<p>Yes, we ship all over the world. Shipping costs will apply, and will be added at checkout. We run discounts and promotions all year, so stay tuned for exclusive deals.</p>"
+          }
+        },
+        "question_D4EzE8": {
+          "type": "question",
+          "settings": {
+            "title": "How long will it take to get my order?",
+            "answer": "<p>It depends on where you are. Orders processed here will take 5-7 business days to arrive. Overseas deliveries can take anywhere from 7-16 days. Delivery details will be provided in your confirmation email.</p>"
+          }
+        },
+        "category_wLGKJH": {
+          "type": "category",
+          "settings": {
+            "title": "Other"
+          }
+        },
+        "question_DLEjyJ": {
+          "type": "question",
+          "settings": {
+            "title": "Any question?",
+            "answer": "<p>You can contact us through our contact page! We will be happy to assist you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "category_Tbn4Dq",
+        "question_T3DGwb",
+        "question_D4EzE8",
+        "category_wLGKJH",
+        "question_DLEjyJ"
+      ],
+      "disabled": true,
+      "settings": {
+        "show_navigation": true,
+        "title": "FAQ",
+        "content": "",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "image_with_text_TAhbLP": {
+      "type": "image-with-text",
+      "blocks": {
+        "item_mwd6kh": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Sustainable-Jewellery-Making.jpg",
+            "tab_label": "Item",
+            "subheading": "OUR PHILOSOPHY",
+            "title": "Sustainable Jewellery Making",
+            "content": "<p>We’re committed to quality and sustainability, and that is why we work in our own Jaipur workshop, with local artisans and use locally-sourced materials and traditional techniques to cut, polish, and process the gemstones and silver.</p><p>Our philosophy is that jewellery should bring joy and should be made to last. That is why TJS London is a slow-fashion jewellery brand that has an ethical policy in mind. We produce in small batches with little overplus and assure good working conditions for our team.</p>",
+            "button_text": "Find out more",
+            "button_link": "shopify://pages/sustainability"
+          }
+        }
+      },
+      "block_order": [
+        "item_mwd6kh"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "background_overlap": "image",
+        "image_position": "right",
+        "text_alignment": "center",
+        "cycle_speed": 8,
+        "accent_background": "#b8a379",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "collection_list_Tz7yJU": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_GFbJYe": {
+          "type": "collection",
+          "settings": {
+            "collection": "venus-collection",
+            "image": "shopify://shop_images/Collections-Venus_Pear_Collection.jpg",
+            "subheading": "",
+            "title": "Venus",
+            "link_text": "",
+            "link_url": "shopify://collections/venus-collection",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_XNpLyd": {
+          "type": "collection",
+          "settings": {
+            "collection": "you-are-loved",
+            "image": "shopify://shop_images/You_are_Loved_24a45667-5e37-4e8c-94b4-2b3b09b876b3.jpg",
+            "subheading": "",
+            "title": "You Are Loved",
+            "link_text": "",
+            "link_url": "shopify://collections/you-are-loved",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_DPTqDH": {
+          "type": "collection",
+          "settings": {
+            "collection": "horatios-garden-collection",
+            "image": "shopify://shop_images/Horatio_s_Garden.jpg",
+            "subheading": "",
+            "title": "Horatio's Garden",
+            "link_text": "",
+            "link_url": "shopify://collections/horatios-garden-collection",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_fXxQq6": {
+          "type": "collection",
+          "settings": {
+            "collection": "istanbul-romance",
+            "image": "shopify://shop_images/Istanbul_Romance.jpg",
+            "subheading": "",
+            "title": "Istanbul Romance",
+            "link_text": "",
+            "link_url": "shopify://collections/istanbul-romance",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_iPn3bn": {
+          "type": "collection",
+          "settings": {
+            "collection": "desert-dream",
+            "image": "shopify://shop_images/Desert_Dream.jpg",
+            "subheading": "",
+            "title": "Desert Dream",
+            "link_text": "",
+            "link_url": "shopify://collections/desert-dream",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_dkHW9y": {
+          "type": "collection",
+          "settings": {
+            "collection": "mystic-collection",
+            "image": "shopify://shop_images/Mystic.jpg",
+            "subheading": "",
+            "title": "Mystic",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "collection_GFbJYe",
+        "collection_XNpLyd",
+        "collection_DPTqDH",
+        "collection_fXxQq6",
+        "collection_iPn3bn",
+        "collection_dkHW9y"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "layout": "carousel",
+        "subheading": "",
+        "title": "Our Collections",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "pdp_gift_card": {
+      "type": "pdp-gift-card",
+      "settings": {
+        "gift_card_product": "e-gift-card"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "product-content",
+    "pdp_gift_card",
+    "pdp_product_reviews",
+    "product-recommendations",
+    "faq_iFkVan",
+    "pdp_custom_reviews",
+    "image_with_text_TAhbLP",
+    "collection_list_Tz7yJU"
+  ]
+}

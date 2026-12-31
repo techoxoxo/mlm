@@ -1,0 +1,50 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-terms-and-conditions",
+      "blocks": {
+        "box_1": {
+          "type": "box",
+          "settings": {
+            "title": "1. What Are Cookies?",
+            "content": "<p>Cookies are small text files stored on your computer or mobile device when you browse websites. They help websites remember your preferences, keep you logged in, and analyze site performance.</p>"
+          }
+        },
+        "box_2": {
+          "type": "box",
+          "settings": {
+            "title": "2. Types of Cookies We Use",
+            "content": "<ul><li><strong>Essential Cookies:</strong> Necessary for the website to function properly, including shopping cart operations and secure checkout.</li><li><strong>Performance & Analytics Cookies:</strong> Help us understand how visitors interact with our website (e.g. Google Analytics).</li><li><strong>Functionality Cookies:</strong> Remember your preferences such as currency and country selections.</li><li><strong>Targeting & Advertising Cookies:</strong> Deliver relevant ads on third-party platforms based on your browsing interests.</li></ul>"
+          }
+        },
+        "box_3": {
+          "type": "box",
+          "settings": {
+            "title": "3. Managing Your Cookie Preferences",
+            "content": "<p>You can choose to accept or reject non-essential cookies via our cookie banner upon your first visit, or change your browser settings at any time to block or delete cookies.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "box_1",
+        "box_2",
+        "box_3"
+      ],
+      "settings": {
+        "content_mode": "blocks"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

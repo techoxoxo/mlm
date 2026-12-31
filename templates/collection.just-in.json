@@ -1,0 +1,90 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "blocks": {
+        "image_dczgF3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/halo_necklace_hexagon_gold.png",
+            "subheading": "Your subheading",
+            "title": "Your heading",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "middle_left",
+            "background": "#f7f8fd",
+            "text_color": "#1e316a",
+            "button_background": "#ffffff",
+            "button_text_color": "#1e316a"
+          }
+        }
+      },
+      "block_order": [
+        "image_dczgF3"
+      ],
+      "settings": {
+        "show_sort_by": true,
+        "info_bg_color": "rgba(0,0,0,0)",
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "in_grid",
+        "promotion_grid_index": 4,
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_HhTiDm": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>Discover what's new at The Jewellery Store London. Here every arrival is thoughtfully designed to become part of your everyday story. Our latest collections celebrate contemporary elegance through jewellery that feels modern yet timeless, combining London-inspired design with traditional craftsmanship.</p><p>Every new piece is handcrafted using carefully selected materials, including recycled sterling silver, luxurious 18ct gold vermeil, ethically sourced gemstones, and premium finishes chosen for both beauty and longevity. Rather than chasing fleeting trends, we create jewellery designed to move effortlessly through every chapter of your life.</p><p>Whether you're searching for an elegant necklace, timeless hoop earrings, meaningful birthstone jewellery or a distinctive gift, our latest arrivals bring together conscious craftsmanship and effortless style. Each design is created with versatility in mind, allowing you to layer, personalise and wear your jewellery your own way.</p><p>As a family-led London jewellery brand, we believe luxury should feel personal, purposeful and enduring. Every new collection reflects our commitment to responsible sourcing, exceptional quality and jewellery that becomes more meaningful with every wear.</p><p>Explore our newest arrivals and discover beautifully crafted jewellery designed not simply to follow trends, but to become part of your story for years to come.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_HhTiDm"
+  ]
+}

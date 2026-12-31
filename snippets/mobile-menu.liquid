@@ -1,0 +1,726 @@
+{%- assign direction = 'ltr' -%}
+{%- case request.locale.iso_code -%}
+  {%- when 'ar', 'arc', 'dv', 'fa', 'ha', 'he', 'kwh', 'ks', 'ku', 'ps', 'ur', 'yi' -%}
+    {%- assign direction = 'rtl' -%}
+{%- endcase -%}
+
+<style>
+  #mobile-menu-drawer.drawer {
+    background-color: #FAF7F2 !important;
+    width: 100% !important;
+    max-width: 440px !important;
+    border-right: 1px solid #EBE6DE;
+    box-shadow: 10px 0 35px rgba(0, 0, 0, 0.08);
+  }
+
+  @media screen and (max-width: 500px) {
+    #mobile-menu-drawer.drawer {
+      max-width: 100% !important;
+    }
+  }
+
+  /* Header Bar */
+  .mobile-nav__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px 18px 20px;
+    border-bottom: 1px solid #EBE6DE;
+    background-color: #FAF7F2;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .mobile-nav__header-action {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 15.5px;
+    color: #211E19;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: none;
+    font-weight: 400;
+    width: 65px;
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-nav__header-action.right {
+    text-align: right;
+  }
+
+  .mobile-nav__header-logo {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: #211E19;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.18;
+    flex: 1;
+  }
+
+  .mobile-nav__header-logo span {
+    display: block;
+  }
+
+  /* Scrollable Content */
+  .mobile-nav__content {
+    background-color: #FAF7F2 !important;
+    padding: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    height: calc(100% - 58px);
+  }
+
+  .mobile-nav__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mobile-nav__content .mobile-nav__item {
+    border-bottom: 1px solid #EBE6DE;
+    background-color: #FAF7F2;
+  }
+
+  .mobile-nav__item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 21px 20px;
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-nav__item-title {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: #211E19;
+    text-decoration: none;
+    line-height: 1.25;
+    letter-spacing: -0.1px;
+    transition: color 0.25s ease;
+  }
+
+  .mobile-nav__item-link {
+    display: block;
+    width: 100%;
+  }
+
+  /* When Level 1 is expanded */
+  .mobile-nav__item.is-expanded > .mobile-nav__item-row .mobile-nav__item-title {
+    color: #9E7D53;
+  }
+
+  .mobile-nav__toggle-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    margin: -8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-nav__toggle-symbol {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    display: block;
+  }
+
+  /* Horizontal line of + and - */
+  .mobile-nav__toggle-symbol::before {
+    content: '';
+    position: absolute;
+    top: 5.5px;
+    left: 0;
+    width: 12px;
+    height: 1.5px;
+    background-color: #211E19;
+    transition: background-color 0.25s ease;
+  }
+
+  /* Vertical line of + (hidden when expanded) */
+  .mobile-nav__toggle-symbol::after {
+    content: '';
+    position: absolute;
+    left: 5.25px;
+    top: 0;
+    width: 1.5px;
+    height: 12px;
+    background-color: #211E19;
+    transition: transform 0.25s ease, opacity 0.2s ease, background-color 0.25s ease;
+  }
+
+  .mobile-nav__item.is-expanded > .mobile-nav__item-row .mobile-nav__toggle-symbol::before {
+    background-color: #9E7D53;
+  }
+
+  .mobile-nav__item.is-expanded > .mobile-nav__item-row .mobile-nav__toggle-symbol::after {
+    opacity: 0;
+    transform: scaleY(0);
+    background-color: #9E7D53;
+  }
+
+  /* Submenu (Level 2) - EXPANDED BY DEFAULT */
+  .mobile-nav__submenu {
+    padding: 0 20px 24px 41px;
+    display: block;
+  }
+
+  .mobile-nav__sublist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .mobile-nav__subitem {
+    margin: 0;
+    padding: 0;
+  }
+
+  .mobile-nav__sublink {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: #54514C;
+    text-decoration: none;
+    display: inline-block;
+    transition: color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-nav__sublink:hover,
+  .mobile-nav__sublink:active {
+    color: #9E7D53;
+  }
+
+  /* Sub-submenu (Level 3 - Expandable Submenu) */
+  .mobile-nav__subitem--has-sub {
+    position: relative;
+  }
+
+  .mobile-nav__subitem-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+    padding: 2px 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-nav__sub-toggle-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 6px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-nav__sub-toggle-icon {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    display: block;
+  }
+
+  /* Horizontal stroke of sub-menu + and - */
+  .mobile-nav__sub-toggle-icon::before {
+    content: '';
+    position: absolute;
+    top: 4.5px;
+    left: 0;
+    width: 10px;
+    height: 1.2px;
+    background-color: #7A756F;
+    transition: background-color 0.2s ease;
+  }
+
+  /* Vertical stroke of sub-menu + */
+  .mobile-nav__sub-toggle-icon::after {
+    content: '';
+    position: absolute;
+    left: 4.4px;
+    top: 0;
+    width: 1.2px;
+    height: 10px;
+    background-color: #7A756F;
+    transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+  }
+
+  .mobile-nav__subitem--has-sub.is-sub-expanded > .mobile-nav__subitem-header .mobile-nav__sublink {
+    color: #9E7D53;
+    font-weight: 500;
+  }
+
+  .mobile-nav__subitem--has-sub.is-sub-expanded > .mobile-nav__subitem-header .mobile-nav__sub-toggle-icon::before {
+    background-color: #9E7D53;
+  }
+
+  .mobile-nav__subitem--has-sub.is-sub-expanded > .mobile-nav__subitem-header .mobile-nav__sub-toggle-icon::after {
+    opacity: 0;
+    transform: scaleY(0);
+    background-color: #9E7D53;
+  }
+
+  /* Sub-sub list (Level 3 items) */
+  .mobile-nav__subsublist {
+    margin: 10px 0 6px 10px;
+    padding: 0 0 0 14px;
+    list-style: none;
+    border-left: 1px solid #EBE6DE;
+    display: none;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .mobile-nav__subitem--has-sub.is-sub-expanded > .mobile-nav__subsublist {
+    display: flex;
+  }
+
+  .mobile-nav__subsubitem {
+    margin: 0;
+    padding: 0;
+  }
+
+  .mobile-nav__subsublink {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14.5px;
+    font-weight: 400;
+    color: #6B665F;
+    text-decoration: none;
+    display: block;
+    line-height: 1.35;
+    transition: color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-nav__subsublink:hover,
+  .mobile-nav__subsublink:active {
+    color: #9E7D53;
+  }
+
+  .mobile-nav__subsublink--viewall {
+    font-weight: 500;
+    color: #9E7D53;
+  }
+
+  /* Bottom Footer Links */
+  .mobile-nav__footer-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 34px 20px 48px;
+    background-color: #FAF7F2;
+  }
+
+  .mobile-nav__footer-link {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14.5px;
+    font-weight: 400;
+    color: #6B665F;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-nav__footer-link:hover {
+    color: #211E19;
+  }
+</style>
+
+<mobile-navigation
+  append-body
+  id="mobile-menu-drawer"
+  class="drawer {% if direction == 'ltr' %}drawer--from-left{% endif %}"
+>
+  <span class="drawer__overlay"></span>
+
+  <!-- Top Announcement Banner -->
+  {%- comment -%} Removed inside drawer to match reference design {%- endcomment -%}
+
+  <!-- Header Bar -->
+  <div class="mobile-nav__header">
+    <button type="button" class="mobile-nav__header-action mobile-nav__close-btn" data-action="close">Close</button>
+    <div class="mobile-nav__header-logo">
+      <span>THE JEWELLERY</span>
+      <span>STORE LONDON</span>
+    </div>
+    <a href="{{ routes.cart_url }}" is="toggle-link" aria-controls="mini-cart" aria-expanded="false" class="mobile-nav__header-action right mobile-nav__bag-btn" data-no-instant>
+      Bag ({{ cart.item_count }})
+    </a>
+  </div>
+
+  <!-- Content (ALL ITEMS DEFAULT EXPANDED) -->
+  <div class="drawer__content mobile-nav__content">
+    <ul class="mobile-nav__list list--unstyled" role="list">
+      {%- comment -%}
+        Target order matching design reference:
+        1. New In
+        2. Earrings (default expanded)
+        3. Rings
+        4. Necklaces
+        5. Bracelets
+        6. Collections
+        7. Gifts
+        Followed by any remaining navigation links.
+      {%- endcomment -%}
+      {%- assign preferred_order = 'new in,earrings,rings,necklaces,bracelets,collections,gifts' | split: ',' -%}
+      {%- assign rendered_titles = '' -%}
+
+      {%- for target_title in preferred_order -%}
+        {%- for link in menu.links -%}
+          {%- assign parent_title_down = link.title | strip | downcase -%}
+          {%- if parent_title_down == target_title -%}
+            {%- assign rendered_titles = rendered_titles | append: '|' | append: parent_title_down -%}
+
+            {%- assign has_children = false -%}
+            {%- if link.links.size > 0 and parent_title_down != 'new in' -%}
+              {%- assign has_children = true -%}
+            {%- endif -%}
+
+            {%- assign is_default_expanded = false -%}
+
+            <li class="mobile-nav__item {% if has_children %}mobile-nav__item--has-sub{% if is_default_expanded %} is-expanded{% endif %}{% endif %}" data-level="1">
+              {%- if has_children -%}
+                <div class="mobile-nav__item-row" data-action="toggle-submenu">
+                  <span class="mobile-nav__item-title">{{ link.title }}</span>
+                  <button type="button" class="mobile-nav__toggle-btn" aria-expanded="{% if is_default_expanded %}true{% else %}false{% endif %}" aria-label="Toggle {{ link.title | escape }}">
+                    <span class="mobile-nav__toggle-symbol"></span>
+                  </button>
+                </div>
+
+                <!-- Submenu (Level 2) -->
+                <div class="mobile-nav__submenu" style="display: {% if is_default_expanded %}block{% else %}none{% endif %};">
+                  <ul class="mobile-nav__sublist list--unstyled">
+                    {%- assign rendered_sub_urls = '' -%}
+                    {%- assign has_all_link = false -%}
+                    {%- for sub_link in link.links -%}
+                      {%- assign sub_title_down = sub_link.title | strip | downcase -%}
+                      {%- if sub_title_down contains 'all ' or sub_title_down == 'all' or sub_link.url == link.url -%}
+                        {%- assign has_all_link = true -%}
+                      {%- endif -%}
+                      {%- for sub_sub in sub_link.links -%}
+                        {%- assign sub_sub_down = sub_sub.title | strip | downcase -%}
+                        {%- if sub_sub_down contains 'all ' or sub_sub_down == 'all' or sub_sub.url == link.url -%}
+                          {%- assign has_all_link = true -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+                    {%- endfor -%}
+
+                    {%- if has_all_link == false and link.url != blank and link.url != '#' -%}
+                      {%- assign all_url_key = link.url | split: '?' | first | append: '|' -%}
+                      {%- assign rendered_sub_urls = rendered_sub_urls | append: all_url_key -%}
+                      <li class="mobile-nav__subitem">
+                        <a href="{{ link.url }}" class="mobile-nav__sublink">All {{ parent_title_down }}</a>
+                      </li>
+                    {%- endif -%}
+
+                    {%- for sub_link in link.links -%}
+                      {%- assign sub_title_down = sub_link.title | strip | downcase -%}
+                      {%- assign has_sub_children = false -%}
+                      {%- if sub_link.links.size > 0 -%}
+                        {%- assign has_sub_children = true -%}
+                      {%- endif -%}
+
+                      {%- assign sub_link_clean_url = sub_link.url | replace: '/pages/gold-vermeil-findings', '/pages/gold-vermeil' | replace: '/pages/sterling-silver-findings', '/pages/sterling-silver' | replace: '/collections/gold-vermeil-1', '/collections/gold-vermeil-findings' | replace: '/collections/925-sterling-silver', '/collections/sterling-silver-findings' -%}
+                      {%- assign display_title = sub_link.title | strip -%}
+                      {%- if display_title == 'By Material' -%}
+                        {%- assign display_title = 'By material' -%}
+                      {%- endif -%}
+
+                      {%- assign is_flattened_group = false -%}
+                      {%- if sub_title_down contains 'style' or sub_title_down == 'categories' or sub_title_down == 'shop by category' -%}
+                        {%- assign is_flattened_group = true -%}
+                      {%- endif -%}
+
+                      {%- if has_sub_children and is_flattened_group -%}
+                        {%- comment -%}
+                          Primary group: Do not show its submenu name (e.g. Categories, By Style, Shop by Category);
+                          directly in place of that, show its child items!
+                        {%- endcomment -%}
+                        {%- for sub_sub_link in sub_link.links -%}
+                          {%- assign sub_sub_clean_url = sub_sub_link.url | replace: '/pages/gold-vermeil-findings', '/pages/gold-vermeil' | replace: '/pages/sterling-silver-findings', '/pages/sterling-silver' | replace: '/collections/gold-vermeil-1', '/collections/gold-vermeil-findings' | replace: '/collections/925-sterling-silver', '/collections/sterling-silver-findings' -%}
+                          {%- assign sub_sub_title = sub_sub_link.title | strip -%}
+                          {%- assign sub_sub_title_down = sub_sub_title | downcase -%}
+
+                          {%- if sub_sub_clean_url contains '/pages/gold-vermeil' or sub_sub_clean_url contains '/pages/sterling-silver' -%}
+                            {%- assign sub_sub_title = sub_sub_title | remove: ' Findings' | remove: ' findings' | remove: ' FINDINGS' -%}
+                          {%- endif -%}
+
+                          {%- if parent_title_down contains 'earring' -%}
+                            {%- if sub_sub_title_down == 'all' or sub_sub_title_down == 'all earrings' -%}
+                              {%- assign sub_sub_title = 'All earrings' -%}
+                            {%- elsif sub_sub_title_down contains 'hoop' -%}
+                              {%- assign sub_sub_title = 'Hoops' -%}
+                            {%- elsif sub_sub_title_down contains 'stud' -%}
+                              {%- assign sub_sub_title = 'Studs' -%}
+                            {%- elsif sub_sub_title_down contains 'dangle' -%}
+                              {%- assign sub_sub_title = 'Dangles' -%}
+                            {%- endif -%}
+                          {%- elsif parent_title_down contains 'ring' -%}
+                            {%- if sub_sub_title_down == 'all' or sub_sub_title_down == 'all rings' -%}
+                              {%- assign sub_sub_title = 'All rings' -%}
+                            {%- endif -%}
+                          {%- elsif parent_title_down contains 'necklace' -%}
+                            {%- if sub_sub_title_down == 'all' or sub_sub_title_down == 'all necklaces' -%}
+                              {%- assign sub_sub_title = 'All necklaces' -%}
+                            {%- elsif sub_sub_title_down contains 'chain' and sub_sub_title_down contains 'necklace' -%}
+                              {%- assign sub_sub_title = 'Chains' -%}
+                            {%- endif -%}
+                          {%- elsif parent_title_down contains 'bracelet' -%}
+                            {%- if sub_sub_title_down == 'all' or sub_sub_title_down == 'all bracelets' -%}
+                              {%- assign sub_sub_title = 'All bracelets' -%}
+                            {%- elsif sub_sub_title_down contains 'bangle' -%}
+                              {%- assign sub_sub_title = 'Bangles' -%}
+                            {%- elsif sub_sub_title_down contains 'chain' and sub_sub_title_down contains 'bracelet' -%}
+                              {%- assign sub_sub_title = 'Chains' -%}
+                            {%- endif -%}
+                          {%- endif -%}
+
+                          {%- assign sub_url_key = sub_sub_clean_url | split: '?' | first | append: '|' -%}
+                          {%- unless rendered_sub_urls contains sub_url_key -%}
+                            {%- assign rendered_sub_urls = rendered_sub_urls | append: sub_url_key -%}
+                            <li class="mobile-nav__subitem">
+                              <a href="{{ sub_sub_clean_url }}" class="mobile-nav__sublink">{{ sub_sub_title }}</a>
+                            </li>
+                          {%- endunless -%}
+                        {%- endfor -%}
+
+                      {%- elsif has_sub_children -%}
+                        {%- comment -%}
+                          Secondary expandable submenus (e.g. Shop By Price, Gift Cards, By material)
+                        {%- endcomment -%}
+                        <li class="mobile-nav__subitem mobile-nav__subitem--has-sub">
+                          <div class="mobile-nav__subitem-header" data-action="toggle-subsubmenu">
+                            <span class="mobile-nav__sublink">{{ display_title }}</span>
+                            <button type="button" class="mobile-nav__sub-toggle-btn" aria-expanded="false" aria-label="Toggle {{ display_title | escape }}">
+                              <span class="mobile-nav__sub-toggle-icon"></span>
+                            </button>
+                          </div>
+
+                          <ul class="mobile-nav__subsublist" style="display: none;">
+                            {%- for sub_sub_link in sub_link.links -%}
+                              {%- assign sub_sub_clean_url = sub_sub_link.url | replace: '/pages/gold-vermeil-findings', '/pages/gold-vermeil' | replace: '/pages/sterling-silver-findings', '/pages/sterling-silver' | replace: '/collections/gold-vermeil-1', '/collections/gold-vermeil-findings' | replace: '/collections/925-sterling-silver', '/collections/sterling-silver-findings' -%}
+                              {%- assign sub_sub_title = sub_sub_link.title | strip -%}
+                              {%- if sub_sub_clean_url contains '/pages/gold-vermeil' or sub_sub_clean_url contains '/pages/sterling-silver' -%}
+                                {%- assign sub_sub_title = sub_sub_title | remove: ' Findings' | remove: ' findings' | remove: ' FINDINGS' -%}
+                              {%- endif -%}
+                              {%- if sub_sub_title == 'View All Gift Cards' -%}
+                                {%- assign sub_sub_title = 'Gift Cards' -%}
+                              {%- endif -%}
+                              <li class="mobile-nav__subsubitem">
+                                <a href="{{ sub_sub_clean_url }}" class="mobile-nav__subsublink">{{ sub_sub_title }}</a>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        </li>
+
+                      {%- else -%}
+                        {%- assign sub_url_key = sub_link_clean_url | split: '?' | first | append: '|' -%}
+                        {%- unless rendered_sub_urls contains sub_url_key -%}
+                          {%- assign rendered_sub_urls = rendered_sub_urls | append: sub_url_key -%}
+                          <li class="mobile-nav__subitem">
+                            <a href="{{ sub_link_clean_url }}" class="mobile-nav__sublink">{{ display_title }}</a>
+                          </li>
+                        {%- endunless -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- else -%}
+                <div class="mobile-nav__item-row">
+                  <a href="{{ link.url }}" class="mobile-nav__item-title mobile-nav__item-link">{{ link.title }}</a>
+                </div>
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+
+      {%- comment -%} Render any remaining links {%- endcomment -%}
+      {%- for link in menu.links -%}
+        {%- assign parent_title_down = link.title | strip | downcase -%}
+        {%- unless rendered_titles contains parent_title_down -%}
+          {%- assign has_children = false -%}
+          {%- if link.links.size > 0 and parent_title_down != 'new in' -%}
+            {%- assign has_children = true -%}
+          {%- endif -%}
+
+          <li class="mobile-nav__item {% if has_children %}mobile-nav__item--has-sub{% endif %}" data-level="1">
+            {%- if has_children -%}
+              <div class="mobile-nav__item-row" data-action="toggle-submenu">
+                <span class="mobile-nav__item-title">{{ link.title }}</span>
+                <button type="button" class="mobile-nav__toggle-btn" aria-expanded="false" aria-label="Toggle {{ link.title | escape }}">
+                  <span class="mobile-nav__toggle-symbol"></span>
+                </button>
+              </div>
+
+              <!-- Submenu (Level 2) -->
+              <div class="mobile-nav__submenu" style="display: none;">
+                <ul class="mobile-nav__sublist list--unstyled">
+                  {%- for sub_link in link.links -%}
+                    {%- assign sub_title_down = sub_link.title | strip | downcase -%}
+                    {%- assign has_sub_children = false -%}
+                    {%- if sub_link.links.size > 0 -%}
+                      {%- assign has_sub_children = true -%}
+                    {%- endif -%}
+
+                    {%- assign sub_link_clean_url = sub_link.url | replace: '/pages/gold-vermeil-findings', '/pages/gold-vermeil' | replace: '/pages/sterling-silver-findings', '/pages/sterling-silver' | replace: '/collections/gold-vermeil-1', '/collections/gold-vermeil-findings' | replace: '/collections/925-sterling-silver', '/collections/sterling-silver-findings' -%}
+                    {%- assign display_title = sub_link.title | strip -%}
+
+                    {%- assign is_flattened_group = false -%}
+                    {%- if sub_title_down contains 'style' or sub_title_down == 'categories' or sub_title_down == 'shop by category' -%}
+                      {%- assign is_flattened_group = true -%}
+                    {%- endif -%}
+
+                    {%- if has_sub_children and is_flattened_group -%}
+                      {%- for sub_sub_link in sub_link.links -%}
+                        {%- assign sub_sub_clean_url = sub_sub_link.url | replace: '/pages/gold-vermeil-findings', '/pages/gold-vermeil' | replace: '/pages/sterling-silver-findings', '/pages/sterling-silver' | replace: '/collections/gold-vermeil-1', '/collections/gold-vermeil-findings' | replace: '/collections/925-sterling-silver', '/collections/sterling-silver-findings' -%}
+                        {%- assign sub_sub_title = sub_sub_link.title | strip -%}
+                        {%- if sub_sub_clean_url contains '/pages/gold-vermeil' or sub_sub_clean_url contains '/pages/sterling-silver' -%}
+                          {%- assign sub_sub_title = sub_sub_title | remove: ' Findings' | remove: ' findings' | remove: ' FINDINGS' -%}
+                        {%- endif -%}
+                        <li class="mobile-nav__subitem">
+                          <a href="{{ sub_sub_clean_url }}" class="mobile-nav__sublink">{{ sub_sub_title }}</a>
+                        </li>
+                      {%- endfor -%}
+                    {%- elsif has_sub_children -%}
+                      <li class="mobile-nav__subitem mobile-nav__subitem--has-sub">
+                        <div class="mobile-nav__subitem-header" data-action="toggle-subsubmenu">
+                          <span class="mobile-nav__sublink">{{ display_title }}</span>
+                          <button type="button" class="mobile-nav__sub-toggle-btn" aria-expanded="false" aria-label="Toggle {{ display_title | escape }}">
+                            <span class="mobile-nav__sub-toggle-icon"></span>
+                          </button>
+                        </div>
+
+                        <ul class="mobile-nav__subsublist" style="display: none;">
+                          {%- for sub_sub_link in sub_link.links -%}
+                            {%- assign sub_sub_clean_url = sub_sub_link.url | replace: '/pages/gold-vermeil-findings', '/pages/gold-vermeil' | replace: '/pages/sterling-silver-findings', '/pages/sterling-silver' | replace: '/collections/gold-vermeil-1', '/collections/gold-vermeil-findings' | replace: '/collections/925-sterling-silver', '/collections/sterling-silver-findings' -%}
+                            {%- assign sub_sub_title = sub_sub_link.title | strip -%}
+                            {%- if sub_sub_clean_url contains '/pages/gold-vermeil' or sub_sub_clean_url contains '/pages/sterling-silver' -%}
+                              {%- assign sub_sub_title = sub_sub_title | remove: ' Findings' | remove: ' findings' | remove: ' FINDINGS' -%}
+                            {%- endif -%}
+                            <li class="mobile-nav__subsubitem">
+                              <a href="{{ sub_sub_clean_url }}" class="mobile-nav__subsublink">{{ sub_sub_title }}</a>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      </li>
+                    {%- else -%}
+                      <li class="mobile-nav__subitem">
+                        <a href="{{ sub_link_clean_url }}" class="mobile-nav__sublink">{{ display_title }}</a>
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- else -%}
+              <div class="mobile-nav__item-row">
+                <a href="{{ link.url }}" class="mobile-nav__item-title mobile-nav__item-link">{{ link.title }}</a>
+              </div>
+            {%- endif -%}
+          </li>
+        {%- endunless -%}
+      {%- endfor -%}
+    </ul>
+
+    <!-- Bottom Links -->
+    <div class="mobile-nav__footer-links">
+      <a href="{{ routes.search_url }}" is="toggle-link" aria-controls="search-drawer" aria-expanded="false" class="mobile-nav__footer-link">Search</a>
+      <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="mobile-nav__footer-link">Account</a>
+      <a href="/pages/sustainability" class="mobile-nav__footer-link">Sustainability</a>
+    </div>
+  </div>
+</mobile-navigation>
+
+<script>
+(function() {
+  function initMobileAccordion() {
+    const drawer = document.getElementById('mobile-menu-drawer');
+    if (!drawer) return;
+
+    /* Level 1 Accordion Toggle */
+    drawer.querySelectorAll('[data-action="toggle-submenu"]').forEach(function(row) {
+      if (row.dataset.accordionInit === 'true') return;
+      row.dataset.accordionInit = 'true';
+
+      row.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const item = row.closest('.mobile-nav__item');
+        if (!item) return;
+
+        const submenu = item.querySelector('.mobile-nav__submenu');
+        const toggleBtn = item.querySelector('.mobile-nav__toggle-btn');
+        const isExpanded = item.classList.contains('is-expanded');
+
+        if (isExpanded) {
+          item.classList.remove('is-expanded');
+          if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+          if (submenu) submenu.style.display = 'none';
+        } else {
+          item.classList.add('is-expanded');
+          if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+          if (submenu) submenu.style.display = 'block';
+        }
+      });
+    });
+
+    /* Level 2 Sub-submenu Toggle */
+    drawer.querySelectorAll('[data-action="toggle-subsubmenu"]').forEach(function(header) {
+      if (header.dataset.subAccordionInit === 'true') return;
+      header.dataset.subAccordionInit = 'true';
+
+      header.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const subitem = header.closest('.mobile-nav__subitem--has-sub');
+        if (!subitem) return;
+
+        const subsublist = subitem.querySelector('.mobile-nav__subsublist');
+        const toggleBtn = subitem.querySelector('.mobile-nav__sub-toggle-btn');
+        const isExpanded = subitem.classList.contains('is-sub-expanded');
+
+        if (isExpanded) {
+          subitem.classList.remove('is-sub-expanded');
+          if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+          if (subsublist) subsublist.style.display = 'none';
+        } else {
+          subitem.classList.add('is-sub-expanded');
+          if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+          if (subsublist) subsublist.style.display = 'flex';
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMobileAccordion);
+  } else {
+    initMobileAccordion();
+  }
+  document.addEventListener('shopify:section:load', initMobileAccordion);
+})();
+</script>

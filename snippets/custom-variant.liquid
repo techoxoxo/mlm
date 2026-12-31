@@ -1,0 +1,57 @@
+{% if product.metafields.custom.custom_variant != blank %}
+<style>
+   .productotheroptions {
+    margin-bottom: 20px;
+}
+  .otherproductscolors{
+    display:flex;
+    flex-wrap: wrap;
+    row-gap: 5px;
+  }
+  .otherproductscolors img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #b7b4b4;
+}
+  .otherproductscolors a{
+    border: 1px solid grey;
+    border-radius: 50%;
+    line-height: 0;
+    padding: 2px;
+  }
+  .imageblock{
+    width: 30px;
+    height: 30px;
+    position: relative;
+    margin: auto;
+    border-radius: 50%;
+  }
+  .imageblock:after {
+    content: "";
+    position: absolute;
+    width: calc(100% + 6px);
+    height: calc(100% + 6px);
+    top: -3px;
+    left: -3px;
+    /* border: 1px solid #b7b4b4; */
+    border-radius: 50%;
+}
+  @media screen and (max-width: 768px) {
+      /* .otherproductscolors{
+        justify-content: center;
+      } */
+  }
+</style>
+
+<div class="productotheroptions">
+  <label class="variant__label"><span class="ProductForm__Label--inner">Metal</span></label>
+  <div class="otherproductscolors">
+    {% for data in product.metafields.custom.custom_variant.value %}
+    <a href="{{ data.url }}" style=";margin-right: 10px;">
+     <img src="{{ data.metafields.custom.metal_image |  img_url: '20px' }}">
+    </a>
+      {% endfor %}
+  </div>
+</div>
+{% endif %}

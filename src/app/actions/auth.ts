@@ -1,6 +1,6 @@
 "use server";
 
-import { newOnboardingOpen, ONBOARDING_CLOSED_MESSAGE } from "@/lib/onboarding";
+import { registrationOpen, ONBOARDING_CLOSED_MESSAGE } from "@/lib/onboarding";
 import { z } from "zod";
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
@@ -50,7 +50,7 @@ function isUniqueViolation(e: unknown): { constraint?: string } | null {
 }
 
 export async function sendOtpAction(email: string): Promise<{ ok: boolean; error?: string }> {
-  if (!newOnboardingOpen()) return { ok: false, error: ONBOARDING_CLOSED_MESSAGE };
+  if (!(await registrationOpen())) return { ok: false, error: ONBOARDING_CLOSED_MESSAGE };
   const cleanEmail = String(email || "").trim().toLowerCase();
   if (!cleanEmail || !cleanEmail.includes("@")) {
     return { ok: false, error: "Please enter a valid email address" };
@@ -81,7 +81,7 @@ export async function sendOtpAction(email: string): Promise<{ ok: boolean; error
 }
 
 export async function registerAction(_prev: ActionState, form: FormData): Promise<ActionState> {
-  if (!newOnboardingOpen()) return { error: ONBOARDING_CLOSED_MESSAGE };
+  if (!(await registrationOpen())) return { error: ONBOARDING_CLOSED_MESSAGE };
   const ip = await clientIp();
   const rl = await rateLimit(`register:${ip}`, 5, 600); // 5 signups / 10 min / IP
   if (!rl.ok) return { error: `Too many attempts. Try again in ${rl.retryAfter}s.` };
@@ -111,7 +111,8 @@ export async function registerAction(_prev: ActionState, form: FormData): Promis
   const isFirstUser = firstUser.length === 0;
 
   let sponsorId: string | null = null;
-  if (!isFirstUser) {
+  const rootOpen = !isFirstUser && !ref && (await (await import("@/lib/onboarding")).rootSignupOpen());
+  if (!isFirstUser && !rootOpen) {
     if (!ref) {
       return { error: "Referral code is required" };
     }
@@ -157,7 +158,9 @@ export async function registerAction(_prev: ActionState, form: FormData): Promis
   // Purge cached pages so dashboard loads fresh data for this user
   const { revalidatePath } = await import("next/cache");
   revalidatePath("/", "layout");
-  redirect("/dashboard");
+  // With the new income plan on, every new member lands straight on its page.
+  const { loadConfig } = await import("@/lib/newPlan/core");
+  redirect((await loadConfig()).enabled ? "/dashboard/new-plan" : "/dashboard");
 }
 
 export async function loginAction(_prev: ActionState, form: FormData): Promise<ActionState> {
@@ -186,7 +189,7 @@ export async function loginAction(_prev: ActionState, form: FormData): Promise<A
   const { revalidatePath } = await import("next/cache");
   revalidatePath("/", "layout");
 
-  const fallback = user.role === "admin" ? "/admin" : "/dashboard";
+  const fallback = user.role === "admin" ? "/admin/np" : "/dashboard";
   const next = safeNext(form.get("next"));
   // never bounce a non-admin into the admin area (middleware would eject them anyway)
   const target = next && !(next.startsWith("/admin") && user.role !== "admin") ? next : fallback;

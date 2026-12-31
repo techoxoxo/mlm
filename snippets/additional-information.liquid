@@ -1,0 +1,134 @@
+<style>
+  .product-attribute-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.product-attribute-table td {
+  padding: 10px 0;
+  vertical-align: top;
+  color: #333;
+}
+
+.product-attribute-table td:first-child {
+  font-weight: 500;
+  color: #222;
+  white-space: nowrap;
+}
+
+.product-attribute-table td + td {
+  text-align: right;
+  color: #555;
+}
+
+.product-attribute-table tr {
+  border-bottom: 1px dotted #ccc;
+}
+
+</style>
+<table class="product-attribute-table">
+  {% if product.metafields.custom.chain_length !=blank %}
+  <tr>
+    <td>Chain Length</td>
+    <td>{{ product.metafields.custom.chain_length }}</td>
+  </tr>
+  {% endif %}
+   {% if product.metafields.custom.birthstone !=blank %}
+  <tr>
+    <td>Birthstone</td>
+    <td>{{ product.metafields.custom.birthstone }}</td>
+  </tr>
+  {% endif %}
+  {% if product.metafields.custom.gemstone !=blank %}
+  <tr>
+    <td>Gemstone</td>
+    <td>{{ product.metafields.custom.gemstone }}</td>
+  </tr>
+  {% endif %}
+  {% if product.metafields.custom.hoops_type !=blank %}
+  <tr>
+    <td>Hoops Type</td>
+    <td>{{ product.metafields.custom.hoops_type }}</td>
+  </tr>
+  {% endif %}
+  {% if product.metafields.custom.metal !=blank %}
+  <tr>
+    <td>Metal</td>
+    <td>{{ product.metafields.custom.metal }}</td>
+  </tr>
+  {% endif %}
+   {% if product.metafields.custom.hoops_sizel !=blank %}
+  <tr>
+    <td>Hoops Size</td>
+    <td>{{ product.metafields.custom.hoops_size }}</td>
+  </tr>
+  {% endif %}
+  {% if product.metafields.custom.hallmarking !=blank %}
+  <tr>
+    <td>Hallmarking</td>
+    <td>{{ product.metafields.custom.hallmarking }}</td>
+  </tr>
+  {% endif %}
+  {% if product.metafields.custom.chain_type !=blank %}
+  <tr>
+    <td>Chain Type</td>
+    <td>{{ product.metafields.custom.chain_type }}</td>
+  </tr>
+  {% endif %}
+   {% if product.metafields.custom.chain !=blank %}
+  <tr>
+    <td>Chain</td>
+    <td>{{ product.metafields.custom.chain }}</td>
+  </tr>
+  {% endif %}
+    {% if product.metafields.custom.thickness !=blank %}
+  <tr>
+    <td>Thickness</td>
+    <td>{{ product.metafields.custom.thickness }}</td>
+  </tr>
+  {% endif %}
+  {% if product.metafields.custom.size !=blank %}
+  <tr>
+    <td>Size</td>
+    <td>{{ product.metafields.custom.size }}</td>
+  </tr>
+  {% endif %}
+   {% if product.metafields.custom.shape !=blank %}
+  <tr>
+    <td>Shape</td>
+    <td>{{ product.metafields.custom.shape }}</td>
+  </tr>
+  {% endif %}
+    {% if product.metafields.custom.second_letter !=blank %}
+  <tr>
+    <td>Second Letter</td>
+    <td>{{ product.metafields.custom.second_letter }}</td>
+  </tr>
+  {% endif %}
+  {% if product.metafields.custom.piece_s !=blank %}
+  <tr>
+    <td>Piece/s</td>
+    <td>{{ product.metafields.custom.piece_s }}</td>
+  </tr>
+  {% endif %}
+  {% if product.metafields.custom.option !=blank %}
+  <tr>
+    <td>Option</td>
+    <td>{{ product.metafields.custom.option }}</td>
+  </tr>
+  {% endif %}
+  {% if product.metafields.custom.recommended_for !=blank %}
+  <tr>
+    <td>Recommended for</td>
+    <td>{{ product.metafields.custom.recommended_for }}</td>
+  </tr>
+  {% endif %}
+  {% if product.metafields.custom.product_type !=blank %}
+  <tr>
+    <td>Product Type</td>
+    <td>{{ product.metafields.custom.product_type }}</td>
+  </tr>
+  {% endif %}
+</table>

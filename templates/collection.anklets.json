@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_BemyWE": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<h3>A Detail Worth Noticing</h3><p>The smallest details can sometimes leave the greatest impression. Our Anklets collection brings jewellery a little lower, creating an effortless finishing touch that adds personality without overwhelming the look.</p><p>Explore delicate anklets designed to sit beautifully around the ankle, from understated everyday styles to pieces with added detail and character. Wear one on its own for a subtle glimmer or layer different designs when you want your styling to feel more expressive.</p><p>An anklet is jewellery with a naturally relaxed spirit. It works beautifully with summer dressing, bare ankles, and everyday essentials, yet can just as easily become an unexpected detail beneath tailored or casual looks. It is a simple way to introduce another layer of personality to an outfit without changing everything else.</p><p>Thoughtfully crafted with an emphasis on quality, comfort, and lasting style, our anklets are designed to become pieces you enjoy returning to. Whether you are treating yourself or looking for something a little different to gift, discover jewellery that proves beautiful style does not always have to be obvious.</p><p>Add a little shine where they least expect it.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_BemyWE"
+  ]
+}

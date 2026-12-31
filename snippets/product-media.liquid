@@ -1,0 +1,597 @@
+{%- if product.media.size > 0 -%}
+  {%- assign selected_media = product.selected_variant.featured_media | default: product.featured_media -%}
+
+  {%- comment -%}
+    Variant image filtering via the alt-tag "#" convention (Focal/Maestrooo hack).
+    Media whose option group does not match the currently selected option are collected
+    into filtered_media_ids and skipped entirely below.
+  {%- endcomment -%}
+  {% assign filtered_media_ids = '' %}
+  {%- for media in product.media -%}
+    {%- if media.alt contains '#' -%}
+      {%- assign alt_parts = media.alt | split: '#' -%}
+      {%- assign media_group_parts = alt_parts.last | split: '_' -%}
+      {%- assign option = product.options_by_name[media_group_parts.first] -%}
+      {%- assign option_value = option.selected_value | downcase -%}
+      {%- assign downcase_group_value = media_group_parts.last | strip | downcase -%}
+      {%- if option_value != downcase_group_value -%}
+        {%- assign filtered_media_ids = filtered_media_ids | append: media.id | append: ',' -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign filtered_media_ids = filtered_media_ids | split: ',' | compact -%}
+
+  {%- comment -%} Count visible (non-filtered) media {%- endcomment -%}
+  {%- assign visible_count = 0 -%}
+  {%- for media in product.media -%}
+    {%- assign mid = media.id | append: '' -%}
+    {%- unless filtered_media_ids contains mid -%}{%- assign visible_count = visible_count | plus: 1 -%}{%- endunless -%}
+  {%- endfor -%}
+
+  <tjs-gallery class="tjs-gallery product__media" data-zoom="{{ section.settings.enable_image_zoom }}" product-handle="{{ product.handle }}">
+    <div class="tjs-gallery__stage">
+      {%- assign slide_index = 0 -%}
+      {%- for media in product.media -%}
+        {%- assign mid = media.id | append: '' -%}
+        {%- unless filtered_media_ids contains mid -%}
+          {%- assign is_active = false -%}
+          {%- if selected_media.id == media.id -%}{%- assign is_active = true -%}{%- endif -%}
+          {%- if is_active -%}{%- assign loading = 'eager' -%}{%- else -%}{%- assign loading = 'lazy' -%}{%- endif -%}
+
+          <div class="tjs-gallery__slide{% if is_active %} is-active{% endif %}" data-media-id="{{ media.id }}" data-index="{{ slide_index }}" data-media-type="{{ media.media_type }}">
+            {%- case media.media_type -%}
+              {%- when 'image' -%}
+                {%- if is_active -%}
+                  {{ media | image_url: width: media.width | image_tag: loading: 'eager', fetchpriority: 'high', decoding: 'async', sizes: '(max-width: 999px) 100vw, 60vw', widths: '400,600,800,1000,1200,1400,1600,1800,2000,2400', class: 'tjs-gallery__image' }}
+                {%- else -%}
+                  {{ media | image_url: width: media.width | image_tag: loading: 'lazy', decoding: 'async', sizes: '(max-width: 999px) 100vw, 60vw', widths: '400,600,800,1000,1200,1400,1600,1800,2000,2400', class: 'tjs-gallery__image' }}
+                {%- endif -%}
+
+              {%- when 'video' -%}
+                <native-video class="video-wrapper video-wrapper--native" style="--aspect-ratio: {{ media.aspect_ratio }}">
+                  {%- unless section.settings.enable_video_autoplay -%}
+                    <div class="video-wrapper__poster">
+                      {{ media.preview_image | image_url: width: media.preview_image.width | image_tag: loading: 'lazy', sizes: '(max-width: 999px) calc(100vw - 48px), 640px', widths: '400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200', class: 'video-wrapper__poster-image' }}
+                      <div class="video-wrapper__poster-content">
+                        <button type="button" class="video-wrapper__play-button" title="{{ 'general.accessibility.play_video' | t | escape }}">
+                          {%- render 'icon' with 'play', width: 72, height: 72 -%}
+                        </button>
+                      </div>
+                    </div>
+                  {%- endunless -%}
+                  <template>
+                    {{- media | video_tag: image_size: '1024x', controls: true, autoplay: true, muted: section.settings.enable_video_autoplay, loop: section.settings.enable_video_looping -}}
+                  </template>
+                </native-video>
+
+              {%- when 'external_video' -%}
+                <external-video provider="{{ media.host | escape }}" class="video-wrapper">
+                  {%- unless section.settings.enable_video_autoplay -%}
+                    <div class="video-wrapper__poster">
+                      {{ media.preview_image | image_url: width: media.preview_image.width | image_tag: loading: 'lazy', sizes: '(max-width: 999px) calc(100vw - 48px), 640px', widths: '400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200', class: 'video-wrapper__poster-image' }}
+                      <div class="video-wrapper__poster-content">
+                        <button type="button" class="video-wrapper__play-button" title="{{ 'general.accessibility.play_video' | t | escape }}">
+                          {%- render 'icon' with 'play', width: 72, height: 72 -%}
+                        </button>
+                      </div>
+                    </div>
+                  {%- endunless -%}
+                  <template>
+                    {%- if media.host == 'youtube' -%}
+                      {{- media | external_video_url: enablejsapi: true, loop: section.settings.enable_video_looping, mute: section.settings.enable_video_autoplay, autoplay: true, playlist: media.external_id | external_video_tag -}}
+                    {%- elsif media.host == 'vimeo' -%}
+                      {{- media | external_video_url: autopause: true, loop: section.settings.enable_video_looping, muted: section.settings.enable_video_autoplay, autoplay: true | external_video_tag -}}
+                    {%- else -%}
+                      {{- media | external_video_tag: image_size: '1024x' -}}
+                    {%- endif -%}
+                  </template>
+                </external-video>
+
+              {%- when 'model' -%}
+                <model-media product-handle="{{ product.handle }}" class="model-wrapper">
+                  {{- media | model_viewer_tag: image_size: '1024x', reveal: 'interaction', toggleable: true -}}
+                </model-media>
+            {%- endcase -%}
+          </div>
+          {%- assign slide_index = slide_index | plus: 1 -%}
+        {%- endunless -%}
+      {%- endfor -%}
+
+      {%- if section.settings.enable_image_zoom -%}
+        <button type="button" class="tjs-gallery__zoom-btn" data-tjs-zoom aria-label="{{ 'product.general.zoom' | t | escape }}">
+          {%- render 'icon' with 'image-zoom' -%}
+        </button>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Navigation Buttons {%- endcomment -%}
+    {%- if visible_count > 1 -%}
+      <div class="tjs-gallery__nav-wrapper">
+        <button type="button" class="tjs-gallery__nav-btn tjs-gallery__nav-btn--prev" aria-label="Previous image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" class="tjs-gallery__nav-btn tjs-gallery__nav-btn--next" aria-label="Next image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    {%- endif -%}
+
+    {%- assign first_3d_model = product.media | where: 'media_type', 'model' | first -%}
+    {%- if first_3d_model -%}
+      <button class="product__view-in-space button button--ternary button--full" data-shopify-xr data-shopify-model3d-id="{{ first_3d_model.id }}" data-shopify-model3d-default-id="{{ first_3d_model.id }}" data-shopify-title="{{ product.title | escape }}" data-shopify-xr-hidden>
+        {%- render 'icon', icon: 'media-view-in-space' -%} {{- 'product.general.view_in_space' | t -}}
+      </button>
+    {%- endif -%}
+
+    {%- if visible_count > 1 -%}
+      <div class="tjs-gallery__thumbs hide-scrollbar {% unless section.settings.show_thumbnails_on_mobile %}tjs-gallery__thumbs--desktop-only{% endunless %}">
+        {%- assign thumb_index = 0 -%}
+        {%- for media in product.media -%}
+          {%- assign mid = media.id | append: '' -%}
+          {%- unless filtered_media_ids contains mid -%}
+            {%- assign is_active = false -%}
+            {%- if selected_media.id == media.id -%}{%- assign is_active = true -%}{%- endif -%}
+            <button type="button" class="tjs-gallery__thumb{% if is_active %} is-active{% endif %}" data-tjs-thumb="{{ thumb_index }}" data-media-id="{{ media.id }}" {% if is_active %}aria-current="true"{% endif %} aria-label="{{ 'general.accessibility.go_to_slide' | t: num: forloop.index }}">
+              {{ media.preview_image | image_url: width: media.preview_image.width | image_tag: loading: 'eager', sizes: '(max-width: 999px) 72px, 64px', widths: '64,72,128,144' }}
+              {%- case media.media_type -%}
+                {%- when 'model' -%}
+                  <span class="tjs-gallery__thumb-badge">{% render 'icon', icon: 'media-model-badge', width: 16, height: 16 %}</span>
+                {%- when 'video' or 'external_video' -%}
+                  <span class="tjs-gallery__thumb-badge">{% render 'icon', icon: 'media-video-badge', width: 16, height: 16 %}</span>
+              {%- endcase -%}
+            </button>
+            {%- assign thumb_index = thumb_index | plus: 1 -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </tjs-gallery>
+
+  <style>
+    .tjs-gallery {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      position: relative;
+      /* Image height cap — tweak these two values to taste */
+      --tjs-stage-height: min(74vh, 680px);
+      --tjs-stage-height-mobile: min(64vh, 560px);
+    }
+    .tjs-gallery__stage {
+      display: flex;
+      gap: 0;
+      width: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      background: none;
+      border-radius: 4px;
+      position: relative; /* Ensure offsetParent for slides is the stage */
+    }
+    .tjs-gallery__stage::-webkit-scrollbar { display: none; }
+    /* Two images per view on desktop, one on mobile */
+    .tjs-gallery__slide {
+      position: relative;
+      flex: 0 0 auto;
+      height: var(--tjs-stage-height);
+      scroll-snap-align: start;
+    }
+    .tjs-gallery__slide img,
+    .tjs-gallery__slide .video-wrapper,
+    .tjs-gallery__slide .model-wrapper {
+      width: auto;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .tjs-gallery__image { cursor: zoom-in; }
+    .tjs-gallery__stage.is-hovering-left .tjs-gallery__image {
+      cursor: var(--arrow-left-svg-url) 0 5, w-resize !important;
+    }
+    .tjs-gallery__stage.is-hovering-right .tjs-gallery__image {
+      cursor: var(--arrow-right-svg-url) 12 5, e-resize !important;
+    }
+
+    .tjs-gallery__zoom-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      width: 40px;
+      height: 40px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(4px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2a2622;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .tjs-gallery__zoom-btn:hover { background: #fff; transform: scale(1.05); }
+    .tjs-gallery__zoom-btn svg { width: 18px; height: 18px; }
+
+    .tjs-gallery__thumbs {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      margin-left: 24px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tjs-gallery__thumbs::-webkit-scrollbar { display: none; }
+    .tjs-gallery__thumb {
+      position: relative;
+      flex: 0 0 auto;
+      width: 64px;
+      height: 64px;
+      padding: 0;
+      border: 1px solid rgba(0,0,0,0.10);
+      border-radius: 6px;
+      background: none;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .tjs-gallery__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tjs-gallery__thumb:hover { transform: translateY(-1px); }
+    .tjs-gallery__thumb.is-active { border-color: {{ settings.color_accent | default: '#BA9806' }}; border-width: 2px; }
+    .tjs-gallery__thumb-badge {
+      position: absolute; top: 4px; right: 4px;
+      display: flex; color: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5));
+    }
+
+    .tjs-gallery__stage::after {
+      content: '';
+      display: block;
+      flex: 0 0 500px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    @media screen and (max-width: 999px) {
+      .tjs-gallery__stage::after {
+        display: none;
+      }
+      .tjs-gallery__thumbs--desktop-only { display: none; }
+      .tjs-gallery__thumb { width: 56px; height: 56px; }
+      .tjs-gallery__slide {
+        flex: 0 0 100%;
+        height: var(--tjs-stage-height-mobile);
+      }
+      .tjs-gallery__slide img,
+      .tjs-gallery__slide .video-wrapper,
+      .tjs-gallery__slide .model-wrapper {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .tjs-gallery__nav-wrapper {
+      position: absolute;
+      top: calc(var(--tjs-stage-height) - 60px);
+      left: 20px;
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .tjs-gallery__nav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4) !important;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #1a1a1a;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      transition: all 0.2s ease;
+    }
+    
+    .tjs-gallery__nav-btn:hover {
+      background: rgba(255, 255, 255, 0.75) !important;
+      transform: scale(1.05);
+    }
+    
+    .tjs-gallery__nav-btn:active {
+      transform: scale(0.95);
+    }
+    
+    .tjs-gallery__nav-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2.2px;
+    }
+
+    @media screen and (max-width: 999px) {
+      .tjs-gallery__nav-wrapper {
+        top: calc(var(--tjs-stage-height-mobile) - 50px);
+        left: 14px;
+      }
+      .tjs-gallery__nav-btn {
+        width: 36px;
+        height: 36px;
+      }
+      .tjs-gallery__nav-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    /* Lightbox / zoom overlay */
+    .tjs-zoom {
+      position: fixed; inset: 0; z-index: 100000;
+      background: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden; transition: opacity 0.25s ease;
+    }
+    .tjs-zoom.is-open { opacity: 1; visibility: visible; }
+    .tjs-zoom__img { max-width: 92vw; max-height: 90vh; object-fit: contain; }
+    .tjs-zoom__btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 52px; height: 52px; border: none; border-radius: 50%;
+      background: rgba(0,0,0,0.06); color: #2a2622; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s ease;
+    }
+    .tjs-zoom__btn:hover { background: rgba(0,0,0,0.14); }
+    .tjs-zoom__btn svg { width: 24px; height: 24px; }
+    .tjs-zoom__prev { left: 20px; }
+    .tjs-zoom__next { right: 20px; }
+    .tjs-zoom__close { top: 20px; right: 20px; transform: none; width: 44px; height: 44px; }
+    @media screen and (max-width: 749px) {
+      .tjs-zoom__prev { left: 8px; } .tjs-zoom__next { right: 8px; }
+      .tjs-zoom__btn { width: 44px; height: 44px; }
+    }
+  </style>
+
+  <script>
+    (function () {
+      if (customElements.get('tjs-gallery')) return;
+      customElements.define('tjs-gallery', class extends HTMLElement {
+        connectedCallback() {
+          this.stage = this.querySelector('.tjs-gallery__stage');
+          this.slides = Array.from(this.querySelectorAll('.tjs-gallery__slide'));
+          this.thumbs = Array.from(this.querySelectorAll('.tjs-gallery__thumb'));
+          this.zoomEnabled = this.getAttribute('data-zoom') === 'true';
+          this._activeIndex = Math.max(0, this.slides.findIndex((s) => s.classList.contains('is-active')));
+
+          // Thumbnail navigation — scrolls the track to that image
+          this.thumbs.forEach((thumb) => {
+            thumb.addEventListener('click', () => {
+              this.select(parseInt(thumb.getAttribute('data-tjs-thumb'), 10));
+            });
+          });
+
+          // Keep the active thumbnail in sync with the scroll position
+          let raf = null;
+          this.stage.addEventListener('scroll', () => {
+            if (raf) return;
+            raf = requestAnimationFrame(() => { raf = null; this.syncFromScroll(); });
+          }, { passive: true });
+
+          // Left/Right Hover & Click Navigation on the Main Image Area (Desktop only)
+          this.stage.addEventListener('mousemove', (e) => {
+            if (window.matchMedia('(max-width: 999px)').matches) return;
+
+            const rect = this.stage.getBoundingClientRect();
+            const visibleWidth = this.stage.clientWidth;
+            const x = e.clientX - rect.left;
+
+            // Don't show custom cursor on video/model slides
+            const activeSlide = this.slides[this._activeIndex];
+            const isMedia = activeSlide && ['video', 'external_video', 'model'].includes(activeSlide.getAttribute('data-media-type'));
+            if (isMedia) {
+              this.stage.classList.remove('is-hovering-left', 'is-hovering-right');
+              return;
+            }
+
+            if (x < visibleWidth / 2) {
+              this.stage.classList.add('is-hovering-left');
+              this.stage.classList.remove('is-hovering-right');
+            } else {
+              this.stage.classList.add('is-hovering-right');
+              this.stage.classList.remove('is-hovering-left');
+            }
+          });
+
+          this.stage.addEventListener('mouseleave', () => {
+            this.stage.classList.remove('is-hovering-left', 'is-hovering-right');
+          });
+
+          this.stage.addEventListener('click', (e) => {
+            if (window.matchMedia('(max-width: 999px)').matches) return;
+            
+            // Ignore if clicked on zoom button
+            if (e.target.closest('[data-tjs-zoom]') || e.target.closest('.tjs-gallery__zoom-btn')) return;
+
+            const activeSlide = this.slides[this._activeIndex];
+            const isMedia = activeSlide && ['video', 'external_video', 'model'].includes(activeSlide.getAttribute('data-media-type'));
+            if (isMedia) return;
+
+            if (e.target.closest('.tjs-gallery__image')) {
+              e.preventDefault();
+              e.stopPropagation();
+              const rect = this.stage.getBoundingClientRect();
+              const visibleWidth = this.stage.clientWidth;
+              const x = e.clientX - rect.left;
+
+              if (x < visibleWidth / 2) {
+                this.select(this._activeIndex - 1);
+              } else {
+                this.select(this._activeIndex + 1);
+              }
+            }
+          });
+
+          // Zoom on image click or zoom button
+          if (this.zoomEnabled) {
+            this.addEventListener('click', (e) => {
+              if (e.target.closest('[data-tjs-zoom]') || e.target.closest('.tjs-gallery__zoom-btn')) {
+                e.preventDefault();
+                this.openZoom(this._activeIndex);
+              } else if (e.target.closest('.tjs-gallery__image')) {
+                if (window.matchMedia('(max-width: 999px)').matches) {
+                  e.preventDefault();
+                  const slideEl = e.target.closest('.tjs-gallery__slide');
+                  const idx = slideEl ? this.slides.indexOf(slideEl) : this._activeIndex;
+                  this.openZoom(idx);
+                }
+              }
+            });
+          }
+
+          // Previous / Next Button Navigation
+          this.btnPrev = this.querySelector('.tjs-gallery__nav-btn--prev');
+          this.btnNext = this.querySelector('.tjs-gallery__nav-btn--next');
+
+          if (this.btnPrev) {
+            this.btnPrev.addEventListener('click', (e) => {
+              e.preventDefault();
+              this.select(this._activeIndex - 1);
+            });
+          }
+          if (this.btnNext) {
+            this.btnNext.addEventListener('click', (e) => {
+              e.preventDefault();
+              this.select(this._activeIndex + 1);
+            });
+          }
+
+          // Keyboard arrows when focused within the gallery
+          this.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') { this.select(this._activeIndex - 1); }
+            else if (e.key === 'ArrowRight') { this.select(this._activeIndex + 1); }
+          });
+
+          // Align the track to the initially-selected image (no animation on load)
+          if (this._activeIndex > 0) {
+            const prev = this.stage.style.scrollBehavior;
+            this.stage.style.scrollBehavior = 'auto';
+            this.stage.scrollLeft = this.slides[this._activeIndex].offsetLeft;
+            this.stage.style.scrollBehavior = prev || '';
+          }
+          this.setActiveThumb(this._activeIndex);
+        }
+
+        currentIndex() { return this._activeIndex || 0; }
+
+        setActiveThumb(index) {
+          this._activeIndex = index;
+          this.thumbs.forEach((t, i) => {
+            const on = i === index;
+            t.classList.toggle('is-active', on);
+            if (on) { t.setAttribute('aria-current', 'true'); } else { t.removeAttribute('aria-current'); }
+          });
+        }
+
+        // Determine the left-most visible slide and mark its thumbnail active
+        syncFromScroll() {
+          const sl = this.stage.scrollLeft;
+          let best = 0, bestDist = Infinity;
+          this.slides.forEach((s, i) => {
+            const d = Math.abs(s.offsetLeft - sl);
+            if (d < bestDist) { bestDist = d; best = i; }
+          });
+          this.setActiveThumb(best);
+        }
+
+        select(index) {
+          if (!this.slides.length) return;
+          const n = this.slides.length;
+          index = ((index % n) + n) % n; // wrap around
+          this.stage.scrollTo({ left: this.slides[index].offsetLeft, behavior: 'smooth' });
+          this.setActiveThumb(index);
+        }
+
+        imageSlides() {
+          return this.slides.filter((s) => s.getAttribute('data-media-type') === 'image');
+        }
+
+        openZoom(index) {
+          if (typeof index !== 'number') index = this.currentIndex();
+          const slide = this.slides[index];
+          if (!slide || slide.getAttribute('data-media-type') !== 'image') return;
+          this._zoomIndex = index;
+          this.buildZoom();
+          this._zoomOpen = true;
+          this.renderZoom(index);
+          document.body.style.overflow = 'hidden';
+          requestAnimationFrame(() => this._overlay.classList.add('is-open'));
+        }
+
+        closeZoom() {
+          this._zoomOpen = false;
+          if (this._overlay) this._overlay.classList.remove('is-open');
+          document.body.style.overflow = '';
+        }
+
+        renderZoom(index) {
+          const slide = this.slides[index];
+          if (!slide) return;
+          const img = slide.querySelector('img');
+          if (!img) return;
+          this._zoomImg.src = img.currentSrc || img.src;
+          this._zoomImg.alt = img.alt || '';
+        }
+
+        buildZoom() {
+          if (this._overlay) return;
+          const ov = document.createElement('div');
+          ov.className = 'tjs-zoom';
+          ov.innerHTML =
+            '<img class="tjs-zoom__img" alt="">' +
+            '<button class="tjs-zoom__btn tjs-zoom__close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
+            '<button class="tjs-zoom__btn tjs-zoom__prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="15 18 9 12 15 6"/></svg></button>' +
+            '<button class="tjs-zoom__btn tjs-zoom__next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="9 18 15 12 9 6"/></svg></button>';
+          document.body.appendChild(ov);
+          this._overlay = ov;
+          this._zoomImg = ov.querySelector('.tjs-zoom__img');
+
+          ov.querySelector('.tjs-zoom__close').addEventListener('click', () => this.closeZoom());
+          ov.addEventListener('click', (e) => { if (e.target === ov) this.closeZoom(); });
+          ov.querySelector('.tjs-zoom__prev').addEventListener('click', () => this.zoomStep(-1));
+          ov.querySelector('.tjs-zoom__next').addEventListener('click', () => this.zoomStep(1));
+          document.addEventListener('keydown', (e) => {
+            if (!this._zoomOpen) return;
+            if (e.key === 'Escape') this.closeZoom();
+            else if (e.key === 'ArrowLeft') this.zoomStep(-1);
+            else if (e.key === 'ArrowRight') this.zoomStep(1);
+          });
+        }
+
+        // Step to the next/previous IMAGE slide (skips video/model) and sync the stage
+        zoomStep(dir) {
+          const images = this.imageSlides();
+          if (images.length < 2) return;
+          const current = this.slides[this._zoomIndex];
+          let pos = images.indexOf(current);
+          if (pos < 0) pos = 0;
+          const next = images[((pos + dir) % images.length + images.length) % images.length];
+          const nextIndex = this.slides.indexOf(next);
+          this._zoomIndex = nextIndex;
+          this.renderZoom(nextIndex);
+          this.select(nextIndex); // keep the underlying track in sync
+        }
+
+        disconnectedCallback() {
+          if (this._overlay && this._overlay.parentNode) this._overlay.parentNode.removeChild(this._overlay);
+          this._overlay = null;
+          document.body.style.overflow = '';
+        }
+      });
+    })();
+  </script>
+{%- endif -%}

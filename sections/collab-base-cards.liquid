@@ -1,0 +1,93 @@
+{% style %}
+  .cb-cards-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+  }
+{% endstyle %}
+
+{% if section.blocks.size > 0 %}
+  <div class="cb-section cb-cards cb-cards-{{ section.id }}">
+    <div class="cb-cards-grid">
+      {% for block in section.blocks %}
+        <div class="cb-bottom-card" {{ block.shopify_attributes }}>
+          {% if block.settings.image != blank %}
+            <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ block.settings.image.alt | escape }}">
+          {% else %}
+            {{ 'image' | placeholder_svg_tag: 'cb-placeholder' }}
+          {% endif %}
+          <div style="background-color: {{ block.settings.card_bg_color }}; padding: 20px; margin-top: -5px; height: 100%;">
+            <div class="cb-bottom-card-title" style="color: {{ block.settings.title_color }};">{{ block.settings.title }}</div>
+            <div class="cb-bottom-card-text" style="color: {{ block.settings.text_color }};">{{ block.settings.text }}</div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Collab Base Cards",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background Color",
+      "default": "#f4efea"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Info Card",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Image"
+        },
+        {
+          "type": "color",
+          "id": "card_bg_color",
+          "label": "Card Text Background Color",
+          "default": "#decabc"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "Card Title"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Card Text",
+          "default": "Card description text goes here..."
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#ffffff"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collab Base Cards",
+      "blocks": [
+        { "type": "card" },
+        { "type": "card" },
+        { "type": "card" }
+      ]
+    }
+  ]
+}
+{% endschema %}

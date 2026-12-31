@@ -1,0 +1,767 @@
+<section class="impact-mission" data-section-id="{{ section.id }}">
+  <div class="impact-mission__bg-wrapper">
+    <div class="impact-mission__background">
+      {% if section.settings.image %}
+        <img src="{{ section.settings.image | img_url: '2000x' }}" alt="{{ section.settings.title | escape }}" class="impact-mission__bg-img" loading="lazy">
+      {% else %}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'impact-mission__bg-img' }}
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="impact-mission__container">
+    <div class="impact-mission__content-box">
+      <h2 class="impact-mission__title">{{ section.settings.title }}</h2>
+      <div class="impact-mission__text">
+        {{ section.settings.text }}
+      </div>
+      
+      {% if section.settings.subtitle != blank %}
+        <div class="impact-mission__subtitle-wrap">
+          <span class="impact-mission__line"></span>
+          <span class="impact-mission__subtitle">{{ section.settings.subtitle }}</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if section.settings.carousel_collection != blank %}
+    <div class="impact-mission__carousel-wrapper" data-speed="{{ section.settings.carousel_speed }}" data-loop="{{ section.settings.enable_loop }}">
+      <div class="impact-mission__carousel-track">
+        {% for product in section.settings.carousel_collection.products limit: 6 %}
+          <a href="{{ product.url }}" class="impact-mission__carousel-item">
+            <div class="impact-mission__carousel-image-wrap">
+              <img src="{{ product.featured_image | img_url: '400x' }}" alt="{{ product.title | escape }}" loading="lazy" class="impact-mission__img-primary">
+              {% if product.media.size > 1 %}
+                <img src="{{ product.media[1] | image_url: width: 400 }}" alt="{{ product.media[1].alt | default: product.title | escape }}" loading="lazy" class="impact-mission__img-secondary">
+              {% endif %}
+              <!-- Dots -->
+              <div class="impact-mission__dots">
+                <span class="active"></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="impact-mission__carousel-info">
+              <div class="impact-mission__text-group">
+                <h4>{{ product.title }}</h4>
+                <p class="impact-mission__price">{{ product.price | money }}</p>
+              </div>
+              <div class="impact-mission__arrow-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </div>
+            </div>
+          </a>
+        {% endfor %}
+        <!-- Duplicate items for true infinite circular loop -->
+        {% if section.settings.enable_loop %}
+          {% for product in section.settings.carousel_collection.products limit: 6 %}
+            <a href="{{ product.url }}" class="impact-mission__carousel-item" aria-hidden="true">
+              <div class="impact-mission__carousel-image-wrap">
+                <img src="{{ product.featured_image | img_url: '400x' }}" alt="{{ product.title | escape }}" loading="lazy" class="impact-mission__img-primary">
+                {% if product.media.size > 1 %}
+                  <img src="{{ product.media[1] | image_url: width: 400 }}" alt="{{ product.media[1].alt | default: product.title | escape }}" loading="lazy" class="impact-mission__img-secondary">
+                {% endif %}
+                <div class="impact-mission__dots">
+                  <span class="active"></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="impact-mission__carousel-info">
+                <div class="impact-mission__text-group">
+                  <h4>{{ product.title }}</h4>
+                  <p class="impact-mission__price">{{ product.price | money }}</p>
+                </div>
+                <div class="impact-mission__arrow-btn">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </div>
+              </div>
+            </a>
+          {% endfor %}
+        {% endif %}
+      </div>
+      <!-- Navigation Buttons -->
+      <button class="impact-mission__nav impact-mission__nav--prev" aria-label="Previous">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <button class="impact-mission__nav impact-mission__nav--next" aria-label="Next">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+  {% endif %}
+
+</section>
+
+<!-- View All Button (outside section so it clears the absolute carousel) -->
+<div class="impact-mission__footer" id="im-footer-{{ section.id }}">
+  {% assign coll = section.settings.carousel_collection %}
+  <a href="{{ coll.url | default: '/collections' }}" class="impact-mission__view-all">
+    Shop the Collection
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+      <polyline points="12 5 19 12 12 19"></polyline>
+    </svg>
+  </a>
+</div>
+
+{% style %}
+  #im-footer-{{ section.id }} {
+    background-color: {{ section.settings.footer_bg_color }};
+  }
+  #im-footer-{{ section.id }} .impact-mission__view-all {
+    color: {{ section.settings.view_all_btn_color }};
+    border-color: {{ section.settings.view_all_btn_color }};
+    background-color: {{ section.settings.view_all_btn_bg }};
+  }
+  #im-footer-{{ section.id }} .impact-mission__view-all:hover {
+    background-color: {{ section.settings.view_all_btn_hover_bg }};
+    color: {{ section.settings.view_all_btn_hover_color }};
+    border-color: {{ section.settings.view_all_btn_hover_bg }};
+  }
+{% endstyle %}
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sectionId = "{{ section.id }}";
+      const section = document.querySelector(`.impact-mission[data-section-id="${sectionId}"]`);
+      if (!section) return;
+      
+      const track = section.querySelector('.impact-mission__carousel-track');
+      const prevBtn = section.querySelector('.impact-mission__nav--prev');
+      const nextBtn = section.querySelector('.impact-mission__nav--next');
+      const wrapper = section.querySelector('.impact-mission__carousel-wrapper');
+      
+      if (track && prevBtn && nextBtn && wrapper) {
+        const scrollAmount = 330; /* Item width + gap */
+        const speed = parseFloat(wrapper.dataset.speed) || 0;
+        const isLoop = wrapper.dataset.loop === 'true';
+        let isHovered = false;
+        let animationId;
+        
+        const autoScroll = () => {
+          if (!isHovered && speed > 0) {
+            track.scrollLeft += speed;
+            if (isLoop && track.scrollLeft >= track.scrollWidth / 2) {
+              track.scrollLeft = 0;
+            }
+          }
+          animationId = requestAnimationFrame(autoScroll);
+        };
+  
+        if (speed > 0) {
+          animationId = requestAnimationFrame(autoScroll);
+        }
+  
+        prevBtn.addEventListener('click', () => {
+          if (isLoop && track.scrollLeft <= 0) {
+            track.scrollLeft = track.scrollWidth / 2;
+          }
+          track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        });
+        
+        nextBtn.addEventListener('click', () => {
+          track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+          if (isLoop) {
+            setTimeout(() => {
+              if (track.scrollLeft >= track.scrollWidth / 2) {
+                 track.scrollLeft -= track.scrollWidth / 2;
+              }
+            }, 500);
+          }
+        });
+
+      track.addEventListener('mouseenter', () => isHovered = true);
+      track.addEventListener('mouseleave', () => isHovered = false);
+      prevBtn.addEventListener('mouseenter', () => isHovered = true);
+      prevBtn.addEventListener('mouseleave', () => isHovered = false);
+      nextBtn.addEventListener('mouseleave', () => isHovered = false);
+    }
+    
+    // GSAP Animations
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      const contentBox = section.querySelector('.impact-mission__content-box');
+      const bgImg = section.querySelector('.impact-mission__bg-img');
+      const carouselTrack = section.querySelector('.impact-mission__carousel-wrapper');
+      
+      if (contentBox) {
+        gsap.from(contentBox, {
+          scrollTrigger: {
+            trigger: section,
+            start: "top 90%",
+            toggleActions: "play none none reverse"
+          },
+          y: 50,
+          opacity: 0,
+          duration: 1,
+          ease: "power2.out"
+        });
+      }
+      
+      if (bgImg) {
+        gsap.to(bgImg, {
+          scrollTrigger: {
+            trigger: section,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true
+          },
+          scale: 1.1,
+          ease: "none"
+        });
+      }
+      
+      if (carouselTrack) {
+        gsap.from(carouselTrack, {
+          scrollTrigger: {
+            trigger: section,
+            start: "center 70%",
+            toggleActions: "play none none reverse"
+          },
+          y: 60,
+          opacity: 0,
+          duration: 1,
+          ease: "power3.out"
+        });
+      }
+    }
+  });
+</script>
+
+<style>
+  .impact-mission {
+    position: relative;
+    width: 100%;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 60px; /* Normal padding */
+    margin-bottom: 270px; /* Adjusted space for carousel */
+  }
+  
+  /* Create an inner wrapper for the background to keep overflow hidden */
+  .impact-mission__bg-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+  }
+  
+  .impact-mission__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .impact-mission__bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Optional overlay if the image is too bright */
+  .impact-mission__background::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.1);
+  }
+
+  .impact-mission__container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: flex-end; /* Aligns the box to the right */
+  }
+
+  .impact-mission__content-box {
+    background-color: {{ section.settings.content_bg_color }};
+    padding: 60px;
+    max-width: 550px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  }
+
+  .impact-mission__title {
+    font-family: 'Playfair Display', serif; /* Or Italiana depending on theme preference */
+    font-size: 3rem;
+    color: {{ section.settings.heading_color }};
+    margin-bottom: 25px;
+    line-height: 1.2;
+    font-weight: 400;
+  }
+  
+  .impact-mission__title em {
+    font-style: italic;
+  }
+
+  .impact-mission__text {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    color: {{ section.settings.text_color }};
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+  
+  .impact-mission__text strong {
+    font-weight: 600;
+    color: {{ section.settings.heading_color }};
+  }
+
+  .impact-mission__subtitle-wrap {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .impact-mission__line {
+    display: block;
+    width: 40px;
+    height: 1px;
+    background-color: {{ section.settings.accent_color }}; /* Elegant gold/beige tone */
+  }
+
+  .impact-mission__subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: {{ section.settings.heading_color }};
+    font-weight: 500;
+  }
+
+  /* Carousel Styles */
+  .impact-mission__carousel-wrapper {
+    position: absolute;
+    bottom: -250px; 
+    left: 0;
+    width: 100%;
+    z-index: 2; /* Lowered from 10 to prevent overlapping sticky header */
+    padding: 20px 0;
+  }
+  
+  .impact-mission__carousel-track {
+    display: flex;
+    gap: 30px;
+    padding: 0 40px; /* Space for buttons */
+    overflow-x: auto;
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  
+  .impact-mission__carousel-track::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+  }
+  
+  /* Navigation Buttons */
+  .impact-mission__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    z-index: 5;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+  
+  .impact-mission__nav:hover {
+    background: #ffffff;
+    transform: translateY(-50%) scale(1.05);
+  }
+  
+  .impact-mission__nav--prev {
+    left: 10px;
+  }
+  
+  .impact-mission__nav--next {
+    right: 10px;
+  }
+
+  .impact-mission__carousel-item {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    padding: 15px;
+    border-radius: 24px;
+    width: 300px;
+    flex: 0 0 auto;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  }
+  
+  .impact-mission__carousel-item:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  }
+
+  .impact-mission__carousel-image-wrap {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 20px;
+    background: #f8f8f8;
+    border-radius: 16px;
+  }
+
+  .impact-mission__carousel-image-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .impact-mission__carousel-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.4s ease, transform 0.6s ease;
+  }
+
+  .impact-mission__img-primary {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+    display: block;
+  }
+
+  .impact-mission__img-secondary {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    display: block;
+  }
+
+  @media screen and (pointer: fine) and (hover: hover) {
+    .impact-mission__carousel-item:hover .impact-mission__img-primary {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+    }
+    .impact-mission__carousel-item:hover .impact-mission__img-secondary {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1.04);
+    }
+    .impact-mission__carousel-item:hover .impact-mission__dots span:first-child {
+      background: rgba(255,255,255,0.4) !important;
+    }
+    .impact-mission__carousel-item:hover .impact-mission__dots span:nth-child(2) {
+      background: #ffffff !important;
+    }
+  }
+
+  .impact-mission__dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+  }
+
+  .impact-mission__dots span {
+    width: 6px;
+    height: 6px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+  }
+
+  .impact-mission__dots span.active {
+    background: #ffffff;
+  }
+
+  .impact-mission__carousel-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 5px 5px;
+  }
+
+  .impact-mission__text-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    max-width: 75%;
+  }
+
+  .impact-mission__carousel-info h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin: 0 0 8px 0;
+    color: #1a1a1a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .impact-mission__price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+    color: #d4af37; /* Luxury Gold */
+  }
+
+  .impact-mission__arrow-btn {
+    width: 44px;
+    height: 44px;
+    background: #f5f5f5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1a1a1a;
+    transition: background 0.3s ease;
+  }
+
+  .impact-mission__carousel-item:hover .impact-mission__arrow-btn {
+    background: #e8e8e8;
+  }
+
+  @media screen and (max-width: 900px) {
+    .impact-mission {
+      min-height: auto;
+      flex-direction: column;
+      margin-bottom: 50px;
+      padding-bottom: 0;
+    }
+    .impact-mission__bg-wrapper {
+      position: absolute;
+      height: 100%;
+      top: 0;
+      left: 0;
+    }
+    .impact-mission__background {
+      position: absolute;
+      height: 100%;
+    }
+    .impact-mission__container {
+      padding: 40px 20px;
+      justify-content: center;
+      margin-top: 0;
+    }
+    .impact-mission__content-box {
+      max-width: 100%;
+      padding: 40px 30px;
+    }
+    .impact-mission__title {
+      font-size: clamp(2.5rem, 8vw, 3rem);
+    }
+    .impact-mission__carousel-wrapper {
+      position: relative;
+      bottom: auto;
+      margin-top: 20px;
+      padding-bottom: 30px;
+    }
+    .impact-mission__carousel-track {
+      padding: 10px 20px 25px;
+      gap: 20px;
+    }
+    .impact-mission__carousel-item {
+      width: 250px;
+      background: #ffffff !important;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+    .impact-mission__nav {
+      display: none;
+    }
+  }
+
+  /* View All Footer */
+  .impact-mission__footer {
+    display: flex;
+    justify-content: center;
+    padding: 20px 40px 50px;
+    background-color: #f5f0eb; /* matches the section below */
+  }
+
+  .impact-mission__view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Inter', 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    text-decoration: none;
+    border: 1.5px solid #1a1a1a;
+    border-radius: 50px;
+    padding: 14px 36px;
+    background: #ffffff;
+    transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  .impact-mission__view-all svg {
+    transition: transform 0.3s ease;
+  }
+
+  .impact-mission__view-all:hover {
+    background-color: #1a1a1a;
+    color: #ffffff;
+  }
+
+  .impact-mission__view-all:hover svg {
+    transform: translateX(5px);
+  }
+
+  @media screen and (max-width: 900px) {
+    .impact-mission__footer {
+      padding: 20px 20px 40px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Impact Mission",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image"
+    },
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Heading",
+      "default": "Gilding <em>The Future</em>"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Body Text",
+      "default": "<p>Craftsmanship has a purpose beyond beauty. For every piece acquired from the Maison, 25% of the proceeds are dedicated to <strong>Horatio's Garden</strong>, nurturing restorative outdoor spaces in spinal injury centers across the United Kingdom.</p>"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Small Bottom Text",
+      "default": "OUR IMPACT MISSION"
+    },
+    {
+      "type": "header",
+      "content": "Charity Carousel"
+    },
+    {
+      "type": "collection",
+      "id": "carousel_collection",
+      "label": "Products to Showcase"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_loop",
+      "label": "Enable Infinite Loop",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "carousel_speed",
+      "label": "Auto-scroll Speed",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 1,
+      "info": "Set to 0 to disable auto-scroll"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "content_bg_color",
+      "label": "Content Box Background",
+      "default": "#fcfcfc"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#444444"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Line Color",
+      "default": "#b5a494"
+    },
+    {
+      "type": "header",
+      "content": "View All Button"
+    },
+    {
+      "type": "color",
+      "id": "footer_bg_color",
+      "label": "Footer Background",
+      "default": "#f5f0eb"
+    },
+    {
+      "type": "color",
+      "id": "view_all_btn_bg",
+      "label": "Button Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "view_all_btn_color",
+      "label": "Button Text & Border",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "view_all_btn_hover_bg",
+      "label": "Button Hover Background",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "view_all_btn_hover_color",
+      "label": "Button Hover Text",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Impact Mission"
+    }
+  ]
+}
+{% endschema %}

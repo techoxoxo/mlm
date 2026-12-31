@@ -1,0 +1,1577 @@
+{%- comment -%}
+  -----------------------------------------------------------------------------
+  Black Friday Festive Luxury Private Sale Banner
+  The Jewellery Store London
+  
+  Features:
+    - Festive Ambient Background with Warm Glowing Bokeh & Pine Accents
+    - Hanging Gold Filigree Baubles, Satin Ribbon Bows & Pine Garlands
+    - High-Fashion Editorial Typography (Playfair Display & Cinzel Decorative)
+    - Shimmering Gold Foil Gradient Heading
+    - Dynamic Dual-Stage Countdown Timer:
+        * Starts: Friday 27 Nov, 00:00 AM UK Time (2026-11-27T00:00:00Z)
+        * Ends:   Tuesday 1 Dec, 00:00 AM UK Time (2026-12-01T00:00:00Z)
+    - Realistic Torn Paper Borders (Top & Bottom)
+    - Curated Sale Collections (Desert Dream 30%, Mystic 20%, Istanbul 20%, Vitality 15%, Venus/Loved 15%)
+    - Sitewide Essential Categories Bar (15% OFF)
+    - Luxury Trust & Assurance Strip
+  -----------------------------------------------------------------------------
+{%- endcomment -%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Cinzel+Decorative:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<section id="bf-banner-{{ section.id }}" class="bf-section" data-section-id="{{ section.id }}" aria-label="Black Friday Private Sale">
+  
+  <!-- Realistic Torn Paper Rip - Top Border -->
+  {% render 'torn-paper-top' %}
+
+  <!-- Festive Ambient Background Glow & Bokeh -->
+  <div class="bf-festive-backdrop" aria-hidden="true">
+    <div class="bf-bokeh-glow bf-bokeh-glow--1"></div>
+    <div class="bf-bokeh-glow bf-bokeh-glow--2"></div>
+    <div class="bf-sparkle-stars"></div>
+  </div>
+
+  <!-- Hanging Festive Ornaments, Silk Ribbons & Pine Branches -->
+  <div class="bf-decorations" aria-hidden="true">
+    <!-- Left Hanging Pine Branch with Satin Bow & Golden Bauble -->
+    <img
+      src="{{ 'christmas-corner-branch.png' | asset_url }}"
+      alt=""
+      class="bf-deco bf-deco--branch-left"
+      loading="lazy"
+      width="380"
+      height="380"
+    >
+    <!-- Right Hanging Pine Branch with Satin Bow & Golden Bauble -->
+    <img
+      src="{{ 'christmas-corner-branch.png' | asset_url }}"
+      alt=""
+      class="bf-deco bf-deco--branch-right"
+      loading="lazy"
+      width="380"
+      height="380"
+    >
+    <!-- Hanging Gold Bauble with Silk Bow (Left Floating) -->
+    <img
+      src="{{ 'christmas-bauble-gold.png' | asset_url }}"
+      alt=""
+      class="bf-deco bf-deco--bauble-left"
+      loading="lazy"
+      width="150"
+      height="150"
+    >
+    <!-- Hanging Jingle Bells with Golden Ribbon (Right Floating) -->
+    <img
+      src="{{ 'christmas-jingle-bells.png' | asset_url }}"
+      alt=""
+      class="bf-deco bf-deco--bells-right"
+      loading="lazy"
+      width="180"
+      height="180"
+    >
+  </div>
+
+  <div class="bf-container">
+    
+    <!-- 1. BRAND LOGO & CREST -->
+    <header class="bf-brand-header">
+      <a href="{{ routes.root_url }}" class="bf-logo-link" aria-label="{{ shop.name }}">
+        {%- if section.settings.logo != blank -%}
+          <img
+            src="{{ section.settings.logo | image_url: width: 360 }}"
+            alt="{{ shop.name | escape }}"
+            class="bf-brand-logo"
+            loading="lazy"
+            width="{{ section.settings.logo_width | default: 170 }}"
+            height="auto"
+          >
+        {%- elsif settings.logo != blank -%}
+          <img
+            src="{{ settings.logo | image_url: width: 360 }}"
+            alt="{{ shop.name | escape }}"
+            class="bf-brand-logo"
+            loading="lazy"
+            width="{{ section.settings.logo_width | default: 170 }}"
+            height="auto"
+          >
+        {%- else -%}
+          <img
+            src="{{ 'tjs-brand-logo.png' | asset_url }}"
+            alt="{{ shop.name | escape }}"
+            class="bf-brand-logo"
+            loading="lazy"
+            width="{{ section.settings.logo_width | default: 170 }}"
+            height="auto"
+          >
+        {%- endif -%}
+      </a>
+      <span class="bf-brand-sub">THE JEWELLERY STORE LONDON &bull; PRIVATE ARCHIVE</span>
+    </header>
+
+    <!-- 2. EDITORIAL FESTIVE HEADLINE -->
+    <div class="bf-editorial-intro">
+      <div class="bf-ribbon-badge-wrap">
+        <span class="bf-ribbon-badge">
+          <span class="bf-ribbon-tail bf-ribbon-tail--left"></span>
+          &starf; &nbsp; ANNUAL BLACK FRIDAY PRIVATE SALE &nbsp; &starf;
+          <span class="bf-ribbon-tail bf-ribbon-tail--right"></span>
+        </span>
+      </div>
+      
+      <h2 class="bf-hero-title">
+        THE BLACK FRIDAY <span class="bf-title-serif">SALE</span>
+      </h2>
+      
+      <div class="bf-ornate-divider">
+        <span class="bf-ornate-line"></span>
+        <span class="bf-ornate-gem">&#9670;</span>
+        <span class="bf-ornate-line"></span>
+      </div>
+
+      <p class="bf-hero-subtitle">
+        {{ section.settings.subheading | default: "Celebrate the season with exclusive private savings across our handcrafted London fine jewellery. Up to 30% off signature collections and 15% off sitewide essentials — discounts automatically applied at checkout." }}
+      </p>
+    </div>
+
+    <!-- 3. DYNAMIC COUNTDOWN TIMER (UK TIME: Starts 27 Nov 00:00, Ends 01 Dec 00:00) -->
+    {%- if section.settings.show_timer -%}
+      <div 
+        class="bf-timer-frame" 
+        data-start-date="{{ section.settings.sale_start_date | default: '2026-11-27T00:00:00Z' }}"
+        data-end-date="{{ section.settings.sale_end_date | default: '2026-12-01T00:00:00Z' }}"
+      >
+        <div class="bf-timer-ribbon">
+          <span class="bf-timer-caption">BLACK FRIDAY SALE OPENS IN</span>
+        </div>
+        <div class="bf-timer-units">
+          <div class="bf-unit">
+            <span class="bf-num" data-days>00</span>
+            <span class="bf-lbl">DAYS</span>
+          </div>
+          <span class="bf-sep">:</span>
+          <div class="bf-unit">
+            <span class="bf-num" data-hours>00</span>
+            <span class="bf-lbl">HOURS</span>
+          </div>
+          <span class="bf-sep">:</span>
+          <div class="bf-unit">
+            <span class="bf-num" data-mins>00</span>
+            <span class="bf-lbl">MINS</span>
+          </div>
+          <span class="bf-sep">:</span>
+          <div class="bf-unit">
+            <span class="bf-num" data-secs>00</span>
+            <span class="bf-lbl">SECS</span>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <!-- 4. FEATURED SALE COLLECTIONS (5 SPECIFIED COLLECTIONS) -->
+    <div class="bf-collections-block">
+      <div class="bf-block-heading">
+        <div class="bf-block-flourish">
+          <span class="bf-flourish-line"></span>
+          <span class="bf-flourish-icon">&#9670;</span>
+          <span class="bf-flourish-line"></span>
+        </div>
+        <span class="bf-block-kicker">CURATED TALISMANS &amp; FESTIVE ARCHIVES</span>
+        <h3 class="bf-block-title">Featured Holiday Collections</h3>
+      </div>
+
+      <div class="bf-collections-grid">
+        
+        <!-- CARD 1: Desert Dream (30% OFF) -->
+        <article class="bf-collection-card bf-collection-card--premier">
+          <a href="/collections/desert-dream" class="bf-card-link" aria-label="Shop Desert Dream Collection — 30% Off">
+            <!-- Arched Picture Window -->
+            <div class="bf-card-arch-window">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0920/2194/8800/collections/DESERT_DREAM.png?v=1781861953"
+                alt="The Desert Dream Collection"
+                class="bf-card-img"
+                loading="lazy"
+                width="600"
+                height="700"
+              >
+              <div class="bf-card-arch-bezel"></div>
+              
+              <!-- Royal Gold Wax Seal Medallion -->
+              <div class="bf-wax-seal bf-wax-seal--premier">
+                <div class="bf-seal-inner">
+                  <span class="bf-seal-sparkle">&#10022;</span>
+                  <span class="bf-seal-val">30%</span>
+                  <span class="bf-seal-lbl">OFF</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Curatorial Editorial Plinth -->
+            <div class="bf-card-plinth">
+              <div class="bf-card-edition">N° 01 &bull; JAIPUR ARCHIVE</div>
+              <h4 class="bf-card-title">Desert Dream</h4>
+              <p class="bf-card-desc">Sun-drenched citrine, amethyst &amp; golden radiance</p>
+              <div class="bf-card-cta-wrap">
+                <span class="bf-card-btn">
+                  <span>Explore Archive</span>
+                  <span class="bf-card-arrow">&rarr;</span>
+                </span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- CARD 2: Mystic (20% OFF) -->
+        <article class="bf-collection-card">
+          <a href="/collections/mystic" class="bf-card-link" aria-label="Shop Mystic Collection — 20% Off">
+            <!-- Arched Picture Window -->
+            <div class="bf-card-arch-window">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0920/2194/8800/collections/MYSTIC_f42ad3b4-5e80-44a7-8395-5d7ff961b016.png?v=1781861996"
+                alt="Mystic Collection"
+                class="bf-card-img"
+                loading="lazy"
+                width="600"
+                height="700"
+              >
+              <div class="bf-card-arch-bezel"></div>
+              
+              <!-- Royal Gold Wax Seal Medallion -->
+              <div class="bf-wax-seal">
+                <div class="bf-seal-inner">
+                  <span class="bf-seal-sparkle">&#10022;</span>
+                  <span class="bf-seal-val">20%</span>
+                  <span class="bf-seal-lbl">OFF</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Curatorial Editorial Plinth -->
+            <div class="bf-card-plinth">
+              <div class="bf-card-edition">N° 02 &bull; UNISEX RELICS</div>
+              <h4 class="bf-card-title">Mystic</h4>
+              <p class="bf-card-desc">Bold raw gemstone talismans &amp; carved silver relics</p>
+              <div class="bf-card-cta-wrap">
+                <span class="bf-card-btn">
+                  <span>Explore Archive</span>
+                  <span class="bf-card-arrow">&rarr;</span>
+                </span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- CARD 3: Istanbul (20% OFF) -->
+        <article class="bf-collection-card">
+          <a href="/collections/istanbul-romance" class="bf-card-link" aria-label="Shop Istanbul Romance Collection — 20% Off">
+            <!-- Arched Picture Window -->
+            <div class="bf-card-arch-window">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0920/2194/8800/collections/ISTANBUL_ROMANCE.png?v=1781862013"
+                alt="Istanbul Romance Collection"
+                class="bf-card-img"
+                loading="lazy"
+                width="600"
+                height="700"
+              >
+              <div class="bf-card-arch-bezel"></div>
+              
+              <!-- Royal Gold Wax Seal Medallion -->
+              <div class="bf-wax-seal">
+                <div class="bf-seal-inner">
+                  <span class="bf-seal-sparkle">&#10022;</span>
+                  <span class="bf-seal-val">20%</span>
+                  <span class="bf-seal-lbl">OFF</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Curatorial Editorial Plinth -->
+            <div class="bf-card-plinth">
+              <div class="bf-card-edition">N° 03 &bull; BYZANTINE CRAFT</div>
+              <h4 class="bf-card-title">Istanbul Romance</h4>
+              <p class="bf-card-desc">East meets West in intricate artisanal filigree lace</p>
+              <div class="bf-card-cta-wrap">
+                <span class="bf-card-btn">
+                  <span>Explore Archive</span>
+                  <span class="bf-card-arrow">&rarr;</span>
+                </span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- CARD 4: Vitality (15% OFF) -->
+        <article class="bf-collection-card">
+          <a href="/collections/chakra-jewellery" class="bf-card-link" aria-label="Shop Vitality Collection — 15% Off">
+            <!-- Arched Picture Window -->
+            <div class="bf-card-arch-window">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0920/2194/8800/collections/you_are_loved.png?v=1781861933"
+                alt="Vitality Chakra Collection"
+                class="bf-card-img"
+                loading="lazy"
+                width="600"
+                height="700"
+              >
+              <div class="bf-card-arch-bezel"></div>
+              
+              <!-- Royal Gold Wax Seal Medallion -->
+              <div class="bf-wax-seal">
+                <div class="bf-seal-inner">
+                  <span class="bf-seal-sparkle">&#10022;</span>
+                  <span class="bf-seal-val">15%</span>
+                  <span class="bf-seal-lbl">OFF</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Curatorial Editorial Plinth -->
+            <div class="bf-card-plinth">
+              <div class="bf-card-edition">N° 04 &bull; SACRED ENERGIES</div>
+              <h4 class="bf-card-title">Vitality</h4>
+              <p class="bf-card-desc">Harmonising chakra gemstones &amp; energy talismans</p>
+              <div class="bf-card-cta-wrap">
+                <span class="bf-card-btn">
+                  <span>Explore Archive</span>
+                  <span class="bf-card-arrow">&rarr;</span>
+                </span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- CARD 5: Venus / You Are Loved (15% OFF) -->
+        <article class="bf-collection-card">
+          <a href="/collections/you-are-loved" class="bf-card-link" aria-label="Shop Venus / You Are Loved Collection — 15% Off">
+            <!-- Arched Picture Window -->
+            <div class="bf-card-arch-window">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0920/2194/8800/collections/VENUS_COLLECTION.png?v=1781861908"
+                alt="Venus and You Are Loved Collection"
+                class="bf-card-img"
+                loading="lazy"
+                width="600"
+                height="700"
+              >
+              <div class="bf-card-arch-bezel"></div>
+              
+              <!-- Royal Gold Wax Seal Medallion -->
+              <div class="bf-wax-seal">
+                <div class="bf-seal-inner">
+                  <span class="bf-seal-sparkle">&#10022;</span>
+                  <span class="bf-seal-val">15%</span>
+                  <span class="bf-seal-lbl">OFF</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Curatorial Editorial Plinth -->
+            <div class="bf-card-plinth">
+              <div class="bf-card-edition">N° 05 &bull; DIVINE FEMININE</div>
+              <h4 class="bf-card-title">Venus / You Are Loved</h4>
+              <p class="bf-card-desc">Lustrous baroque pearls &amp; talismans of empowerment</p>
+              <div class="bf-card-cta-wrap">
+                <span class="bf-card-btn">
+                  <span>Explore Archive</span>
+                  <span class="bf-card-arrow">&rarr;</span>
+                </span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- 5. SITEWIDE ESSENTIAL CATEGORIES (15% OFF) -->
+    <div class="bf-categories-section">
+      <div class="bf-categories-header">
+        <span class="bf-categories-eyebrow">SITEWIDE HOLIDAY PRIVILEGE</span>
+        <h4 class="bf-categories-title">15% Off All Core Categories</h4>
+      </div>
+      
+      <div class="bf-categories-pills">
+        <a href="/collections/rings" class="bf-category-pill">
+          <span class="bf-cat-name">Rings</span>
+          <span class="bf-cat-discount">15% OFF</span>
+        </a>
+        <a href="/collections/earrings" class="bf-category-pill">
+          <span class="bf-cat-name">Earrings</span>
+          <span class="bf-cat-discount">15% OFF</span>
+        </a>
+        <a href="/collections/bracelets" class="bf-category-pill">
+          <span class="bf-cat-name">Bracelets</span>
+          <span class="bf-cat-discount">15% OFF</span>
+        </a>
+        <a href="/collections/necklaces" class="bf-category-pill">
+          <span class="bf-cat-name">Necklaces</span>
+          <span class="bf-cat-discount">15% OFF</span>
+        </a>
+        <a href="/collections/jewellery-sets" class="bf-category-pill">
+          <span class="bf-cat-name">Jewellery Sets</span>
+          <span class="bf-cat-discount">15% OFF</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 6. HIGH-CONVERSION PRIMARY CTA -->
+    <div class="bf-actions-row">
+      <a href="/collections/all" class="bf-primary-action">
+        SHOP ALL BLACK FRIDAY OFFERS &rarr;
+      </a>
+      <a href="/collections/desert-dream" class="bf-secondary-action">
+        EXPLORE DESERT DREAM (30% OFF)
+      </a>
+    </div>
+
+    <!-- 7. LUXURY TRUST & ASSURANCE BAR -->
+    <div class="bf-trust-bar">
+      <div class="bf-trust-point">
+        <span class="bf-trust-star">&starf;</span>
+        <span class="bf-trust-label">Complimentary UK Delivery Over &pound;75</span>
+      </div>
+      <div class="bf-trust-point">
+        <span class="bf-trust-star">&starf;</span>
+        <span class="bf-trust-label">Signature Luxury Velvet Gift Box &amp; Pouch</span>
+      </div>
+      <div class="bf-trust-point">
+        <span class="bf-trust-star">&starf;</span>
+        <span class="bf-trust-label">1-Year British Craftsmanship Guarantee</span>
+      </div>
+      <div class="bf-trust-point">
+        <span class="bf-trust-star">&starf;</span>
+        <span class="bf-trust-label">Extended 60-Day Holiday Returns</span>
+      </div>
+      <div class="bf-trust-point">
+        <span class="bf-trust-star">&starf;</span>
+        <span class="bf-trust-label">Discounts Automatically Applied</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Realistic Torn Paper Rip - Bottom Border -->
+  {% render 'torn-paper-bottom' %}
+
+</section>
+
+<style>
+/* ==========================================================================
+   THE JEWELLERY STORE LONDON - FESTIVE BLACK FRIDAY EDITORIAL BANNER
+   High-Impact Luxury Aesthetic with Festive Ribbons, Garlands & Warm Bokeh
+   ========================================================================== */
+
+.bf-section {
+  position: relative;
+  z-index: 60;
+  background-color: #0a0908;
+  background-image: 
+    linear-gradient(180deg, rgba(10, 9, 8, 0.90) 0%, rgba(15, 13, 11, 0.84) 45%, rgba(10, 9, 8, 0.92) 100%),
+    url("{{ 'christmas-bg-ambient.jpg' | asset_url }}");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  color: #f7f5f0;
+  padding: 120px 24px 130px;
+  overflow: hidden;
+  font-family: var(--text-font-family, 'Montserrat', -apple-system, sans-serif);
+  border: none;
+}
+
+/* Torn Paper Dividers */
+.bf-tear-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 25;
+  line-height: 0;
+}
+
+.bf-tear-wrap--top {
+  top: 0;
+  transform: translateY(-1px);
+}
+
+.bf-tear-wrap--bottom {
+  bottom: 0;
+  transform: translateY(1px);
+}
+
+.bf-tear {
+  display: block;
+  width: 100%;
+  height: 55px;
+}
+
+/* Ambient Festive Bokeh & Golden Glow */
+.bf-festive-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bf-bokeh-glow--1 {
+  position: absolute;
+  top: 15%;
+  left: 20%;
+  width: 500px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(232, 200, 114, 0.12) 0%, rgba(197, 160, 89, 0.04) 50%, transparent 70%);
+  filter: blur(50px);
+}
+
+.bf-bokeh-glow--2 {
+  position: absolute;
+  top: 35%;
+  right: 18%;
+  width: 550px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.10) 0%, rgba(197, 160, 89, 0.03) 50%, transparent 70%);
+  filter: blur(60px);
+}
+
+/* --------------------------------------------------------------------------
+   HANGINGS & FESTIVE DECORATIONS
+   -------------------------------------------------------------------------- */
+.bf-decorations {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+/* Hanging Corner Branches with Satin Ribbon Bows */
+.bf-deco--branch-left {
+  position: absolute;
+  top: 15px;
+  left: -20px;
+  width: 320px;
+  height: auto;
+  filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.75));
+  opacity: 0.95;
+}
+
+.bf-deco--branch-right {
+  position: absolute;
+  top: 15px;
+  right: -20px;
+  width: 320px;
+  height: auto;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.75));
+  opacity: 0.95;
+}
+
+/* Hanging Bauble with Gold Bow (Left Mid) */
+.bf-deco--bauble-left {
+  position: absolute;
+  top: 220px;
+  left: 60px;
+  width: 125px;
+  height: auto;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.8));
+  opacity: 0.92;
+  animation: bfSway 6s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+
+/* Hanging Jingle Bells with Ribbon (Right Mid) */
+.bf-deco--bells-right {
+  position: absolute;
+  top: 210px;
+  right: 55px;
+  width: 145px;
+  height: auto;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.8));
+  opacity: 0.92;
+  animation: bfSwayReverse 7s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+
+@keyframes bfSway {
+  0% { transform: rotate(-2deg); }
+  100% { transform: rotate(2.5deg); }
+}
+
+@keyframes bfSwayReverse {
+  0% { transform: rotate(2deg); }
+  100% { transform: rotate(-2deg); }
+}
+
+.bf-container {
+  position: relative;
+  z-index: 10;
+  max-width: 1280px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* 1. BRAND HEADER */
+.bf-brand-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.bf-logo-link {
+  display: inline-block;
+  text-decoration: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.bf-logo-link:hover {
+  transform: scale(1.02);
+  opacity: 0.92;
+}
+
+.bf-brand-logo {
+  max-width: 175px;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1) drop-shadow(0 3px 12px rgba(212, 175, 55, 0.35));
+}
+
+.bf-brand-sub {
+  font-family: 'Cinzel Decorative', 'Montserrat', serif;
+  font-size: 10.5px;
+  letter-spacing: 0.3em;
+  color: #E8C872;
+  margin-top: 12px;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* 2. EDITORIAL INTRO */
+.bf-editorial-intro {
+  margin-bottom: 35px;
+}
+
+.bf-ribbon-badge-wrap {
+  margin-bottom: 18px;
+}
+
+.bf-ribbon-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 24px;
+  background: linear-gradient(135deg, rgba(232, 200, 114, 0.16) 0%, rgba(197, 160, 89, 0.08) 100%);
+  border: 1px solid rgba(232, 200, 114, 0.45);
+  border-radius: 999px;
+  color: #F5D77F;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.bf-hero-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 66px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin: 0 0 12px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF3D1 25%, #E8C872 50%, #C5A059 75%, #FFFFFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.85));
+}
+
+.bf-title-serif {
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.bf-ornate-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 16px auto 18px;
+  max-width: 320px;
+}
+
+.bf-ornate-line {
+  flex-grow: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 200, 114, 0.6), transparent);
+}
+
+.bf-ornate-gem {
+  color: #E8C872;
+  font-size: 10px;
+  opacity: 0.85;
+}
+
+.bf-hero-subtitle {
+  font-size: 15.5px;
+  color: #d1cbc4;
+  max-width: 740px;
+  margin: 0 auto;
+  line-height: 1.7;
+  font-weight: 300;
+  letter-spacing: 0.015em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+/* 3. DYNAMIC COUNTDOWN TIMER */
+.bf-timer-frame {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(18, 16, 14, 0.92);
+  border: 1px solid rgba(232, 200, 114, 0.4);
+  border-radius: 8px;
+  padding: 20px 42px 18px;
+  margin: 0 auto 55px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+}
+
+.bf-timer-ribbon {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.bf-timer-caption {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: #F5D77F;
+  text-transform: uppercase;
+  font-weight: 700;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.bf-timer-units {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.bf-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 65px;
+}
+
+.bf-num {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 44px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+}
+
+.bf-lbl {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: #b0a79d;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.bf-sep {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  color: #E8C872;
+  opacity: 0.8;
+  margin-top: -14px;
+}
+
+/* 4. FEATURED SALE COLLECTIONS - HIGH-COUTURE EDITORIAL GALLERY */
+.bf-collections-block {
+  margin-bottom: 65px;
+}
+
+.bf-block-heading {
+  margin-bottom: 35px;
+}
+
+.bf-block-flourish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  max-width: 260px;
+  margin: 0 auto 10px;
+}
+
+.bf-flourish-line {
+  flex-grow: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 200, 114, 0.5), transparent);
+}
+
+.bf-flourish-icon {
+  color: #E8C872;
+  font-size: 9px;
+  opacity: 0.8;
+}
+
+.bf-block-kicker {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  color: #E8C872;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.bf-block-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  margin: 0;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+}
+
+.bf-collections-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+
+/* Haute Joaillerie Architectural Arched Vitrine Card */
+.bf-collection-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(22, 19, 16, 0.96) 0%, rgba(13, 11, 10, 0.98) 100%);
+  border-radius: 120px 120px 14px 14px;
+  border: 1px solid rgba(232, 200, 114, 0.35);
+  padding: 10px 10px 18px;
+  box-shadow: 
+    0 16px 40px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.45s ease;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+.bf-collection-card::before {
+  /* Subtle inner hairline arch bezel */
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 116px 116px 10px 10px;
+  border: 1px solid rgba(232, 200, 114, 0.14);
+  pointer-events: none;
+  transition: border-color 0.4s ease;
+}
+
+.bf-collection-card:hover {
+  transform: translateY(-9px);
+  border-color: rgba(232, 200, 114, 0.85);
+  box-shadow: 
+    0 24px 55px rgba(0, 0, 0, 0.82),
+    0 0 32px rgba(232, 200, 114, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.bf-collection-card:hover::before {
+  border-color: rgba(232, 200, 114, 0.38);
+}
+
+.bf-collection-card--premier {
+  border-color: rgba(232, 200, 114, 0.65);
+  box-shadow: 
+    0 16px 40px rgba(0, 0, 0, 0.65),
+    0 0 24px rgba(232, 200, 114, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.bf-card-link {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Arched Picture Window Showcase */
+.bf-card-arch-window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.16;
+  border-radius: 110px 110px 8px 8px;
+  overflow: hidden;
+  background: #141210;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+.bf-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bf-collection-card:hover .bf-card-img {
+  transform: scale(1.08);
+}
+
+.bf-card-arch-bezel {
+  position: absolute;
+  inset: 0;
+  border-radius: 110px 110px 8px 8px;
+  border: 1px solid rgba(232, 200, 114, 0.32);
+  box-shadow: inset 0 0 15px rgba(10, 9, 8, 0.45);
+  pointer-events: none;
+  z-index: 3;
+  transition: border-color 0.4s ease;
+}
+
+.bf-collection-card:hover .bf-card-arch-bezel {
+  border-color: rgba(232, 200, 114, 0.65);
+}
+
+/* Royal Gold Wax Seal Medallion */
+.bf-wax-seal {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFE9A0 0%, #D4AF37 38%, #AA8222 72%, #684E0C 100%);
+  box-shadow: 
+    0 6px 18px rgba(0, 0, 0, 0.75),
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.7),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(255, 240, 180, 0.7);
+  transform: rotate(4deg);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.bf-seal-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 245, 210, 0.5);
+  box-sizing: border-box;
+}
+
+.bf-seal-sparkle {
+  font-size: 7px;
+  color: #3d2b04;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.bf-seal-val {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  color: #1a1304;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+  margin-top: 1px;
+}
+
+.bf-seal-lbl {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #2b1f06;
+  text-transform: uppercase;
+  margin-top: 1px;
+}
+
+.bf-wax-seal--premier {
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle at 32% 28%, #FFF4CC 0%, #ECC872 35%, #BF953F 70%, #7A5B0B 100%);
+  border: 1.5px solid #FFF3D1;
+  box-shadow: 
+    0 8px 22px rgba(0, 0, 0, 0.85),
+    0 0 18px rgba(232, 200, 114, 0.4),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.8),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.bf-wax-seal--premier .bf-seal-inner {
+  width: 50px;
+  height: 50px;
+}
+
+.bf-wax-seal--premier .bf-seal-val {
+  font-size: 17px;
+}
+
+.bf-collection-card:hover .bf-wax-seal {
+  transform: rotate(0deg) scale(1.1);
+  box-shadow: 
+    0 12px 28px rgba(0, 0, 0, 0.85),
+    0 0 20px rgba(232, 200, 114, 0.45),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Curatorial Editorial Plinth */
+.bf-card-plinth {
+  padding: 16px 10px 4px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  text-align: center;
+}
+
+.bf-card-edition {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 8.5px;
+  letter-spacing: 0.26em;
+  color: #E8C872;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.bf-card-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 6px;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.bf-card-desc {
+  font-size: 11.5px;
+  color: #c7c0b6;
+  line-height: 1.5;
+  margin: 0 0 16px;
+  font-weight: 300;
+  min-height: 35px;
+}
+
+/* Frosted Gold Action Button */
+.bf-card-cta-wrap {
+  margin-top: auto;
+}
+
+.bf-card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: rgba(232, 200, 114, 0.08);
+  border: 1px solid rgba(232, 200, 114, 0.35);
+  color: #F5D77F;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(8px);
+}
+
+.bf-card-arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.bf-collection-card:hover .bf-card-btn {
+  background: linear-gradient(135deg, #ECC872 0%, #C5A059 100%);
+  color: #0b0a09;
+  border-color: #ECC872;
+  box-shadow: 0 4px 16px rgba(197, 160, 89, 0.45);
+  transform: translateY(-2px);
+}
+
+.bf-collection-card:hover .bf-card-arrow {
+  transform: translateX(3px);
+}
+
+/* 5. SITEWIDE ESSENTIAL CATEGORIES (15% OFF) */
+.bf-categories-section {
+  background: rgba(18, 16, 14, 0.94);
+  border: 1px solid rgba(232, 200, 114, 0.3);
+  border-radius: 8px;
+  padding: 30px 24px;
+  margin-bottom: 50px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+}
+
+.bf-categories-header {
+  margin-bottom: 20px;
+}
+
+.bf-categories-eyebrow {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: #E8C872;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.bf-categories-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 0.03em;
+}
+
+.bf-categories-pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.bf-category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  background: #1c1a18;
+  border: 1px solid rgba(232, 200, 114, 0.35);
+  border-radius: 999px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.bf-cat-name {
+  text-transform: uppercase;
+}
+
+.bf-cat-discount {
+  background: linear-gradient(135deg, rgba(232, 200, 114, 0.28) 0%, rgba(197, 160, 89, 0.15) 100%);
+  color: #F5D77F;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border: 1px solid rgba(232, 200, 114, 0.5);
+}
+
+.bf-category-pill:hover {
+  background: #25221e;
+  border-color: #E8C872;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(232, 200, 114, 0.25);
+}
+
+/* 6. PRIMARY ACTIONS ROW */
+.bf-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 50px;
+}
+
+.bf-primary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 40px;
+  background: linear-gradient(135deg, #F3D37D 0%, #C5A059 50%, #B89248 100%);
+  color: #0a0908;
+  border: 1px solid #F3D37D;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 24px rgba(197, 160, 89, 0.4);
+}
+
+.bf-primary-action:hover {
+  background: linear-gradient(135deg, #FFE494 0%, #D4AF37 50%, #C5A059 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(197, 160, 89, 0.55);
+}
+
+.bf-secondary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 36px;
+  background: rgba(18, 16, 14, 0.8);
+  color: #ffffff;
+  border: 1px solid rgba(232, 200, 114, 0.4);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.bf-secondary-action:hover {
+  border-color: #E8C872;
+  color: #F5D77F;
+  transform: translateY(-2px);
+  background: rgba(28, 25, 22, 0.9);
+}
+
+/* 7. TRUST & ASSURANCE BAR */
+.bf-trust-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(232, 200, 114, 0.22);
+}
+
+.bf-trust-point {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #b5ada3;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.bf-trust-star {
+  color: #E8C872;
+  font-size: 11px;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (TABLETS & MOBILE)
+   ========================================================================== */
+@media (max-width: 1200px) {
+  .bf-deco--bauble-left,
+  .bf-deco--bells-right {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .bf-collections-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .bf-section {
+    padding: 80px 16px 90px;
+  }
+
+  .bf-tear {
+    height: 38px;
+  }
+
+  .bf-deco--branch-left {
+    width: 140px;
+    top: -5px;
+    left: -20px;
+    opacity: 0.8;
+  }
+
+  .bf-deco--branch-right {
+    width: 140px;
+    top: -5px;
+    right: -20px;
+    opacity: 0.8;
+  }
+
+  .bf-hero-title {
+    font-size: 40px;
+    letter-spacing: 0.04em;
+  }
+
+  .bf-hero-subtitle {
+    font-size: 14px;
+  }
+
+  .bf-collections-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding: 0 16px 16px;
+    margin: 0 -16px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .bf-collections-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bf-collection-card {
+    flex: 0 0 230px;
+    scroll-snap-align: center;
+    border-radius: 95px 95px 12px 12px;
+  }
+
+  .bf-collection-card::before {
+    border-radius: 91px 91px 8px 8px;
+  }
+
+  .bf-card-arch-window {
+    border-radius: 86px 86px 6px 6px;
+  }
+
+  .bf-card-arch-bezel {
+    border-radius: 86px 86px 6px 6px;
+  }
+
+  .bf-categories-section {
+    padding: 22px 14px;
+  }
+
+  .bf-categories-pills {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .bf-category-pill {
+    padding: 9px 15px;
+    font-size: 11px;
+  }
+
+  .bf-actions-row {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .bf-primary-action,
+  .bf-secondary-action {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px 20px;
+  }
+
+  .bf-trust-bar {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bf-collection-card {
+    flex: 0 0 215px;
+  }
+
+  .bf-card-desc {
+    min-height: auto;
+  }
+
+  .bf-timer-frame {
+    padding: 16px 20px 14px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .bf-num {
+    font-size: 32px;
+  }
+
+  .bf-unit {
+    min-width: 48px;
+  }
+
+  .bf-sep {
+    font-size: 22px;
+  }
+}
+</style>
+
+<script>
+(function() {
+  function initBfTimer() {
+    var timerEl = document.querySelector('.bf-timer-frame');
+    if (!timerEl) return;
+
+    // Dates in UK Time (GMT / UTC+0):
+    // Starts: Friday 27 Nov 2026, 00:00 AM (2026-11-27T00:00:00Z)
+    // Ends:   Tuesday 01 Dec 2026, 00:00 AM (2026-12-01T00:00:00Z)
+    var startStr = timerEl.getAttribute('data-start-date') || '2026-11-27T00:00:00Z';
+    var endStr = timerEl.getAttribute('data-end-date') || '2026-12-01T00:00:00Z';
+    
+    var startTime = Date.parse(startStr);
+    var endTime = Date.parse(endStr);
+
+    var captionEl = timerEl.querySelector('.bf-timer-caption');
+    var daysEl = timerEl.querySelector('[data-days]');
+    var hoursEl = timerEl.querySelector('[data-hours]');
+    var minsEl = timerEl.querySelector('[data-mins]');
+    var secsEl = timerEl.querySelector('[data-secs]');
+
+    function pad(n) {
+      return (n < 10 ? '0' : '') + n;
+    }
+
+    function update() {
+      var now = Date.now();
+      var targetTime;
+
+      if (now < startTime) {
+        if (captionEl) captionEl.textContent = 'BLACK FRIDAY SALE OPENS IN';
+        targetTime = startTime;
+      } else if (now < endTime) {
+        if (captionEl) captionEl.textContent = 'LIMITED TIME SALE ENDS IN';
+        targetTime = endTime;
+      } else {
+        if (captionEl) captionEl.textContent = 'BLACK FRIDAY EVENT CONCLUDED';
+        if (daysEl) daysEl.textContent = '00';
+        if (hoursEl) hoursEl.textContent = '00';
+        if (minsEl) minsEl.textContent = '00';
+        if (secsEl) secsEl.textContent = '00';
+        return;
+      }
+
+      var diff = targetTime - now;
+      if (diff <= 0) diff = 0;
+
+      var d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      var h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      var m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      var s = Math.floor((diff % (1000 * 60)) / 1000);
+
+      if (daysEl) daysEl.textContent = pad(d);
+      if (hoursEl) hoursEl.textContent = pad(h);
+      if (minsEl) minsEl.textContent = pad(m);
+      if (secsEl) secsEl.textContent = pad(s);
+    }
+
+    update();
+    setInterval(update, 1000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBfTimer);
+  } else {
+    initBfTimer();
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Black Friday Banner",
+  "class": "shopify-section--black-friday",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Brand Logo"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 100,
+      "max": 280,
+      "step": 10,
+      "default": 170,
+      "unit": "px",
+      "label": "Logo Max Width"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Badge",
+      "default": "ANNUAL BLACK FRIDAY PRIVATE SALE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "THE BLACK FRIDAY SALE"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subtitle",
+      "default": "Celebrate the season with exclusive private savings across our handcrafted London fine jewellery. Up to 30% off signature collections and 15% off sitewide essentials — discounts automatically applied at checkout."
+    },
+    {
+      "type": "header",
+      "content": "Countdown Timer (UK Time)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_timer",
+      "label": "Show Countdown Timer",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "sale_start_date",
+      "label": "Sale Start Date (ISO UTC)",
+      "default": "2026-11-27T00:00:00Z"
+    },
+    {
+      "type": "text",
+      "id": "sale_end_date",
+      "label": "Sale End Date (ISO UTC)",
+      "default": "2026-12-01T00:00:00Z"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Black Friday Banner"
+    }
+  ]
+}
+{% endschema %}

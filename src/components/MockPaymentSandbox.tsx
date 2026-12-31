@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Loader2, Terminal, Play } from "lucide-react";
 import { Logo } from "@/components/Logo";
 
@@ -15,6 +15,9 @@ import { Logo } from "@/components/Logo";
  */
 export function MockPaymentSandbox() {
   const router = useRouter();
+  const pathname = usePathname();
+  // stay on the page the payment started from (the new plan lives at /dashboard/new-plan)
+  const base = pathname?.startsWith("/dashboard") ? pathname : "/dashboard";
   const searchParams = useSearchParams();
 
   const mockInvoiceId = searchParams.get("invoice_id") || "";
@@ -67,7 +70,7 @@ export function MockPaymentSandbox() {
         log("🎉 Simulation finished. Redirecting...");
 
         setTimeout(() => {
-          router.replace("/dashboard?payment=success");
+          router.replace(`${base}?payment=success`);
         }, 1500);
       } else if (selectedCase === "partially_paid") {
         log("🔄 Emulating waiting phase ('pending')...");
@@ -268,7 +271,7 @@ export function MockPaymentSandbox() {
             type="button"
             className="btn btn-ghost"
             style={{ padding: "0 20px", fontSize: 13, borderColor: "rgba(255,255,255,0.1)", color: "#94a3b8" }}
-            onClick={() => router.replace("/dashboard?payment=cancelled")}
+            onClick={() => router.replace(`${base}?payment=cancelled`)}
             disabled={simulating}
           >
             Cancel

@@ -440,6 +440,10 @@ export async function initiateActivationDepositAction(): Promise<ActionState<{ i
     if (user.status !== "registered") {
       return { ok: false, error: "Account is already active" };
     }
+    // New members join the new income plan: the old activation is never used for them while it is on.
+    if ((await (await import("@/lib/newPlan/core")).loadConfig()).enabled) {
+      return { ok: false, error: "New members join the new income plan. Buy a package from your dashboard." };
+    }
     if (!newOnboardingOpen()) {
       return { ok: false, error: ONBOARDING_CLOSED_MESSAGE };
     }
@@ -571,6 +575,58 @@ export async function initiateRoiInvestDepositAction(
     };
   } catch (error) {
     console.error("initiateRoiInvestDepositAction failed:", error);
+    return { ok: false, error: (error as Error).message };
+  }
+}
+
+/**
+ * New income plan: pay for a package. The webhook ("np:" order prefix) credits
+ * the payment and opens/tops up the package in one transaction, so the money
+ * never passes through the old points wallet. Same unique-amount and
+ * orderId cross-checks as every other deposit.
+ */
+export async function initiateNpPackageDepositAction(
+  amount: number,
+): Promise<ActionState<{ invoiceUrl: string; invoiceId: string; amountUsdt: number; amount: number }>> {
+  try {
+    const session = await requireUser();
+    const userId = session.uid;
+
+    const { loadConfig } = await import("@/lib/newPlan/core");
+    const cfg = await loadConfig();
+    if (!cfg.enabled) return { ok: false, error: "The new income plan isn't open yet" };
+
+    const { minPackage, maxPackage, packageStep } = cfg.settings;
+    if (!Number.isInteger(amount) || amount < minPackage || amount > maxPackage || amount % packageStep !== 0) {
+      return { ok: false, error: `Package must be between ${minPackage} and ${maxPackage}, in multiples of ${packageStep}` };
+    }
+    const [caller] = await db.select({ frozen: users.frozen }).from(users).where(eq(users.id, userId));
+    if (!caller || caller.frozen) return { ok: false, error: "This account cannot buy a package" };
+
+    const uniqueAmountUsdt = await generateUniqueAmount(amount);
+    const orderId = `np:${userId}:${amount}:${Date.now()}`;
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+    const invoice = await createInvoice(orderId, uniqueAmountUsdt, {
+      successUrl: `${appUrl}/dashboard/new-plan?payment=success`,
+      cancelUrl: `${appUrl}/dashboard/new-plan?payment=cancelled`,
+    });
+
+    await db.insert(cryptoTransactions).values({
+      userId,
+      type: "deposit",
+      status: "pending",
+      amountUsdt: uniqueAmountUsdt.toFixed(6),
+      amountPoints: amount,
+      network: "bep20",
+      gateway: "razcrypto",
+      paymentId: invoice.payment_id,
+      ipAddress: await safeClientIp(),
+      updatedAt: new Date(),
+    });
+
+    return { ok: true, data: { invoiceUrl: invoice.checkout_page.replace("/dashboard?mock_invoice=", "/dashboard/new-plan?mock_invoice="), invoiceId: invoice.payment_id, amountUsdt: uniqueAmountUsdt, amount } };
+  } catch (error) {
+    console.error("initiateNpPackageDepositAction failed:", error);
     return { ok: false, error: (error as Error).message };
   }
 }

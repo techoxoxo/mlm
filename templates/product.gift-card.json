@@ -1,0 +1,351 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "selector_mode": "block",
+            "color_mode": "none",
+            "variant_image_options": "Your name",
+            "size_chart_page": ""
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": true,
+            "show_gift_card_recipient": true,
+            "atc_button_background": "rgba(0,0,0,0)",
+            "atc_button_text_color": "rgba(0,0,0,0)",
+            "buy_now_button_background": "rgba(0,0,0,0)",
+            "buy_now_button_text_color": "rgba(0,0,0,0)"
+          }
+        }
+      },
+      "block_order": [
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons"
+      ],
+      "settings": {
+        "show_vendor": false,
+        "show_sku": true,
+        "show_taxes_included": false,
+        "show_product_rating": true,
+        "show_sticky_add_to_cart": true,
+        "show_share_buttons": true,
+        "help_page": "size-guide",
+        "enable_video_autoplay": true,
+        "enable_video_looping": false,
+        "enable_image_zoom": true,
+        "show_thumbnails_on_mobile": false,
+        "desktop_thumbnails_position": "bottom",
+        "transition_effect": "slide"
+      }
+    },
+    "product-content": {
+      "type": "product-content",
+      "blocks": {
+        "description_tNQYfP": {
+          "type": "description",
+          "settings": {}
+        },
+        "content_CiPWwa": {
+          "type": "content",
+          "settings": {
+            "title": "How It Works",
+            "content": "<p>Looking for the perfect gift but not sure which piece to choose? Give them the freedom of choice with a The Jewellery Store London E-Gift Card. Select your preferred amount and let your loved one explore our handcrafted jewellery collections.</p><p>Delivered instantly via email with step-by-step instructions for easy checkout redemption—making it an effortless, thoughtful gift for any occasion. Every digital gift card code remains active for 12 months from the date of purchase.</p>",
+            "page": ""
+          }
+        },
+        "trust_AnknHn": {
+          "type": "trust",
+          "settings": {
+            "icon_1": "picto-lock",
+            "title_1": "Secure Payment",
+            "content_1": "<p>All transactions are encrypted and processed securely.</p>",
+            "icon_2": "picto-email",
+            "title_2": "Instant Email Delivery",
+            "content_2": "<p>Delivered straight to your inbox, or your recipient's, within minutes of purchase.</p>",
+            "icon_3": "picto-gift",
+            "title_3": "Valid for 12 Months",
+            "content_3": "<p>Redeemable on any product, any time within 12 months of purchase.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "description_tNQYfP",
+        "content_CiPWwa",
+        "trust_AnknHn"
+      ],
+      "settings": {}
+    },
+    "pdp_product_reviews": {
+      "type": "pdp-product-reviews",
+      "settings": {}
+    },
+    "pdp_custom_reviews": {
+      "type": "pdp-custom-reviews",
+      "settings": {}
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "subheading": "",
+        "title": "You may also like",
+        "recommendations_count": 4,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "faq_iFkVan": {
+      "type": "faq",
+      "disabled": true,
+      "blocks": {
+        "category_giftcard": {
+          "type": "category",
+          "settings": {
+            "title": "Gift Card Terms & Conditions"
+          }
+        },
+        "question_gc_1": {
+          "type": "question",
+          "settings": {
+            "title": "What values can I choose from?",
+            "answer": "<p>Available in denominations of £25, £50, £75, and £100.</p>"
+          }
+        },
+        "question_gc_2": {
+          "type": "question",
+          "settings": {
+            "title": "How will the recipient receive their gift card?",
+            "answer": "<p>It is sent digitally via email. You can have it delivered straight to your own inbox to print or forward, or send it directly to the recipient's email address at checkout.</p>"
+          }
+        },
+        "question_gc_3": {
+          "type": "question",
+          "settings": {
+            "title": "When does the gift voucher expire?",
+            "answer": "<p>Your gift card is valid for 12 months (1 year) from the exact purchase date. You will find the expiration date noted in your confirmation email.</p>"
+          }
+        },
+        "question_gc_4": {
+          "type": "question",
+          "settings": {
+            "title": "Can I apply a promo code alongside my gift card?",
+            "answer": "<p>Yes! Because a gift card functions just like cash at checkout, you are free to combine it with any valid promotional or discount code on the same order.</p>"
+          }
+        },
+        "question_gc_5": {
+          "type": "question",
+          "settings": {
+            "title": "Can I spend it on sale or promotional items?",
+            "answer": "<p>Absolutely. Your gift card balance can be applied to any item across our website, including discounted and outlet pieces.</p>"
+          }
+        },
+        "question_gc_6": {
+          "type": "question",
+          "settings": {
+            "title": "What if I don't use the full amount in one order?",
+            "answer": "<p>Any unspent portion remains stored safely on your digital card and can be redeemed toward future orders until the expiration date.</p>"
+          }
+        },
+        "question_gc_7": {
+          "type": "question",
+          "settings": {
+            "title": "How are refunds processed if I return an item paid for with a gift card?",
+            "answer": "<p>Refunds for items purchased using a gift card will be issued back as store credit or re-credited to the gift card balance rather than refunded to a credit/debit card.</p>"
+          }
+        },
+        "question_gc_8": {
+          "type": "question",
+          "settings": {
+            "title": "What happens if I lose my digital code?",
+            "answer": "<p>Gift cards are treated like cash. Once a card is claimed or redeemed, we are unable to issue replacements or refunds for lost, shared, or misplaced codes.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "category_giftcard",
+        "question_gc_1",
+        "question_gc_2",
+        "question_gc_3",
+        "question_gc_4",
+        "question_gc_5",
+        "question_gc_6",
+        "question_gc_7",
+        "question_gc_8"
+      ],
+      "settings": {
+        "show_navigation": false,
+        "title": "Gift Card Terms & Conditions",
+        "content": "",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "image_with_text_TAhbLP": {
+      "type": "image-with-text",
+      "blocks": {
+        "item_mwd6kh": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Sustainable-Jewellery-Making.jpg",
+            "tab_label": "Item",
+            "subheading": "OUR PHILOSOPHY",
+            "title": "Sustainable Jewellery Making",
+            "content": "<p>We’re committed to quality and sustainability, and that is why we work in our own Jaipur workshop, with local artisans and use locally-sourced materials and traditional techniques to cut, polish, and process the gemstones and silver.</p><p>Our philosophy is that jewellery should bring joy and should be made to last. That is why TJS London is a slow-fashion jewellery brand that has an ethical policy in mind. We produce in small batches with little overplus and assure good working conditions for our team.</p>",
+            "button_text": "Find out more",
+            "button_link": "shopify://pages/sustainability"
+          }
+        }
+      },
+      "block_order": [
+        "item_mwd6kh"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "background_overlap": "image",
+        "image_position": "right",
+        "text_alignment": "center",
+        "cycle_speed": 8,
+        "accent_background": "#b8a379",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "collection_list_Tz7yJU": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_GFbJYe": {
+          "type": "collection",
+          "settings": {
+            "collection": "venus-collection",
+            "image": "shopify://shop_images/Collections-Venus_Pear_Collection.jpg",
+            "subheading": "",
+            "title": "Venus",
+            "link_text": "",
+            "link_url": "shopify://collections/venus-collection",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_XNpLyd": {
+          "type": "collection",
+          "settings": {
+            "collection": "you-are-loved",
+            "image": "shopify://shop_images/You_are_Loved_24a45667-5e37-4e8c-94b4-2b3b09b876b3.jpg",
+            "subheading": "",
+            "title": "You Are Loved",
+            "link_text": "",
+            "link_url": "shopify://collections/you-are-loved",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_DPTqDH": {
+          "type": "collection",
+          "settings": {
+            "collection": "horatios-garden-collection",
+            "image": "shopify://shop_images/Horatio_s_Garden.jpg",
+            "subheading": "",
+            "title": "Horatio's Garden",
+            "link_text": "",
+            "link_url": "shopify://collections/horatios-garden-collection",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_fXxQq6": {
+          "type": "collection",
+          "settings": {
+            "collection": "istanbul-romance",
+            "image": "shopify://shop_images/Istanbul_Romance.jpg",
+            "subheading": "",
+            "title": "Istanbul Romance",
+            "link_text": "",
+            "link_url": "shopify://collections/istanbul-romance",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_iPn3bn": {
+          "type": "collection",
+          "settings": {
+            "collection": "desert-dream",
+            "image": "shopify://shop_images/Desert_Dream.jpg",
+            "subheading": "",
+            "title": "Desert Dream",
+            "link_text": "",
+            "link_url": "shopify://collections/desert-dream",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_dkHW9y": {
+          "type": "collection",
+          "settings": {
+            "collection": "mystic-collection",
+            "image": "shopify://shop_images/Mystic.jpg",
+            "subheading": "",
+            "title": "Mystic",
+            "link_text": "",
+            "link_url": "",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "collection_GFbJYe",
+        "collection_XNpLyd",
+        "collection_DPTqDH",
+        "collection_fXxQq6",
+        "collection_iPn3bn",
+        "collection_dkHW9y"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "layout": "carousel",
+        "subheading": "",
+        "title": "Our Collections",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "product-content",
+    "pdp_product_reviews",
+    "product-recommendations",
+    "faq_iFkVan",
+    "pdp_custom_reviews",
+    "image_with_text_TAhbLP",
+    "collection_list_Tz7yJU"
+  ]
+}

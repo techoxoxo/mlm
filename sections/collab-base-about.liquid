@@ -1,0 +1,119 @@
+{% style %}
+  .cb-about-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+  }
+  .cb-about-{{ section.id }} .cb-about-title {
+    color: {{ section.settings.heading_color }};
+  }
+  .cb-about-{{ section.id }} .cb-about-desc {
+    color: {{ section.settings.text_color }};
+  }
+  .cb-about-{{ section.id }} .cb-about-btn {
+    background-color: {{ section.settings.btn_bg_color }};
+    color: {{ section.settings.btn_text_color }};
+  }
+{% endstyle %}
+
+<div class="cb-section cb-about cb-about-{{ section.id }}">
+  <div class="cb-about-container">
+    <div class="cb-about-text">
+      <div class="cb-about-title">{{ section.settings.heading_text }}</div>
+      <div class="cb-about-desc">{{ section.settings.description_text }}</div>
+      {% if section.settings.button_text != blank %}
+        <a href="{{ section.settings.button_link | default: '#collab-collections' }}" class="cb-about-btn">{{ section.settings.button_text }}</a>
+      {% endif %}
+    </div>
+    <div class="cb-about-images">
+      <div class="cb-polaroid cb-polaroid-1" style="background-color: #fff;">
+        {% if section.settings.image_1 != blank %}
+          <img src="{{ section.settings.image_1 | img_url: 'master' }}" alt="{{ section.settings.image_1.alt | escape }}">
+        {% else %}
+          {{ 'image' | placeholder_svg_tag: 'cb-polaroid-placeholder' }}
+        {% endif %}
+      </div>
+      <div class="cb-polaroid cb-polaroid-2" style="background-color: #fff;">
+        {% if section.settings.image_2 != blank %}
+          <img src="{{ section.settings.image_2 | img_url: 'master' }}" alt="{{ section.settings.image_2.alt | escape }}">
+        {% else %}
+          {{ 'image' | placeholder_svg_tag: 'cb-polaroid-placeholder' }}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collab Base About",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#d8c5b3"
+    },
+    {
+      "type": "text",
+      "id": "heading_text",
+      "label": "Heading Text",
+      "default": "Hey babes, I'm Emily"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "textarea",
+      "id": "description_text",
+      "label": "Description Text",
+      "default": "Souffle marshmallow tart apple pie cookies sugar plum..."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "BOOK A CALL"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Button Background Color",
+      "default": "#a07c64"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Polaroid Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Polaroid Image 2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collab Base About"
+    }
+  ]
+}
+{% endschema %}

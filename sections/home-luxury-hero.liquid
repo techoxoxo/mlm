@@ -1,0 +1,378 @@
+<section class="luxury-hero" data-section-id="{{ section.id }}">
+  <div class="luxury-hero__container">
+    <div class="luxury-hero__header">
+      <h1 class="luxury-hero__title">{{ section.settings.title }}</h1>
+      <p class="luxury-hero__subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+    
+    <div class="luxury-hero__main-visual">
+      {% if section.settings.main_image %}
+        <img src="{{ section.settings.main_image | image_url: width: 800 }}" alt="Main Image" class="luxury-hero__main-image">
+      {% else %}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'luxury-hero__main-image' }}
+      {% endif %}
+      
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.link | default: '#' }}" class="luxury-hero__floating-card luxury-hero__floating-card--{{ forloop.index }}">
+          <div class="luxury-hero__floating-card-inner">
+            <div class="luxury-hero__card-image-wrap">
+              {% if block.settings.image %}
+                <img src="{{ block.settings.image | image_url: width: 150 }}" alt="{{ block.settings.title }}" class="luxury-hero__card-image">
+              {% else %}
+                {{ 'product-' | append: forloop.index | placeholder_svg_tag: 'luxury-hero__card-image' }}
+              {% endif %}
+            </div>
+            <h3 class="luxury-hero__card-title">{{ block.settings.title }}</h3>
+            <p class="luxury-hero__card-text">{{ block.settings.text }}</p>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+    
+    {% if section.settings.footer_text != blank %}
+      <div class="luxury-hero__footer">
+        <h2 class="luxury-hero__footer-text">{{ section.settings.footer_text }}</h2>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .luxury-hero {
+    background-color: {{ section.settings.bg_color }};
+    padding: 80px 20px 40px;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+  .luxury-hero__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    text-align: center;
+  }
+  .luxury-hero__header {
+    margin-bottom: 40px;
+  }
+  .luxury-hero__title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    color: {{ section.settings.text_color }};
+    margin-bottom: 20px;
+    line-height: 1.2;
+    font-weight: 400;
+  }
+  .luxury-hero__title em {
+    font-style: italic;
+  }
+  .luxury-hero__subtitle {
+    font-size: 1.1rem;
+    color: {{ section.settings.text_color }};
+    opacity: 0.8;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  .luxury-hero__main-visual {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding-bottom: 80px;
+  }
+  .luxury-hero__main-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: left center;
+    display: block;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+    position: relative;
+    z-index: 1;
+  }
+  .luxury-hero__floating-card {
+    position: absolute;
+    width: 220px;
+    z-index: 2;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .luxury-hero__floating-card-inner {
+    background: {{ section.settings.card_bg_color }};
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    animation: floating 5s ease-in-out infinite;
+  }
+  .luxury-hero__floating-card--1 .luxury-hero__floating-card-inner { animation-delay: 0s; }
+  .luxury-hero__floating-card--2 .luxury-hero__floating-card-inner { animation-delay: 1.5s; }
+  .luxury-hero__floating-card--3 .luxury-hero__floating-card-inner { animation-delay: 3s; }
+
+  @keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .luxury-hero__floating-card--1 {
+    top: 5%;
+    left: -5%;
+  }
+  .luxury-hero__floating-card--2 {
+    top: 40%;
+    right: -10%;
+  }
+  .luxury-hero__floating-card--3 {
+    bottom: 5%;
+    left: -5%;
+  }
+  .luxury-hero__card-image-wrap {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+  .luxury-hero__card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .luxury-hero__card-image-wrap svg {
+    width: 100%;
+    height: 100%;
+    background: #f4f4f4;
+  }
+  .luxury-hero__card-title {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+    color: {{ section.settings.card_text_color }};
+    font-weight: 500;
+  }
+  .luxury-hero__card-text {
+    font-size: 0.85rem;
+    color: {{ section.settings.card_text_color }};
+    opacity: 0.8;
+    line-height: 1.5;
+  }
+  .luxury-hero__footer {
+    margin-top: 60px;
+  }
+  .luxury-hero__footer-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.8rem;
+    color: {{ section.settings.text_color }};
+    line-height: 1.1;
+    font-weight: 400;
+  }
+  .luxury-hero__footer-text em {
+    font-style: italic;
+  }
+
+  @media (max-width: 990px) {
+    .luxury-hero__floating-card--1 { left: -10%; }
+    .luxury-hero__floating-card--2 { right: -10%; }
+    .luxury-hero__floating-card--3 { left: 0%; }
+  }
+
+  @media (max-width: 768px) {
+    .luxury-hero {
+      padding: 40px 20px 20px;
+    }
+    .luxury-hero__main-visual {
+      display: block;
+      padding-bottom: 80px; /* Space for the bottom floating card */
+      margin-top: 20px;
+    }
+    .luxury-hero__floating-card {
+      position: absolute !important;
+      width: 140px;
+      z-index: 10;
+      margin: 0;
+    }
+    .luxury-hero__floating-card-inner {
+      padding: 12px;
+      border-radius: 10px;
+    }
+    .luxury-hero__card-image-wrap {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 10px;
+    }
+    .luxury-hero__card-title {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+    .luxury-hero__card-text {
+      font-size: 0.75rem;
+    }
+    .luxury-hero__floating-card--1 {
+      top: -5% !important;
+      left: -5% !important;
+    }
+    .luxury-hero__floating-card--2 {
+      top: 40% !important;
+      right: -5% !important;
+      bottom: auto !important;
+      left: auto !important;
+    }
+    .luxury-hero__floating-card--3 {
+      bottom: -15% !important;
+      left: 10% !important;
+      top: auto !important;
+      right: auto !important;
+    }
+    .luxury-hero__title {
+      font-size: clamp(2rem, 8vw, 3.2rem);
+    }
+    .luxury-hero__footer {
+      margin-top: 60px;
+    }
+    .luxury-hero__footer-text {
+      font-size: clamp(2rem, 8vw, 3.8rem);
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", (event) => {
+    if (typeof gsap !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+
+      const cards = gsap.utils.toArray('.luxury-hero__floating-card');
+      cards.forEach((card, i) => {
+        gsap.from(card, {
+          scrollTrigger: {
+            trigger: '.luxury-hero',
+            start: "top 70%",
+          },
+          y: 60,
+          opacity: 0,
+          duration: 1.2,
+          delay: i * 0.25,
+          ease: "power3.out"
+        });
+      });
+
+      gsap.from('.luxury-hero__main-image', {
+        scrollTrigger: {
+          trigger: '.luxury-hero',
+          start: "top 70%",
+        },
+        scale: 0.95,
+        opacity: 0,
+        duration: 1.5,
+        ease: "power3.out"
+      });
+
+      gsap.from('.luxury-hero__footer-text', {
+        scrollTrigger: {
+          trigger: '.luxury-hero__footer',
+          start: "top 85%",
+        },
+        y: 40,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out"
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Luxury Hero",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Title",
+      "default": "The Store's Rare Offering - Sacred. Sealed. <em>Remembered.</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "A unique three-piece set crafted from sketch to stitch for true luxury."
+    },
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "Main Visual Image"
+    },
+    {
+      "type": "html",
+      "id": "footer_text",
+      "label": "Footer Large Text",
+      "default": "Where <em>simplicity</em> becomes the loudest form of luxury."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#fbfbfa"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Card Text Color",
+      "default": "#1a1a1a"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "detail_card",
+      "name": "Detail Card",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "Detail Feature"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Card Description",
+          "default": "Description of the material or feature."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Card Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Hero"
+    }
+  ]
+}
+{% endschema %}

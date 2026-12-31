@@ -1,0 +1,565 @@
+<section class="collections-showcase-section">
+  
+  <!-- Floating Quick-Jump Dot Navigation -->
+  <div class="collections-showcase-jump-nav">
+    {%- if section.settings.collections_to_show == 'all' -%}
+      {%- assign object_to_iterate = collections -%}
+    {%- else -%}
+      {%- assign object_to_iterate = section.blocks -%}
+    {%- endif -%}
+
+    {%- for item in object_to_iterate -%}
+      {%- if section.settings.collections_to_show == 'all' -%}
+        {%- assign collection = item -%}
+        {%- assign collection_image = collection.featured_image -%}
+      {%- else -%}
+        {%- assign collection = item.settings.collection -%}
+        {%- assign collection_image = item.settings.image | default: collection.featured_image -%}
+      {%- endif -%}
+
+      {%- assign short_title = collection.title | split: ' - ' | first | split: ' : ' | first | split: ':' | first | split: ' – ' | first | split: ' — ' | first | split: '-' | first | strip -%}
+      <button class="collections-showcase-jump-dot {% if forloop.first %}is-active{% endif %}" data-target="collection-row-{{ forloop.index0 }}" aria-label="{{ short_title }}">
+        <div class="jump-dot-img">
+          {%- if collection_image != blank -%}
+            <img src="{{ collection_image | image_url: width: 80, height: 80, crop: 'center' }}" alt="{{ collection.title | escape }}" loading="lazy">
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag }}
+          {%- endif -%}
+        </div>
+        <span class="jump-dot-label">{{ short_title }}</span>
+      </button>
+    {%- endfor -%}
+  </div>
+
+  <div class="collections-showcase-container">
+    {%- for item in object_to_iterate -%}
+      {%- if section.settings.collections_to_show == 'all' -%}
+        {%- assign collection = item -%}
+        {%- assign collection_image = collection.featured_image -%}
+      {%- else -%}
+        {%- assign collection = item.settings.collection -%}
+        {%- assign collection_image = item.settings.image | default: collection.featured_image -%}
+      {%- endif -%}
+
+      <div id="collection-row-{{ forloop.index0 }}" class="collections-showcase-row" style="--row-index: {{ forloop.index }};">
+        
+        <!-- Left Side: Sticky Image Slide -->
+        <div class="collections-showcase__image-pane">
+          {%- if collection_image != blank -%}
+            <img src="{{ collection_image | image_url: width: 1600 }}" alt="{{ collection.title | escape }}" class="collections-showcase__image" loading="lazy">
+          {%- else -%}
+            {{ 'collection-1' | placeholder_svg_tag: 'collections-showcase__placeholder' }}
+          {%- endif -%}
+          <div class="collections-showcase__gradient-overlay"></div>
+        </div>
+
+        <!-- Right Side: Scrolling Context Info -->
+        <div class="collections-showcase__context">
+          <div class="collections-showcase__context-card">
+            <!-- Logo thumbnail -->
+            <div class="collections-showcase__thumb">
+              {%- if collection_image != blank -%}
+                <img src="{{ collection_image | image_url: width: 240, height: 240, crop: 'center' }}" alt="{{ collection.title | escape }}" loading="lazy">
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag }}
+              {%- endif -%}
+            </div>
+
+            <!-- Title & Context -->
+            <h2 class="collections-showcase__title">{{ collection.title }}</h2>
+            <p class="collections-showcase__desc">{{ collection.description | strip_html | truncatewords: 25 | default: "Explore our premium handcrafted jewelry collection." }}</p>
+            
+            <!-- Action Button -->
+            <a href="{{ collection.url }}" class="collections-showcase__btn">
+              View Collection
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+<style>
+  .collections-showcase-section {
+    background-color: #faf6f0;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Floating Quick-Jump Text Navigation (Positioned at far right of viewport) */
+  .collections-showcase-jump-nav {
+    position: fixed;
+    right: 56px;
+    left: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    z-index: 10000;
+    max-height: 80vh;
+    overflow-y: auto;
+    overflow-x: visible;
+    width: max-content;
+    max-width: none;
+    scrollbar-width: none;
+  }
+
+  .collections-showcase-jump-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .collections-showcase-jump-dot {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    outline: none;
+    text-align: left;
+    max-width: 220px;
+    opacity: 0.35;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  .jump-dot-img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #ffffff;
+    border: 1px solid rgba(17, 17, 17, 0.2);
+    flex-shrink: 0;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  .jump-dot-img img,
+  .jump-dot-img svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .jump-dot-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #111111;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    max-width: 160px;
+    line-height: 1.35;
+    position: relative;
+    padding-bottom: 2px;
+    transition: color 0.3s ease;
+  }
+
+  /* Micro underline for active item */
+  .jump-dot-label:after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: #BA9806;
+    transition: width 0.4s ease;
+  }
+
+  .collections-showcase-jump-dot:hover {
+    opacity: 0.8;
+    transform: translateX(5px);
+  }
+
+  .collections-showcase-jump-dot:hover .jump-dot-img,
+  .collections-showcase-jump-dot.is-active .jump-dot-img {
+    border-color: #BA9806;
+    transform: scale(1.15);
+    box-shadow: 0 4px 10px rgba(186, 152, 6, 0.25);
+  }
+
+  .collections-showcase-jump-dot.is-active {
+    opacity: 1;
+    transform: translateX(8px);
+  }
+
+  .collections-showcase-jump-dot.is-active .jump-dot-label {
+    color: #BA9806;
+  }
+
+  .collections-showcase-jump-dot.is-active .jump-dot-label:after {
+    width: 25px;
+  }
+
+  .collections-showcase-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    position: relative;
+  }
+
+  .collections-showcase-row {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 100vh;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: var(--row-index);
+    box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.12);
+    background-color: #faf6f0;
+  }
+
+  /* Left Side: Sticky Image Slide */
+  .collections-showcase__image-pane {
+    width: 50%;
+    height: 100vh;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: var(--row-index);
+    overflow: hidden;
+    background-color: #111111;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  .collections-showcase__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .collections-showcase-row:hover .collections-showcase__image {
+    transform: scale(1.03);
+  }
+
+  .collections-showcase__image-pane .collections-showcase__gradient-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  .collections-showcase__placeholder {
+    width: 100%;
+    height: 100%;
+    fill: #1a1a1a;
+  }
+
+  .collections-showcase__gradient-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.1) 60%, rgba(0,0,0,0) 100%);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  /* Right Side: Scrollable Context Info */
+  .collections-showcase__context {
+    width: 50%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 60px 80px 60px 64px; /* content starts right at the image edge */
+    box-sizing: border-box;
+    background-color: #faf6f0;
+    z-index: 10;
+  }
+
+  .collections-showcase__context-card {
+    max-width: 420px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .collections-showcase__meta {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #BA9806;
+    margin-bottom: 20px;
+  }
+
+  .collections-showcase__thumb {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #ffffff;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(139, 98, 76, 0.1);
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  .collections-showcase-row:hover .collections-showcase__thumb {
+    transform: scale(1.05);
+  }
+
+  .collections-showcase__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .collections-showcase__title {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: clamp(32px, 3.5vw, 42px) !important;
+    font-weight: 600 !important;
+    color: #111111 !important;
+    margin: 0 0 15px 0;
+    line-height: 1.2;
+  }
+
+  .collections-showcase__desc {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #555555;
+    margin: 0 0 20px 0;
+  }
+
+  .collections-showcase__count {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    color: #8b8b8b;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .collections-showcase__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+    background-color: #111111;
+    border: 1px solid #111111;
+    padding: 14px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .collections-showcase__btn svg {
+    transition: transform 0.3s ease;
+  }
+
+  .collections-showcase__btn:hover {
+    background-color: transparent;
+    color: #111111;
+  }
+
+  .collections-showcase__btn:hover svg {
+    transform: translateX(5px);
+  }
+
+  /* Responsive layout for mobile/tablet */
+  @media screen and (max-width: 991px) {
+    .collections-showcase-jump-nav {
+      display: none;
+    }
+
+    .collections-showcase-row {
+      flex-direction: column;
+      height: auto;
+    }
+
+    .collections-showcase__image-pane {
+      width: 100%;
+      height: 50vh;
+      position: relative !important;
+      top: auto !important;
+      z-index: 1 !important;
+    }
+
+    .collections-showcase__context {
+      width: 100%;
+      height: auto;
+      padding: 40px 20px;
+    }
+  }
+
+  @media screen and (min-width: 992px) {
+    .collections-showcase-container {
+      padding-right: clamp(220px, 22vw, 360px);
+      box-sizing: border-box;
+    }
+
+    .collections-showcase-row {
+      gap: clamp(24px, 3vw, 48px);
+    }
+
+    .collections-showcase__image-pane {
+      width: 58%;
+      flex: 0 0 58%;
+    }
+
+    .collections-showcase__context {
+      width: 42%;
+      flex: 0 0 42%;
+      padding-right: clamp(48px, 5vw, 96px);
+    }
+
+    .collections-showcase__context-card {
+      max-width: min(420px, 100%);
+    }
+
+    .collections-showcase-jump-nav {
+      right: 56px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const jumpDots = document.querySelectorAll('.collections-showcase-jump-dot');
+    const rows = document.querySelectorAll('.collections-showcase-row');
+
+    // Click to scroll jump dot
+    jumpDots.forEach(dot => {
+      dot.addEventListener('click', (e) => {
+        const targetId = dot.getAttribute('data-target');
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Update active dot on scroll
+    if (rows.length > 0) {
+      const updateActiveDot = () => {
+        let activeIndex = 0;
+        let minDiff = Infinity;
+        
+        rows.forEach((row, index) => {
+          const rect = row.getBoundingClientRect();
+          const diff = Math.abs(rect.top);
+          if (diff < minDiff) {
+            minDiff = diff;
+            activeIndex = index;
+          }
+        });
+
+        jumpDots.forEach((dot, index) => {
+          if (index === activeIndex) {
+            dot.classList.add('is-active');
+          } else {
+            dot.classList.remove('is-active');
+          }
+        });
+      };
+
+      window.addEventListener('scroll', updateActiveDot, { passive: true });
+      window.addEventListener('resize', updateActiveDot, { passive: true });
+      updateActiveDot();
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "List collections",
+  "class": "shopify-section--main-list-collections",
+  "settings": [
+    {
+      "type": "radio",
+      "id": "collections_to_show",
+      "label": "Show collections",
+      "options": [
+        {
+          "value": "all",
+          "label": "All"
+        },
+        {
+          "value": "selected",
+          "label": "Selected"
+        }
+      ],
+      "default": "all"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_title",
+      "label": "Show collection title",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "1100 x 1400px .jpg recommended. If none is set, collection image is used."
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text",
+          "default": "rgba(0,0,0,0)"
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "Overlay",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "label": "Overlay opacity",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 30
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

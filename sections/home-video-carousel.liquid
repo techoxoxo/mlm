@@ -1,0 +1,355 @@
+<section class="video-grid-full" data-section-id="{{ section.id }}">
+  <div class="video-grid__header">
+    <div class="video-grid__filters">
+      {% assign has_videos = false %}
+      {% for block in section.blocks %}
+        {% if block.type == 'video' %}
+          {% assign has_videos = true %}
+          <button class="video-grid__filter-btn {% if forloop.first %}active{% endif %}" data-target="video-{{ block.id }}">
+            {{ block.settings.category | default: 'Video' }}
+          </button>
+        {% endif %}
+      {% endfor %}
+      
+      <!-- Fallback if no videos are added in Shopify Admin -->
+      {% if has_videos == false %}
+        <button class="video-grid__filter-btn active" data-target="video-fallback-1">Painting</button>
+        <button class="video-grid__filter-btn" data-target="video-fallback-2">Sculpture</button>
+        <button class="video-grid__filter-btn" data-target="video-fallback-3">Architecture</button>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="video-grid__videos">
+    {% if has_videos %}
+      {% for block in section.blocks %}
+        {% if block.type == 'video' %}
+          <div class="video-grid__item {% if forloop.first %}active{% endif %}" id="video-{{ block.id }}">
+            {% if block.settings.video_url %}
+              <div class="video-grid__iframe-wrapper">
+                {% if block.settings.video_url.type == 'youtube' %}
+                  <iframe src="https://www.youtube.com/embed/{{ block.settings.video_url.id }}?autoplay=1&mute=1&controls=0&loop=1&playlist={{ block.settings.video_url.id }}&playsinline=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                {% elsif block.settings.video_url.type == 'vimeo' %}
+                  <iframe src="https://player.vimeo.com/video/{{ block.settings.video_url.id }}?background=1&autoplay=1&loop=1&autopause=0&muted=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                {% endif %}
+              </div>
+            {% else %}
+              <!-- Placeholder when URL is not set -->
+              <div class="video-grid__placeholder">
+                {% assign p_index = forloop.index | modulo: 2 | plus: 1 %}
+                {% assign placeholder = 'lifestyle-' | append: p_index %}
+                {{ placeholder | placeholder_svg_tag: 'video-grid__placeholder-svg' }}
+                <div class="video-grid__play-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+                  </svg>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      <!-- Fallback video placeholders -->
+      <div class="video-grid__item active" id="video-fallback-1">
+        <div class="video-grid__placeholder">
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'video-grid__placeholder-svg' }}
+          <div class="video-grid__play-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 5V19L19 12L8 5Z" fill="currentColor"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="video-grid__item" id="video-fallback-2">
+        <div class="video-grid__placeholder">
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'video-grid__placeholder-svg' }}
+          <div class="video-grid__play-icon">
+             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 5V19L19 12L8 5Z" fill="currentColor"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="video-grid__item" id="video-fallback-3">
+        <div class="video-grid__placeholder">
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'video-grid__placeholder-svg' }}
+          <div class="video-grid__play-icon">
+             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 5V19L19 12L8 5Z" fill="currentColor"/></svg>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .video-grid-full {
+    width: 100%;
+    overflow: hidden;
+    background: {{ section.settings.bg_color }};
+    padding-bottom: 60px;
+  }
+  
+  .video-grid__header {
+    display: flex;
+    justify-content: center;
+    padding: 60px 20px;
+  }
+  
+  .video-grid__filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .video-grid__filter-btn {
+    background: {{ section.settings.btn_bg_color }};
+    border: none;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: {{ section.settings.btn_text_color }};
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .video-grid__filter-btn:hover {
+    background: #e0e0e0;
+  }
+  
+  .video-grid__filter-btn.active {
+    background: {{ section.settings.btn_active_bg_color }};
+    color: {{ section.settings.btn_active_text_color }};
+  }
+  
+  .video-grid__videos {
+    width: 100%;
+    position: relative;
+  }
+  
+  /* Hide all videos by default */
+  .video-grid__item {
+    display: none; 
+    width: 100%;
+    animation: fadeIn 0.6s ease forwards;
+  }
+  
+  /* Only show the active video */
+  .video-grid__item.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .video-grid__iframe-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio - Full width makes this massive & cinematic */
+    height: 0;
+    overflow: hidden;
+    background: #000;
+  }
+  
+  .video-grid__iframe-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .video-grid__placeholder {
+    position: relative;
+    padding-bottom: 56.25%;
+    background-color: #e8e4dc;
+    overflow: hidden;
+  }
+  
+  .video-grid__placeholder-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .video-grid__play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  .video-grid__play-icon:hover {
+    background: rgba(0,0,0,0.8);
+  }
+
+  @media (max-width: 768px) {
+    .video-grid__header {
+      padding: 40px 20px;
+    }
+    .video-grid__filters {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+      justify-content: flex-start;
+      scrollbar-width: none; /* Firefox */
+    }
+    .video-grid__filters::-webkit-scrollbar {
+      display: none; /* Chrome, Safari */
+    }
+    .video-grid__filter-btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Select all video grids (in case there are multiple on the page)
+    const videoSections = document.querySelectorAll('.video-grid-full');
+    
+    videoSections.forEach(section => {
+      const filterBtns = section.querySelectorAll('.video-grid__filter-btn');
+      const videoItems = section.querySelectorAll('.video-grid__item');
+      
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          // Remove active from all buttons in this section
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          
+          // Hide all videos in this section
+          videoItems.forEach(item => item.classList.remove('active'));
+          
+          // Show target video
+          const targetId = btn.getAttribute('data-target');
+          const targetVideo = section.querySelector(`#${targetId}`);
+          if(targetVideo) {
+            targetVideo.classList.add('active');
+          }
+        });
+      });
+      
+      // GSAP Animations
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        const header = section.querySelector('.video-grid__header');
+        if (header) {
+          gsap.from(header, {
+            scrollTrigger: {
+              trigger: section,
+              start: "top 80%",
+              toggleActions: "play none none reverse"
+            },
+            y: -30,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power2.out"
+          });
+        }
+        
+        const videoWrapper = section.querySelector('.video-grid__videos');
+        if (videoWrapper) {
+          gsap.from(videoWrapper, {
+            scrollTrigger: {
+              trigger: section,
+              start: "top 70%",
+              toggleActions: "play none none reverse"
+            },
+            scale: 0.98,
+            y: 40,
+            opacity: 0,
+            duration: 1,
+            ease: "power3.out"
+          });
+        }
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Cinematic Video Tabs",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Button Background Color",
+      "default": "#f4f4f4"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "btn_active_bg_color",
+      "label": "Active Button Background Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "btn_active_text_color",
+      "label": "Active Button Text Color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category / Tab Name",
+          "default": "Painting"
+        },
+        {
+          "type": "video_url",
+          "id": "video_url",
+          "accept": ["youtube", "vimeo"],
+          "label": "Video URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cinematic Video Tabs",
+      "blocks": [
+        { "type": "video", "settings": { "category": "Painting" } },
+        { "type": "video", "settings": { "category": "Sculpture" } },
+        { "type": "video", "settings": { "category": "Architecture" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

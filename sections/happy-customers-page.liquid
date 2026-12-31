@@ -1,0 +1,1306 @@
+{% assign dynamic_rating = shop.metafields.judgeme.all_reviews_rating | default: 4.9 | round: 1 %}
+{% assign dynamic_count = shop.metafields.judgeme.all_reviews_count | default: 10450 %}
+
+<section class="hc-page" data-section-id="{{ section.id }}">
+  <!-- 1. HERO SECTION -->
+  <div class="hc-hero">
+    <div class="hc-hero__container">
+      <div class="hc-hero__badge">
+        <svg class="hc-hero__badge-icon" viewBox="0 0 24 24" width="14" height="14" fill="#A78B5A">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <span>MADE TO CHERISH FOREVER</span>
+      </div>
+
+      <h1 class="hc-hero__title">
+        Loved In Our <em class="hc-hero__title-em">Global Community</em>
+      </h1>
+
+      <p class="hc-hero__subtitle">
+        {{ section.settings.subtitle | default: "Discover real stories, lasting memories, and the moments that make our jewellery so special." }}
+      </p>
+
+      <!-- 4 Stat Cards Row -->
+      <div class="hc-hero__stats">
+        <!-- Card 1 -->
+        <div class="hc-stat-card">
+          <div class="hc-stat-card__stars">
+            {% for i in (1..5) %}
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="#A78B5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            {% endfor %}
+          </div>
+          <div class="hc-stat-card__value"><span class="hc-dynamic-rating">{{ dynamic_rating }}</span><span class="hc-stat-card__denom">/5</span></div>
+          <div class="hc-stat-card__title">AVERAGE RATING</div>
+          <div class="hc-stat-card__sub">From <span class="hc-dynamic-count">{{ dynamic_count }}+</span> verified reviews</div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="hc-stat-card">
+          <div class="hc-stat-card__icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#A78B5A" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div class="hc-stat-card__value">8,000+</div>
+          <div class="hc-stat-card__title">HAPPY CUSTOMERS</div>
+          <div class="hc-stat-card__sub">Across the globe</div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="hc-stat-card">
+          <div class="hc-stat-card__icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#A78B5A" stroke-width="1.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <div class="hc-stat-card__value">100%</div>
+          <div class="hc-stat-card__title">BUYER RECOMMEND</div>
+          <div class="hc-stat-card__sub">Quality you can trust</div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="hc-stat-card">
+          <div class="hc-stat-card__icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#A78B5A" stroke-width="1.5"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8C10 5 7 5 7 8M12 8C14 5 17 5 17 8"/></svg>
+          </div>
+          <div class="hc-stat-card__value">1 Year</div>
+          <div class="hc-stat-card__title">WARRANTY SUPPORT</div>
+          <div class="hc-stat-card__sub">Peace of mind, always</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SUMMARY BREAKDOWN SECTION -->
+  <div class="hc-summary">
+    <div class="hc-summary__container">
+      <h2 class="hc-summary__title">Customer Reviews</h2>
+      
+      <div class="hc-summary__score-bar">
+        <div class="hc-summary__stars">
+          {% for i in (1..5) %}
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="#A78B5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          {% endfor %}
+        </div>
+        <span class="hc-summary__score"><span class="hc-dynamic-rating">{{ dynamic_rating }}</span></span>
+        <span class="hc-summary__badge">Excellent</span>
+      </div>
+
+      <div class="hc-summary__histogram">
+        <!-- 5 Star -->
+        <div class="hc-histo-row">
+          <span class="hc-histo-label">5 ★</span>
+          <div class="hc-histo-bar"><div class="hc-histo-fill" style="width: 88%;"></div></div>
+          <span class="hc-histo-count">942</span>
+        </div>
+        <!-- 4 Star -->
+        <div class="hc-histo-row">
+          <span class="hc-histo-label">4 ★</span>
+          <div class="hc-histo-bar"><div class="hc-histo-fill" style="width: 11%;"></div></div>
+          <span class="hc-histo-count">122</span>
+        </div>
+        <!-- 3 Star -->
+        <div class="hc-histo-row">
+          <span class="hc-histo-label">3 ★</span>
+          <div class="hc-histo-bar"><div class="hc-histo-fill" style="width: 3%;"></div></div>
+          <span class="hc-histo-count">28</span>
+        </div>
+        <!-- 2 Star -->
+        <div class="hc-histo-row">
+          <span class="hc-histo-label">2 ★</span>
+          <div class="hc-histo-bar"><div class="hc-histo-fill" style="width: 1%;"></div></div>
+          <span class="hc-histo-count">7</span>
+        </div>
+        <!-- 1 Star -->
+        <div class="hc-histo-row">
+          <span class="hc-histo-label">1 ★</span>
+          <div class="hc-histo-bar"><div class="hc-histo-fill" style="width: 0.5%;"></div></div>
+          <span class="hc-histo-count">3</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. DARK TRUST BAR -->
+  <div class="hc-trust-bar">
+    <div class="hc-trust-bar__container">
+      <div class="hc-trust-item">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#A78B5A" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        <div class="hc-trust-text">
+          <strong>Trusted by Thousands</strong>
+          <span>Since 2012</span>
+        </div>
+      </div>
+
+      <div class="hc-trust-divider"></div>
+
+      <div class="hc-trust-item">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#A78B5A" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <div class="hc-trust-text">
+          <strong>Verified Reviews</strong>
+          <span>From Real Customers</span>
+        </div>
+      </div>
+
+      <div class="hc-trust-divider"></div>
+
+      <div class="hc-trust-item">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#A78B5A" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <div class="hc-trust-text">
+          <strong>Secure & Insured</strong>
+          <span>Shopping Experience</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. REVIEWS CONTINUOUS CAROUSEL WITH LEFT/RIGHT ARROWS & INTERACTIVE TABS -->
+  <div class="hc-reviews">
+    <div class="hc-reviews__container">
+      <div class="hc-reviews__toolbar">
+        <div class="hc-reviews__tabs">
+          <button type="button" class="hc-rev-tab hc-rev-tab--active" data-tab-target="hc-tab-product-reviews">
+            Product reviews
+          </button>
+          <button type="button" class="hc-rev-tab" data-tab-target="hc-tab-store-reviews">
+            Store reviews
+          </button>
+        </div>
+
+        <!-- Left & Right Arrow Navigation Controls -->
+        <div class="hc-reviews__controls">
+          <button type="button" class="hc-ctrl-btn hc-arrow-btn hc-arrow-btn--prev" aria-label="Previous Review">
+            ‹
+          </button>
+          <button type="button" class="hc-ctrl-btn hc-arrow-btn hc-arrow-btn--next" aria-label="Next Review">
+            ›
+          </button>
+        </div>
+      </div>
+
+      {% assign prods = collections['all'].products %}
+
+      <!-- TAB 1: PRODUCT REVIEWS PANE -->
+      <div id="hc-tab-product-reviews" class="hc-reviews__grid-pane is-active">
+        <div class="hc-reviews__grid-wrapper">
+          <div class="hc-reviews__grid">
+            <!-- Card 1 -->
+            <div class="hc-rev-card">
+              <div>
+                <div class="hc-rev-card__stars">
+                  {% for i in (1..5) %}<svg viewBox="0 0 24 24" width="15" height="15" fill="#A78B5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>{% endfor %}
+                </div>
+                <div class="hc-rev-card__author-row">
+                  <span class="hc-rev-card__name">Sarah</span>
+                  <span class="hc-rev-card__vbadge">✓ Verified Buyer</span>
+                </div>
+                <p class="hc-rev-card__body">"Absolutely stunning ring quality and craftsmanship is top-notch! ✨"</p>
+              </div>
+              {% assign p1 = prods[0] %}
+              <a href="{{ p1.url | default: '/collections/all' }}" class="hc-rev-card__prod">
+                {% if p1.featured_image %}
+                  <img src="{{ p1.featured_image | image_url: width: 100 }}" alt="{{ p1.title }}" class="hc-rev-card__prod-img">
+                {% else %}
+                  <img src="https://cdn.shopify.com/s/files/1/0553/2932/5118/files/02aa-700x700.webp?v=1629744345" alt="Twisted Halo Ring" class="hc-rev-card__prod-img">
+                {% endif %}
+                <div class="hc-rev-card__prod-info">
+                  <span class="hc-rev-card__prod-label">Purchased:</span>
+                  <span class="hc-rev-card__prod-title">{{ p1.title | default: "Twisted Halo Ring in Rose Gold" }}</span>
+                </div>
+              </a>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="hc-rev-card">
+              <div>
+                <div class="hc-rev-card__stars">
+                  {% for i in (1..5) %}<svg viewBox="0 0 24 24" width="15" height="15" fill="#A78B5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>{% endfor %}
+                </div>
+                <div class="hc-rev-card__author-row">
+                  <span class="hc-rev-card__name">Rehana</span>
+                  <span class="hc-rev-card__vbadge">✓ Verified Buyer</span>
+                </div>
+                <p class="hc-rev-card__body">"I'm in love! The design and finish is just perfect. 💖"</p>
+              </div>
+              {% assign p2 = prods[1] %}
+              <a href="{{ p2.url | default: '/collections/all' }}" class="hc-rev-card__prod">
+                {% if p2.featured_image %}
+                  <img src="{{ p2.featured_image | image_url: width: 100 }}" alt="{{ p2.title }}" class="hc-rev-card__prod-img">
+                {% else %}
+                  <img src="https://cdn.shopify.com/s/files/1/0553/2932/5118/files/Neckles-01.webp?v=1629744345" alt="18K Gold Heart Pendant" class="hc-rev-card__prod-img">
+                {% endif %}
+                <div class="hc-rev-card__prod-info">
+                  <span class="hc-rev-card__prod-label">Purchased:</span>
+                  <span class="hc-rev-card__prod-title">{{ p2.title | default: "18K Gold Heart Pendant Necklace" }}</span>
+                </div>
+              </a>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="hc-rev-card">
+              <div>
+                <div class="hc-rev-card__stars">
+                  {% for i in (1..5) %}<svg viewBox="0 0 24 24" width="15" height="15" fill="#A78B5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>{% endfor %}
+                </div>
+                <div class="hc-rev-card__author-row">
+                  <span class="hc-rev-card__name">Chrissy</span>
+                  <span class="hc-rev-card__vbadge">✓ Verified Buyer</span>
+                </div>
+                <p class="hc-rev-card__body">"Lovely jewellery, attention to detail. Really pleased with it."</p>
+              </div>
+              {% assign p3 = prods[2] %}
+              <a href="{{ p3.url | default: '/collections/all' }}" class="hc-rev-card__prod">
+                {% if p3.featured_image %}
+                  <img src="{{ p3.featured_image | image_url: width: 100 }}" alt="{{ p3.title }}" class="hc-rev-card__prod-img">
+                {% else %}
+                  <img src="https://cdn.shopify.com/s/files/1/0553/2932/5118/files/004-Bracelet-Gold-700x700.webp?v=1629744345" alt="Swarovski Tennis Bracelet" class="hc-rev-card__prod-img">
+                {% endif %}
+                <div class="hc-rev-card__prod-info">
+                  <span class="hc-rev-card__prod-label">Purchased:</span>
+                  <span class="hc-rev-card__prod-title">{{ p3.title | default: "Swarovski Tennis Bracelet" }}</span>
+                </div>
+              </a>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="hc-rev-card">
+              <div>
+                <div class="hc-rev-card__stars">
+                  {% for i in (1..5) %}<svg viewBox="0 0 24 24" width="15" height="15" fill="#A78B5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>{% endfor %}
+                </div>
+                <div class="hc-rev-card__author-row">
+                  <span class="hc-rev-card__name">Inderjeet Kaur</span>
+                  <span class="hc-rev-card__vbadge">✓ Verified Buyer</span>
+                </div>
+                <p class="hc-rev-card__body">"Beautiful necklace bought for my sister. She's obsessed!"</p>
+              </div>
+              {% assign p4 = prods[3] %}
+              <a href="{{ p4.url | default: '/collections/all' }}" class="hc-rev-card__prod">
+                {% if p4.featured_image %}
+                  <img src="{{ p4.featured_image | image_url: width: 100 }}" alt="{{ p4.title }}" class="hc-rev-card__prod-img">
+                {% else %}
+                  <img src="https://cdn.shopify.com/s/files/1/0553/2932/5118/files/04Studs-700x700.webp?v=1629744345" alt="Diamond Solitaire Necklace" class="hc-rev-card__prod-img">
+                {% endif %}
+                <div class="hc-rev-card__prod-info">
+                  <span class="hc-rev-card__prod-label">Purchased:</span>
+                  <span class="hc-rev-card__prod-title">{{ p4.title | default: "Diamond Solitaire Necklace" }}</span>
+                </div>
+              </a>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="hc-rev-card">
+              <div>
+                <div class="hc-rev-card__stars">
+                  {% for i in (1..5) %}<svg viewBox="0 0 24 24" width="15" height="15" fill="#A78B5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>{% endfor %}
+                </div>
+                <div class="hc-rev-card__author-row">
+                  <span class="hc-rev-card__name">Olivia W.</span>
+                  <span class="hc-rev-card__vbadge">✓ Verified Buyer</span>
+                </div>
+                <p class="hc-rev-card__body">"The London blue topaz ring is even more radiant in person. Incredible quality and finish."</p>
+              </div>
+              {% assign p5 = prods[4] %}
+              <a href="{{ p5.url | default: '/collections/all' }}" class="hc-rev-card__prod">
+                {% if p5.featured_image %}
+                  <img src="{{ p5.featured_image | image_url: width: 100 }}" alt="{{ p5.title }}" class="hc-rev-card__prod-img">
+                {% else %}
+                  <img src="https://cdn.shopify.com/s/files/1/0553/2932/5118/files/02aa-700x700.webp?v=1629744345" alt="London Blue Topaz Ring" class="hc-rev-card__prod-img">
+                {% endif %}
+                <div class="hc-rev-card__prod-info">
+                  <span class="hc-rev-card__prod-label">Purchased:</span>
+                  <span class="hc-rev-card__prod-title">{{ p5.title | default: "London Blue Topaz Ring" }}</span>
+                </div>
+              </a>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="hc-rev-card">
+              <div>
+                <div class="hc-rev-card__stars">
+                  {% for i in (1..5) %}<svg viewBox="0 0 24 24" width="15" height="15" fill="#A78B5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>{% endfor %}
+                </div>
+                <div class="hc-rev-card__author-row">
+                  <span class="hc-rev-card__name">Chloe T.</span>
+                  <span class="hc-rev-card__vbadge">✓ Verified Buyer</span>
+                </div>
+                <p class="hc-rev-card__body">"Worn daily for 6 months and still looks brand new. No tarnishing whatsoever, love it!"</p>
+              </div>
+              {% assign p6 = prods[5] %}
+              <a href="{{ p6.url | default: '/collections/all' }}" class="hc-rev-card__prod">
+                {% if p6.featured_image %}
+                  <img src="{{ p6.featured_image | image_url: width: 100 }}" alt="{{ p6.title }}" class="hc-rev-card__prod-img">
+                {% else %}
+                  <img src="https://cdn.shopify.com/s/files/1/0553/2932/5118/files/04Studs-700x700.webp?v=1629744345" alt="Dainty Huggie Earrings" class="hc-rev-card__prod-img">
+                {% endif %}
+                <div class="hc-rev-card__prod-info">
+                  <span class="hc-rev-card__prod-label">Purchased:</span>
+                  <span class="hc-rev-card__prod-title">{{ p6.title | default: "Dainty Gold Huggie Earrings" }}</span>
+                </div>
+              </a>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="hc-rev-card">
+              <div>
+                <div class="hc-rev-card__stars">
+                  {% for i in (1..5) %}<svg viewBox="0 0 24 24" width="15" height="15" fill="#A78B5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>{% endfor %}
+                </div>
+                <div class="hc-rev-card__author-row">
+                  <span class="hc-rev-card__name">Maya P.</span>
+                  <span class="hc-rev-card__vbadge">✓ Verified Buyer</span>
+                </div>
+                <p class="hc-rev-card__body">"Such thoughtful packaging and ethical sourcing. A jewellery brand with real heart."</p>
+              </div>
+              {% assign p7 = prods[6] %}
+              <a href="{{ p7.url | default: '/collections/all' }}" class="hc-rev-card__prod">
+                {% if p7.featured_image %}
+                  <img src="{{ p7.featured_image | image_url: width: 100 }}" alt="{{ p7.title }}" class="hc-rev-card__prod-img">
+                {% else %}
+                  <img src="https://cdn.shopify.com/s/files/1/0553/2932/5118/files/Neckles-01.webp?v=1629744345" alt="Horatio's Garden Pendant" class="hc-rev-card__prod-img">
+                {% endif %}
+                <div class="hc-rev-card__prod-info">
+                  <span class="hc-rev-card__prod-label">Purchased:</span>
+                  <span class="hc-rev-card__prod-title">{{ p7.title | default: "Horatio's Garden Pendant Necklace" }}</span>
+                </div>
+              </a>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="hc-rev-card">
+              <div>
+                <div class="hc-rev-card__stars">
+                  {% for i in (1..5) %}<svg viewBox="0 0 24 24" width="15" height="15" fill="#A78B5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>{% endfor %}
+                </div>
+                <div class="hc-rev-card__author-row">
+                  <span class="hc-rev-card__name">Jessica R.</span>
+                  <span class="hc-rev-card__vbadge">✓ Verified Buyer</span>
+                </div>
+                <p class="hc-rev-card__body">"Subtle, timeless, and feels so luxurious. Will definitely be purchasing again."</p>
+              </div>
+              {% assign p8 = prods[7] %}
+              <a href="{{ p8.url | default: '/collections/all' }}" class="hc-rev-card__prod">
+                {% if p8.featured_image %}
+                  <img src="{{ p8.featured_image | image_url: width: 100 }}" alt="{{ p8.title }}" class="hc-rev-card__prod-img">
+                {% else %}
+                  <img src="https://cdn.shopify.com/s/files/1/0553/2932/5118/files/004-Bracelet-Gold-700x700.webp?v=1629744345" alt="Solid Gold Chain" class="hc-rev-card__prod-img">
+                {% endif %}
+                <div class="hc-rev-card__prod-info">
+                  <span class="hc-rev-card__prod-label">Purchased:</span>
+                  <span class="hc-rev-card__prod-title">{{ p8.title | default: "Solid Gold Chain Necklace" }}</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Dots Navigation -->
+        <div class="hc-reviews__dots">
+          <span class="hc-dot hc-dot--active" data-index="0"></span>
+          <span class="hc-dot" data-index="1"></span>
+          <span class="hc-dot" data-index="2"></span>
+          <span class="hc-dot" data-index="3"></span>
+          <span class="hc-dot" data-index="4"></span>
+          <span class="hc-dot" data-index="5"></span>
+        </div>
+      </div>
+
+      <!-- TAB 2: STORE REVIEWS PANE -->
+      <div id="hc-tab-store-reviews" class="hc-reviews__grid-pane" style="display: none;">
+        <div class="hc-reviews__grid-wrapper">
+          <div class="hc-reviews__grid">
+            <!-- Store Card 1 -->
+            <div class="hc-rev-card">
+              <div>
+                <div class="hc-rev-card__stars">
+                  {% for i in (1..5) %}<svg viewBox="0 0 24 24" width="15" height="15" fill="#A78B5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>{% endfor %}
+                </div>
+                <div class="hc-rev-card__author-row">
+                  <span class="hc-rev-card__name">Hannah B.</span>
+                  <span class="hc-rev-card__vbadge">✓ Verified Customer</span>
+                </div>
+                <p class="hc-rev-card__body">"Exceptional customer service! Had a query about ring sizing and received the sweetest, fastest response."</p>
+              </div>
+              <div class="hc-rev-card__prod">
+                <div class="hc-rev-card__prod-icon-wrapper">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="#A78B5A"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </div>
+                <div class="hc-rev-card__prod-info">
+                  <span class="hc-rev-card__prod-label">Store Experience:</span>
+                  <span class="hc-rev-card__prod-title">Customer Care & Sizing Advice</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Store Card 2 -->
+            <div class="hc-rev-card">
+              <div>
+                <div class="hc-rev-card__stars">
+                  {% for i in (1..5) %}<svg viewBox="0 0 24 24" width="15" height="15" fill="#A78B5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>{% endfor %}
+                </div>
+                <div class="hc-rev-card__author-row">
+                  <span class="hc-rev-card__name">Eleanor K.</span>
+                  <span class="hc-rev-card__vbadge">✓ Verified Customer</span>
+                </div>
+                <p class="hc-rev-card__body">"Order arrived within 24 hours in London. Beautiful eco-conscious luxury gift box packaging."</p>
+              </div>
+              <div class="hc-rev-card__prod">
+                <div class="hc-rev-card__prod-icon-wrapper">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="#A78B5A"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                </div>
+                <div class="hc-rev-card__prod-info">
+                  <span class="hc-rev-card__prod-label">Store Experience:</span>
+                  <span class="hc-rev-card__prod-title">Express UK Delivery & Packaging</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Store Card 3 -->
+            <div class="hc-rev-card">
+              <div>
+                <div class="hc-rev-card__stars">
+                  {% for i in (1..5) %}<svg viewBox="0 0 24 24" width="15" height="15" fill="#A78B5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>{% endfor %}
+                </div>
+                <div class="hc-rev-card__author-row">
+                  <span class="hc-rev-card__name">Sophie L.</span>
+                  <span class="hc-rev-card__vbadge">✓ Verified Customer</span>
+                </div>
+                <p class="hc-rev-card__body">"Knowing 25% of the garden collection supports NHS spinal centres makes each purchase feel purposeful."</p>
+              </div>
+              <div class="hc-rev-card__prod">
+                <div class="hc-rev-card__prod-icon-wrapper">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="#A78B5A"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                </div>
+                <div class="hc-rev-card__prod-info">
+                  <span class="hc-rev-card__prod-label">Store Mission:</span>
+                  <span class="hc-rev-card__prod-title">Ethical & Meaningful Charity Partner</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Store Card 4 -->
+            <div class="hc-rev-card">
+              <div>
+                <div class="hc-rev-card__stars">
+                  {% for i in (1..5) %}<svg viewBox="0 0 24 24" width="15" height="15" fill="#A78B5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>{% endfor %}
+                </div>
+                <div class="hc-rev-card__author-row">
+                  <span class="hc-rev-card__name">Natasha M.</span>
+                  <span class="hc-rev-card__vbadge">✓ Verified Customer</span>
+                </div>
+                <p class="hc-rev-card__body">"Hallmarked British quality you can feel. Outstanding value for authentic precious metals."</p>
+              </div>
+              <div class="hc-rev-card__prod">
+                <div class="hc-rev-card__prod-icon-wrapper">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="#A78B5A"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+                </div>
+                <div class="hc-rev-card__prod-info">
+                  <span class="hc-rev-card__prod-label">Store Standards:</span>
+                  <span class="hc-rev-card__prod-title">UK Hallmarked Craftsmanship</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Store Card 5 -->
+            <div class="hc-rev-card">
+              <div>
+                <div class="hc-rev-card__stars">
+                  {% for i in (1..5) %}<svg viewBox="0 0 24 24" width="15" height="15" fill="#A78B5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>{% endfor %}
+                </div>
+                <div class="hc-rev-card__author-row">
+                  <span class="hc-rev-card__name">Emma D.</span>
+                  <span class="hc-rev-card__vbadge">✓ Verified Customer</span>
+                </div>
+                <p class="hc-rev-card__body">"The 1-year warranty gave me total confidence. Five stars for this London boutique brand!"</p>
+              </div>
+              <div class="hc-rev-card__prod">
+                <div class="hc-rev-card__prod-icon-wrapper">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="#A78B5A"><path d="M12 2L1 21h22L12 2zm0 3.45l8.27 14.3H3.73L12 5.45zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg>
+                </div>
+                <div class="hc-rev-card__prod-info">
+                  <span class="hc-rev-card__prod-label">Store Guarantee:</span>
+                  <span class="hc-rev-card__prod-title">1-Year Peace of Mind Warranty</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Store Card 6 -->
+            <div class="hc-rev-card">
+              <div>
+                <div class="hc-rev-card__stars">
+                  {% for i in (1..5) %}<svg viewBox="0 0 24 24" width="15" height="15" fill="#A78B5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>{% endfor %}
+                </div>
+                <div class="hc-rev-card__author-row">
+                  <span class="hc-rev-card__name">Laura C.</span>
+                  <span class="hc-rev-card__vbadge">✓ Verified Customer</span>
+                </div>
+                <p class="hc-rev-card__body">"Hands down the best bespoke jewellery shopping experience online. Beautifully presented."</p>
+              </div>
+              <div class="hc-rev-card__prod">
+                <div class="hc-rev-card__prod-icon-wrapper">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="#A78B5A"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </div>
+                <div class="hc-rev-card__prod-info">
+                  <span class="hc-rev-card__prod-label">Store Experience:</span>
+                  <span class="hc-rev-card__prod-title">Boutique Luxury Experience</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Store Card 7 -->
+            <div class="hc-rev-card">
+              <div>
+                <div class="hc-rev-card__stars">
+                  {% for i in (1..5) %}<svg viewBox="0 0 24 24" width="15" height="15" fill="#A78B5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>{% endfor %}
+                </div>
+                <div class="hc-rev-card__author-row">
+                  <span class="hc-rev-card__name">Gemma W.</span>
+                  <span class="hc-rev-card__vbadge">✓ Verified Customer</span>
+                </div>
+                <p class="hc-rev-card__body">"Sent this directly as a gift with a personalised handwritten note and it made my mum cry tears of joy."</p>
+              </div>
+              <div class="hc-rev-card__prod">
+                <div class="hc-rev-card__prod-icon-wrapper">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="#A78B5A"><path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.65-.5-.65C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2z"/></svg>
+                </div>
+                <div class="hc-rev-card__prod-info">
+                  <span class="hc-rev-card__prod-label">Store Service:</span>
+                  <span class="hc-rev-card__prod-title">Personalised Gifting Service</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Store Card 8 -->
+            <div class="hc-rev-card">
+              <div>
+                <div class="hc-rev-card__stars">
+                  {% for i in (1..5) %}<svg viewBox="0 0 24 24" width="15" height="15" fill="#A78B5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>{% endfor %}
+                </div>
+                <div class="hc-rev-card__author-row">
+                  <span class="hc-rev-card__name">Rachel H.</span>
+                  <span class="hc-rev-card__vbadge">✓ Verified Customer</span>
+                </div>
+                <p class="hc-rev-card__body">"I recommend TJS London to all my friends. Transparent, ethical, and exquisitely made jewellery."</p>
+              </div>
+              <div class="hc-rev-card__prod">
+                <div class="hc-rev-card__prod-icon-wrapper">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="#A78B5A"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                </div>
+                <div class="hc-rev-card__prod-info">
+                  <span class="hc-rev-card__prod-label">Store Reputation:</span>
+                  <span class="hc-rev-card__prod-title">Trusted Word of Mouth Choice</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Dots Navigation -->
+        <div class="hc-reviews__dots">
+          <span class="hc-dot hc-dot--active" data-index="0"></span>
+          <span class="hc-dot" data-index="1"></span>
+          <span class="hc-dot" data-index="2"></span>
+          <span class="hc-dot" data-index="3"></span>
+          <span class="hc-dot" data-index="4"></span>
+          <span class="hc-dot" data-index="5"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. JUDGE.ME ALL REVIEWS WIDGET (FULL REVIEWS LIST) -->
+  <div class="hc-judgeme-section" style="max-width: 1200px; margin: 40px auto 60px auto; padding: 0 20px;">
+    <div class='jdgm-all-reviews-widget' data-element='all-reviews-page'>
+      {{ shop.metafields.judgeme.all_reviews_page }}
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const tabs = document.querySelectorAll('.hc-rev-tab');
+  const panes = document.querySelectorAll('.hc-reviews__grid-pane');
+  const prevBtn = document.querySelector('.hc-arrow-btn--prev');
+  const nextBtn = document.querySelector('.hc-arrow-btn--next');
+
+  function getActiveGrid() {
+    const activePane = document.querySelector('.hc-reviews__grid-pane.is-active') || panes[0];
+    return activePane ? activePane.querySelector('.hc-reviews__grid') : null;
+  }
+
+  function getActiveDots() {
+    const activePane = document.querySelector('.hc-reviews__grid-pane.is-active') || panes[0];
+    return activePane ? activePane.querySelectorAll('.hc-dot') : [];
+  }
+
+  // 1. TABS SWITCHING
+  tabs.forEach(tab => {
+    tab.addEventListener('click', function() {
+      const targetId = this.getAttribute('data-tab-target');
+      tabs.forEach(t => t.classList.remove('hc-rev-tab--active'));
+      this.classList.add('hc-rev-tab--active');
+
+      panes.forEach(pane => {
+        if (pane.id === targetId) {
+          pane.classList.add('is-active');
+          pane.style.display = 'block';
+        } else {
+          pane.classList.remove('is-active');
+          pane.style.display = 'none';
+        }
+      });
+
+      updateDots();
+    });
+  });
+
+  // 2. SCROLLING WITH ARROWS
+  function scrollActive(direction) {
+    const grid = getActiveGrid();
+    if (!grid) return;
+    const card = grid.querySelector('.hc-rev-card');
+    const step = card ? (card.offsetWidth + 20) : 300;
+
+    if (direction === 'next') {
+      if (grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 15) {
+        grid.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        grid.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    } else {
+      if (grid.scrollLeft <= 15) {
+        grid.scrollTo({ left: grid.scrollWidth - grid.clientWidth, behavior: 'smooth' });
+      } else {
+        grid.scrollBy({ left: -step, behavior: 'smooth' });
+      }
+    }
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      scrollActive('next');
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      scrollActive('prev');
+    });
+  }
+
+  // 3. UPDATE DOTS ON SCROLL
+  function updateDots() {
+    const grid = getActiveGrid();
+    if (!grid) return;
+    const dots = getActiveDots();
+    if (!dots || !dots.length) return;
+
+    const card = grid.querySelector('.hc-rev-card');
+    const step = card ? (card.offsetWidth + 20) : 300;
+    const activeIndex = Math.min(dots.length - 1, Math.max(0, Math.round(grid.scrollLeft / step)));
+
+    dots.forEach((dot, idx) => {
+      if (idx === activeIndex) {
+        dot.classList.add('hc-dot--active');
+      } else {
+        dot.classList.remove('hc-dot--active');
+      }
+    });
+  }
+
+  document.querySelectorAll('.hc-reviews__grid').forEach(grid => {
+    grid.addEventListener('scroll', updateDots, { passive: true });
+
+    // Drag to scroll
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    grid.addEventListener('mousedown', (e) => {
+      isDown = true;
+      grid.classList.add('is-dragging');
+      startX = e.pageX - grid.offsetLeft;
+      scrollLeft = grid.scrollLeft;
+    });
+
+    grid.addEventListener('mouseleave', () => {
+      isDown = false;
+      grid.classList.remove('is-dragging');
+    });
+
+    grid.addEventListener('mouseup', () => {
+      isDown = false;
+      grid.classList.remove('is-dragging');
+    });
+
+    grid.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - grid.offsetLeft;
+      const walk = (x - startX) * 1.5;
+      grid.scrollLeft = scrollLeft - walk;
+    });
+  });
+
+  // 4. CLICK DOTS TO JUMP
+  document.querySelectorAll('.hc-dot').forEach(dot => {
+    dot.addEventListener('click', function() {
+      const idx = parseInt(this.getAttribute('data-index') || '0', 10);
+      const grid = getActiveGrid();
+      if (!grid) return;
+      const card = grid.querySelector('.hc-rev-card');
+      const step = card ? (card.offsetWidth + 20) : 300;
+      grid.scrollTo({ left: idx * step, behavior: 'smooth' });
+    });
+  });
+});
+</script>
+
+<style>
+  .hc-page {
+    background-color: #f7f4ef;
+    color: #111111;
+    overflow: hidden;
+  }
+
+  /* 1. HERO SECTION */
+  .hc-hero {
+    position: relative;
+    padding: 70px 20px 60px 20px;
+    background: radial-gradient(circle at center, #ffffff 0%, #f7f4ef 80%);
+    text-align: center;
+  }
+
+  .hc-hero__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hc-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid rgba(167, 139, 90, 0.3);
+    border-radius: 30px;
+    padding: 7px 18px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #A78B5A;
+    font-weight: 600;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+  }
+
+  .hc-hero__title {
+    font-family: 'Italiana', 'Cormorant Garamond', serif;
+    font-size: 54px;
+    font-weight: 400;
+    color: #111111;
+    margin: 0 0 16px 0;
+    letter-spacing: -0.5px;
+  }
+
+  .hc-hero__title-em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: #A78B5A;
+    font-weight: 400;
+  }
+
+  .hc-hero__subtitle {
+    font-family: var(--text-font-family, sans-serif);
+    font-size: 16px;
+    line-height: 1.6;
+    color: #444444;
+    max-width: 620px;
+    margin: 0 auto 50px auto;
+  }
+
+  /* 4 Stat Cards */
+  .hc-hero__stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .hc-stat-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 30px 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hc-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.08);
+  }
+
+  .hc-stat-card__stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .hc-stat-card__icon {
+    margin-bottom: 12px;
+  }
+
+  .hc-stat-card__value {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1;
+    letter-spacing: -0.5px;
+  }
+
+  .hc-stat-card__denom {
+    font-size: 22px;
+    font-weight: 600;
+    color: #444444;
+  }
+
+  .hc-stat-card__title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: #111111;
+    margin: 12px 0 6px 0;
+    text-transform: uppercase;
+  }
+
+  .hc-stat-card__sub {
+    font-size: 13px;
+    font-weight: 500;
+    color: #333333;
+  }
+
+  /* 2. SUMMARY BREAKDOWN SECTION */
+  .hc-summary {
+    background-color: #f4f0e8;
+    padding: 60px 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    text-align: center;
+  }
+
+  .hc-summary__container {
+    max-width: 650px;
+    margin: 0 auto;
+  }
+
+  .hc-summary__title {
+    font-family: 'Italiana', 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 400;
+    margin: 0 0 16px 0;
+    color: #111111;
+  }
+
+  .hc-summary__score-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+  }
+
+  .hc-summary__stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .hc-summary__score {
+    font-size: 20px;
+    font-weight: 600;
+    color: #111111;
+  }
+
+  .hc-summary__badge {
+    background: #d5edd8;
+    color: #1e6931;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+  }
+
+  .hc-summary__histogram {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hc-histo-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hc-histo-label {
+    font-size: 12px;
+    font-weight: 500;
+    width: 35px;
+    text-align: right;
+    color: #555555;
+  }
+
+  .hc-histo-bar {
+    flex-grow: 1;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .hc-histo-fill {
+    height: 100%;
+    background: #A78B5A;
+    border-radius: 3px;
+  }
+
+  .hc-histo-count {
+    font-size: 12px;
+    color: #777777;
+    width: 35px;
+    text-align: left;
+  }
+
+  /* 3. DARK TRUST BAR */
+  .hc-trust-bar {
+    background: #141815;
+    color: #ffffff;
+    padding: 22px 20px;
+  }
+
+  .hc-trust-bar__container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .hc-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hc-trust-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hc-trust-text strong {
+    font-size: 13px;
+    font-weight: 500;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+  }
+
+  .hc-trust-text span {
+    font-size: 11px;
+    color: #a0a0a0;
+  }
+
+  .hc-trust-divider {
+    width: 1px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  /* 4. REVIEWS GRID & CAROUSEL */
+  .hc-reviews {
+    padding: 60px 20px 80px 20px;
+    background-color: #faf7f2;
+  }
+
+  .hc-reviews__container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hc-reviews__toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .hc-reviews__tabs {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .hc-rev-tab {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: #777777;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0 0 6px 0;
+    border-bottom: 2px solid transparent;
+    transition: all 0.25s ease;
+  }
+
+  .hc-rev-tab:hover {
+    color: #111111;
+  }
+
+  .hc-rev-tab--active {
+    color: #111111;
+    font-weight: 600;
+    border-bottom-color: #111111;
+  }
+
+  .hc-reviews__controls {
+    display: flex;
+    gap: 10px;
+  }
+
+  .hc-arrow-btn {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    line-height: 1;
+    color: #111111;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    transition: all 0.3s ease;
+    user-select: none;
+  }
+
+  .hc-arrow-btn:hover {
+    background: #111111;
+    color: #ffffff;
+    transform: scale(1.05);
+  }
+
+  /* Horizontal Auto-Scrolling Carousel Grid */
+  .hc-reviews__grid-wrapper {
+    overflow: hidden;
+    position: relative;
+    padding: 4px 0;
+  }
+
+  .hc-reviews__grid {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Hide scrollbar Firefox */
+    -ms-overflow-style: none; /* Hide scrollbar IE */
+    padding-bottom: 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hc-reviews__grid.is-dragging {
+    scroll-behavior: auto;
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .hc-reviews__grid::-webkit-scrollbar {
+    display: none; /* Hide scrollbar Chrome/Safari */
+  }
+
+  .hc-rev-card {
+    flex: 0 0 290px;
+    max-width: 290px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 290px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hc-rev-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+  }
+
+  .hc-rev-card__stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 12px;
+  }
+
+  .hc-rev-card__author-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .hc-rev-card__name {
+    font-family: 'Italiana', 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #111111;
+  }
+
+  .hc-rev-card__vbadge {
+    background: rgba(167, 139, 90, 0.1);
+    color: #A78B5A;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    border: 1px solid rgba(167, 139, 90, 0.2);
+    font-weight: 500;
+  }
+
+  .hc-rev-card__body {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #444444;
+    margin: 0 0 16px 0;
+  }
+
+  .hc-rev-card__prod {
+    background: #f5f2eb;
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    margin-top: auto;
+  }
+
+  .hc-rev-card__prod-img {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .hc-rev-card__prod-icon-wrapper {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .hc-rev-card__prod-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .hc-rev-card__prod-label {
+    font-size: 9px;
+    color: #888888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .hc-rev-card__prod-title {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #111111;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Dots */
+  .hc-reviews__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 35px;
+  }
+
+  .hc-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .hc-dot:hover {
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  .hc-dot--active {
+    background: #A78B5A;
+    width: 10px;
+    height: 10px;
+  }
+
+  @media screen and (max-width: 1024px) {
+    .hc-hero__stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .hc-trust-divider {
+      display: none;
+    }
+  }
+
+  @media screen and (max-width: 600px) {
+    .hc-hero__title {
+      font-size: 34px;
+    }
+    .hc-hero__stats {
+      grid-template-columns: 1fr;
+    }
+    .hc-rev-card {
+      flex: 0 0 260px;
+      max-width: 260px;
+      min-height: 270px;
+      padding: 18px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Happy Customers Page",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Discover real stories, lasting memories, and the moments that make our jewellery so special."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Happy Customers Page"
+    }
+  ]
+}
+{% endschema %}

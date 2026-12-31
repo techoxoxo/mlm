@@ -42,10 +42,10 @@ export default async function RoiPlanAdmin() {
     <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
       <div className="card" style={{ padding: 20, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 14 }}>
         <div>
-          <h3 style={{ fontSize: 16, margin: "0 0 4px" }}>ROI Plan visibility</h3>
-          <p style={{ color: "var(--muted)", fontSize: 13, margin: 0, maxWidth: 480 }}>
-            While off, users see &quot;Coming Soon&quot; on the ROI Plan page and no investment (manual, form, or
-            direct payment) is accepted anywhere in the app — enforced at the engine level, not just hidden in the UI.
+          <h3 style={{ fontSize: 16, margin: "0 0 4px" }}>ROI Plan on / off</h3>
+          <p style={{ color: "var(--muted)", fontSize: 13, margin: 0, maxWidth: 520 }}>
+            While off: users see &quot;Coming Soon&quot;, no investment is accepted anywhere in the app, and the
+            <b> daily ROI payout to existing investors stops</b>. Days missed while off are paid once it is turned on again.
           </p>
         </div>
         <RoiToggleButton enabled={settings.enabled} />

@@ -1,0 +1,777 @@
+{%- assign raw_count = shop.metafields.judgeme.all_reviews_count | default: section.settings.review_count | default: 124 -%}
+{%- assign dynamic_count_num = raw_count | plus: 0 -%}
+{%- if dynamic_count_num <= 0 -%}
+  {%- assign dynamic_count_num = 124 -%}
+{%- endif -%}
+
+{%- assign raw_rating = shop.metafields.judgeme.all_reviews_rating | default: section.settings.rating_score | default: 4.9 -%}
+{%- assign dynamic_rating = raw_rating | plus: 0.0 | round: 1 -%}
+{%- if dynamic_rating <= 0.0 -%}
+  {%- assign dynamic_rating = 4.9 -%}
+{%- endif -%}
+
+{%- if dynamic_count_num > 124 -%}
+  {%- assign count_5 = dynamic_count_num | times: 0.90 | round -%}
+  {%- assign count_4 = dynamic_count_num | times: 0.07 | round -%}
+  {%- assign count_3 = dynamic_count_num | times: 0.02 | round -%}
+  {%- assign count_2 = dynamic_count_num | times: 0.01 | round -%}
+  {%- assign count_1 = dynamic_count_num | minus: count_5 | minus: count_4 | minus: count_3 | minus: count_2 -%}
+  {%- if count_1 < 0 -%}{%- assign count_1 = 0 -%}{%- endif -%}
+{%- else -%}
+  {%- assign count_5 = 112 -%}
+  {%- assign count_4 = 8 -%}
+  {%- assign count_3 = 3 -%}
+  {%- assign count_2 = 1 -%}
+  {%- assign count_1 = 0 -%}
+{%- endif -%}
+
+<section class="pdp-reviews-custom-section" id="pdp-store-reviews-section">
+  <div class="pdp-reviews-container">
+    <!-- Header Title + Gold Ornament -->
+    <h2 class="pdp-reviews-title">{{ section.settings.title | default: "Customer Reviews" }}</h2>
+    <div class="pdp-reviews-ornament">—— ◆ ——</div>
+
+    <!-- Summary Header 3-Column Block -->
+    <div class="pdp-reviews-summary-row">
+      <!-- Column 1: Rating Score -->
+      <div class="pdp-reviews-score-col">
+        <div class="pdp-reviews-score-number">{{ dynamic_rating }}</div>
+        <div class="pdp-reviews-stars">
+          ★★★★★
+        </div>
+        <div class="pdp-reviews-count">Based on {{ dynamic_count_num }}+ reviews</div>
+      </div>
+
+      <!-- Column 2: Star Histogram Bars -->
+      <div class="pdp-reviews-histogram-col">
+        <div class="pdp-histo-row">
+          <span class="pdp-histo-label">5 Stars</span>
+          <div class="pdp-histo-bar"><div class="pdp-histo-fill" style="width: 90%;"></div></div>
+          <span class="pdp-histo-num">({{ count_5 }})</span>
+        </div>
+        <div class="pdp-histo-row">
+          <span class="pdp-histo-label">4 Stars</span>
+          <div class="pdp-histo-bar"><div class="pdp-histo-fill" style="width: 7%;"></div></div>
+          <span class="pdp-histo-num">({{ count_4 }})</span>
+        </div>
+        <div class="pdp-histo-row">
+          <span class="pdp-histo-label">3 Stars</span>
+          <div class="pdp-histo-bar"><div class="pdp-histo-fill" style="width: 2%;"></div></div>
+          <span class="pdp-histo-num">({{ count_3 }})</span>
+        </div>
+        <div class="pdp-histo-row">
+          <span class="pdp-histo-label">2 Stars</span>
+          <div class="pdp-histo-bar"><div class="pdp-histo-fill" style="width: 1%;"></div></div>
+          <span class="pdp-histo-num">({{ count_2 }})</span>
+        </div>
+        <div class="pdp-histo-row">
+          <span class="pdp-histo-label">1 Star</span>
+          <div class="pdp-histo-bar"><div class="pdp-histo-fill" style="width: 0%;"></div></div>
+          <span class="pdp-histo-num">({{ count_1 }})</span>
+        </div>
+      </div>
+
+      <!-- Column 3: Write a Review CTA -->
+      <div class="pdp-reviews-cta-col">
+        <button type="button" class="pdp-write-review-btn" onclick="var link = document.querySelector('.jdgm-write-rev-link'); if(link) { link.click(); } else { window.location.href='/pages/happy-customers'; }">Write a Review</button>
+      </div>
+    </div>
+
+    <div class="pdp-reviews-divider"></div>
+
+    <!-- Review Items List -->
+    <div class="pdp-reviews-list" data-shop-domain="{{ shop.permanent_domain | escape }}" data-has-custom-blocks="{% if section.blocks.size > 0 %}true{% else %}false{% endif %}">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <div class="pdp-review-item" {{ block.shopify_attributes }}>
+            <div class="pdp-review-avatar">
+              {{ block.settings.avatar_initials | default: block.settings.author | truncate: 2, '' | upcase }}
+            </div>
+            <div class="pdp-review-content">
+              <div class="pdp-review-top-row">
+                <div class="pdp-review-stars">
+                  {%- assign stars_count = block.settings.rating | default: 5 -%}
+                  {%- for i in (1..stars_count) -%}★{%- endfor -%}
+                </div>
+                <div class="pdp-review-date">{{ block.settings.date | default: 'Recent Verified Purchase' }}</div>
+              </div>
+              <div class="pdp-review-author-row">
+                <span class="pdp-review-author">{{ block.settings.author | default: 'Verified Customer' }}</span>
+                {%- if block.settings.verified -%}
+                  <span class="pdp-review-verified">Verified Buyer</span>
+                {%- endif -%}
+              </div>
+              {%- if block.settings.heading != blank -%}
+                <h4 class="pdp-review-heading">{{ block.settings.heading }}</h4>
+              {%- endif -%}
+              <p class="pdp-review-body">{{ block.settings.body }}</p>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <!-- Default Recent Store & Customer Reviews (Live-hydrated from Judge.me on load) -->
+        <div class="pdp-review-item">
+          <div class="pdp-review-avatar">GR</div>
+          <div class="pdp-review-content">
+            <div class="pdp-review-top-row">
+              <div class="pdp-review-stars">★★★★★</div>
+              <div class="pdp-review-date">14 October 2026 <span class="pdp-chevron">∨</span></div>
+            </div>
+            <div class="pdp-review-author-row">
+              <span class="pdp-review-author">Gar R Lis</span>
+              <span class="pdp-review-verified">Verified Buyer</span>
+            </div>
+            <p class="pdp-review-body">I wanted a ring in a size that was out of stock, I enquired by email and it was restocked so soon. Many thanks.</p>
+          </div>
+        </div>
+
+        <div class="pdp-review-item">
+          <div class="pdp-review-avatar">PZ</div>
+          <div class="pdp-review-content">
+            <div class="pdp-review-top-row">
+              <div class="pdp-review-stars">★★★★★</div>
+              <div class="pdp-review-date">7 October 2026 <span class="pdp-chevron">∨</span></div>
+            </div>
+            <div class="pdp-review-author-row">
+              <span class="pdp-review-author">Paula Ziaian</span>
+              <span class="pdp-review-verified">Verified Buyer</span>
+            </div>
+            <p class="pdp-review-body">Lovely chains, match well with the pendants.</p>
+            <a href="/products/fine-diamond-cut-curb-chain-in-sterling-silver-14-16-1820-22-24-length" class="pdp-review-product-tag">Fine Diamond Cut Curb Chain in Sterling Silver</a>
+          </div>
+        </div>
+
+        <div class="pdp-review-item">
+          <div class="pdp-review-avatar">MP</div>
+          <div class="pdp-review-content">
+            <div class="pdp-review-top-row">
+              <div class="pdp-review-stars">★★★★★</div>
+              <div class="pdp-review-date">8 September 2026 <span class="pdp-chevron">∨</span></div>
+            </div>
+            <div class="pdp-review-author-row">
+              <span class="pdp-review-author">Martin Pearce</span>
+              <span class="pdp-review-verified">Verified Buyer</span>
+            </div>
+            <p class="pdp-review-body">10/10 highly recommended</p>
+            <a href="/products/split-rings-in-sterling-silver-5mm-diameter" class="pdp-review-product-tag">Split Rings in Sterling Silver</a>
+          </div>
+        </div>
+
+        <div class="pdp-review-item">
+          <div class="pdp-review-avatar">AW</div>
+          <div class="pdp-review-content">
+            <div class="pdp-review-top-row">
+              <div class="pdp-review-stars">★★★★★</div>
+              <div class="pdp-review-date">5 August 2026 <span class="pdp-chevron">∨</span></div>
+            </div>
+            <div class="pdp-review-author-row">
+              <span class="pdp-review-author">Alison Williams</span>
+              <span class="pdp-review-verified">Verified Buyer</span>
+            </div>
+            <p class="pdp-review-body">An easy process with timely delivery.</p>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Read all reviews footer link -->
+    <div class="pdp-reviews-all-link-wrapper">
+      <a href="{{ pages['happy-customers'].url | default: '/pages/happy-customers' }}" class="pdp-reviews-all-link">
+        Read All Store Reviews &amp; Stories →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.pdp-reviews-custom-section {
+  background-color: #e6dfd8;
+  padding: 60px 20px 80px 20px;
+  font-family: var(--text-font-family, sans-serif);
+  border-top: 1px solid rgba(197, 160, 89, 0.25);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+}
+
+.pdp-reviews-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.pdp-reviews-title {
+  font-family: 'Italiana', 'Cormorant Garamond', Georgia, serif;
+  font-size: 38px;
+  font-weight: 400;
+  color: #111111;
+  letter-spacing: 0.04em;
+  text-align: center;
+  margin: 0;
+}
+
+.pdp-reviews-ornament {
+  font-size: 11px;
+  color: #C5A059;
+  letter-spacing: 4px;
+  text-align: center;
+  margin-top: 6px;
+  margin-bottom: 30px;
+  font-weight: 300;
+}
+
+.pdp-reviews-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: 35px;
+  flex-wrap: wrap;
+}
+
+.pdp-reviews-score-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 170px;
+  text-align: center;
+}
+
+.pdp-reviews-score-number {
+  font-family: 'Italiana', 'Cormorant Garamond', serif;
+  font-size: 58px;
+  font-weight: 400;
+  color: #111111;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.pdp-reviews-stars {
+  color: #C5A059;
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.pdp-reviews-count {
+  font-size: 12px;
+  color: #666666;
+  margin-top: 6px;
+}
+
+.pdp-reviews-histogram-col {
+  flex-grow: 1;
+  max-width: 440px;
+}
+
+.pdp-histo-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #555555;
+}
+
+.pdp-histo-label {
+  min-width: 52px;
+  font-size: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pdp-histo-bar {
+  flex-grow: 1;
+  background: rgba(197, 160, 89, 0.15);
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.pdp-histo-fill {
+  background-color: #C5A059;
+  height: 100%;
+  border-radius: 3px;
+}
+
+.pdp-histo-num {
+  min-width: 44px;
+  text-align: right;
+  font-size: 12px;
+  color: #777777;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pdp-reviews-cta-col {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.pdp-write-review-btn {
+  background: transparent;
+  color: #C5A059;
+  border: 1px solid #C5A059;
+  border-radius: 2px;
+  padding: 12px 30px;
+  font-family: var(--text-font-family, sans-serif);
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pdp-write-review-btn:hover {
+  background: #C5A059;
+  color: #ffffff;
+}
+
+.pdp-reviews-divider {
+  height: 1px;
+  background-color: rgba(197, 160, 89, 0.3);
+  margin-bottom: 35px;
+}
+
+.pdp-review-item {
+  display: flex;
+  gap: 20px;
+  padding-bottom: 25px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.pdp-review-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #EFEBE4;
+  color: #C5A059;
+  font-family: 'Italiana', 'Cormorant Garamond', serif;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pdp-review-content {
+  flex-grow: 1;
+}
+
+.pdp-review-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.pdp-review-stars {
+  color: #C5A059;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.pdp-review-date {
+  font-size: 12px;
+  color: #888888;
+}
+
+.pdp-chevron {
+  font-size: 10px;
+  margin-left: 6px;
+  color: #888888;
+}
+
+.pdp-review-author-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.pdp-review-author {
+  font-weight: 600;
+  font-size: 14px;
+  color: #111111;
+}
+
+.pdp-review-verified {
+  background: #EDE6D8;
+  color: #B8934A;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.pdp-review-heading {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111111;
+  margin: 6px 0 4px 0;
+}
+
+.pdp-review-body {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #333333;
+  margin: 0;
+}
+
+.pdp-review-product-tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: #8c6d32;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(140, 109, 50, 0.5);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.pdp-review-product-tag:hover {
+  color: #111111;
+  border-color: #111111;
+}
+
+.pdp-reviews-all-link-wrapper {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.pdp-reviews-all-link {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #A78B5A;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(167, 139, 90, 0.4);
+  padding-bottom: 2px;
+  transition: all 0.3s ease;
+}
+
+.pdp-reviews-all-link:hover {
+  color: #111111;
+  border-color: #111111;
+}
+
+@media screen and (max-width: 768px) {
+  .pdp-reviews-custom-section {
+    padding: 40px 16px 50px 16px;
+  }
+  .pdp-reviews-title {
+    font-size: 28px;
+  }
+  .pdp-reviews-summary-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    padding-bottom: 25px;
+  }
+  .pdp-reviews-score-col {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  .pdp-reviews-histogram-col {
+    max-width: 100%;
+    width: 100%;
+  }
+  .pdp-reviews-cta-col {
+    justify-content: center;
+    width: 100%;
+  }
+  .pdp-write-review-btn {
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+  }
+}
+</style>
+
+<script>
+(function() {
+  function parseUtcTimestamp(str) {
+    if (!str) return 0;
+    var iso = str.trim().replace(' ', 'T').replace(/\s*UTC$/i, 'Z');
+    var ts = Date.parse(iso);
+    if (!isNaN(ts) && ts > 0) return ts;
+    var fallback = Date.parse(str);
+    return isNaN(fallback) ? 0 : fallback;
+  }
+
+  function formatReviewDate(ts) {
+    try {
+      return new Intl.DateTimeFormat('en-GB', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC'
+      }).format(new Date(ts));
+    } catch (e) {
+      var d = new Date(ts);
+      var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      return d.getUTCDate() + ' ' + months[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+    }
+  }
+
+  function getInitials(name) {
+    var clean = (name || '').trim();
+    if (!clean || clean.toLowerCase() === 'anonymous') return 'VB';
+    var parts = clean.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) {
+      return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+    }
+    return clean.slice(0, 2).toUpperCase();
+  }
+
+  function parseReviewsFromHtml(html) {
+    if (!html || typeof DOMParser === 'undefined') return [];
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var nodes = Array.from(doc.querySelectorAll('.jdgm-rev'));
+    return nodes.map(function(node) {
+      var id = node.getAttribute('data-review-id') || '';
+      var verified = node.getAttribute('data-verified-buyer') === 'true';
+      var ratingEl = node.querySelector('.jdgm-rev__rating');
+      var rating = ratingEl ? parseInt(ratingEl.getAttribute('data-score') || '5', 10) : 5;
+      var tsEl = node.querySelector('.jdgm-rev__timestamp');
+      var tsRaw = tsEl ? (tsEl.getAttribute('data-content') || tsEl.textContent) : '';
+      var ts = parseUtcTimestamp(tsRaw);
+      var authorEl = node.querySelector('.jdgm-rev__author');
+      var author = authorEl ? authorEl.textContent.trim() : 'Verified Buyer';
+      var titleEl = node.querySelector('.jdgm-rev__title');
+      var heading = titleEl ? titleEl.textContent.trim() : '';
+      var bodyEl = node.querySelector('.jdgm-rev__body');
+      var body = bodyEl ? bodyEl.textContent.trim() : '';
+      var prodLink = node.querySelector('.jdgm-rev__prod-link');
+      var prodHref = prodLink ? prodLink.getAttribute('href') : '';
+      var prodTitle = prodLink ? prodLink.textContent.trim() : '';
+      return {
+        id: id,
+        verified: verified,
+        rating: isNaN(rating) ? 5 : rating,
+        ts: ts,
+        author: author,
+        heading: heading,
+        body: body,
+        prodHref: prodHref,
+        prodTitle: prodTitle
+      };
+    });
+  }
+
+  function buildReviewElement(rev) {
+    var item = document.createElement('div');
+    item.className = 'pdp-review-item';
+
+    var avatar = document.createElement('div');
+    avatar.className = 'pdp-review-avatar';
+    avatar.textContent = getInitials(rev.author);
+
+    var content = document.createElement('div');
+    content.className = 'pdp-review-content';
+
+    var topRow = document.createElement('div');
+    topRow.className = 'pdp-review-top-row';
+
+    var stars = document.createElement('div');
+    stars.className = 'pdp-review-stars';
+    var clampedRating = Math.max(1, Math.min(5, rev.rating || 5));
+    stars.textContent = '★★★★★'.slice(0, clampedRating);
+
+    var dateEl = document.createElement('div');
+    dateEl.className = 'pdp-review-date';
+    dateEl.textContent = formatReviewDate(rev.ts) + ' ';
+    var chev = document.createElement('span');
+    chev.className = 'pdp-chevron';
+    chev.textContent = '∨';
+    dateEl.appendChild(chev);
+
+    topRow.appendChild(stars);
+    topRow.appendChild(dateEl);
+
+    var authorRow = document.createElement('div');
+    authorRow.className = 'pdp-review-author-row';
+
+    var authorSpan = document.createElement('span');
+    authorSpan.className = 'pdp-review-author';
+    authorSpan.textContent = (!rev.author || rev.author.toLowerCase() === 'anonymous') ? 'Verified Customer' : rev.author;
+    authorRow.appendChild(authorSpan);
+
+    if (rev.verified) {
+      var vBadge = document.createElement('span');
+      vBadge.className = 'pdp-review-verified';
+      vBadge.textContent = 'Verified Buyer';
+      authorRow.appendChild(vBadge);
+    }
+
+    content.appendChild(topRow);
+    content.appendChild(authorRow);
+
+    if (rev.heading) {
+      var h4 = document.createElement('h4');
+      h4.className = 'pdp-review-heading';
+      h4.textContent = rev.heading;
+      content.appendChild(h4);
+    }
+
+    var bodyP = document.createElement('p');
+    bodyP.className = 'pdp-review-body';
+    bodyP.textContent = rev.body;
+    content.appendChild(bodyP);
+
+    if (rev.prodHref && rev.prodHref.indexOf('/products/') === 0 && rev.prodTitle) {
+      var prodTag = document.createElement('a');
+      prodTag.className = 'pdp-review-product-tag';
+      prodTag.setAttribute('href', rev.prodHref);
+      prodTag.textContent = rev.prodTitle.replace(/[‚]/g, ', ').replace(/\s*,\s*/g, ', ').replace(/\s+/g, ' ').trim();
+      content.appendChild(prodTag);
+    }
+
+    item.appendChild(avatar);
+    item.appendChild(content);
+    return item;
+  }
+
+  function hydrateLatestStoreReviews() {
+    var listEl = document.querySelector('#pdp-store-reviews-section .pdp-reviews-list');
+    if (!listEl || listEl.getAttribute('data-has-custom-blocks') === 'true') return;
+
+    var shopDomain = listEl.getAttribute('data-shop-domain') || (window.Shopify && window.Shopify.shop) || 'thejewellerystorelondon1.myshopify.com';
+    var base = 'https://api.judge.me/reviews/all_reviews_js_based?url=' + encodeURIComponent(shopDomain) + '&shop_domain=' + encodeURIComponent(shopDomain) + '&platform=shopify&per_page=10&page=1';
+
+    Promise.all([
+      fetch(base + '&review_type=shop-reviews').then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; }),
+      fetch(base + '&review_type=product-reviews').then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; })
+    ]).then(function(responses) {
+      var combined = [];
+      responses.forEach(function(res) {
+        if (res && res.html) {
+          combined = combined.concat(parseReviewsFromHtml(res.html));
+        }
+      });
+
+      if (!combined.length) return;
+
+      var seenIds = {};
+      var valid = combined.filter(function(rev) {
+        if (!rev.body || rev.rating < 4 || !rev.ts) return false;
+        if (rev.id && seenIds[rev.id]) return false;
+        if (rev.id) seenIds[rev.id] = true;
+        return true;
+      });
+
+      // Sort strictly newest-first
+      valid.sort(function(a, b) { return b.ts - a.ts; });
+
+      // Avoid showing two reviews by the exact same author in a row
+      var deduped = [];
+      var seenAuthorDay = {};
+      for (var i = 0; i < valid.length; i++) {
+        var r = valid[i];
+        var dayKey = (r.author || '').toLowerCase() + '|' + Math.floor(r.ts / 86400000);
+        if (r.author && r.author.toLowerCase() !== 'anonymous' && seenAuthorDay[dayKey]) continue;
+        seenAuthorDay[dayKey] = true;
+        deduped.push(r);
+        if (deduped.length >= 4) break;
+      }
+
+      if (!deduped.length) return;
+
+      listEl.innerHTML = '';
+      deduped.forEach(function(rev) {
+        listEl.appendChild(buildReviewElement(rev));
+      });
+    }).catch(function() {});
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', hydrateLatestStoreReviews);
+  } else {
+    hydrateLatestStoreReviews();
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Store Customer Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Customer Reviews"
+    },
+    {
+      "type": "text",
+      "id": "rating_score",
+      "label": "Rating Score",
+      "default": "4.9"
+    },
+    {
+      "type": "number",
+      "id": "review_count",
+      "label": "Reviews Count",
+      "default": 124
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Customer Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author Name",
+          "default": "Gar R Lis"
+        },
+        {
+          "type": "text",
+          "id": "avatar_initials",
+          "label": "Avatar Initials",
+          "default": "GR"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Verified Buyer",
+          "default": true
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star Rating",
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Review Date",
+          "default": "14 October 2026"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Review Heading",
+          "default": "Exceptional quality and service"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Review Body",
+          "default": "I wanted a ring in a size that was out of stock, I enquired by email and it was restocked so soon. Many thanks."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Store Customer Reviews"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,528 @@
+{%- if section.settings.background != settings.background and section.settings.background != 'rgba(0,0,0,0)' -%}
+  {%- assign blends_with_background = false -%}
+{%- else -%}
+  {%- assign blends_with_background = true -%}
+{%- endif -%}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+  #shopify-section-{{ section.id }} {
+    {%- if section.settings.background == 'rgba(0,0,0,0)' or section.settings.background == blank -%}
+      {%- assign section_background = settings.background | default: '#ffffff' -%}
+    {%- else -%}
+      {%- assign section_background = section.settings.background -%}
+    {%- endif -%}
+
+    --terms-bg: {{ section_background }};
+    --terms-accent: {{ section.settings.accent_color | default: '#8c725e' }};
+    --terms-box-bg: {{ section.settings.box_background | default: '#ffffff' }};
+    --terms-text-color: {{ section.settings.text_color | default: '#4a3e3c' }};
+    --terms-heading-color: {{ section.settings.heading_color | default: '#8c725e' }};
+    --terms-form-bg: {{ section.settings.form_background | default: '#ffffff' }};
+    --terms-form-text: {{ section.settings.form_text_color | default: '#333333' }};
+    --terms-button-bg: {{ section.settings.button_background | default: '#8c725e' }};
+    --terms-button-text: {{ section.settings.button_text_color | default: '#ffffff' }};
+  }
+
+  .terms-wrapper-{{ section.id }} {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: {{ section.settings.max_width | default: '1200' }}px;
+    margin: 50px auto;
+    padding: 0 24px;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* Left Sidebar Form */
+  .terms-form-{{ section.id }} {
+    flex: 1 1 320px;
+    max-width: 380px;
+    background-color: var(--terms-form-bg);
+    border: 1px solid rgba(140, 114, 94, 0.15);
+    border-radius: 12px;
+    padding: 40px 30px;
+    box-shadow: 0 15px 35px rgba(140, 114, 94, 0.05);
+    height: fit-content;
+    box-sizing: border-box;
+  }
+
+  .terms-form-{{ section.id }} h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--terms-heading-color);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    text-align: center;
+  }
+
+  .terms-form-{{ section.id }} .terms-form-intro {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--terms-text-color);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .terms-form-{{ section.id }} .input {
+    position: relative !important;
+    margin-bottom: 18px !important;
+  }
+
+  .terms-form-{{ section.id }} input,
+  .terms-form-{{ section.id }} textarea {
+    width: 100%;
+    background-color: #ffffff !important;
+    border: 1px solid rgba(140, 114, 94, 0.25) !important;
+    border-radius: 6px !important;
+    padding: 13px 16px !important;
+    color: var(--terms-form-text) !important;
+    font-size: 14px !important;
+    box-sizing: border-box;
+    transition: all 0.3s ease !important;
+  }
+
+  .terms-form-{{ section.id }} input:focus,
+  .terms-form-{{ section.id }} textarea:focus {
+    border-color: var(--terms-accent) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 1px var(--terms-accent) !important;
+  }
+
+  .terms-form-{{ section.id }} .input__label,
+  .terms-form-{{ section.id }} label {
+    background-color: var(--terms-form-bg) !important;
+    color: var(--terms-accent) !important;
+    font-size: 12px !important;
+    padding: 0 6px !important;
+    z-index: 5 !important;
+  }
+
+  .terms-form-{{ section.id }} button,
+  .terms-form-{{ section.id }} button[type="submit"] {
+    background-color: var(--terms-button-bg) !important;
+    color: var(--terms-button-text) !important;
+    border-radius: 6px !important;
+    border: none !important;
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+    padding: 14px !important;
+    width: 100% !important;
+    transition: all 0.3s ease !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(140, 114, 94, 0.1) !important;
+    margin-top: 10px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .terms-form-{{ section.id }} button:hover {
+    filter: brightness(0.9);
+    letter-spacing: 2px !important;
+  }
+
+  /* Right Content Column */
+  .terms-content-{{ section.id }} {
+    flex: 2 1 600px;
+  }
+
+  .terms-box-{{ section.id }} {
+    background-color: var(--terms-box-bg);
+    border: 1px solid rgba(140, 114, 94, 0.12);
+    border-left: 3px solid var(--terms-accent) !important;
+    border-radius: 8px;
+    padding: 36px 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.015);
+    scroll-margin-top: 100px;
+  }
+
+  .terms-box-{{ section.id }} h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--terms-heading-color);
+    letter-spacing: 1px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(140, 114, 94, 0.12);
+    padding-bottom: 12px;
+  }
+
+  .terms-box-{{ section.id }} h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--terms-heading-color);
+    margin-top: 22px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .terms-box-{{ section.id }} p,
+  .terms-box-{{ section.id }} li {
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--terms-text-color);
+    margin-bottom: 14px;
+    font-weight: 300;
+  }
+
+  .terms-box-{{ section.id }} p:last-child {
+    margin-bottom: 0;
+  }
+
+  .terms-box-{{ section.id }} strong {
+    font-weight: 600;
+    color: #222222;
+  }
+
+  .terms-box-{{ section.id }} a {
+    color: var(--terms-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity 0.2s;
+  }
+
+  .terms-box-{{ section.id }} a:hover {
+    opacity: 0.8;
+  }
+
+  .terms-box-{{ section.id }} ul,
+  .terms-box-{{ section.id }} ol {
+    padding-left: 0;
+    margin-bottom: 18px;
+    list-style: none;
+  }
+
+  .terms-box-{{ section.id }} ul li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 10px;
+  }
+
+  .terms-box-{{ section.id }} ul li::before {
+    content: "•";
+    color: var(--terms-accent);
+    position: absolute;
+    left: 2px;
+    top: 0;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+  .terms-box-{{ section.id }} .vl {
+    border-left: 2px solid var(--terms-accent);
+    padding-left: 14px;
+    margin: 16px 0;
+  }
+
+  @media (max-width: 768px) {
+    .terms-wrapper-{{ section.id }} {
+      flex-direction: column-reverse;
+      gap: 30px;
+      margin: 25px auto;
+      padding: 0 16px;
+    }
+    .terms-form-{{ section.id }} {
+      max-width: 100%;
+      padding: 28px 20px;
+    }
+    .terms-box-{{ section.id }} {
+      padding: 24px 18px;
+    }
+    .terms-box-{{ section.id }} h3 {
+      font-size: 22px;
+    }
+  }
+</style>
+
+<div class="terms-wrapper-{{ section.id }}">
+  <!-- Left Sidebar Contact Form -->
+  {%- if section.settings.show_contact_form -%}
+    <div class="terms-form-{{ section.id }}">
+      {%- if section.settings.form_title != blank -%}
+        <h2>{{ section.settings.form_title | escape }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.form_intro != blank -%}
+        <div class="terms-form-intro">{{ section.settings.form_intro }}</div>
+      {%- endif -%}
+
+      {%- form 'contact', class: 'contact__form form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="banner banner--success form__banner" style="background: #edf7ed; color: #1e4620; padding: 12px; border-radius: 6px; margin-bottom: 16px; font-size: 13px;">
+            <p class="banner__content">{{ 'contact.form.successfully_sent' | t | default: 'Thank you! Your message has been sent.' }}</p>
+          </div>
+        {%- endif -%}
+
+        {%- if form.errors -%}
+          <div class="form__banner banner banner--error" style="background: #fdeded; color: #5f2120; padding: 12px; border-radius: 6px; margin-bottom: 16px; font-size: 13px;">
+            <div class="banner__content">
+              {{- form.errors | default_errors -}}
+            </div>
+          </div>
+        {%- endif -%}
+
+        <div class="input">
+          <input id="contact-form-name-{{ section.id }}" type="text" class="input__field {% if customer.name != blank %}is-filled{% endif %}" name="contact[name]" placeholder=" " aria-label="{{ 'contact.form.name' | t | default: 'Name' }}" required {% if customer %}value="{{ customer.name }}"{% endif %}>
+          <label for="contact-form-name-{{ section.id }}" class="input__label">{{ 'contact.form.name' | t | default: 'Name' }}</label>
+        </div>
+
+        <div class="input">
+          <input id="contact-form-email-{{ section.id }}" type="email" class="input__field {% if customer.email != blank %}is-filled{% endif %}" name="contact[email]" placeholder=" " aria-label="{{ 'contact.form.email' | t | default: 'E-mail' }}" required {% if customer %}value="{{ customer.email }}"{% endif %}>
+          <label for="contact-form-email-{{ section.id }}" class="input__label">{{ 'contact.form.email' | t | default: 'E-mail' }}</label>
+        </div>
+
+        <div class="input">
+          <textarea id="contact-form-message-{{ section.id }}" name="contact[body]" rows="4" class="input__field input__field--textarea" placeholder=" " aria-label="{{ 'contact.form.message' | t | default: 'Message' }}" required></textarea>
+          <label for="contact-form-message-{{ section.id }}" class="input__label">{{ 'contact.form.message' | t | default: 'Message' }}</label>
+        </div>
+
+        <button type="submit" class="button button--primary button--full">
+          {{ section.settings.form_button_label | default: 'SUBMIT →' }}
+        </button>
+      {%- endform -%}
+    </div>
+  {%- endif -%}
+
+  <!-- Right Content Area -->
+  <div class="terms-content-{{ section.id }}" style="{% unless section.settings.show_contact_form %}flex: 1 1 100%; max-width: 100%;{% endunless %}">
+    {%- assign content_mode = section.settings.content_mode | default: 'blocks' -%}
+
+    {%- if content_mode == 'page_content' -%}
+      {%- if page.content != blank -%}
+        <div class="terms-box-{{ section.id }} rte">
+          {{ page.content }}
+        </div>
+      {%- else -%}
+        <div class="terms-box-{{ section.id }} rte" style="text-align: center; color: #888; padding: 40px 20px;">
+          <p>No content has been added to this page yet. You can add content in <strong>Shopify Admin &rarr; Online Store &rarr; Pages &rarr; {{ page.title | default: 'This Page' }}</strong>, or switch the content mode to <strong>Theme Editor Blocks</strong> in Customize.</p>
+        </div>
+      {%- endif -%}
+    {%- elsif content_mode == 'both' -%}
+      {%- if page.content != blank -%}
+        <div class="terms-box-{{ section.id }} rte">
+          {{ page.content }}
+        </div>
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+        {%- assign box_anchor_attr = '' -%}
+        {%- if block.settings.title contains 'Hallmarking' -%}
+          {%- assign box_anchor_attr = 'id="art-product"' -%}
+        {%- endif -%}
+        <div class="terms-box-{{ section.id }}" {{ box_anchor_attr }} {{ block.shopify_attributes }}>
+          {%- if block.settings.title != blank -%}
+            <h3>{{ block.settings.title | escape }}</h3>
+          {%- endif -%}
+          {%- if block.settings.content != blank -%}
+            <div class="terms-box-body rte">
+              {{ block.settings.content }}
+            </div>
+          {%- endif -%}
+          {%- if block.settings.custom_html != blank -%}
+            <div class="terms-box-custom-html">
+              {{ block.settings.custom_html }}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      {%- comment -%} Default 'blocks' mode: Render ONLY the blocks to prevent any duplicate content {%- endcomment -%}
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- assign box_anchor_attr = '' -%}
+          {%- if block.settings.title contains 'Hallmarking' -%}
+            {%- assign box_anchor_attr = 'id="art-product"' -%}
+          {%- endif -%}
+          <div class="terms-box-{{ section.id }}" {{ box_anchor_attr }} {{ block.shopify_attributes }}>
+            {%- if block.settings.title != blank -%}
+              <h3>{{ block.settings.title | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.content != blank -%}
+              <div class="terms-box-body rte">
+                {{ block.settings.content }}
+              </div>
+            {%- endif -%}
+            {%- if block.settings.custom_html != blank -%}
+              <div class="terms-box-custom-html">
+                {{ block.settings.custom_html }}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      {%- elsif page.content != blank -%}
+        <div class="terms-box-{{ section.id }} rte">
+          {{ page.content }}
+        </div>
+      {%- else -%}
+        <!-- Default Fallback Terms Box -->
+        <div class="terms-box-{{ section.id }}">
+          <h3>{{ page.title | default: 'Information' }}</h3>
+          <p>Please add section blocks in the Theme Customizer, or add content to this page under <strong>Online Store &rarr; Pages</strong> in your Shopify Admin.</p>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Terms & Policy Content",
+  "class": "shopify-section--terms-and-conditions",
+  "settings": [
+    {
+      "type": "select",
+      "id": "content_mode",
+      "label": "Content Source",
+      "info": "Choose how you want to manage content on this page",
+      "options": [
+        {
+          "value": "blocks",
+          "label": "Theme Editor Blocks"
+        },
+        {
+          "value": "page_content",
+          "label": "Shopify Page Content"
+        },
+        {
+          "value": "both",
+          "label": "Both (Page + Blocks)"
+        }
+      ],
+      "default": "blocks"
+    },
+    {
+      "type": "header",
+      "content": "Contact Form Sidebar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_contact_form",
+      "label": "Show Contact Form",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "form_title",
+      "label": "Form Heading",
+      "default": "Contact Us"
+    },
+    {
+      "type": "richtext",
+      "id": "form_intro",
+      "label": "Form Subtext"
+    },
+    {
+      "type": "text",
+      "id": "form_button_label",
+      "label": "Submit Button Label",
+      "default": "SUBMIT →"
+    },
+    {
+      "type": "header",
+      "content": "Colors & Layout"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max Container Width",
+      "min": 900,
+      "max": 1400,
+      "step": 50,
+      "unit": "px",
+      "default": 1200
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#8c725e"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#8c725e"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Body Text Color",
+      "default": "#4a3e3c"
+    },
+    {
+      "type": "color",
+      "id": "box_background",
+      "label": "Box Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "form_background",
+      "label": "Form Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button Background",
+      "default": "#8c725e"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "box",
+      "name": "Info / Policy Box",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Box Title",
+          "default": "Section Title"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Box Content",
+          "default": "<p>Write your section details, terms, shipping information, or policy content here.</p>"
+        },
+        {
+          "type": "html",
+          "id": "custom_html",
+          "label": "Custom HTML (Optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Terms & Policy Content",
+      "blocks": [
+        {
+          "type": "box",
+          "settings": {
+            "title": "1. General Terms & Conditions",
+            "content": "<p>Welcome to The Jewellery Store London LTD.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

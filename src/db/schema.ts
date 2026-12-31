@@ -511,6 +511,177 @@ export const roiDistributionRuns = pgTable("roi_distribution_runs", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/* ------------------------------------------------------------------ New income plan (np_*) — spec: docs/new-plan-spec.md */
+
+export const npSettings = pgTable("np_settings", {
+  id: integer("id").primaryKey().default(1),
+  enabled: boolean("enabled").notNull().default(false),
+  capNonWorking: integer("cap_non_working").notNull().default(2),
+  capWorking: integer("cap_working").notNull().default(5),
+  directPercent: numeric("direct_percent", { precision: 6, scale: 3 }).notNull().default("5"),
+  spinBasePercent: numeric("spin_base_percent", { precision: 6, scale: 3 }).notNull().default("0.5"),
+  spinMaxPercent: numeric("spin_max_percent", { precision: 6, scale: 3 }).notNull().default("1"),
+  spinBonusProbability: numeric("spin_bonus_probability", { precision: 5, scale: 4 }).notNull().default("0.1"),
+  minWithdraw: integer("min_withdraw").notNull().default(10),
+  withdrawStep: integer("withdraw_step").notNull().default(10),
+  greenWalletPercent: numeric("green_wallet_percent", { precision: 6, scale: 3 }).notNull().default("10"),
+  poolPercent: numeric("pool_percent", { precision: 6, scale: 3 }).notNull().default("10"),
+  maxLegPercent: integer("max_leg_percent").notNull().default(60),
+  timezone: text("timezone").notNull().default("Asia/Kolkata"),
+  minPackage: integer("min_package").notNull().default(100),
+  packageStep: integer("package_step").notNull().default(100),
+  maxPackage: integer("max_package").notNull().default(100000),
+  // First time the plan was switched on. Accounts created before this belong to the old plans.
+  launchedAt: timestamp("launched_at", { withTimezone: true }),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+// ROI to ROI: share of a downline's credited spin. Empty table = the 15 default tiers.
+export const npLevelTiers = pgTable("np_level_tiers", {
+  level: integer("level").primaryKey(),
+  percent: numeric("percent", { precision: 6, scale: 3 }).notNull(),
+});
+
+// Reward / salary / royalty steps. Empty table = the 9 default steps.
+export const npRewardTiers = pgTable("np_reward_tiers", {
+  step: integer("step").primaryKey(),
+  teamBusiness: integer("team_business").notNull(),
+  reward: integer("reward").notNull(),
+  salaryPerDay: numeric("salary_per_day", { precision: 12, scale: 2 }).notNull(),
+  royaltyPerWeek: numeric("royalty_per_week", { precision: 12, scale: 2 }).notNull().default("0"),
+});
+
+export const npMembers = pgTable("np_members", {
+  userId: uuid("user_id").primaryKey(),
+  packageAmount: integer("package_amount").notNull().default(0), // total of active packages
+  earned: numeric("earned", { precision: 18, scale: 6 }).notNull().default("0"), // counts toward the cap (all but bonanza)
+  isWorking: boolean("is_working").notNull().default(false), // permanent once true
+  workingAt: timestamp("working_at", { withTimezone: true }),
+  incomeBalance: numeric("income_balance", { precision: 18, scale: 6 }).notNull().default("0"), // withdrawable
+  greenBalance: numeric("green_balance", { precision: 18, scale: 6 }).notNull().default("0"), // locked: upgrade/top-up only
+  rewardStep: integer("reward_step").notNull().default(0),
+  // Admin switch: pauses salary and royalty for this member (used when the
+  // company's new-business condition is explained and applied manually).
+  salaryPaused: boolean("salary_paused").notNull().default(false),
+  poolEligible: boolean("pool_eligible").notNull().default(false),
+  activatedAt: timestamp("activated_at", { withTimezone: true }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const npPackages = pgTable(
+  "np_packages",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id").notNull(),
+    amount: integer("amount").notNull(),
+    active: boolean("active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => ({ userIdx: index("np_packages_user_idx").on(t.userId) }),
+);
+
+/**
+ * Team business per leg, maintained incrementally: one row per (member, direct
+ * leg), holding the total packages bought in that leg (the leg's root and
+ * everyone below). Reward steps read these rows instead of walking the tree.
+ */
+export const npTeamLegs = pgTable(
+  "np_team_legs",
+  {
+    userId: uuid("user_id").notNull(),
+    legId: uuid("leg_id").notNull(), // the member's direct referral that roots this leg
+    amount: numeric("amount", { precision: 18, scale: 2 }).notNull().default("0"),
+  },
+  (t) => ({ pk: uniqueIndex("np_team_legs_pk").on(t.userId, t.legId) }),
+);
+
+export const npWithdrawalStatus = pgEnum("np_withdrawal_status", ["pending", "approved", "paid", "rejected"]);
+
+export const npWithdrawals = pgTable(
+  "np_withdrawals",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id").notNull(),
+    amount: numeric("amount", { precision: 18, scale: 6 }).notNull(), // gross, held from the income balance
+    greenAmount: numeric("green_amount", { precision: 18, scale: 6 }).notNull(),
+    poolAmount: numeric("pool_amount", { precision: 18, scale: 6 }).notNull(),
+    netAmount: numeric("net_amount", { precision: 18, scale: 6 }).notNull(),
+    destination: text("destination").notNull(),
+    status: npWithdrawalStatus("status").notNull().default("pending"),
+    payoutOn: text("payout_on").notNull(), // Monday this request is paid
+    note: text("note"),
+    decidedAt: timestamp("decided_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => ({ userIdx: index("np_withdrawals_user_idx").on(t.userId, t.createdAt), statusIdx: index("np_withdrawals_status_idx").on(t.status, t.payoutOn) }),
+);
+
+// Single row: the pool reserve fed by 10% of every approved withdrawal.
+export const npPool = pgTable("np_pool", {
+  id: integer("id").primaryKey().default(1),
+  balance: numeric("balance", { precision: 18, scale: 6 }).notNull().default("0"),
+});
+
+export const npTxType = pgEnum("np_tx_type", [
+  "direct_income",
+  "spin_roi",
+  "level_income",
+  "reward",
+  "salary",
+  "royalty",
+  "pool",
+  "bonanza",
+  "withdrawal",
+  "withdrawal_green",
+  "withdrawal_pool",
+  "adjustment",
+]);
+
+/**
+ * Append-only decimal ledger. `amount` is what was actually credited (after
+ * the cap); `cut` is what the cap removed. `releaseOn` (YYYY-MM-DD) is set for
+ * items paid on a Monday (direct income, salary, royalty); `releasedAt` is when
+ * it reached the withdrawable income balance.
+ */
+export const npLedger = pgTable(
+  "np_ledger",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id").notNull(),
+    type: npTxType("type").notNull(),
+    amount: numeric("amount", { precision: 18, scale: 6 }).notNull(),
+    cut: numeric("cut", { precision: 18, scale: 6 }).notNull().default("0"),
+    counterpartyId: uuid("counterparty_id"),
+    level: integer("level"),
+    note: text("note"),
+    releaseOn: text("release_on"),
+    releasedAt: timestamp("released_at", { withTimezone: true }),
+    idempotencyKey: text("idempotency_key").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => ({
+    userIdx: index("np_ledger_user_idx").on(t.userId, t.createdAt),
+    idemIdx: uniqueIndex("np_ledger_idem_idx").on(t.idempotencyKey),
+    releaseIdx: index("np_ledger_release_idx").on(t.releaseOn, t.releasedAt),
+  }),
+);
+
+// One spin per member per local day. The drawn percent is stored for audit.
+export const npSpins = pgTable(
+  "np_spins",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id").notNull(),
+    claimDate: text("claim_date").notNull(), // YYYY-MM-DD in the plan timezone
+    packageAmount: integer("package_amount").notNull(),
+    percent: numeric("percent", { precision: 6, scale: 3 }).notNull(),
+    bonus: boolean("bonus").notNull().default(false),
+    credited: numeric("credited", { precision: 18, scale: 6 }).notNull().default("0"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => ({ oncePerDay: uniqueIndex("np_spins_user_day_idx").on(t.userId, t.claimDate) }),
+);
+
 /* ------------------------------------------------------------------ support tickets */
 
 export const supportTickets = pgTable("support_tickets", {

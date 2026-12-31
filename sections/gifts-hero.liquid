@@ -1,0 +1,89 @@
+{{ 'gifting.css' | asset_url | stylesheet_tag }}
+
+<section class="gifts-hero-section" style="background-color: {{ section.settings.bg_color | default: '#fdfcfb' }}; color: {{ section.settings.text_color | default: '#111111' }}; padding: 60px 0;">
+  <div class="gifts-hero-container">
+    <div class="gifts-hero-image-wrapper">
+      {%- if section.settings.image != blank -%}
+        <img class="gifts-hero-image" src="{{ section.settings.image | img_url: '1200x' }}" alt="{{ section.settings.title | escape }}">
+      {%- else -%}
+        <img class="gifts-hero-image" src="{{ 'gifts_hero_banner.png' | asset_url }}" alt="Gifting by TJS London">
+      {%- endif -%}
+    </div>
+
+    <div class="gifts-hero-content">
+      <h1 class="gifting-serif-title" style="color: {{ section.settings.text_color | default: '#111111' }};">{{ section.settings.title | default: "Curated Gifting by TJS London" }}</h1>
+      <p class="gifts-hero-subtitle" style="color: {{ section.settings.text_color | default: '#111111' }}; opacity: 0.85;">{{ section.settings.subheading | default: "Explore our collection of hand-picked luxury gift sets, designed to surprise and delight your loved ones. Ethically sourced and masterfully crafted." }}</p>
+      {%- if section.settings.button_text != blank -%}
+        <a class="gifts-hero-btn" href="{{ section.settings.button_link }}" style="background-color: {{ section.settings.btn_bg_color | default: '#111111' }}; color: {{ section.settings.btn_text_color | default: '#ffffff' }};">{{ section.settings.button_text }}</a>
+      {%- else -%}
+        <a class="gifts-hero-btn" href="#gifting-categories" style="background-color: {{ section.settings.btn_bg_color | default: '#111111' }}; color: {{ section.settings.btn_text_color | default: '#ffffff' }};">EXPLORE GIFTS</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Gifts Hero",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#fdfcfb"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Button Background Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero Image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Curated Gifting by TJS London"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Explore our collection of hand-picked luxury gift sets, designed to surprise and delight your loved ones."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "EXPLORE NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gifts Hero",
+      "category": "Gifting"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,536 @@
+{%- capture is_metals_flag -%}{%- render 'is-shop-by-metals', current_collection: collection -%}{%- endcapture -%}
+{%- assign is_shop_by_metals_page = false -%}
+{%- if is_metals_flag contains 'true' -%}
+  {%- assign is_shop_by_metals_page = true -%}
+{%- endif -%}
+
+{%- unless is_shop_by_metals_page -%}
+{%- assign is_using_custom_data = false -%}
+{%- assign custom_subcat_list = nil -%}
+{%- assign is_birthstone = false -%}
+{%- assign parent_collection_handle = '' -%}
+{%- assign subcategory_links = nil -%}
+
+{%- capture content_for_header_str -%}{{ content_for_header }}{%- endcapture -%}
+{%- assign is_from_birthstone = false -%}
+{%- if content_for_header_str contains 'from=birthstone' or content_for_header_str contains 'context=birthstone' or content_for_header_str contains 'focus=birthstone' -%}
+  {%- assign is_from_birthstone = true -%}
+{%- endif -%}
+
+{%- assign earring_handles = 'earrings,hoops-earrings,hoop-earrings,studs-earrings,stud-earrings,dangles-earrings,dangle-earrings,pearl-earrings,birthstones-earrings,birthstone-earrings,gold-vermeil-earrings,silver-earrings,gemstones-earrings,solid-gold-earrings' | split: ',' -%}
+{%- assign ring_handles = 'rings,eternity-bands-rings,eternity-band-rings,staking-rings,stacking-rings,signet-rings,adjustable-rings,toe-rings,gold-vermeil-rings,silver-rings,bands-rings,dainty-rings,cocktail-rings,birthstones-rings,gemstone-rings' | split: ',' -%}
+{%- assign necklace_handles = 'necklaces,charm-necklaces,chain-necklaces,chains,pendant-necklaces,pendants,necklaces-pendants,birthstone-necklaces,gold-vermeil-necklaces,silver-necklaces,pearl-necklaces,gemstone-necklaces,solid-gold-necklaces,necklace' | split: ',' -%}
+{%- assign bracelet_handles = 'bracelets,all-bracelets-and-bangles,bangles,anklets,bracelets-and-bangles-gold-vermeil,bracelets-and-bangles-sliver,gemstone-bangles-bracelets,anklets-and-bracelets,toe-rings-anklets' | split: ',' -%}
+{%- assign set_handles = 'jewellery-sets,all-jewellery-sets,jewellery-set,charm-sets,gemstone-sets,birthstone-sets,gold-vermeil-sets,silver-sets,pearl-sets' | split: ',' -%}
+{%- assign just_in_handles = 'just-in,all-just-in,new-in,new-arrivals,trending,sovereign-the-power-of-self,chakra-jewellery' | split: ',' -%}
+
+{%- assign custom_subcat_str = '' -%}
+{%- if is_from_birthstone and collection.handle == 'birthstone-sets' -%}
+  {%- assign is_birthstone = true -%}
+  {%- assign custom_subcat_str = '' -%}
+{%- elsif is_from_birthstone and earring_handles contains collection.handle and collection.handle contains 'birthstone' -%}
+  {%- assign is_birthstone = true -%}
+  {%- assign custom_subcat_str = '' -%}
+{%- elsif is_from_birthstone and necklace_handles contains collection.handle and collection.handle contains 'birthstone' -%}
+  {%- assign is_birthstone = true -%}
+  {%- assign custom_subcat_str = '' -%}
+{%- elsif is_from_birthstone and ring_handles contains collection.handle and collection.handle contains 'birthstone' -%}
+  {%- assign is_birthstone = true -%}
+  {%- assign custom_subcat_str = '' -%}
+{%- elsif earring_handles contains collection.handle or collection.handle contains 'earring' or collection.title contains 'Earring' -%}
+  {%- assign custom_subcat_str = 'earrings:All Earrings,hoops-earrings:Hoop earrings,studs-earrings:Stud earrings,dangles-earrings:Dangle Earring,pearl-earrings:Pearl Earrings,birthstones-earrings:Birthstone Earrings,gold-vermeil-earrings:Gold Vermeil Earrings,silver-earrings:Silver Earrings' -%}
+{%- elsif ring_handles contains collection.handle or collection.handle contains 'ring' or collection.title contains 'Ring' -%}
+  {%- assign custom_subcat_str = 'rings:All Rings,eternity-bands-rings:Eternity Band rings,staking-rings:Stacking Rings,signet-rings:Signet Rings,adjustable-rings:Adjustable Rings,toe-rings:Toe Rings/ Midi Rings,gold-vermeil-rings:Gold Vermeil Rings,silver-rings:Silver Rings' -%}
+{%- elsif necklace_handles contains collection.handle or collection.handle contains 'necklace' or collection.title contains 'Necklace' -%}
+  {%- assign custom_subcat_str = 'necklaces:All Necklaces,charm-necklaces:Charm Necklaces,chain-necklaces:Chain Necklaces,pendant-necklaces:Pendant Necklaces,birthstone-necklaces:Birthstone Necklaces,gold-vermeil-necklaces:Gold Vermeil Necklaces,silver-necklaces:Silver Necklaces' -%}
+{%- elsif bracelet_handles contains collection.handle or collection.handle contains 'bracelet' or collection.handle contains 'bangle' or collection.handle contains 'anklet' or collection.title contains 'Bracelet' or collection.title contains 'Bangle' or collection.title contains 'Anklet' -%}
+  {%- assign custom_subcat_str = 'bracelets:Bracelets,bangles:Bangles,anklets:Anklets,bracelets-and-bangles-gold-vermeil:Gold Vermeil Bracelets,bracelets-and-bangles-sliver:Silver Bracelets' -%}
+{%- elsif set_handles contains collection.handle or collection.handle contains 'set' or collection.title contains 'Set' -%}
+  {%- assign custom_subcat_str = 'jewellery-sets:All Sets,charm-sets:Charm Sets,gemstone-sets:Gemstone Sets,birthstone-sets:Birthstone Sets,gold-vermeil-sets:Gold Vermeil Sets,silver-sets:Sterling Silver Sets' -%}
+{%- elsif collection.handle contains 'january' or collection.handle contains 'february' or collection.handle contains 'march' or collection.handle contains 'april' or collection.handle contains 'may' or collection.handle contains 'june' or collection.handle contains 'july' or collection.handle contains 'august' or collection.handle contains 'september' or collection.handle contains 'october' or collection.handle contains 'november' or collection.handle contains 'december' or collection.handle contains 'birthstone' -%}
+  {%- assign is_birthstone = true -%}
+  {%- assign custom_subcat_str = 'birthstone-jewellery:All Birthstones,birthstones-earrings:Birthstone Earrings,birthstone-necklaces:Birthstone Necklaces,birthstones-rings:Birthstone Rings,birthstone-sets:Birthstone Sets' -%}
+{%- elsif collection.handle == 'diy' or collection.handle contains 'findings' or collection.handle contains 'connectors' or collection.handle contains 'bails' or collection.handle contains 'beads' or collection.handle contains 'pins' -%}
+  {%- assign custom_subcat_str = 'diy:All Findings,pendant-bails:Pendant Bails,gemstone-connectors:Gemstone Connectors,beads-balls:Beads & Balls,earring-findings:Earring Findings,clasps-connectors:Clasps & Connectors,jump-rings-split-rings:Jump Rings,head-pins-eye-pins:Head Pins' -%}
+{%- elsif just_in_handles contains collection.handle or collection.title contains 'Just In' or collection.title contains 'New In' -%}
+  {%- assign custom_subcat_str = 'just-in:All Just In,sovereign-the-power-of-self:Sovereign Collection,chakra-jewellery:Vitality Collection,birthstone-jewellery:Birthstone Jewellery,solid-gold-jewellery:Solid Gold Jewellery' -%}
+{%- endif -%}
+
+{%- if custom_subcat_str != blank -%}
+  {%- assign is_using_custom_data = true -%}
+  {%- assign custom_subcat_list = custom_subcat_str | split: ',' -%}
+{%- else -%}
+  {%- assign subcategory_json = collection.metafields.custom.sub_category.value | parse_json -%}
+  {%- if subcategory_json and subcategory_json.sub_category -%}
+    {%- assign subcategory_links = subcategory_json.sub_category -%}
+  {%- endif -%}
+
+  {%- comment -%} Check candidate parents if current collection has no sub_category metafield {%- endcomment -%}
+  {%- if subcategory_links == blank -%}
+    {%- assign candidate_parents = 'earrings,rings,necklaces,bracelets,all-bracelets-and-bangles,jewellery-set,all-jewellery-sets,gifts,gifts-category' | split: ',' -%}
+    {%- assign current_path_clean = request.path | split: '?' | first | remove_last: '/' -%}
+    {%- assign current_coll_url_clean = collection.url | split: '?' | first | remove_last: '/' -%}
+    {%- for p_handle in candidate_parents -%}
+      {%- assign p_coll = collections[p_handle] -%}
+      {%- if p_coll != blank and p_coll.metafields.custom.sub_category.value != blank -%}
+        {%- assign p_json = p_coll.metafields.custom.sub_category.value | parse_json -%}
+        {%- if p_json and p_json.sub_category -%}
+          {%- for item in p_json.sub_category -%}
+            {%- assign item_clean = item.url | split: '?' | first | remove_last: '/' -%}
+            {%- assign item_handle = item.url | split: '?' | first | split: '/' | last -%}
+            {%- if item_clean == current_path_clean or item_clean == current_coll_url_clean or item_handle == collection.handle -%}
+              {%- assign subcategory_links = p_json.sub_category -%}
+              {%- assign parent_collection_handle = p_handle -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- if subcategory_links != blank -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+
+  {%- comment -%} Check navigation menu {%- endcomment -%}
+  {%- if subcategory_links == blank -%}
+    {%- assign nav_menu = linklists['main-menu-pixarrow'] | default: linklists['main-menu'] -%}
+    {%- if nav_menu != blank and nav_menu.links.size > 0 -%}
+      {%- for l in nav_menu.links -%}
+        {%- assign match_found = false -%}
+        {%- assign l_handle = l.url | split: '?' | first | split: '/' | last -%}
+        {%- if l_handle == collection.handle or l.url == collection.url -%}
+          {%- assign match_found = true -%}
+          {%- assign parent_collection_handle = l_handle -%}
+        {%- else -%}
+          {%- for sub_l in l.links -%}
+            {%- assign sub_l_handle = sub_l.url | split: '?' | first | split: '/' | last -%}
+            {%- if sub_l_handle == collection.handle or sub_l.url == collection.url -%}
+              {%- assign match_found = true -%}
+              {%- assign parent_collection_handle = l_handle -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+        {%- if match_found and l.links.size > 0 -%}
+          {%- assign subcategory_links = l.links -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- if is_birthstone or subcategory_links != blank or is_using_custom_data -%}
+  {%- assign birthstone_months_data = "januarygarnet:Jan:Garnet:#8B1E2D|februaryamethyst:Feb:Amethyst:#6B448A|march-aqua-chalcedony:Mar:Aqua Chalcedony:#4FA8A8|april-crystal:Apr:Crystal:#A8BAC5|mayemerald:May:Emerald:#1B6E44|june-moonstone-pearl:Jun:Moonstone & Pearl:#D8D0C5|july-ruby:Jul:Ruby:#B2183C|august-peridot:Aug:Peridot:#88A329|september-blue-sapphire:Sep:Blue Sapphire:#1B3B6F|october-pink-tourmaline:Oct:Pink Tourmaline:#D3628C|november-citrine:Nov:Citrine:#D48C28|december-turquoise:Dec:Turquoise:#289EA8" | split: "|" -%}
+  <style>
+    .birthstone-nav-wrapper {
+      width: 100%;
+      max-width: 1140px;
+      margin: 8px auto 20px auto;
+      padding: 0 16px;
+      text-align: center;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .birthstone-months-nav {
+      margin-bottom: 6px;
+    }
+    .birthstone-nav-eyebrow {
+      font-family: var(--text-font-family, 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #888888;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .birthstone-months-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px 8px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    a.birthstone-month-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7.5px 6px;
+      border: 1px solid #e5e0db;
+      border-radius: 999px;
+      background: #ffffff;
+      font-family: var(--text-font-family, 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gem-swatch {
+      width: 7.5px;
+      height: 7.5px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 1px 2px rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease;
+    }
+    a.birthstone-month-pill .b-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    a.birthstone-month-pill .b-month {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #1a1a1a;
+      transition: color 0.15s ease;
+    }
+    a.birthstone-month-pill .b-sep {
+      font-size: 8px;
+      color: #c4beb7;
+      margin: 0 1px;
+    }
+    a.birthstone-month-pill .b-gem {
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #555555;
+      transition: color 0.15s ease;
+    }
+    a.birthstone-month-pill:hover {
+      background: #ffffff;
+      border-color: #111111;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+      transform: translateY(-1px);
+    }
+    a.birthstone-month-pill:hover .b-month,
+    a.birthstone-month-pill:hover .b-gem {
+      color: #111111;
+    }
+    a.birthstone-month-pill:hover .gem-swatch {
+      transform: scale(1.2);
+    }
+    a.birthstone-month-pill.is-current {
+      background: #111111;
+      border-color: #111111;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+      transform: translateY(-1px);
+    }
+    a.birthstone-month-pill.is-current .b-month {
+      color: #ffffff;
+    }
+    a.birthstone-month-pill.is-current .b-sep {
+      color: rgba(255, 255, 255, 0.35);
+    }
+    a.birthstone-month-pill.is-current .b-gem {
+      color: #dfdcd8;
+    }
+    a.birthstone-month-pill.is-current .gem-swatch {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 1.5px #ffffff, 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+    .sub_category {
+      --subcat-accent: {{ settings.color_accent | default: '#BA9806' }};
+      --subcat-line: rgba(0, 0, 0, 0.14);
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .birthstone-nav-wrapper + .sub_category,
+    .birthstone-nav-wrapper .sub_category {
+      margin-top: 14px;
+      margin-bottom: 24px;
+    }
+    .sub_category--left { justify-content: flex-start; }
+    a.sub_category_item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 18px;
+      border: 1px solid #e5e0db;
+      border-radius: 999px;
+      background: #ffffff;
+      font-family: var(--text-font-family, 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #555555;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    a.sub_category_item:hover {
+      color: #111111;
+      background: #ffffff;
+      border-color: #111111;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      transform: translateY(-1px);
+    }
+    a.sub_category_item.is-current {
+      color: #ffffff;
+      background: #111111;
+      border-color: #111111;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    }
+    @media screen and (min-width: 750px) and (max-width: 990px) {
+      .birthstone-months-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px 8px;
+        max-width: 760px;
+      }
+    }
+    @media only screen and (max-width: 749px) {
+      .birthstone-nav-wrapper {
+        margin: 4px auto 14px auto;
+        padding: 0;
+      }
+      .birthstone-nav-eyebrow {
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        margin-bottom: 10px;
+        padding: 0 16px;
+      }
+      .birthstone-months-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 8px;
+        padding: 2px 16px 8px 16px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        justify-content: flex-start;
+      }
+      .birthstone-months-grid::-webkit-scrollbar {
+        display: none;
+      }
+      a.birthstone-month-pill {
+        flex: 0 0 auto;
+        padding: 6.5px 12px;
+      }
+      .sub_category {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        width: 100%;
+        margin: 2px auto 14px;
+        padding: 2px 16px 8px 16px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .sub_category--left { justify-content: flex-start; }
+      a.sub_category_item { flex: 0 0 auto; font-size: 10.5px; padding: 6.5px 15px; }
+      .sub_category::-webkit-scrollbar { display: none; }
+    }
+  </style>
+
+  <div class="sub_category_section_wrapper">
+    {%- if is_birthstone or collection.handle == 'birthstone-sets' or collection.handle == 'birthstones-earrings' or collection.handle == 'birthstone-necklaces' or collection.handle == 'birthstones-rings' -%}
+      <div class="birthstone-nav-wrapper"{% unless is_birthstone %} style="display: none;"{% endunless %}>
+        <div class="birthstone-months-nav">
+          <span class="birthstone-nav-eyebrow">Select Birth Month</span>
+          <div class="birthstone-months-grid" id="birthstone-months-scroll">
+            {%- for item in birthstone_months_data -%}
+              {%- assign m_parts = item | split: ":" -%}
+              {%- assign m_handle = m_parts[0] -%}
+              {%- assign m_month = m_parts[1] -%}
+              {%- assign m_gem = m_parts[2] -%}
+              {%- assign m_color = m_parts[3] -%}
+              {%- assign m_url = '/collections/' | append: m_handle -%}
+              {%- if is_from_birthstone -%}
+                {%- assign m_url = m_url | append: '?from=birthstone' -%}
+              {%- endif -%}
+              {%- assign is_current_month = false -%}
+              {%- if collection.handle == m_handle -%}
+                {%- assign is_current_month = true -%}
+              {%- endif -%}
+              <a href="{{ m_url }}" class="birthstone-month-pill{% if is_current_month %} is-current{% endif %}">
+                <span class="gem-swatch" style="background-color: {{ m_color }};"></span>
+                <span class="b-text">
+                  <span class="b-month">{{ m_month }}</span>
+                  <span class="b-sep">·</span>
+                  <span class="b-gem">{{ m_gem }}</span>
+                </span>
+              </a>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if subcategory_links != blank or is_using_custom_data -%}
+      <div class="sub_category"{% if is_birthstone and is_from_birthstone %} style="display: none;"{% endif %}>
+        {%- if is_using_custom_data -%}
+          {%- for item in custom_subcat_list -%}
+            {%- assign item_parts = item | split: ':' -%}
+            {%- assign sub_handle = item_parts[0] -%}
+            {%- assign sub_title = item_parts[1] -%}
+            {%- assign sub_url = '/collections/' | append: sub_handle -%}
+            {%- if sub_handle == 'birthstone-jewellery' -%}
+              {%- assign sub_url = '/pages/birthstone-jewellery' -%}
+            {%- endif -%}
+            {%- assign is_current_subcat = false -%}
+            {%- if collection.handle == sub_handle or request.path == sub_url -%}
+              {%- assign is_current_subcat = true -%}
+            {%- elsif sub_handle == 'staking-rings' and collection.handle == 'stacking-rings' -%}
+              {%- assign is_current_subcat = true -%}
+            {%- elsif sub_handle == 'hoops-earrings' and collection.handle == 'hoop-earrings' -%}
+              {%- assign is_current_subcat = true -%}
+            {%- elsif sub_handle == 'studs-earrings' and collection.handle == 'stud-earrings' -%}
+              {%- assign is_current_subcat = true -%}
+            {%- elsif sub_handle == 'dangles-earrings' and collection.handle == 'dangle-earrings' -%}
+              {%- assign is_current_subcat = true -%}
+            {%- elsif sub_handle == 'birthstones-earrings' and collection.handle == 'birthstone-earrings' -%}
+              {%- assign is_current_subcat = true -%}
+            {%- elsif sub_handle == 'eternity-bands-rings' and collection.handle == 'eternity-band-rings' -%}
+              {%- assign is_current_subcat = true -%}
+            {%- elsif sub_handle == 'bracelets-and-bangles-gold-vermeil' and collection.handle == 'gold-vermeil-bracelets' -%}
+              {%- assign is_current_subcat = true -%}
+            {%- elsif sub_handle == 'bracelets-and-bangles-sliver' and collection.handle == 'silver-bracelets' -%}
+              {%- assign is_current_subcat = true -%}
+            {%- elsif sub_handle == 'jewellery-sets' and collection.handle == 'all-jewellery-sets' -%}
+              {%- assign is_current_subcat = true -%}
+            {%- elsif sub_handle == 'just-in' and collection.handle == 'all-just-in' or collection.handle == 'new-in' or collection.handle == 'new-arrivals' or collection.handle == 'trending' -%}
+              {%- assign is_current_subcat = true -%}
+            {%- elsif sub_handle == 'chakra-jewellery' and collection.handle == 'vitality-collection' or collection.handle == 'vitality' -%}
+              {%- assign is_current_subcat = true -%}
+            {%- elsif sub_handle == 'sovereign-the-power-of-self' and collection.handle == 'sovereign' or collection.handle == 'sovereign-collection' -%}
+              {%- assign is_current_subcat = true -%}
+            {%- endif -%}
+            <a href="{{ sub_url }}" class="sub_category_item{% if is_current_subcat %} is-current{% endif %}">{{ sub_title }}</a>
+          {%- endfor -%}
+        {%- else -%}
+          {%- assign has_all_pill = false -%}
+          {%- for link in subcategory_links -%}
+            {%- assign l_handle = link.url | split: '?' | first | split: '/' | last -%}
+            {%- if l_handle == collection.handle or link.url == collection.url or link.title contains 'All ' or link.title == 'All' -%}
+              {%- assign has_all_pill = true -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+          {%- if has_all_pill == false and collection.url != blank -%}
+            {%- assign all_url = collection.url -%}
+            {%- assign is_all_active = false -%}
+            {%- if parent_collection_handle != blank -%}
+              {%- assign all_url = '/collections/' | append: parent_collection_handle -%}
+              {%- if collection.handle == parent_collection_handle -%}
+                {%- assign is_all_active = true -%}
+              {%- endif -%}
+            {%- elsif collection.handle == 'earrings' or collection.handle == 'rings' or collection.handle == 'necklaces' or collection.handle == 'bracelets' or collection.handle == 'all-jewellery-sets' or collection.handle == 'diy' -%}
+              {%- assign is_all_active = true -%}
+            {%- endif -%}
+            <a href="{{ all_url }}" class="sub_category_item{% if is_all_active %} is-current{% endif %}">All {{ collection.title | remove_first: 'All ' }}</a>
+          {%- endif -%}
+
+          {%- for link in subcategory_links -%}
+            {%- assign is_current_subcat = false -%}
+            {%- assign clean_cat_url = link.url | split: '?' | first | remove_last: '/' -%}
+            {%- assign clean_req_path = request.path | split: '?' | first | remove_last: '/' -%}
+            {%- assign clean_coll_url = collection.url | split: '?' | first | remove_last: '/' -%}
+            {%- assign item_handle = link.url | split: '?' | first | split: '/' | last -%}
+            {%- if clean_cat_url == clean_req_path or clean_cat_url == clean_coll_url or link.url == collection.url or item_handle == collection.handle -%}
+              {%- assign is_current_subcat = true -%}
+            {%- endif -%}
+            {%- assign clean_title = link.title | remove_first: 'Birthstones ' | remove_first: 'Birthstone ' | strip -%}
+            {%- if is_birthstone and link.title contains 'Birthstone' -%}
+              {%- assign clean_title = link.title -%}
+            {%- endif -%}
+            <a href="{{ link.url }}" class="sub_category_item{% if is_current_subcat %} is-current{% endif %}">{{ clean_title }}</a>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <script>
+    (function() {
+      var isBirthstoneParam = window.location.search.indexOf('from=birthstone') !== -1 ||
+                              window.location.search.indexOf('context=birthstone') !== -1 ||
+                              window.location.search.indexOf('focus=birthstone') !== -1;
+      var isBirthstoneReferrer = document.referrer && (
+        document.referrer.indexOf('/pages/birthstone') !== -1 ||
+        document.referrer.indexOf('birthstone-guide') !== -1 ||
+        document.referrer.indexOf('from=birthstone') !== -1
+      );
+      var isCategoryReferrer = document.referrer && (
+        document.referrer.indexOf('/collections/jewellery-sets') !== -1 ||
+        document.referrer.indexOf('/collections/earrings') !== -1 ||
+        document.referrer.indexOf('/collections/necklaces') !== -1 ||
+        document.referrer.indexOf('/collections/rings') !== -1
+      );
+
+      var inBirthstoneFlow = isBirthstoneParam || (isBirthstoneReferrer && !isCategoryReferrer);
+
+      var handle = '{{ collection.handle }}';
+      if (handle === 'birthstone-sets' || handle === 'birthstones-earrings' || handle === 'birthstone-necklaces' || handle === 'birthstones-rings') {
+        var bsWrapper = document.querySelector('.birthstone-nav-wrapper');
+        var subcatWrapper = document.querySelector('.sub_category');
+        if (inBirthstoneFlow) {
+          if (bsWrapper) bsWrapper.style.display = 'block';
+          if (subcatWrapper) subcatWrapper.style.display = 'none';
+        } else if (!isBirthstoneParam) {
+          if (bsWrapper) bsWrapper.style.display = 'none';
+          if (subcatWrapper) subcatWrapper.style.display = 'flex';
+        }
+      }
+
+      function centerActivePills() {
+        var activePill = document.querySelector('.birthstone-month-pill.is-current');
+        var monthScroll = document.getElementById('birthstone-months-scroll');
+        if (activePill && monthScroll && window.innerWidth < 750) {
+          var pillLeft = activePill.offsetLeft;
+          var pillWidth = activePill.offsetWidth;
+          var containerWidth = monthScroll.offsetWidth;
+          monthScroll.scrollTo({
+            left: pillLeft - (containerWidth / 2) + (pillWidth / 2),
+            behavior: 'smooth'
+          });
+        }
+
+        var activeSubcat = document.querySelector('.sub_category .sub_category_item.is-current');
+        var subcatScroll = document.querySelector('.sub_category');
+        if (activeSubcat && subcatScroll && window.innerWidth < 750) {
+          var sLeft = activeSubcat.offsetLeft;
+          var sWidth = activeSubcat.offsetWidth;
+          var sContainerWidth = subcatScroll.offsetWidth;
+          subcatScroll.scrollTo({
+            left: sLeft - (sContainerWidth / 2) + (sWidth / 2),
+            behavior: 'smooth'
+          });
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', centerActivePills);
+      } else {
+        centerActivePills();
+      }
+    })();
+  </script>
+{%- endif -%}
+{%- endunless -%}
+
+{% schema %}
+  {
+    "name": "sub-category",
+    "settings": [],
+    "presets": [
+      {
+        "name": "sub-category",
+        "settings": {}
+      }
+    ]
+  }
+{% endschema %}

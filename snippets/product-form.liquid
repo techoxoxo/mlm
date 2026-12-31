@@ -1,0 +1,940 @@
+{%- assign color_label_list = 'general.label.color' | t | append: ',color,colour,metal,finish,material' | replace: ', ', ',' | downcase | split: ',' -%}
+{%- assign color_white_label = 'general.label.white' | t | downcase -%}
+{%- assign size_label_list = 'general.label.size' | t | replace: ', ', ',' | downcase | split: ',' -%}
+
+<div class="product-form">
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- comment -%}
+      ----------------------------------------------------------------------------------------------------------------
+      APP BLOCK TYPE
+      ----------------------------------------------------------------------------------------------------------------
+      {%- endcomment -%}
+      {%- when '@app' -%}
+        {%- render block -%}
+
+      {%- comment -%}
+      ----------------------------------------------------------------------------------------------------------------
+      VARIANT PICKER BLOCK TYPE
+      ----------------------------------------------------------------------------------------------------------------
+      {%- endcomment -%}
+      {%- when 'variant_picker' -%}
+        {%- unless product.has_only_default_variant -%}
+          {%- assign size_chart_page = block.settings.size_chart_page -%}
+          {%- assign found_size_option = false -%}
+ 
+          <variant-picker data-block-type="variant-picker" data-block-id="{{ section.id }}" handle="{{ product.handle }}" section-id="{{ section.id }}" form-id="{{ product_form_id }}" {% if update_url %}update-url{% endif %} {% if block.settings.hide_sold_out_variants %}hide-sold-out-variants{% endif %} class="product-form__variants" {{ block.shopify_attributes }}>
+            {%- comment -%}
+            The variant data is outputted as a JSON, which allows the theme to emit an event with the data when the variant changes. This must not be removed.
+            {%- endcomment -%}
+            <script data-variant type="application/json">
+              {{- product.selected_or_first_available_variant | json -}}
+            </script>
+
+            {%- for option in product.options_with_values -%}
+              {%- assign option_downcase = option.name | downcase -%}
+              {%- capture option_id -%}option-{{ section.id }}-{{ template.suffix }}-{{ product.id }}-{{ forloop.index }}{%- endcapture -%}
+
+              {%- assign selector_type = block.settings.selector_mode -%}
+              {%- assign variant_image_options = block.settings.variant_image_options | replace: ', ', ',' | downcase | split: ',' -%}
+
+              {%- assign swatch_count = option.values | map: 'swatch' | compact | size -%}
+
+              {%- if color_label_list contains option_downcase -%}
+                {%- assign selector_type = 'swatch' -%}
+              {%- elsif swatch_count > 0 and block.settings.color_mode == 'swatch' -%}
+                {%- assign selector_type = 'swatch' -%}
+              {%- elsif variant_image_options contains option_downcase -%}
+                {%- assign selector_type = 'variant_image' -%}
+              {%- endif -%}
+<!-- span >2. { { option.selected_value }}</span -->
+              <div class="product-form__option-selector" data-selector-type="{{ selector_type | replace: '_', '-' | escape }}">
+                <div class="sizechart-box">
+                  <div class="product-form__option-info">
+                  <span class="product-form__option-name">{{ option.name }}:</span>
+
+                  {%- if selector_type != 'dropdown' -%}
+                    <span id="{{ option_id }}-value" class="product-form__option-value">{{ option.selected_value }}</span>
+                    
+                  {%- endif -%}
+
+                  {%- if size_chart_page != blank and size_label_list contains option_downcase -%}
+                    {%- assign found_size_option = true -%}
+                    <button type="button" is="toggle-button" class="product-form__option-link link text--subdued hidden-phone" aria-controls="product-{{ section.id }}-{{ product.id }}-size-chart-drawer" aria-expanded="false">{{ 'product.general.size_chart' | t }}</button>
+                    <button type="button" is="toggle-button" class="product-form__option-link link text--subdued hidden-tablet-and-up" aria-controls="product-{{ section.id }}-{{ product.id }}-size-chart-popover" aria-expanded="false">{{ 'product.general.size_chart' | t }}</button>
+                  {%- endif -%}
+                </div>
+                <div class="chart-text">
+                {% assign show_help = false %}
+
+{% for coll in product.collections %}
+  {% if coll.handle == 'rings' %}
+    {% assign show_help = true %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% if show_help %}
+  <button is="toggle-button" class="product-meta__help link text--subdued hidden-tablet-and-up" aria-controls="product-{{ section.id }}-help-popover" aria-expanded="false">
+    {{ 'product.general.need_help' | t }}
+  </button>
+
+  <button is="toggle-button" class="product-meta__help link text--subdued hidden-phone" aria-controls="product-{{ section.id }}-help-drawer" aria-expanded="false">
+    {{ 'product.general.need_help' | t }}
+  </button>
+{% endif %}
+</div>
+                </div>
+                
+
+                {%- case selector_type -%}
+                  {%- when 'variant_image' -%}
+                    {%- if color_label_list contains option_downcase -%}
+                      <div class="color-swatch-list">
+                        {%- assign color_swatch_config = settings.color_swatch_config | newline_to_br | split: '<br />' -%}
+
+                        {%- for value in option.values -%}
+                          {%- assign color_value_downcase = value | downcase -%}
+
+                          <div class="color-swatch {% if color_white_label == color_value_downcase %}color-swatch--white{% endif %} {% unless value.available %}is-disabled{% endunless %}">
+                            {%- if value.product_url != blank -%}
+                              {%- if value == option.selected_value -%}
+                                <input type="hidden" form="{{ product_form_id }}" data-option-position="{{ option.position }}" name="option{{ option.position }}" value="{{ value.id }}">
+                              {%- endif -%}
+
+                              <a href="{{ value.product_url }}" class="color-swatch__item {% if value == option.selected_value %}is-selected{% endif %}" style="{% render 'color-swatch-style', swatch: value.swatch, color_swatch_config: color_swatch_config, value: value %}">
+                                <span class="visually-hidden">{{ value }}</span>
+                              </a>
+                            {%- else -%}
+                              <input class="color-swatch__radio visually-hidden" type="radio" data-option-position="{{ option.position }}" name="option{{ option.position }}" form="{{ product_form_id }}" id="{{ option_id }}-{{ forloop.index }}" value="{{ value.id }}" {% if value == option.selected_value %}checked="checked"{% endif %}>
+                              <label class="color-swatch__item" for="{{ option_id }}-{{ forloop.index }}" style="{% render 'color-swatch-style', swatch: value.swatch, color_swatch_config: color_swatch_config, value: value %}">
+                                <span class="visually-hidden">{{ value }}</span>
+                              </label>
+                            {%- endif -%}
+                          </div>
+
+                        {%- endfor -%}
+                      </div>
+                    {%- else -%}
+                      <div class="variant-swatch-list">
+                        {%- for value in option.values -%}
+                          {%- assign image = value.variant.featured_media | default: value.variant.product.featured_media | default: product.featured_media -%}
+
+                          <div class="variant-swatch {% unless value.available %}is-disabled{% endunless %}">
+                            {%- if value.product_url != blank -%}
+                              {%- if value == option.selected_value -%}
+                                <input type="hidden" form="{{ product_form_id }}" data-option-position="{{ option.position }}" name="option{{ option.position }}" value="{{ value.id }}">
+                              {%- endif -%}
+
+                              <a href="{{ value.product_url }}" class="variant-swatch__item {% if value == option.selected_value %}is-selected{% endif %}">
+                                <span class="visually-hidden">{{ value }}</span>
+
+                                {{- image | image_url: width: image.width | image_tag: loading: 'lazy', sizes: '(max-width: 740px) 64px, 72px', sizes: '64,72,128,144,192,216', class: 'variant-swatch__image' -}}
+                              </a>
+                            {%- else -%}
+                              <input class="variant-swatch__radio visually-hidden" type="radio" data-option-position="{{ option.position }}" name="option{{ option.position }}" form="{{ product_form_id }}" id="{{ option_id }}-{{ forloop.index }}" value="{{ value.id }}" {% if value == option.selected_value %}checked="checked"{% endif %} aria-label="{{ value | escape }}">
+                              <label class="variant-swatch__item" for="{{ option_id }}-{{ forloop.index }}">
+                                <span class="visually-hidden">{{ value }}</span>
+
+                                {{- image | image_url: width: image.width | image_tag: loading: 'lazy', sizes: '(max-width: 740px) 64px, 72px', sizes: '64,72,128,144,192,216', class: 'variant-swatch__image' -}}
+                              </label>
+                            {%- endif -%}
+                          </div>
+                        {%- endfor -%}
+                      </div>
+                    {%- endif -%}
+
+                  {%- when 'swatch' -%}
+                    <div class="color-swatch-list">
+                      {%- assign color_swatch_config = settings.color_swatch_config | newline_to_br | split: '<br />' -%}
+
+                      {%- for value in option.values -%}
+                        {%- assign color_value_downcase = value | downcase -%}
+
+                        <div class="color-swatch {% if color_white_label == color_value_downcase %}color-swatch--white{% endif %} {% unless value.available %}is-disabled{% endunless %}">
+                          {%- if value.product_url != blank -%}
+                            {%- if value == option.selected_value -%}
+                              <input type="hidden" form="{{ product_form_id }}" data-option-position="{{ option.position }}" name="option{{ option.position }}" value="{{ value.id }}">
+                            {%- endif -%}
+
+                            <a href="{{ value.product_url }}" class="color-swatch__item {% if value == option.selected_value %}is-selected{% endif %}" style="{% render 'color-swatch-style', swatch: value.swatch, color_swatch_config: color_swatch_config, value: value %}">
+                              <span class="visually-hidden">{{ value }}</span>
+                            </a>
+                          {%- else -%}
+                            <input class="color-swatch__radio visually-hidden" type="radio" data-option-position="{{ option.position }}" name="option{{ option.position }}" form="{{ product_form_id }}" id="{{ option_id }}-{{ forloop.index }}" value="{{ value.id }}" {% if value == option.selected_value %}checked="checked"{% endif %}>
+                            <label class="color-swatch__item" for="{{ option_id }}-{{ forloop.index }}" style="{% render 'color-swatch-style', swatch: value.swatch, color_swatch_config: color_swatch_config, value: value %}">
+                              <span class="visually-hidden">{{ value }}</span>
+                            </label>
+                          {%- endif -%}
+                        </div>
+
+                      {%- endfor -%}
+                    </div>
+
+                  {%- when 'block' -%}
+                    <div class="block-swatch-list">
+                      {%- for value in option.values -%}
+                        <div class="block-swatch {% unless value.available %}is-disabled{% endunless %}">
+                          {%- if value.product_url != blank -%}
+                            {%- if value == option.selected_value -%}
+                              <input type="hidden" form="{{ product_form_id }}" data-option-position="{{ option.position }}" name="option{{ option.position }}" value="{{ value.id }}">
+                            {%- endif -%}
+
+                            <a href="{{ value.product_url }}" class="block-swatch__item {% if value == option.selected_value %}is-selected{% endif %}">
+                              {{- value -}}
+                            </a>
+                          {%- else -%}
+                            <input class="block-swatch__radio visually-hidden" type="radio" data-option-position="{{ option.position }}" name="option{{ option.position }}" form="{{ product_form_id }}" id="{{ option_id }}-{{ forloop.index }}" value="{{ value.id }}" {% if value == option.selected_value %}checked="checked"{% endif %}>
+                            <label class="block-swatch__item" for="{{ option_id }}-{{ forloop.index }}">{{ value }}</label>
+                          {%- endif -%}
+                        </div>
+                      {%- endfor -%}
+                    </div>
+                  {% if product.tags contains "horatios-garden-collection" %}
+                  <p>
+                 {% render "donates" %}
+                  </p>
+                  {% endif %}
+
+                  {%- when 'dropdown' -%}
+                    <div class="select-wrapper">
+                      <combo-box initial-focus-selector="[aria-selected='true']" id="{{ option_id }}-combo-box" class="combo-box">
+                        <span class="combo-box__overlay"></span>
+
+                        <header class="combo-box__header">
+                          <p class="combo-box__title heading h6">{{ option.name }}</p>
+
+                          <button type="button" class="combo-box__close-button tap-area" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
+                            {%- render 'icon' with 'close' -%}
+                          </button>
+                        </header>
+
+                        <div class="combo-box__option-list" role="listbox">
+                          {%- for value in option.values -%}
+                            {%- if value.product_url != blank -%}
+                              {%- if value == option.selected_value -%}
+                                <input type="hidden" form="{{ product_form_id }}" data-option-position="{{ option.position }}" name="option{{ option.position }}" value="{{ value.id }}">
+                              {%- endif -%}
+
+                              <a href="{{ value.product_url }}" aria-selected="{% if value == option.selected_value %}true{% else %}false{% endif %}" class="combo-box__option-item {% if value.available == false %}is-disabled{% endif %}">
+                                {{- value -}}
+                              </a>
+                            {%- else -%}
+                              <button type="button" role="option" class="combo-box__option-item {% if value.available == false %}is-disabled{% endif %}" value="{{ value.id }}" aria-selected="{% if value == option.selected_value %}true{% else %}false{% endif %}">{{ value }}</button>
+                            {%- endif -%}
+                          {%- endfor -%}
+                        </div>
+
+                        <input type="hidden" data-option-position="{{ option.position }}" name="option{{ option.position }}" form="{{ product_form_id }}" value="{{ option.selected_value.id }}" aria-label="{{ option.name | escape }}">
+                      </combo-box>
+
+                      <button type="button" is="toggle-button" class="select" aria-expanded="false" aria-haspopup="listbox" aria-controls="{{ option_id }}-combo-box">
+                        <span id="{{ option_id }}-value" class="select__selected-value">{{ option.selected_value }}</span>
+                        {%- render 'icon' with 'chevron' -%}
+                      </button>
+                    </div>
+                {%- endcase -%}
+              </div>
+            {%- endfor -%}
+
+            <noscript>
+              <label class="input__block-label" for="product-select-{{ section.id }}-{{ product.id }}">{{ 'product.form.variant' | t }}</label>
+
+              <div class="select-wrapper">
+                <select class="select" autocomplete="off" id="product-select-{{ section.id }}-{{ product.id }}" name="id" form="{{ product_form_id }}">
+                  {%- for variant in product.variants -%}
+                    <option {% if variant == product.selected_or_first_available_variant %}selected="selected"{% endif %} {% unless variant.available %}disabled="disabled"{% endunless %} value="{{ variant.id }}" data-sku="{{ variant.sku }}">{{ variant.title }} - {{ variant.price | money }}</option>
+                  {%- endfor -%}
+                </select>
+
+                {%- render 'icon' with 'chevron' -%}
+              </div>
+            </noscript>
+          </variant-picker>
+        {%- endunless -%}
+
+      {%- comment -%}
+      ----------------------------------------------------------------------------------------------------------------
+      LINE ITEM PROPERTY
+      ----------------------------------------------------------------------------------------------------------------
+      {%- endcomment -%}
+      {%- when 'line_item_property' -%}
+        {%- if block.settings.label != blank -%}
+          {%- case block.settings.type -%}
+            {%- when 'text' -%}
+              {%- if block.settings.allow_long_text -%}
+                <div class="product-form__line-item-property" {{ block.shopify_attributes }}>
+                  <label class="input__block-label" for="line-item-{{ section.id }}-{{ block.id }}">{{ block.settings.label | escape }}:</label>
+                  <textarea {% if block.settings.required %}required{% endif %} id="line-item-{{ section.id }}-{{ block.id }}" form="{{ product_form_id }}" class="input__field input__field--textarea" name="properties[{{ block.settings.label | escape }}]"></textarea>
+                </div>
+              {% else %}
+                <div class="product-form__line-item-property" {{ block.shopify_attributes }}>
+                  <label class="input__block-label" for="line-item-{{ section.id }}-{{ block.id }}">{{ block.settings.label | escape }}:</label>
+                  <input {% if block.settings.required %}required{% endif %} id="line-item-{{ section.id }}-{{ block.id }}" form="{{ product_form_id }}" type="text" class="input__field" name="properties[{{ block.settings.label | escape }}]">
+                </div>
+              {%- endif -%}
+
+            {%- when 'checkbox' -%}
+              <div class="product-form__line-item-property" {{ block.shopify_attributes }}>
+                <div class="checkbox-container">
+                  <input type="hidden" form="{{ product_form_id }}" class="checkbox" name="properties[{{ block.settings.label | escape }}]" value="{{ block.settings.unchecked_value | escape }}">
+                  <input type="checkbox" form="{{ product_form_id }}" class="checkbox" name="properties[{{ block.settings.label | escape }}]" id="line-item-{{ section.id }}-{{ block.id }}" value="{{ block.settings.checked_value | escape }}">
+                  <label for="line-item-{{ section.id }}-{{ block.id }}">{{ block.settings.label | escape }}</label>
+                </div>
+              </div>
+          {%- endcase -%}
+        {%- endif -%}
+
+      {%- comment -%}
+      ----------------------------------------------------------------------------------------------------------------
+      TEXT
+      ----------------------------------------------------------------------------------------------------------------
+      {%- endcomment -%}
+      {%- when 'text' -%}
+        {% if block.settings.text != blank %}
+          <div class="product-form__text" {{ block.shopify_attributes }}>
+            {{- block.settings.text -}}
+          </div>
+        {%- endif -%}
+
+      {%- comment -%}
+      ----------------------------------------------------------------------------------------------------------------
+      IMAGE
+      ----------------------------------------------------------------------------------------------------------------
+      {%- endcomment -%}
+      {%- when 'image' -%}
+        {% if block.settings.image != blank and context != 'quick-buy' %}
+          <div class="product-form__image product-form__image--{{ block.settings.image_alignment }}" {{ block.shopify_attributes }}>
+            {%- capture image_sizes -%}{{ block.settings.image_width }}, {{ block.settings.image_width | times: 2 }}, {{ block.settings.image_width | times: 3 }}{%- endcapture -%}
+            {%- capture sizes_attribute -%}{{ block.settings.image_width }}px{%- endcapture -%}
+            {%- capture style_attribute -%}max-width: {{ block.settings.image_width }}px{%- endcapture -%}
+            {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: 'lazy', sizes: sizes_attribute, widths: image_sizes, style: style_attribute -}}
+          </div>
+        {%- endif -%}
+
+      {%- comment -%}
+      ----------------------------------------------------------------------------------------------------------------
+      BUTTON
+      ----------------------------------------------------------------------------------------------------------------
+      {%- endcomment -%}
+      {%- when 'button' -%}
+        {% if block.settings.link != blank and block.settings.text != blank and context != 'quick-buy' %}
+          <div class="product-form__button" {{ block.shopify_attributes }}>
+            {%- if block.settings.background == 'rgba(0,0,0,0)' -%}
+              {%- assign button_background = settings.primary_button_background -%}
+            {%- else -%}
+              {%- assign button_background = block.settings.background -%}
+            {%- endif -%}
+
+            {%- if block.settings.text_color == 'rgba(0,0,0,0)' -%}
+              {%- assign button_text_color = settings.primary_button_text_color -%}
+            {%- else -%}
+              {%- assign button_text_color = block.settings.text_color -%}
+            {%- endif -%}
+
+            {%- capture button_background_rgb -%}{{ button_background.red }}, {{ button_background.green }}, {{ button_background.blue }}{%- endcapture -%}
+            {%- capture button_text_color_rgb -%}{{ button_text_color.red }}, {{ button_text_color.green }}, {{ button_text_color.blue }}{%- endcapture -%}
+
+            <a href="{{ block.settings.link }}" class="button button--primary {% if block.settings.stretch %}button--full{% endif %}" style="--primary-button-background: {{ button_background_rgb }}; --primary-button-text-color: {{ button_text_color_rgb }}">{{ block.settings.text | escape }}</a>
+          </div>
+        {%- endif -%}
+
+      {%- comment -%}
+      ----------------------------------------------------------------------------------------------------------------
+      CUSTOM LIQUID
+      ----------------------------------------------------------------------------------------------------------------
+      {%- endcomment -%}
+      {%- when 'liquid' -%}
+        {%- assign is_gift_card = false -%}
+        {%- if product.gift_card? or template.suffix == 'gift-card' or product.handle contains 'gift-card' or product.type contains 'Gift Card' or product.tags contains 'gift-card' -%}
+          {%- assign is_gift_card = true -%}
+        {%- endif -%}
+
+        {%- capture liquid_output -%}
+          {{- block.settings.liquid -}}
+        {%- endcapture -%}
+        {%- assign liquid_output = liquid_output | strip -%}
+        {%- if is_gift_card -%}
+          {%- assign liquid_output_up = liquid_output | upcase -%}
+          {%- if liquid_output_up contains 'DISPATCHED' or liquid_output_up contains 'FREE UK SHIPPING' or liquid_output_up contains 'DELIVERY' or block.settings.liquid contains 'product_additional_info' or block.settings.liquid contains 'delivery_date' -%}
+            {%- assign liquid_output = '' -%}
+          {%- endif -%}
+        {%- endif -%}
+        {%- if liquid_output != blank -%}
+          <div data-block-type="liquid" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
+            <div class="product-form__custom-liquid">
+              {{- liquid_output -}}
+            </div>
+          </div>
+        {%- endif -%}
+
+      {%- comment -%}
+      ----------------------------------------------------------------------------------------------------------------
+      QUANTITY SELECTOR
+      ----------------------------------------------------------------------------------------------------------------
+      {%- endcomment -%}
+  
+      {%- when 'quantity_selector' -%}
+        {%- if request.page_type != 'password' and product.available -%}
+          <div data-block-type="quantity-selector" data-block-id="{{ block.id }}" class="product-form__quantity" {{ block.shopify_attributes }}>
+            <span class="product-form__quantity-label">{{ 'product.form.quantity' | t }}:</span>
+
+            {%- liquid
+              assign cart_qty = 0
+              for item in cart.items
+                if item.variant_id == product.selected_or_first_available_variant.id
+                  assign cart_qty = item.quantity
+                endif
+              endfor
+              
+              assign initial_qty = product.selected_or_first_available_variant.quantity_rule.min | default: 1
+              if cart_qty > 0
+                assign initial_qty = cart_qty
+              endif
+            -%}
+            <quantity-selector class="quantity-selector" style="border: 1px solid #e2e2e2; border-radius: 50px; background-color: #fafafa; overflow: hidden; height: 42px;">
+              <button type="button" class="quantity-selector__button" style="color: #333;">
+                <span class="visually-hidden">{{ 'cart.general.decrease_quantity' | t }}</span>
+                {%- render 'icon' with 'minus-big' -%}
+              </button>
+
+              <input type="number" form="{{ product_form_id }}" is="input-number" class="quantity-selector__input" style="background: transparent; border: none; color: #111; font-weight: 500;" inputmode="numeric" name="quantity" autocomplete="off" value="{{ initial_qty }}" step="{{ product.selected_or_first_available_variant.quantity_rule.increment }}" min="{{ product.selected_or_first_available_variant.quantity_rule.min }}" {% if product.selected_or_first_available_variant.quantity_rule.max != nil %}max="{{ product.selected_or_first_available_variant.quantity_rule.max }}"{% endif %} aria-label="{{ 'product.form.quantity' | t | escape }}">
+
+              <button type="button" class="quantity-selector__button" style="color: #333;">
+                <span class="visually-hidden">{{ 'cart.general.increase_quantity' | t }}</span>
+                {%- render 'icon' with 'plus-big' -%}
+              </button>
+            </quantity-selector>
+
+            {%- liquid
+              assign variant = product.selected_or_first_available_variant
+              assign quantity_rules = ''
+
+              if variant.quantity_rule.min > 1
+                assign rule = 'product.quantity.minimum_of' | t: min: variant.quantity_rule.min
+                assign quantity_rules = quantity_rules | append: ' / ' | append: rule
+              endif
+
+              if variant.quantity_rule.max != nil
+                assign rule = 'product.quantity.maximum_of' | t: max: variant.quantity_rule.max
+                assign quantity_rules = quantity_rules | append: ' / ' | append: rule
+              endif
+
+              if variant.quantity_rule.increment > 1
+                assign rule = 'product.quantity.increment_of' | t: step: variant.quantity_rule.increment
+                assign quantity_rules = quantity_rules | append: ' / ' | append: rule
+              endif
+            -%}
+
+            {%- if quantity_rules != blank -%}
+              <p class="product-form__quantity-rules text--subdued text--small">{{ quantity_rules | remove_first: ' / ' | capitalize }}</p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {% comment %} // Initial Letter Input start {% endcomment %}
+        {%- assign allowed_collections = "birthstone-sets,birthstone-necklaces" | split: "," -%}
+        {%- assign show_initial_input = false -%}
+
+        {%- for c in product.collections -%}
+          {%- if allowed_collections contains c.handle -%}
+            {%- assign show_initial_input = true -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- assign allowed_products = "cross-pearl-necklace-in-sterling-silver,cross-pearl-necklace-in-gold-vermeil" | split: "," -%}
+
+        {%- if allowed_products contains product.handle -%}
+          {%- assign show_initial_input = true -%}
+        {%- endif -%}
+
+        {%- if product.tags contains 'alphabet' or product.tags contains 'initial' or product.tags contains 'Initial' -%}
+          {%- assign show_initial_input = true -%}
+        {%- endif -%}
+
+        {%- for option in product.options_with_values -%}
+          {%- assign opt_name_down = option.name | downcase -%}
+          {%- if opt_name_down contains 'initial' or opt_name_down contains 'letter' or opt_name_down contains 'pendant' -%}
+            {%- assign show_initial_input = true -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- assign initial_none_selected = false -%}
+        {%- assign current_variant = product.selected_or_first_available_variant -%}
+        {%- for option in product.options_with_values -%}
+          {%- assign opt_name_down = option.name | downcase -%}
+          {%- if opt_name_down contains 'initial' or opt_name_down contains 'letter' or opt_name_down contains 'pendant' -%}
+            {%- assign sel_val_down = option.selected_value | downcase | strip -%}
+            {%- if sel_val_down == 'none' or sel_val_down contains 'no initial' or sel_val_down contains 'no letter' or sel_val_down contains 'without' -%}
+              {%- assign initial_none_selected = true -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- unless initial_none_selected -%}
+          {%- if current_variant -%}
+            {%- for opt_val in current_variant.options -%}
+              {%- assign opt_val_down = opt_val | downcase | strip -%}
+              {%- if opt_val_down == 'none' or opt_val_down contains 'no initial' or opt_val_down contains 'no letter' -%}
+                {%- assign initial_none_selected = true -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endunless -%}
+
+        {%- if show_initial_input -%}
+          {%- capture initial_input_id -%}initial-input-{{ section.id }}-{{ product.id }}-{{ product_form_id | handle }}{%- endcapture -%}
+          <div
+            id="wrapper-{{ initial_input_id }}"
+            class="product-form__line-item-property initial-letter-property"
+            style="margin-bottom: 20px; {% if initial_none_selected %}display: none;{% else %}display: block;{% endif %}"
+          >
+            <label class="input__block-label" for="{{ initial_input_id }}" style="font-weight: 600; font-size: 14px; margin-bottom: 6px; display: block; color: var(--text-color, #111);">
+              Enter Initial <span style="color: #e02424; font-weight: bold;">*</span> <span class="text--subdued text--xsmall" style="font-weight: normal; margin-left: 4px;">(1 letter only, A–Z)</span>
+            </label>
+
+            <div style="position: relative; max-width: 140px;">
+              <input
+                id="{{ initial_input_id }}"
+                form="{{ product_form_id }}"
+                type="text"
+                class="input__field initial-letter-input"
+                name="properties[Initial]"
+                maxlength="1"
+                pattern="[A-Za-z]"
+                {% unless initial_none_selected %}required{% endunless %}
+                {% if initial_none_selected %}disabled="disabled"{% endif %}
+                autocomplete="off"
+                autocapitalize="characters"
+                placeholder="e.g. M"
+                style="text-transform: uppercase; font-size: 16px; font-weight: 600; text-align: center; width: 100%; height: 44px; border: 1.5px solid #d1d5db; border-radius: 6px; transition: border-color 0.2s, box-shadow 0.2s;"
+              >
+            </div>
+            <p class="initial-error-msg" id="error-{{ initial_input_id }}" style="color: #e02424; font-size: 12px; margin-top: 6px; display: none; font-weight: 500;">
+              Please enter an initial letter (A–Z) before adding to cart.
+            </p>
+          </div>
+
+          <script>
+            (function() {
+              function setupInitialValidation() {
+                var inputId = {{ initial_input_id | json }};
+                var formId = {{ product_form_id | json }};
+                var input = document.getElementById(inputId);
+                var error = document.getElementById('error-' + inputId);
+                var wrapper = document.getElementById('wrapper-' + inputId);
+                var form = document.getElementById(formId);
+
+                if (!input || !wrapper) return;
+
+                function checkIsNone(variant) {
+                  // 1. Check passed variant object
+                  if (variant && variant.options && Array.isArray(variant.options)) {
+                    for (var i = 0; i < variant.options.length; i++) {
+                      var val = (variant.options[i] || '').toString().trim().toLowerCase();
+                      if (val === 'none' || val.indexOf('none') === 0 || val.indexOf('no initial') !== -1 || val.indexOf('no letter') !== -1 || val.indexOf('without') !== -1) {
+                        return true;
+                      }
+                    }
+                  }
+
+                  // 2. Search option selectors in DOM
+                  var searchRoot = form ? (form.closest('.product-form, .product-info, main, section') || document) : document;
+                  var optionSelectors = searchRoot.querySelectorAll('.product-form__option-selector, [data-selector-type]');
+                  var hasInitialSelector = false;
+
+                  for (var j = 0; j < optionSelectors.length; j++) {
+                    var sel = optionSelectors[j];
+                    var nameEl = sel.querySelector('.product-form__option-name, label, .combo-box__title');
+                    var nameText = nameEl ? nameEl.textContent.trim().toLowerCase() : '';
+
+                    if (nameText.indexOf('initial') !== -1 || nameText.indexOf('letter') !== -1 || nameText.indexOf('pendant') !== -1) {
+                      hasInitialSelector = true;
+                      // Check value element text
+                      var valEl = sel.querySelector('.product-form__option-value, .select__selected-value');
+                      if (valEl && valEl.textContent) {
+                        var text = valEl.textContent.trim().toLowerCase();
+                        if (text === 'none' || text.indexOf('none') === 0 || text.indexOf('no initial') !== -1 || text.indexOf('no letter') !== -1 || text.indexOf('without') !== -1) {
+                          return true;
+                        } else {
+                          return false;
+                        }
+                      }
+                      // Check checked radio/input
+                      var checkedInput = sel.querySelector('input:checked, select');
+                      if (checkedInput) {
+                        var labelEl = checkedInput.id ? searchRoot.querySelector('label[for="' + checkedInput.id + '"]') : null;
+                        var labelText = labelEl ? labelEl.textContent.trim().toLowerCase() : (checkedInput.value || '').trim().toLowerCase();
+                        if (labelText === 'none' || labelText.indexOf('none') === 0 || labelText.indexOf('no initial') !== -1 || labelText.indexOf('no letter') !== -1 || labelText.indexOf('without') !== -1) {
+                          return true;
+                        } else {
+                          return false;
+                        }
+                      }
+                    }
+                  }
+
+                  // 3. Check checked swatches/radios with "None"
+                  var checkedLabels = searchRoot.querySelectorAll('.block-swatch:has(input:checked) label, .block-swatch__radio:checked + label, .variant-swatch:has(input:checked) label');
+                  for (var k = 0; k < checkedLabels.length; k++) {
+                    var swatchText = checkedLabels[k].textContent.trim().toLowerCase();
+                    if (swatchText === 'none' || swatchText.indexOf('none') === 0 || swatchText.indexOf('no initial') !== -1 || swatchText.indexOf('no letter') !== -1) {
+                      return true;
+                    }
+                  }
+
+                  // 4. Check variant script in variant-picker
+                  var variantScript = searchRoot.querySelector('variant-picker script[data-variant]');
+                  if (variantScript && variantScript.textContent) {
+                    try {
+                      var currentV = JSON.parse(variantScript.textContent);
+                      if (currentV && currentV.options) {
+                        for (var m = 0; m < currentV.options.length; m++) {
+                          var optV = (currentV.options[m] || '').toString().trim().toLowerCase();
+                          if (optV === 'none' || optV.indexOf('none') === 0 || optV.indexOf('no initial') !== -1 || optV.indexOf('no letter') !== -1) {
+                            return true;
+                          }
+                        }
+                      }
+                    } catch (e) {}
+                  }
+
+                  return false;
+                }
+
+                function syncState(variant) {
+                  var isNone = checkIsNone(variant);
+                  if (isNone) {
+                    wrapper.style.display = 'none';
+                    input.disabled = true;
+                    input.required = false;
+                    input.value = '';
+                    input.setCustomValidity('');
+                    if (error) error.style.display = 'none';
+                    input.style.borderColor = '#d1d5db';
+                    input.style.boxShadow = '';
+                  } else {
+                    wrapper.style.display = 'block';
+                    input.disabled = false;
+                    input.required = true;
+                  }
+                }
+
+                function sanitizeAndValidate() {
+                  if (input.disabled || !input.required || wrapper.style.display === 'none') {
+                    return true;
+                  }
+                  var raw = input.value;
+                  var cleaned = raw.replace(/[^a-zA-Z]/g, '').toUpperCase();
+                  if (cleaned.length > 1) cleaned = cleaned.charAt(0);
+                  if (input.value !== cleaned) {
+                    input.value = cleaned;
+                  }
+                  if (input.value.length === 1 && /^[A-Z]$/.test(input.value)) {
+                    if (error) error.style.display = 'none';
+                    input.style.borderColor = '#d1d5db';
+                    input.style.boxShadow = '';
+                    input.setCustomValidity('');
+                    return true;
+                  } else {
+                    input.setCustomValidity('Please enter an initial letter (A–Z).');
+                    return false;
+                  }
+                }
+
+                input.addEventListener('input', function() {
+                  sanitizeAndValidate();
+                });
+
+                input.addEventListener('invalid', function(e) {
+                  if (input.disabled || !input.required || wrapper.style.display === 'none') {
+                    return;
+                  }
+                  if (error) error.style.display = 'block';
+                  input.style.borderColor = '#e02424';
+                  input.style.boxShadow = '0 0 0 1px #e02424';
+                });
+
+                // Listen for variant changes on form and document
+                function onVariantChanged(e) {
+                  var v = e && e.detail ? e.detail.variant : null;
+                  syncState(v);
+                }
+
+                if (form) {
+                  form.addEventListener('variant:changed', onVariantChanged);
+                  form.addEventListener('variant:change', onVariantChanged);
+                  form.addEventListener('product:rerender', function(e) {
+                    setTimeout(function() { syncState(); }, 50);
+                  });
+                  form.addEventListener('change', function() {
+                    setTimeout(function() { syncState(); }, 50);
+                  });
+
+                  form.addEventListener('submit', function(e) {
+                    if (input.disabled || !input.required || wrapper.style.display === 'none') {
+                      return true;
+                    }
+                    var isValid = sanitizeAndValidate();
+                    if (!isValid || !input.value.trim()) {
+                      e.preventDefault();
+                      e.stopImmediatePropagation();
+                      if (error) error.style.display = 'block';
+                      input.style.borderColor = '#e02424';
+                      input.style.boxShadow = '0 0 0 1px #e02424';
+                      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                      input.focus();
+                      return false;
+                    }
+                  }, true);
+                }
+
+                document.addEventListener('variant:changed', onVariantChanged);
+                document.addEventListener('change', function(e) {
+                  if (e.target && e.target.name && e.target.name.indexOf('option') !== -1) {
+                    setTimeout(function() { syncState(); }, 50);
+                  }
+                });
+
+                // Initial sync
+                syncState();
+              }
+
+              if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', setupInitialValidation);
+              } else {
+                setupInitialValidation();
+              }
+            })();
+          </script>
+        {%- endif -%}
+        {% comment %} // Initial Letter Input end {% endcomment %}
+
+      {%- comment -%}
+      ----------------------------------------------------------------------------------------------------------------
+      VOLUME PRICING TABLE
+      ----------------------------------------------------------------------------------------------------------------
+      {%- endcomment -%}
+      
+      {%- when 'volume_pricing' -%}
+        <div data-block-type="volume-pricing" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
+          {%- render 'volume-pricing-table', variant: product.selected_or_first_available_variant -%}
+        </div>
+
+      {%- comment -%}
+      ----------------------------------------------------------------------------------------------------------------
+      PRODUCT DESCRIPTION
+      ----------------------------------------------------------------------------------------------------------------
+      {%- endcomment -%}
+      {%- when 'description' -%}
+        {%- if product.description != blank and context != 'quick-buy' -%}
+          <div class="product-form__description rte" {{ block.shopify_attributes }}>
+            {{- product.description -}}
+          </div>
+        {%- endif -%}
+
+      {%- comment -%}
+      ----------------------------------------------------------------------------------------------------------------
+      INVENTORY
+      ----------------------------------------------------------------------------------------------------------------
+      {%- endcomment -%}
+      {%- when 'inventory' -%}
+        {%- if product.template_suffix != 'pre-order' -%}
+          <div data-block-type="inventory" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
+            {%- if product.selected_or_first_available_variant.available or product.selected_or_first_available_variant.incoming -%}
+              <product-inventory class="product-form__inventory-wrapper">
+                {%- if product.selected_or_first_available_variant.available -%}
+                  {%- if product.selected_or_first_available_variant.inventory_management and product.selected_or_first_available_variant.inventory_policy == 'deny' and product.selected_or_first_available_variant.inventory_quantity <= block.settings.low_inventory_threshold and block.settings.low_inventory_threshold > 0 -%}
+                    <span class="inventory inventory--low">{{ 'product.form.low_stock_with_quantity_count' | t: count: product.selected_or_first_available_variant.inventory_quantity }}</span>
+                  {%- else -%}
+                    {%- if product.selected_or_first_available_variant.inventory_policy == 'continue' and product.selected_or_first_available_variant.inventory_quantity <= 0 and product.selected_or_first_available_variant.requires_shipping -%}
+                      {%- if product.selected_or_first_available_variant.incoming and product.selected_or_first_available_variant.next_incoming_date -%}
+                        {%- capture next_incoming_date -%}{{ product.selected_or_first_available_variant.next_incoming_date | date: format: 'date' }}{%- endcapture -%}
+                        <span class="inventory inventory--low">{{ 'product.form.incoming_stock' | t: next_incoming_date: next_incoming_date }}</span>
+                      {%- else -%}
+                        <span class="inventory inventory--low">{{ 'product.form.oversell_stock' | t }}</span>
+                      {%- endif -%}
+                    {%- else -%}
+                      <span class="inventory inventory--high">{{ 'product.form.in_stock' | t }}</span>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- elsif product.selected_or_first_available_variant.incoming -%}
+                  {%- if product.selected_or_first_available_variant.next_incoming_date -%}
+                    {%- capture next_incoming_date -%}{{ product.selected_or_first_available_variant.next_incoming_date | date: format: 'date' }}{%- endcapture -%}
+                    <span class="inventory inventory--low">{{ 'product.form.incoming_stock' | t: next_incoming_date: next_incoming_date }}</span>
+                  {%- else -%}
+                    <span class="inventory inventory--low">{{ 'product.form.oversell_stock' | t }}</span>
+                  {%- endif -%}
+                {%- endif -%}
+              </product-inventory>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+      {%- comment -%}
+      ----------------------------------------------------------------------------------------------------------------
+      BUY BUTTONS
+      ----------------------------------------------------------------------------------------------------------------
+      {%- endcomment -%}
+      {%- when 'buy_buttons' -%}
+{% comment %}
+      {% if product.tags contains 'alphabet' %}
+      <div class="product-form__line-item-property" {{ block.shopify_attributes }}>
+                  <label class="input__block-label" for="line-item-{{ section.id }}-{{ block.id }}">
+                    Your Initial:</label
+                  >
+                  <input
+                    {% if block.settings.required %}
+                      required
+                    {% endif %}
+                    id="line-item-{{ section.id }}-{{ block.id }}"
+                    form="{{ product_form_id }}"
+                    type="text"
+                    class="input__field"
+                    name="properties[Your Initial]"
+                  maxlength="1">
+                </div>
+        {% endif %}
+  {% endcomment %}
+        {%- if request.page_type != 'password' -%}
+          {%- assign recipient_feature_active = false -%}
+
+          {%- if product.gift_card? and block.settings.show_gift_card_recipient -%}
+            {%- assign recipient_feature_active = true -%}
+          {%- endif -%}
+
+          <div data-block-type="buy-buttons" data-block-id="{{ block.id }}" class="product-form__buy-buttons" {{ block.shopify_attributes }}>
+            {%- form 'product', product, is: 'product-form', id: product_form_id -%}
+              {%- if recipient_feature_active -%}
+                <gift-card-recipient class="gift-card-recipient">
+                  <div class="input input--checkbox">
+                    <div class="checkbox-container">
+                      <input type="checkbox" class="checkbox" name="properties[__shopify_send_gift_card_to_recipient]" id="product-{{ section.id }}-{{ product.id }}-send-gift-card-to-recipient">
+                      <label for="product-{{ section.id }}-{{ product.id }}-send-gift-card-to-recipient" class="text--subdued">{{ 'gift_card.recipient.checkbox' | t }}</label>
+                    </div>
+                  </div>
+
+                  <div class="gift-card-recipient__fields js:hidden">
+                    <div class="input">
+                      <input id="product-{{ section.id }}-{{ product.id }}-recipient-email" type="email" class="input__field input__field--text" name="properties[Recipient email]" required value="{{ form.email }}">
+                      <label for="product-{{ section.id }}-{{ product.id }}-recipient-email" class="input__label">{{ 'gift_card.recipient.email_label' | t }}</label>
+                    </div>
+
+                    <div class="input">
+                      <input id="product-{{ section.id }}-{{ product.id }}-recipient-name" type="text" class="input__field input__field--text" name="properties[Recipient name]" value="{{ form.name }}">
+                      <label for="product-{{ section.id }}-{{ product.id }}-recipient-name" class="input__label">{{ 'gift_card.recipient.name_label' | t }}</label>
+                    </div>
+
+                    <div class="input">
+                      <input type="hidden" name="properties[__shopify_offset]" value="" disabled>
+                      <input id="product-{{ section.id }}-{{ product.id }}-send-on" type="date" class="input__field input__field--text" pattern="\d{4}-\d{2}-\d{2}" name="properties[Send on]" value="{{ form.send_on }}">
+                      <label for="product-{{ section.id }}-{{ product.id }}-send-on" class="input__label">{{ 'gift_card.recipient.send_on_label' | t }}</label>
+                    </div>
+
+                    <div class="input">
+                      <textarea id="product-{{ section.id }}-{{ product.id }}-recipient-message" rows="4" class="input__field input__field--textarea" name="properties[Message]">{{ form.message }}</textarea>
+                      <label for="product-{{ section.id }}-{{ product.id }}-recipient-message" class="input__label">{{ 'gift_card.recipient.message_label' | t }}</label>
+                    </div>
+                  </div>
+                </gift-card-recipient>
+              {%- endif -%}
+
+
+              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+              <product-payment-container {% if update_url %}id="MainPaymentContainer"{% endif %} class="product-form__payment-container" {{ block.shopify_attributes }}>
+                <button id="AddToCart" type="submit" is="loader-button" {% unless block.settings.show_payment_button and template.suffix != 'quick-buy-popover' %}data-use-primary{% endunless %} data-product-add-to-cart-button data-button-content="{% if product.template_suffix == 'pre-order' %}{{ 'product.form.pre_order' | t | escape }}{% else %}{{ 'product.form.add_to_cart' | t | escape }}{% endif %}" class="product-form__add-button button {% unless product.selected_or_first_available_variant.available %}button--ternary{% else %}{% if block.settings.show_payment_button and template.suffix != 'quick-buy-popover' %}button--secondary{% else %}button--primary{% endif %}{% endunless %} button--full" {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
+                  {%- if product.selected_or_first_available_variant == nil -%}
+                    {{- 'product.form.unavailable' | t -}}
+                  {%- elsif product.selected_or_first_available_variant.available -%}
+                    {%- if product.template_suffix == 'pre-order' -%}
+                      {{- 'product.form.pre_order' | t -}}
+                    {%- else -%}
+                      {{- 'product.form.add_to_cart' | t -}}
+                    {%- endif -%}
+                  {%- else -%}
+                    {{- 'product.form.sold_out' | t -}}
+                  {%- endif -%}
+                </button>
+
+                {%- if block.settings.show_payment_button and recipient_feature_active == false and template.suffix != 'quick-buy-popover' -%}
+                  {{ form | payment_button }}
+
+                  {%- unless product.selected_or_first_available_variant.available -%}
+                    <style>
+                      #shopify-section-{{ section.id }} .shopify-payment-button {
+                        display: none;
+                      }
+                    </style>
+                  {%- endunless -%}
+                {%- endif -%}
+              </product-payment-container>
+            {%- endform -%}
+          </div>
+        {%- endif -%}
+
+        {%- if context != 'quick-buy' -%}
+          <store-pickup data-block-type="pickup-availability" data-block-id="{{ block.id }}" class="product-form__store-availability-container">
+            {%- render 'store-availability', product_variant: product.selected_or_first_available_variant -%}
+          </store-pickup>
+        {%- endif -%}
+    {%- endcase -%}
+  {%- endfor -%}
+
+  {%- comment -%}
+  IMPLEMENTATION NOTE: under rare circumstances, merchant may want to show selectors but hide the add to cart button. This
+  is however problematic as elements changed based on this. So if we detect there is no buy buttons block, we add an empty one
+  {%- endcomment -%}
+
+  {%- assign buy_buttons_block = section.blocks | where: 'type', 'buy_buttons' | first -%}
+
+  {%- if buy_buttons_block == blank -%}
+    {%- form 'product', product, is: 'product-form', id: product_form_id -%}
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+    {%- endform -%}
+  {%- endif -%}
+</div>
+
+{%- comment -%}
+IMPLEMENTATION NOTE: if during the iteration of the options we have found an option matching a size chart, we add it here
+{%- endcomment -%}
+
+{%- if found_size_option and size_chart_page != blank -%}
+  {%- comment -%}Drawer is for tablet and desktop{%- endcomment -%}
+  <drawer-content id="product-{{ section.id }}-{{ product.id }}-size-chart-drawer" class="drawer drawer--large hidden-phone">
+    <span class="drawer__overlay"></span>
+
+    <header class="drawer__header">
+      <p class="drawer__title heading h6">{{ size_chart_page.title }}</p>
+
+      <button type="button" class="drawer__close-button tap-area" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
+        {%- render 'icon' with 'close' -%}
+      </button>
+    </header>
+
+    <div class="drawer__content drawer__content--padded-start">
+      <div class="rte">
+        {{- size_chart_page.content -}}
+      </div>
+    </div>
+  </drawer-content>
+
+  {%- comment -%}Popover is for mobile{%- endcomment -%}
+  <popover-content id="product-{{ section.id }}-{{ product.id }}-size-chart-popover" class="popover hidden-lap-and-up">
+    <span class="popover__overlay"></span>
+
+    <header class="popover__header">
+      <p class="popover__title heading h6">{{ size_chart_page.title }}</p>
+
+      <button type="button" class="popover__close-button tap-area tap-area--large" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
+        {%- render 'icon' with 'close' -%}
+      </button>
+    </header>
+
+    <div class="popover__content">
+      <div class="rte">
+        {{- size_chart_page.content -}}
+      </div>
+    </div>
+  </popover-content>
+{%- endif -%}

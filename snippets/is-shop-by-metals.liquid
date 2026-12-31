@@ -1,0 +1,39 @@
+{%- comment -%}
+  Determines whether the current collection belongs to "Shop By Metals"
+  (excluding category sub-pages like Gold Vermeil Earrings or DIY Findings).
+  Outputs "true" or "false" for capture via {% render %}.
+{%- endcomment -%}
+{%- assign shop_by_metals_handles = 'shop-by-metals,solid-gold,solid-gold-jewellery,14k-gold,14k-solid-gold,18k-gold,18k-solid-gold,gold-jewellery,gold-vermeil,gold-vermeil-jewellery,gold-vermeil-1,gold-vermeil-2,gold-vermeil-3,18ct-gold-vermeil,925-sterling-silver,sterling-silver,silver-jewellery,sterling-silver-jewellery' | split: ',' -%}
+{%- assign result = false -%}
+{%- if shop_by_metals_handles contains current_collection.handle -%}
+  {%- assign result = true -%}
+{%- else -%}
+  {%- assign is_category_sub_handle = false -%}
+  {%- if current_collection.handle contains 'earring' or current_collection.handle contains 'rings' or current_collection.handle contains '-ring' or current_collection.handle contains 'necklace' or current_collection.handle contains 'bracelet' or current_collection.handle contains 'bangle' or current_collection.handle contains 'anklet' or current_collection.handle contains 'set' or current_collection.handle contains 'finding' -%}
+    {%- assign is_category_sub_handle = true -%}
+  {%- endif -%}
+  {%- unless is_category_sub_handle -%}
+    {%- assign metals_nav_menu = linklists[navigation_menu] | default: linklists['main-menu-pixarrow'] | default: linklists['main-menu'] -%}
+    {%- if metals_nav_menu != blank and metals_nav_menu.links.size > 0 -%}
+      {%- for nav_l in metals_nav_menu.links -%}
+        {%- assign nav_l_title_down = nav_l.title | downcase -%}
+        {%- if nav_l_title_down contains 'metal' -%}
+          {%- assign nav_l_handle = nav_l.url | split: '?' | first | split: '/' | last -%}
+          {%- if nav_l_handle == current_collection.handle or nav_l.url == current_collection.url -%}
+            {%- assign result = true -%}
+          {%- else -%}
+            {%- for nav_sub in nav_l.links -%}
+              {%- assign nav_sub_handle = nav_sub.url | split: '?' | first | split: '/' | last -%}
+              {%- if nav_sub_handle == current_collection.handle or nav_sub.url == current_collection.url -%}
+                {%- assign result = true -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endif -%}
+        {%- if result -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endif -%}
+{{- result -}}

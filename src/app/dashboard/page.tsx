@@ -8,6 +8,7 @@ import { ActivateButton, DecisionPanel } from "@/components/GameActions";
 import { ReferralCard } from "@/components/ReferralCard";
 import { getRoyaltyOverview } from "@/lib/royalty";
 import { memberCode } from "@/db/schema";
+import { loadConfig } from "@/lib/newPlan/core";
 
 export const dynamic = "force-dynamic";
 
@@ -133,6 +134,10 @@ export default async function DashboardHome() {
   if (!session) redirect("/login");
   const data = await getDashboard(session.uid);
   if (!data) redirect("/logout");
+  if (data.user.status === "registered") {
+    const cfg = await loadConfig().catch(() => null);
+    if (cfg?.enabled) redirect("/dashboard/new-plan");
+  }
 
   const { user, currentSlab, nextSlab, mySlots, filled, collected, pending, withdrawablePoints } = data;
   const pct = currentSlab ? Math.round((filled / currentSlab.slots) * 100) : 0;

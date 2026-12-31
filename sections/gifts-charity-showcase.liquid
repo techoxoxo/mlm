@@ -1,0 +1,484 @@
+<section id="charity-showcase-{{ section.id }}" class="luxury-charity-showcase" style="background-color: {{ section.settings.bg_color | default: '#f7f4f0' }};">
+  <!-- Top Curve Divider for seamless blending -->
+  <div class="luxury-charity-wave-divider luxury-charity-wave-top">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,100 C480,100 960,20 1440,20 L1440,125 L0,125 Z" fill="{{ section.settings.bg_color | default: '#f7f4f0' }}"></path>
+    </svg>
+  </div>
+
+  <div class="luxury-charity-container">
+    <div class="luxury-charity-inner">
+      
+      <!-- Left Column: Luxury Overlapping Image Collage & Vertical Text -->
+      <div class="luxury-charity-visual-side">
+        <!-- Vertical rotated accent text -->
+        <div class="luxury-charity-vertical-text">
+          {{ section.settings.label | default: '' }} • GIVING BACK • MEMORABLE MOMENTS
+        </div>
+        
+        <!-- Collage frame -->
+        <div class="luxury-charity-collage">
+          <div class="luxury-charity-img-back">
+            {%- if section.settings.image != blank -%}
+              <img src="{{ section.settings.image | image_url: width: 800 }}" alt="{{ section.settings.title | escape }}" loading="lazy">
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+            
+            {%- if section.settings.badge_text != blank -%}
+              <div class="luxury-charity-badge">
+                <span class="luxury-charity-badge-text">{{ section.settings.badge_text }}</span>
+              </div>
+            {%- endif -%}
+          </div>
+          
+          <!-- Smaller overlapping front image -->
+          <div class="luxury-charity-img-front">
+            {%- if section.settings.collage_image_front != blank -%}
+              <img src="{{ section.settings.collage_image_front | image_url: width: 400 }}" alt="{{ section.settings.title | escape }} Charity Collection Jewellery Detail" loading="lazy">
+            {%- else -%}
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Content Side & Product Showcase -->
+      <div class="luxury-charity-content-side" style="color: {{ section.settings.text_color | default: '#333333' }};">
+        <span class="luxury-charity-script-header">Charity Collection</span>
+        <h2 class="luxury-charity-title">{{ section.settings.title }}</h2>
+        
+        {%- if section.settings.text != blank -%}
+          <p class="luxury-charity-text">{{ section.settings.text }}</p>
+        {%- endif -%}
+
+        <!-- Product showcases (clean non-boxed luxury style) -->
+        {%- if section.settings.collection != blank -%}
+          {%- if section.settings.collection.handle != blank -%}
+            {%- assign charity_collection = section.settings.collection -%}
+          {%- else -%}
+            {%- assign charity_collection = collections[section.settings.collection] -%}
+          {%- endif -%}
+          {%- if charity_collection.products.size > 0 -%}
+            <div class="luxury-charity-products-grid">
+              {%- assign sorted_products = charity_collection.products | sort: 'published_at' | reverse -%}
+              {%- for product in sorted_products limit: section.settings.products_limit -%}
+                <a href="{{ product.url }}" class="luxury-charity-product-card">
+                  <div class="luxury-charity-product-img-wrap">
+                    <img src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.title | escape }}" loading="lazy">
+                  </div>
+                  <div class="luxury-charity-product-info">
+                    <div class="luxury-charity-product-divider"></div>
+                    <h4 class="luxury-charity-product-title">{{ product.title | truncate: 35 }}</h4>
+                    <span class="luxury-charity-product-price">{{ product.price | money }}</span>
+                  </div>
+                </a>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+
+        <!-- Action Section -->
+        <div class="luxury-charity-action">
+          {%- if section.settings.btn_text != blank -%}
+            <a href="{{ section.settings.btn_link | default: '#' }}" class="luxury-charity-btn" style="background-color: {{ section.settings.accent_color | default: '#ac927e' }}; color: {{ section.settings.btn_text_color | default: '#ffffff' }};">
+              {{ section.settings.btn_text }}
+            </a>
+          {%- endif -%}
+          
+          {%- if section.settings.charity_note != blank -%}
+            <p class="luxury-charity-note">{{ section.settings.charity_note }}</p>
+          {%- endif -%}
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  #shopify-section-{{ section.id }} {
+    position: relative;
+    z-index: 5;
+    background-color: {{ section.settings.bg_color | default: '#f7f4f0' }};
+  }
+  .luxury-charity-showcase {
+    position: relative;
+    padding: 160px 0 140px 0;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Wave dividers styling */
+  .luxury-charity-wave-divider {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    overflow: hidden;
+    line-height: 0;
+    z-index: 10;
+    pointer-events: none;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+  }
+  .luxury-charity-wave-divider svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: translate3d(0, 0, 0);
+    shape-rendering: geometricPrecision;
+  }
+  .luxury-charity-wave-top {
+    top: -1px;
+    transform: rotate(180deg) translate3d(0, 0, 0);
+    backface-visibility: hidden;
+  }
+
+  .luxury-charity-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 60px;
+    position: relative;
+    z-index: 12;
+  }
+
+  .luxury-charity-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  /* Left Visual Collage Side */
+  .luxury-charity-visual-side {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+  }
+
+  .luxury-charity-vertical-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: #ac927e;
+    font-weight: 500;
+    opacity: 0.8;
+    white-space: nowrap;
+    line-height: 1;
+  }
+
+  .luxury-charity-collage {
+    position: relative;
+    width: 100%;
+    height: 520px;
+  }
+
+  .luxury-charity-img-back {
+    position: absolute;
+    width: 75%;
+    height: 90%;
+    left: 0;
+    top: 0;
+    border-radius: 200px 200px 0 0; /* Arched luxury shape */
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.1);
+  }
+  .luxury-charity-img-back img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .luxury-charity-badge {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 40px;
+    padding: 10px 22px;
+    z-index: 3;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  }
+  .luxury-charity-badge-text {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #5c4434;
+  }
+
+  .luxury-charity-img-front {
+    position: absolute;
+    width: 50%;
+    aspect-ratio: 0.8;
+    right: 0;
+    bottom: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    border: 6px solid {{ section.settings.bg_color | default: '#f7f4f0' }};
+    z-index: 4;
+  }
+  .luxury-charity-img-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Right Content Side */
+  .luxury-charity-content-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .luxury-charity-script-header {
+    font-family: "Brush Script MT", "Cochin", cursive;
+    font-size: 32px;
+    color: {{ section.settings.accent_color | default: '#ac927e' }};
+    margin-bottom: 5px;
+  }
+
+  .luxury-charity-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 38px;
+    line-height: 1.25;
+    margin: 0 0 20px 0;
+    color: #333333;
+    font-weight: 400;
+  }
+
+  .luxury-charity-text {
+    font-size: 14px;
+    line-height: 1.8;
+    opacity: 0.8;
+    margin-bottom: 35px;
+  }
+
+  /* Product grid luxury style */
+  .luxury-charity-products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    width: 100%;
+    margin-bottom: 40px;
+  }
+
+  .luxury-charity-product-card {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.4s ease;
+  }
+  .luxury-charity-product-card:hover {
+    transform: translateY(-6px);
+  }
+
+  .luxury-charity-product-img-wrap {
+    width: 100%;
+    aspect-ratio: 0.85;
+    border-radius: 80px 80px 4px 4px; /* Mini arches */
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    margin-bottom: 15px;
+    background: #eae5de;
+  }
+  .luxury-charity-product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .luxury-charity-product-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .luxury-charity-product-divider {
+    width: 40px;
+    height: 1px;
+    background-color: #ac927e;
+    margin-bottom: 10px;
+    opacity: 0.6;
+  }
+
+  .luxury-charity-product-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 0 4px 0;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #444444;
+  }
+
+  .luxury-charity-product-price {
+    font-size: 13px;
+    opacity: 0.7;
+  }
+
+  .luxury-charity-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .luxury-charity-btn {
+    display: inline-block;
+    padding: 14px 40px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px rgba(172, 146, 126, 0.25);
+  }
+  .luxury-charity-btn:hover {
+    opacity: 0.9;
+  }
+
+  .luxury-charity-note {
+    font-size: 12px;
+    line-height: 1.5;
+    opacity: 0.6;
+    margin: 0;
+    font-style: italic;
+  }
+
+  @media screen and (max-width: 991px) {
+    .luxury-charity-showcase {
+      padding: 100px 0;
+    }
+    .luxury-charity-inner {
+      grid-template-columns: 1fr;
+      gap: 60px;
+    }
+    .luxury-charity-container {
+      padding: 0 30px;
+    }
+    .luxury-charity-collage {
+      height: 460px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Luxury Charity Showcase",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f7f4f0"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#ac927e"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero Image (Back Arch)"
+    },
+    {
+      "type": "image_picker",
+      "id": "collage_image_front",
+      "label": "Front Overlapping Image"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "25% Donated"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section Label",
+      "default": "CHARITY PARTNERSHIP"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Meaningful Gifts That Give Back"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description",
+      "default": "For every piece of jewellery bought from this collection, we donate 25% of its net value to Horatio's Garden Charity — helping them heal people affected by spinal injury."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Charity Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "label": "Products to Show",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button Text",
+      "default": "Shop the Collection"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "textarea",
+      "id": "charity_note",
+      "label": "Charity Note",
+      "default": "Horatio's Garden creates and nurtures beautiful gardens in NHS spinal injury centres across the UK."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Charity Showcase"
+    }
+  ]
+}
+{% endschema %}

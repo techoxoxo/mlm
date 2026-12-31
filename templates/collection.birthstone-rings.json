@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_EfteYP": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>A birthstone turns a beautiful ring into something much more personal. Our Birthstone Rings collection celebrates the connection between jewellery, identity, and the months that shape our stories, offering meaningful pieces to wear for yourself or give to someone special.</p><p>Explore rings featuring stones associated with different birth months, each bringing its own colour and character to the design. Whether you are choosing your own birthstone, celebrating someone else's or simply drawn to a particular stone, the collection offers an intimate way to make your jewellery choice more considered.</p><p>From delicate everyday designs to layered combinations, birthstone rings can mark birthdays, milestones, relationships, and new beginnings. Their meaning can remain quietly yours or become part of a shared story between the giver and the person wearing it.</p><p>Discover your stone, explore the designs, and choose a ring that feels personal beyond its beauty. A small detail can hold a surprisingly lasting sentiment.</p><p>Find your month. Wear its meaning.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_EfteYP"
+  ]
+}

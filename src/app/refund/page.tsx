@@ -118,14 +118,14 @@ export default async function RefundPage() {
           <Logo size={19} />
           <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
             <nav className="landing-nav-links" style={{ display: "flex", gap: 26, alignItems: "center" }}>
-              {[["How it works", "/#how"], ["The 2-Pool", "/#ladder"], ["Earnings", "/#earn"], ["FAQ", "/#faq"], ["About", "/#benefits"]].map(([l, h]) => (
+              {[["How it works", "/#how"], ["Ways to earn", "/#incomes"], ["Calculator", "/#earn"], ["Rewards", "/#ladder"], ["FAQ", "/#faq"]].map(([l, h]) => (
                 <Link key={l} href={h} className="lp-nav-link">{l}</Link>
               ))}
             </nav>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <ThemeToggle />
               {session ? (
-                <Link href={session.role === "admin" ? "/admin" : "/dashboard"} className="btn btn-primary landing-nav-auth-btn" style={{ padding: "8px 16px", fontSize: 13.5 }}>
+                <Link href={session.role === "admin" ? "/admin/np" : "/dashboard"} className="btn btn-primary landing-nav-auth-btn" style={{ padding: "8px 16px", fontSize: 13.5 }}>
                   <Wallet size={15} /> Dashboard
                 </Link>
               ) : (
@@ -154,7 +154,7 @@ export default async function RefundPage() {
                 Strict No-Refund Policy
               </h2>
               <p className="doc-text">
-                All purchases, tier advancements, package activations, and slot contributions made on the Revolutionary Group platform are <strong>final, permanent, and strictly non-refundable</strong>. 
+                All purchases, package purchases, top-ups, and activations made on the Revolutionary Group platform are <strong>final, permanent, and strictly non-refundable</strong>. 
               </p>
               <p className="doc-text">
                 We do not process direct or indirect refunds, cancellations, or transaction reversals under any circumstances at the moment.
@@ -167,10 +167,10 @@ export default async function RefundPage() {
                 Why Refunds Are Impossible
               </h2>
               <p className="doc-text">
-                Our platform operates as a decentralized-style matrix queue and auto pool network. The moment you purchase or activate a slot, the system's algorithm immediately allocates and distributes the corresponding values/points to eligible uplines and other queue participants.
+                Our platform is a team-based income plan. The moment you buy a package, the system immediately credits direct income to your sponsor and counts your purchase as team business for your uplines, which can trigger their rewards.
               </p>
               <p className="doc-text">
-                Because these funds are split and paid out immediately to other users in real-time, the platform does not hold your payments in a central corporate treasury or pool. Consequently, we do not have the technical ability or access to reverse these transactions or retrieve funds once they have been distributed.
+                Because these amounts are credited to other members and your package funds the plan's income, we cannot reverse these transactions or retrieve funds once they have been credited.
               </p>
             </div>
 
@@ -183,7 +183,7 @@ export default async function RefundPage() {
                 By interacting with our smart interfaces or paying via connected gateways, you acknowledge and agree that:
               </p>
               <p className="doc-text" style={{ paddingLeft: 12, borderLeft: "2px solid var(--gold)" }}>
-                - You must double-check all wallet addresses, payment amounts, and tier choices before confirming any transaction.<br />
+                - You must double-check all wallet addresses, payment amounts, and package amount before confirming any transaction.<br />
                 - You assume full responsibility for the crypto transactions initiated through your account.<br />
                 - You participate with the understanding that queue times and rewards are variable and depend entirely on general network and community participation.
               </p>
@@ -198,7 +198,7 @@ export default async function RefundPage() {
                 If you encounter a technical issue (such as a payment not being credited to your dashboard despite successful transaction verification), please open a ticket directly through our support center or dashboard. 
               </p>
               <p className="doc-text">
-                Our support team is happy to help verify and credit your slot activations manually if the system encountered a synchronization error, but we cannot process any cryptocurrency refunds.
+                Our support team is happy to help verify and credit your package manually if the system encountered a synchronization error, but we cannot process any cryptocurrency refunds.
               </p>
             </div>
           </div>
@@ -211,7 +211,7 @@ export default async function RefundPage() {
           <div>
             <Logo size={18} color="rgba(255,255,255,0.88)" />
             <p style={{ color: "rgba(255,255,255,0.32)", fontSize: 13, marginTop: 14, lineHeight: 1.7, maxWidth: 200 }}>
-              A global matrix + auto pool platform based on fair algorithms. Built to create long-term value for everyone.
+              A team-based income platform with clear rules, clear limits and weekly payouts.
             </p>
             <div style={{ display: "flex", gap: 8, marginTop: 18 }}>
               {[
@@ -227,7 +227,7 @@ export default async function RefundPage() {
             </div>
           </div>
           {[
-            { head: "Navigate", links: [["How it works", "/#how"], ["The 2-Pool", "/#ladder"], ["Earnings", "/#earn"], ["FAQ", "/#faq"], ["About", "/#benefits"]] },
+            { head: "Navigate", links: [["How it works", "/#how"], ["Ways to earn", "/#incomes"], ["Calculator", "/#earn"], ["Rewards", "/#ladder"], ["FAQ", "/#faq"]] },
             { head: "Account", links: [["Log in", "/login"], ["Create account", "/register"], ["My dashboard", "/dashboard"], ["My referrals", "/dashboard"], ["Support", "/login"]] },
             { head: "Resources", links: [["Privacy Policy", "/privacy"], ["Terms of Service", "/terms"], ["Refund Policy", "/refund"], ["Disclaimer", "/disclaimer"]] },
           ].map((col) => (

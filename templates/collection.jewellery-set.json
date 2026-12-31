@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": false,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": "jewellery-set-by-material"
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_seo": {
+      "type": "rich-text",
+      "name": "SEO Description",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<h3>Beautifully Paired. Effortlessly Yours.</h3><p>There is something inherently considered about jewellery that belongs together. Our Jewellery Sets collection brings together thoughtfully coordinated pieces designed to complement one another, making it easier to create a complete look while leaving plenty of room for personal expression.</p><p>Explore curated combinations across necklaces, bracelets, earrings, and rings, with sets spanning delicate everyday styles, meaningful designs, and more distinctive pairings. Whether you prefer jewellery that works quietly in the background or pieces that create a more polished presence, discover combinations designed to feel naturally cohesive.</p><p>Jewellery sets also make gifting beautifully simple. Instead of choosing individual pieces and wondering whether they will work together, a considered set gives you a complete story from the start. Wear the pieces together for a coordinated look, or separate them across different outfits and occasions for even greater versatility.</p><p>Crafted with care and an appreciation for enduring style, our collection brings together materials, colours, and silhouettes that are made to complement rather than compete. From meaningful charm and birthstone designs to elegant pearl, silver, and gold vermeil sets, find a pairing that feels personal.</p><p>Find the pieces that belong together and make them your own.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_seo"
+  ]
+}

@@ -1,0 +1,62 @@
+{%- assign rating_val = 0.0 -%}
+{%- assign rating_cnt = 0 -%}
+{%- assign rating_max = 5 -%}
+{%- assign has_rating = false -%}
+
+{%- if product.metafields.reviews.rating.value != blank and product.metafields.reviews.rating_count.value > 0 -%}
+  {%- assign rating_val = product.metafields.reviews.rating.value.rating | times: 1.0 -%}
+  {%- assign rating_cnt = product.metafields.reviews.rating_count.value -%}
+  {%- assign rating_max = product.metafields.reviews.rating.value.scale_max | default: 5 -%}
+  {%- assign has_rating = true -%}
+{%- elsif product.metafields.judgeme.badge != blank -%}
+  {%- unless product.metafields.judgeme.badge contains "data-number-of-reviews='0'" or product.metafields.judgeme.badge contains 'data-number-of-reviews="0"' or product.metafields.judgeme.badge contains "0 reviews" or product.metafields.judgeme.badge contains "No reviews" -%}
+    {%- assign has_rating = true -%}
+    {%- if product.metafields.judgeme.badge contains "data-score='" -%}
+      {%- assign rating_val = product.metafields.judgeme.badge | split: "data-score='" | last | split: "'" | first | times: 1.0 -%}
+    {%- elsif product.metafields.judgeme.badge contains 'data-score="' -%}
+      {%- assign rating_val = product.metafields.judgeme.badge | split: 'data-score="' | last | split: '"' | first | times: 1.0 -%}
+    {%- else -%}
+      {%- assign rating_val = 5.0 -%}
+    {%- endif -%}
+    {%- if product.metafields.judgeme.badge contains "data-number-of-reviews='" -%}
+      {%- assign rating_cnt = product.metafields.judgeme.badge | split: "data-number-of-reviews='" | last | split: "'" | first | times: 1 -%}
+    {%- elsif product.metafields.judgeme.badge contains 'data-number-of-reviews="' -%}
+      {%- assign rating_cnt = product.metafields.judgeme.badge | split: 'data-number-of-reviews="' | last | split: '"' | first | times: 1 -%}
+    {%- else -%}
+      {%- assign rating_cnt = 1 -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endif -%}
+
+{%- if has_rating and rating_cnt > 0 and rating_val > 0 -%}
+  {%- assign rating_decimal = 0 -%}
+  {%- assign decimal = rating_val | modulo: 1 -%}
+  {%- if decimal >= 0.3 and decimal <= 0.7 -%}
+    {%- assign rating_decimal = 0.5 -%}
+  {%- elsif decimal > 0.7 -%}
+    {%- assign rating_decimal = 1 -%}
+  {%- endif -%}
+
+  <div class="rating">
+    <div class="rating__stars" role="img" aria-label="{{ 'general.accessibility.star_reviews_info' | t: rating_value: rating_val, rating_max: rating_max }}">
+      {%- for i in (1..5) -%}
+        {%- if rating_val >= i -%}
+          {%- render 'icon' with 'rating-star', class: 'rating__star rating__star--full' -%}
+        {%- else -%}
+          {%- if rating_decimal == 0.5 -%}
+            {%- render 'icon' with 'rating-star-half', class: 'rating__star rating__star--half' -%}
+            {%- assign rating_decimal = 0 -%}
+          {%- elsif rating_decimal == 1 -%}
+            {%- render 'icon' with 'rating-star', class: 'rating__star rating__star--full' -%}
+            {%- assign rating_decimal = 0 -%}
+          {%- else -%}
+            {%- render 'icon' with 'rating-star', class: 'rating__star rating__star--empty' -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <span class="rating__score">{{ rating_val | round: 1 }}</span>
+    <span class="rating__caption">({{ rating_cnt }} {% if rating_cnt == 1 %}review{% else %}reviews{% endif %})</span>
+  </div>
+{%- endif -%}

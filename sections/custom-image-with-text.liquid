@@ -1,0 +1,366 @@
+{%- if section.settings.background != settings.background and section.settings.background != 'rgba(0,0,0,0)' -%}
+  {%- assign blends_with_background = false -%}
+{%- else -%}
+  {%- assign blends_with_background = true -%}
+{%- endif -%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    {%- if section.settings.background == 'rgba(0,0,0,0)' -%}
+      {%- assign section_background = settings.background -%}
+    {%- else -%}
+      {%- assign section_background = section.settings.background -%}
+    {%- endif -%}
+
+    {%- if section.settings.text_color == 'rgba(0,0,0,0)' -%}
+      {%- assign heading_color = settings.heading_color -%}
+      {%- assign text_color = settings.text_color -%}
+    {%- else -%}
+      {%- assign heading_color = section.settings.text_color -%}
+      {%- assign text_color = section.settings.text_color -%}
+    {%- endif -%}
+
+    --heading-color: {{ heading_color.red }}, {{ heading_color.green }}, {{ heading_color.blue }};
+    --text-color: {{ text_color.red }}, {{ text_color.green }}, {{ text_color.blue }};
+    --prev-next-button-background: {{ settings.background.red }}, {{ settings.background.green }}, {{ settings.background.blue }};
+    --prev-next-button-color: {{ settings.text_color.red }}, {{ settings.text_color.green }}, {{ settings.text_color.blue }};
+
+    --section-background: {{ section_background.red }}, {{ section_background.green }}, {{ section_background.blue }};
+  }
+
+  {%- if section.settings.title == blank and section.settings.subheading == blank and section.settings.content == blank -%}
+    #shopify-section-{{ section.id }} {
+      --vertical-breather: 40px; /* Only on multi-column section, due to its specific usage we reduce spacing when no content */
+    }
+
+    {%- if blends_with_background or section.settings.mobile_item_size == 'small' -%}
+      /* Reduce the margin on small devices to create a slightly better layout */
+      @media screen and (max-width: 999px) {
+        #shopify-section-{{ section.id }} {
+          --vertical-breather: var(--container-gutter);
+        }
+      }
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- for block in section.blocks -%}
+    {%- if block.settings.image_border != 'rgba(0,0,0,0)' -%}
+      #block-{{ section.id }}-{{ block.id }} .multi-column__image-wrapper {
+        border: 1px solid {{ block.settings.image_border }};
+      }
+    {%- endif -%}
+  {%- endfor -%}
+  .custoimgwithtext_{{ section.id }} {
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+  .headingdiv {
+    font-size: 25px;
+    color: black;
+    font-weight: bold;
+    border-bottom: 3px solid #c0a060;
+    width: fit-content;
+    margin: auto;
+    margin-bottom: 15px;
+
+}
+  .footerbtnDiv {
+    text-align: center;
+    margin-top: 20px;
+}
+@media only screen and (max-width: 600px) {
+  .custoimgwithtext_{{ section.id }} {
+        flex-direction: column;
+  }
+}
+</style>
+
+<section class="section {% unless blends_with_background %}section--flush{% endunless %}">
+  <div class="section__color-wrapper">
+    <div class="container {% unless blends_with_background %}vertical-breather{% endunless %}">
+      {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.content != blank -%}
+        <header class="section__header {% if section.settings.content != blank %}section__header--tight{% endif %} section__header--{{ section.settings.column_alignment }}">
+          <div class="text-container">
+            {%- if section.settings.subheading != blank -%}
+              <h2 class="heading heading--small">{{ section.settings.subheading }}</h2>
+            {%- endif -%}
+
+            {%- if section.settings.title != blank -%}
+              <h3 class="heading h2">{{ section.settings.title }}</h3>
+            {%- endif -%}
+
+            {%- if section.settings.content != blank -%}
+              {{- section.settings.content -}}
+            {%- endif -%}
+          </div>
+        </header>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="custom-image-with-text-section">
+          <div class="customimagewithtext custoimgwithtext_{{ section.id }}">
+             {%- for block in section.blocks -%}
+            <div class="custom-image-with-text-item innerblock_{{ block.id }}">
+              <a href="{{ block.settings.link }}">
+                <img src="{{ block.settings.image | img_url:"master" }}">
+              </a>
+              <div class="customtext_box">
+                <div class="headingdiv">{{ block.settings.title }}</div>
+                <div class="contentDiv">{{ block.settings.content }}</div>
+              </div>
+            </div>
+            <style>
+              .innerblock_{{ block.id }}{
+                display:flex;
+                flex-direction: {{ block.settings.desktopimg }};
+                width: 25%;
+              }
+              @media only screen and (max-width: 600px) {
+                .innerblock_{{ block.id }}{
+                  width: 100%;
+                  flex-direction: column;
+                }
+              }
+            </style>
+               {% endfor %}
+          </div>
+        </div>
+        {% if section.settings.btntxt !=blank %}
+      <div class="footerbtnDiv">
+        <a href="{{ section.settings.btnlink }}" class="button button--primary">{{ section.settings.btntxt }}</a>
+      </div>
+          {% endif %}
+            {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "custom-image-with-text",
+  "class": "shopify-section--multi-column",
+  "disabled_on": {
+    "groups": ["header", "custom.overlay"]
+  },
+  "blocks": [
+    {
+      "name": "Column",
+      "type": "item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "1200 x 1200px .jpg recommended"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Your content"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link"
+        },{
+      "type": "select",
+      "id": "desktopimg",
+      "label": "Image Position",
+      "options": [
+        {
+          "value": "column",
+          "label": "Top"
+        },
+        {
+          "value": "column-reverse",
+          "label": "Bottom"
+        }
+      ],
+      "default": "column"
+    }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "reveal_on_scroll",
+      "label": "Reveal on scroll",
+      "info": "Show animation when section becomes visible.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "stack_items",
+      "label": "Stack items",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Multi-column"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    },
+    {
+      "type": "select",
+      "id": "column_alignment",
+      "label": "Column/header alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "mobile_item_size",
+      "label": "Mobile/tablet column size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "desktop_item_size",
+      "label": "Desktop column size",
+      "options": [
+        {
+          "value": "pico",
+          "label": "X-Small"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Spacing",
+      "options": [
+        {
+          "value": "tight",
+          "label": "Small"
+        },
+        {
+          "value": "normal",
+          "label": "Medium"
+        },
+        {
+          "value": "loose",
+          "label": "Large"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "url",
+      "id": "btnlink",
+      "label": "Button Link"
+    },
+    {
+      "type": "text",
+      "id": "btntxt",
+      "label": "Button Text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "custom-image-with-text",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "title": "Column 1"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "title": "Column 1"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "title": "Column 1"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "title": "Column 1"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

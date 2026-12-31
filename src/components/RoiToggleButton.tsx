@@ -9,11 +9,16 @@ export function RoiToggleButton({ enabled }: { enabled: boolean }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
 
-  const toggle = () =>
+  const toggle = () => {
+    const msg = enabled
+      ? "Turn the ROI plan OFF?\n\nNew investments will be refused AND the daily ROI payout to existing investors will stop until you turn it back on (missed days are paid when it is on again)."
+      : "Turn the ROI plan ON?\n\nUsers can invest again and the daily ROI payout runs again at the next scheduled time.";
+    if (!window.confirm(msg)) return;
     startTransition(async () => {
       await toggleRoiPlanEnabledAction();
       router.refresh();
     });
+  };
 
   return (
     <button
@@ -32,7 +37,7 @@ export function RoiToggleButton({ enabled }: { enabled: boolean }) {
       }}
     >
       {pending ? <Loader2 size={16} className="spin" /> : <Power size={16} />}
-      {enabled ? "Live — users can invest" : "Coming soon — investing is paused"}
+      {enabled ? "ON: investing open, daily ROI is paid. Click to turn off" : "OFF: investing closed, daily ROI NOT paid. Click to turn on"}
     </button>
   );
 }

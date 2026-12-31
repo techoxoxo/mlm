@@ -1,0 +1,62 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "about_editorial_collage": {
+      "type": "about-editorial-collage",
+      "settings": {
+        "bg_color": "#e6dfd8",
+        "text_color": "#1d1d1c",
+        "heading": "Crafted with Care. Designed for Everyday Life!",
+        "main_image": "shopify://shop_images/1_ae431ecb-703c-439a-86f7-5e1b3cbbef64.jpg",
+        "notepad_text": "A family-led House. Conscious luxury. Made to outlast the moment.",
+        "description_left": "<p>For as long as I can remember, travel has shaped the way I see beauty. Every destination, every culture, and every artisan I met taught me that jewellery can carry far more than craftsmanship; it can carry memories.</p>",
+        "description_right": "<p>That belief became the foundation of The Jewellery Store London. Together with my family, we create conscious jewellery designed to move through every chapter of your life.</p>",
+        "button_label": "Discover Our Story",
+        "button_link": "#",
+        "signature_text": "TJS"
+      }
+    },
+    "about_section_aghnAw": {
+      "type": "about-section",
+      "name": "about-section",
+      "settings": {
+        "hero_image": "shopify://shop_images/ABT_US_copy.jpg",
+        "hero_script": "The Narrative",
+        "hero_heading": "The Jewellery Store",
+        "hero_text": "The Jewellery Store London was founded with a simple belief: luxury should never feel distant or reserved for special occasions.\n\nEvery piece is thoughtfully created for women who live fully, dream boldly, and want jewellery that becomes part of their everyday story.",
+        "btn_text": "Explore Collection",
+        "btn_link": "shopify://collections",
+        "quote_text": "\"To me, a piece of jewellery is never just an accessory. It is a visual diary of a life fully lived - the tangible memory of a place, a moment, or a feeling that changed you.\"",
+        "story_script": "A Note from Nidhi",
+        "story_heading": "Why I Started The Jewellery Store London",
+        "story_intro": "Designed in London. Inspired by the world. Crafted for the dynamic woman.",
+        "story_text_left": "<p>Modern women move through life with incredible purpose - building careers, nurturing families, exploring the world, and constantly evolving.</p><p>Yet when I looked at the jewellery market, I found only two extremes. On one side was fast fashion, beautiful for a moment but never built to last. On the other was traditional luxury, designed to stay hidden away for rare occasions rather than become part of everyday life.</p><p>I believed there had to be another way.</p><p>I wanted jewellery that could keep pace with real life, pieces elegant enough for celebrations, resilient enough for daily wear, and meaningful enough to become lifelong companions.</p>",
+        "story_text_right": "<p>That vision led my family and me to create The Jewellery Store London.</p><p>Every collection is crafted through a conscious process and inspired by the belief that luxury should be lived in, not preserved behind glass.</p><p>As a founder-led, family-run business, every decision we make reflects our values: thoughtful craftsmanship, ethical sourcing, and timeless design that can be treasured today and passed on tomorrow.</p><p>When you wear a piece from The Jewellery Store London, you're wearing a story created with care, purpose, and respect - for both the people who craft it and the planet that inspires it.</p>",
+        "founder_1_image": "shopify://shop_images/37945671_301003943780604_3060734209279655936_n.jpg",
+        "values_script": "Our Values",
+        "values_heading": "Luxury with Purpose"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "about_editorial_collage",
+    "about_section_aghnAw"
+  ]
+}

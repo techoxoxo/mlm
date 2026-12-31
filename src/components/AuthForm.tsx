@@ -227,7 +227,7 @@ export function AuthForm({ mode, refCode, next, isFirstUser = false }: { mode: "
               style={{ accentColor: "#8b5cf6", marginTop: 4, cursor: "pointer" }}
             />
             <label htmlFor="consent" style={{ fontSize: 13, color: "#94a3b8", lineHeight: 1.4, cursor: "pointer" }}>
-              I agree to the <Link href="/terms" target="_blank" style={{ color: "#a855f7", textDecoration: "underline" }}>Terms of Service</Link>, <Link href="/privacy" target="_blank" style={{ color: "#a855f7", textDecoration: "underline" }}>Privacy Policy</Link>, and <Link href="/refund" target="_blank" style={{ color: "#a855f7", textDecoration: "underline" }}>Refund Policy</Link>, and understand all activations are strictly non-refundable.
+              I agree to the <Link href="/terms" target="_blank" style={{ color: "#a855f7", textDecoration: "underline" }}>Terms of Service</Link>, <Link href="/privacy" target="_blank" style={{ color: "#a855f7", textDecoration: "underline" }}>Privacy Policy</Link>, and <Link href="/refund" target="_blank" style={{ color: "#a855f7", textDecoration: "underline" }}>Refund Policy</Link>, and understand all package purchases are strictly non-refundable.
             </label>
           </div>
         )}

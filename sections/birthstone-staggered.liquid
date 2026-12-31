@@ -1,0 +1,478 @@
+<section id="birthstone-staggered-{{ section.id }}" class="birthstone-staggered-section" style="background-color: {{ section.settings.bg_color | default: '#faf6f0' }};">
+  <div class="bs-staggered-container">
+    
+    <!-- Header Block -->
+    <div class="bs-staggered-header">
+      {%- if section.settings.subheading != blank -%}
+        <span class="bs-staggered-pre-header">{{ section.settings.subheading | escape }}</span>
+      {%- endif -%}
+      {%- if section.settings.title != blank -%}
+        <h2 class="bs-staggered-heading">{{ section.settings.title | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="bs-staggered-intro">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+
+    <!-- Staggered Month Grid -->
+    <div class="bs-staggered-grid">
+      {%- for block in section.blocks -%}
+        {%- assign is_even = forloop.index | modulo: 2 -%}
+        
+        <div class="bs-staggered-col" {{ block.shopify_attributes }}>
+          
+          {%- assign has_month_link = false -%}
+          {%- if block.settings.month_link != blank -%}
+            {%- assign has_month_link = true -%}
+          {%- endif -%}
+
+          {%- if is_even == 0 -%}
+            <!-- Even Index: Gemstone image at TOP, Text block at BOTTOM -->
+            {%- capture staggered_inner -%}
+              <div class="bs-staggered-image-block">
+                {%- if block.settings.image != blank -%}
+                  <img src="{{ block.settings.image | image_url: width: 350 }}" alt="{{ block.settings.month_name | escape }} gemstone" loading="lazy" class="bs-gemstone-raw-img">
+                {%- else -%}
+                  {%- assign month_handle = block.settings.month_name | split: ' - ' | first | downcase | strip -%}
+                  {%- assign fallback_img = month_handle | append: '-1.png' -%}
+                  <img src="{{ fallback_img | asset_url }}" alt="{{ block.settings.month_name | escape }} gemstone" loading="lazy" class="bs-gemstone-raw-img">
+                {%- endif -%}
+              </div>
+              <div class="bs-staggered-text-block">
+                <h3 class="bs-month-title">{{ block.settings.month_name }}</h3>
+                <div class="bs-month-divider"></div>
+                <p class="bs-month-desc">{{ block.settings.description }}</p>
+              </div>
+            {%- endcapture -%}
+            {%- if has_month_link -%}
+              <a href="{{ block.settings.month_link }}" class="bs-staggered-element-wrap">{{ staggered_inner }}</a>
+            {%- else -%}
+              <div class="bs-staggered-element-wrap">{{ staggered_inner }}</div>
+            {%- endif -%}
+          {%- else -%}
+            <!-- Odd Index: Text block at TOP, Gemstone image at BOTTOM -->
+            {%- capture staggered_inner -%}
+              <div class="bs-staggered-text-block">
+                <h3 class="bs-month-title">{{ block.settings.month_name }}</h3>
+                <div class="bs-month-divider"></div>
+                <p class="bs-month-desc">{{ block.settings.description }}</p>
+              </div>
+              <div class="bs-staggered-image-block">
+                {%- if block.settings.image != blank -%}
+                  <img src="{{ block.settings.image | image_url: width: 350 }}" alt="{{ block.settings.month_name | escape }} gemstone" loading="lazy" class="bs-gemstone-raw-img">
+                {%- else -%}
+                  {%- assign month_handle = block.settings.month_name | split: ' - ' | first | downcase | strip -%}
+                  {%- assign fallback_img = month_handle | append: '-1.png' -%}
+                  <img src="{{ fallback_img | asset_url }}" alt="{{ block.settings.month_name | escape }} gemstone" loading="lazy" class="bs-gemstone-raw-img">
+                {%- endif -%}
+              </div>
+            {%- endcapture -%}
+            {%- if has_month_link -%}
+              <a href="{{ block.settings.month_link }}" class="bs-staggered-element-wrap text-first">{{ staggered_inner }}</a>
+            {%- else -%}
+              <div class="bs-staggered-element-wrap text-first">{{ staggered_inner }}</div>
+            {%- endif -%}
+          {%- endif -%}
+
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <!-- Category Quick-Links Row -->
+    <div class="bs-staggered-action-grid">
+      {%- if section.settings.link_earrings_text != blank -%}
+        {%- assign bs_earrings_url = section.settings.link_earrings | default: '/collections/birthstones-earrings' -%}
+        {%- unless bs_earrings_url contains 'from=birthstone' -%}
+          {%- if bs_earrings_url contains '?' -%}{%- assign bs_earrings_url = bs_earrings_url | append: '&from=birthstone' -%}{%- else -%}{%- assign bs_earrings_url = bs_earrings_url | append: '?from=birthstone' -%}{%- endif -%}
+        {%- endunless -%}
+        <a href="{{ bs_earrings_url }}" class="bs-category-btn">{{ section.settings.link_earrings_text }}</a>
+      {%- endif -%}
+      {%- if section.settings.link_necklaces_text != blank -%}
+        {%- assign bs_necklaces_url = section.settings.link_necklaces | default: '/collections/birthstone-necklaces' -%}
+        {%- unless bs_necklaces_url contains 'from=birthstone' -%}
+          {%- if bs_necklaces_url contains '?' -%}{%- assign bs_necklaces_url = bs_necklaces_url | append: '&from=birthstone' -%}{%- else -%}{%- assign bs_necklaces_url = bs_necklaces_url | append: '?from=birthstone' -%}{%- endif -%}
+        {%- endunless -%}
+        <a href="{{ bs_necklaces_url }}" class="bs-category-btn">{{ section.settings.link_necklaces_text }}</a>
+      {%- endif -%}
+      {%- if section.settings.link_rings_text != blank -%}
+        {%- assign bs_rings_url = section.settings.link_rings | default: '/collections/birthstones-rings' -%}
+        {%- unless bs_rings_url contains 'from=birthstone' -%}
+          {%- if bs_rings_url contains '?' -%}{%- assign bs_rings_url = bs_rings_url | append: '&from=birthstone' -%}{%- else -%}{%- assign bs_rings_url = bs_rings_url | append: '?from=birthstone' -%}{%- endif -%}
+        {%- endunless -%}
+        <a href="{{ bs_rings_url }}" class="bs-category-btn">{{ section.settings.link_rings_text }}</a>
+      {%- endif -%}
+      {%- if section.settings.link_sets_text != blank -%}
+        {%- assign bs_sets_url = section.settings.link_sets | default: '/collections/birthstone-sets' -%}
+        {%- unless bs_sets_url contains 'from=birthstone' -%}
+          {%- if bs_sets_url contains '?' -%}{%- assign bs_sets_url = bs_sets_url | append: '&from=birthstone' -%}{%- else -%}{%- assign bs_sets_url = bs_sets_url | append: '?from=birthstone' -%}{%- endif -%}
+        {%- endunless -%}
+        <a href="{{ bs_sets_url }}" class="bs-category-btn">{{ section.settings.link_sets_text }}</a>
+      {%- endif -%}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .birthstone-staggered-section {
+    padding: 100px 0;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .bs-staggered-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* Header Section */
+  .bs-staggered-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 80px auto;
+  }
+  .bs-staggered-pre-header {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #ac927e;
+    display: block;
+    margin-bottom: 12px;
+  }
+  .bs-staggered-heading {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0 0 20px 0;
+    color: #333333;
+    letter-spacing: 1px;
+  }
+  .bs-staggered-intro {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #666666;
+  }
+  .bs-staggered-intro strong {
+    font-weight: 600;
+    color: #333333;
+  }
+
+  /* Staggered Month Grid */
+  .bs-staggered-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-bottom: 60px;
+    align-items: center;
+  }
+
+  .bs-staggered-col {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .bs-staggered-element-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+  }
+  a.bs-staggered-element-wrap {
+    cursor: pointer;
+  }
+
+  /* Gemstone raw mineral styling */
+  .bs-staggered-image-block {
+    width: 100%;
+    aspect-ratio: 1.1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .bs-gemstone-raw-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.06));
+    transition: transform 0.4s ease;
+  }
+  .bs-staggered-col:hover .bs-gemstone-raw-img {
+    transform: translateY(-8px) scale(1.03);
+  }
+
+  /* Month text block styling */
+  .bs-staggered-text-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0;
+    width: 100%;
+  }
+  .bs-month-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+    color: #333333;
+    letter-spacing: 0.5px;
+  }
+  .bs-month-divider {
+    width: 40px;
+    height: 2px;
+    background-color: #ac927e;
+    margin-bottom: 16px;
+  }
+  .bs-month-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #666666;
+    margin: 0;
+    max-width: 250px;
+  }
+
+  /* Staggered Row Action Category Buttons */
+  .bs-staggered-action-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 60px;
+  }
+  .bs-category-btn {
+    display: inline-block;
+    padding: 14px 36px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-decoration: none;
+    border: 1px solid #ac927e;
+    color: #ac927e;
+    background: transparent;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+    min-width: 200px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  .bs-category-btn:hover {
+    background-color: #ac927e;
+    color: #ffffff;
+    box-shadow: 0 10px 25px rgba(172, 146, 126, 0.25);
+  }
+
+  /* Responsive styling */
+  @media screen and (max-width: 991px) {
+    .bs-staggered-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 50px 30px;
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+    .birthstone-staggered-section {
+      padding: 60px 0;
+    }
+    .bs-staggered-container {
+      padding: 0 20px;
+    }
+    .bs-staggered-header {
+      margin-bottom: 40px;
+    }
+    .bs-staggered-grid {
+      display: flex !important;
+      flex-direction: row !important;
+      overflow-x: auto !important;
+      scroll-snap-type: x mandatory !important;
+      gap: 20px !important;
+      padding: 10px 20px 25px 20px !important;
+      margin-left: -20px !important;
+      margin-right: -20px !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+    .bs-staggered-col {
+      flex: 0 0 280px !important;
+      scroll-snap-align: center !important;
+      background: #ffffff !important;
+      border-radius: 12px !important;
+      padding: 24px 20px !important;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.04) !important;
+      box-sizing: border-box !important;
+    }
+    .bs-staggered-element-wrap {
+      gap: 15px !important;
+    }
+    .bs-staggered-element-wrap.text-first .bs-staggered-image-block {
+      order: -1 !important;
+    }
+    .bs-staggered-image-block {
+      aspect-ratio: 1.2 !important;
+    }
+    .bs-gemstone-raw-img {
+      filter: drop-shadow(0 10px 15px rgba(0,0,0,0.06)) !important;
+    }
+    /* Show clean scrollbar so users know it's a swipeable scroller */
+    .bs-staggered-grid::-webkit-scrollbar {
+      display: block !important;
+      height: 3px !important;
+    }
+    .bs-staggered-grid::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.05) !important;
+      border-radius: 10px !important;
+    }
+    .bs-staggered-grid::-webkit-scrollbar-thumb {
+      background: #ac927e !important;
+      border-radius: 10px !important;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Birthstone Staggered Row",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#faf6f0"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Pre-heading",
+      "default": "BIRTHSTONE COLLECTION"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "12 Months. 12 Gems."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Intro Paragraph",
+      "default": "<p>Choose a thoughtful gift with the <strong>Birthstone Collection</strong> and shop the gemstone that represents her the most. For an extra touch, you can also <strong>personalize the birthstone necklaces</strong> with initials pendants.</p>"
+    },
+    {
+      "type": "text",
+      "id": "link_earrings_text",
+      "label": "Button 1: Earrings Text",
+      "default": "Shop Earrings"
+    },
+    {
+      "type": "url",
+      "id": "link_earrings",
+      "label": "Button 1: Earrings Link"
+    },
+    {
+      "type": "text",
+      "id": "link_necklaces_text",
+      "label": "Button 2: Necklaces Text",
+      "default": "Shop Necklaces"
+    },
+    {
+      "type": "url",
+      "id": "link_necklaces",
+      "label": "Button 2: Necklaces Link"
+    },
+    {
+      "type": "text",
+      "id": "link_rings_text",
+      "label": "Button 3: Rings Text",
+      "default": "Shop Rings"
+    },
+    {
+      "type": "url",
+      "id": "link_rings",
+      "label": "Button 3: Rings Link"
+    },
+    {
+      "type": "text",
+      "id": "link_sets_text",
+      "label": "Button 4: Sets Text",
+      "default": "Shop Sets"
+    },
+    {
+      "type": "url",
+      "id": "link_sets",
+      "label": "Button 4: Sets Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "month",
+      "name": "Month",
+      "settings": [
+        {
+          "type": "text",
+          "id": "month_name",
+          "label": "Month Name",
+          "default": "January"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "The Garnet is a beautiful red gemstone, representative of people born in January."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Raw Gemstone Image"
+        },
+        {
+          "type": "url",
+          "id": "month_link",
+          "label": "Gemstone Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Birthstone Staggered Grid",
+      "blocks": [
+        {
+          "type": "month",
+          "settings": {
+            "month_name": "November",
+            "description": "Those born in November are represented by the soothing, light orange Citrine gemstone."
+          }
+        },
+        {
+          "type": "month",
+          "settings": {
+            "month_name": "December",
+            "description": "This stunning, Turquoise birthstone is a symbol of luck, peace, and protection. This gemstone goes above and beyond the beauty of the blue color they provide."
+          }
+        },
+        {
+          "type": "month",
+          "settings": {
+            "month_name": "January",
+            "description": "The Garnet is a beautiful red gemstone, representative of people born in January."
+          }
+        },
+        {
+          "type": "month",
+          "settings": {
+            "month_name": "February",
+            "description": "Amethyst Gemstone is viewed as a stone of peace and her calming presence produces soothing dreams."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

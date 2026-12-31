@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_pk6GBq": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<h3>Your Month, Your Meaning</h3><p>Some jewellery feels personal from the very beginning. Our Birthstone Necklaces collection turns a birth month into something you can wear, creating meaningful pieces that celebrate identity, connection, and the moments that matter most.</p><p>Explore necklaces featuring birthstones associated with each month, from January through December. Each stone introduces its own colour and character, giving you a beautiful way to choose something personal for yourself - or a gift that feels unmistakably chosen for someone else.</p><p>Birthstone jewellery carries a quiet kind of sentiment. It can celebrate a birthday, honour a loved one, mark a new chapter, or keep a special memory close. Choose one stone for yourself, combine stones to represent the people who matter to you, or give one as a thoughtful reminder of a shared connection.</p><p>With considered designs created for everyday wear and meaningful occasions alike, our Birthstone Necklaces bring symbolism into a modern jewellery wardrobe. Discover the stone connected to your month and find a piece whose meaning can stay with you long after the moment it was given.</p><p>Wear your month. Carry its meaning close.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_pk6GBq"
+  ]
+}

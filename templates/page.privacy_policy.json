@@ -1,0 +1,34 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-terms-and-conditions",
+      "blocks": {
+        "box_1": {
+          "type": "box",
+          "settings": {
+            "title": "Privacy Policy",
+            "content": "<p>The Jewellery Store London LTD is committed to protecting your privacy. This policy outlines how we collect, process, and safeguard your personal information when you visit or make a purchase from our website.</p><h4>Information We Collect</h4><p>When you place an order or create an account, we collect information including your name, billing and shipping address, email address, and phone number. Payment details are handled securely by our payment providers (Stripe, PayPal, Klarna) and are never stored on our servers.</p><h4>How We Use Your Data</h4><ul><li>To process, fulfill, and deliver your orders.</li><li>To communicate order confirmations, tracking details, and customer support.</li><li>To send marketing updates and promotions (only if you have opted in).</li><li>To detect fraud and comply with legal requirements.</li></ul><p>We will never sell or rent your personal information to third parties. For any privacy requests, please contact hello@thejewellerystorelondon.co.uk.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "box_1"
+      ],
+      "settings": {
+        "content_mode": "blocks"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

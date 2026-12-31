@@ -1,0 +1,353 @@
+{%- comment -%}
+  Top-of-Site Holiday Dispatch Notice Ribbon
+  - Displays above the sitewide header & announcement marquee
+  - 100% editable in the Shopify Theme Editor (toggleable, copy, date pill, colors)
+{%- endcomment -%}
+
+{%- if section.settings.enable_banner -%}
+  {%- liquid
+    assign bg_color = section.settings.bg_color | default: '#231F1C'
+    assign text_color = section.settings.text_color | default: '#FAF6F0'
+    assign accent_color = section.settings.accent_color | default: '#E4C594'
+    assign border_color = section.settings.border_color | default: '#C5A880'
+  -%}
+
+  <aside
+    id="tjs-holiday-notice-{{ section.id }}"
+    class="tjs-hn-bar"
+    style="
+      --hn-bg: {{ bg_color }};
+      --hn-ink: {{ text_color }};
+      --hn-accent: {{ accent_color }};
+      --hn-border: {{ border_color }};
+      --hn-py: {{ section.settings.padding_y | default: 10 }}px;
+    "
+    role="region"
+    aria-label="Holiday shipping notice"
+  >
+    <div class="tjs-hn-inner">
+      <div class="tjs-hn-message">
+        {%- if section.settings.show_sparkles -%}
+          <span class="tjs-hn-spark" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+              <path d="M8 1L9.5 6.5L15 8L9.5 9.5L8 15L6.5 9.5L1 8L6.5 6.5L8 1Z" fill="currentColor"/>
+            </svg>
+          </span>
+        {%- endif -%}
+
+        <p class="tjs-hn-copy">
+          {%- if section.settings.highlight_prefix != blank -%}
+            <em class="tjs-hn-prefix">{{ section.settings.highlight_prefix | escape }}</em>
+          {%- endif -%}
+          {%- if section.settings.message_body != blank -%}
+            <span class="tjs-hn-text">{{ section.settings.message_body | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.highlight_date != blank -%}
+            <strong class="tjs-hn-date">{{ section.settings.highlight_date | escape }}</strong>
+          {%- endif -%}
+          {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
+            <a href="{{ section.settings.link_url }}" class="tjs-hn-link">
+              {{ section.settings.link_label | escape }} &rarr;
+            </a>
+          {%- endif -%}
+        </p>
+
+        {%- if section.settings.show_sparkles -%}
+          <span class="tjs-hn-spark" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+              <path d="M8 1L9.5 6.5L15 8L9.5 9.5L8 15L6.5 9.5L1 8L6.5 6.5L8 1Z" fill="currentColor"/>
+            </svg>
+          </span>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_close_btn -%}
+        <button
+          type="button"
+          class="tjs-hn-close"
+          data-hn-close
+          aria-label="Dismiss holiday notice"
+        >
+          <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+          </svg>
+        </button>
+      {%- endif -%}
+    </div>
+  </aside>
+
+  <style>
+    #tjs-holiday-notice-{{ section.id }} {
+      position: relative;
+      z-index: 25;
+      width: 100%;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(228, 197, 148, 0.12) 0%, transparent 70%),
+        var(--hn-bg, #231F1C);
+      color: var(--hn-ink, #FAF6F0);
+      border-bottom: 1px solid rgba(197, 168, 128, 0.32);
+      padding: var(--hn-py, 10px) 44px;
+      font-family: 'Montserrat', 'Inter', var(--text-font-family, sans-serif);
+    }
+
+    #tjs-holiday-notice-{{ section.id }}[hidden] {
+      display: none !important;
+    }
+
+    #tjs-holiday-notice-{{ section.id }} * {
+      box-sizing: border-box;
+    }
+
+    #tjs-holiday-notice-{{ section.id }} .tjs-hn-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #tjs-holiday-notice-{{ section.id }} .tjs-hn-message {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    #tjs-holiday-notice-{{ section.id }} .tjs-hn-spark {
+      color: var(--hn-accent, #E4C594);
+      display: inline-flex;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    #tjs-holiday-notice-{{ section.id }} .tjs-hn-copy {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.48;
+      letter-spacing: 0.025em;
+      font-weight: 400;
+      color: var(--hn-ink, #FAF6F0);
+    }
+
+    #tjs-holiday-notice-{{ section.id }} .tjs-hn-prefix {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--hn-accent, #E4C594);
+      margin-right: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    #tjs-holiday-notice-{{ section.id }} .tjs-hn-date {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(228, 197, 148, 0.45);
+      background-color: rgba(228, 197, 148, 0.14);
+      color: var(--hn-accent, #E4C594);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    #tjs-holiday-notice-{{ section.id }} .tjs-hn-link {
+      display: inline-block;
+      margin-left: 8px;
+      color: var(--hn-ink, #FAF6F0);
+      font-size: 11.5px;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(228, 197, 148, 0.55);
+      padding-bottom: 1px;
+    }
+
+    #tjs-holiday-notice-{{ section.id }} .tjs-hn-link:hover {
+      color: var(--hn-accent, #E4C594);
+    }
+
+    #tjs-holiday-notice-{{ section.id }} .tjs-hn-close {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--hn-ink, #FAF6F0);
+      opacity: 0.7;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    #tjs-holiday-notice-{{ section.id }} .tjs-hn-close:hover {
+      opacity: 1;
+      background-color: rgba(255, 255, 255, 0.09);
+    }
+
+    @media (max-width: 740px) {
+      #tjs-holiday-notice-{{ section.id }} {
+        padding: 9px 36px 9px 14px;
+      }
+
+      #tjs-holiday-notice-{{ section.id }} .tjs-hn-spark {
+        display: none;
+      }
+
+      #tjs-holiday-notice-{{ section.id }} .tjs-hn-copy {
+        font-size: 11.5px;
+        line-height: 1.5;
+      }
+
+      #tjs-holiday-notice-{{ section.id }} .tjs-hn-prefix {
+        font-size: 13px;
+      }
+
+      #tjs-holiday-notice-{{ section.id }} .tjs-hn-date {
+        font-size: 11px;
+        padding: 1px 8px;
+        margin-top: 2px;
+      }
+
+      #tjs-holiday-notice-{{ section.id }} .tjs-hn-close {
+        right: 8px;
+      }
+    }
+  </style>
+
+  <script>
+    (function () {
+      const bar = document.getElementById('tjs-holiday-notice-{{ section.id }}');
+      if (!bar) return;
+      const storageKey = 'tjs_holiday_notice_dismissed_{{ section.id }}';
+      try {
+        if (window.sessionStorage.getItem(storageKey) === '1') {
+          bar.hidden = true;
+          return;
+        }
+      } catch (_) {}
+
+      const closeBtn = bar.querySelector('[data-hn-close]');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          bar.hidden = true;
+          try {
+            window.sessionStorage.setItem(storageKey, '1');
+          } catch (_) {}
+        });
+      }
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Holiday Break Notice",
+  "tag": "section",
+  "class": "shopify-section--holiday-notice",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_banner",
+      "label": "Show holiday notice banner",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Notice Copy"
+    },
+    {
+      "type": "text",
+      "id": "highlight_prefix",
+      "label": "Opening italic greeting",
+      "default": "Happy Holidays!"
+    },
+    {
+      "type": "text",
+      "id": "message_body",
+      "label": "Notice message",
+      "default": "We’re taking a short break. Orders placed will ship out on"
+    },
+    {
+      "type": "text",
+      "id": "highlight_date",
+      "label": "Highlighted dispatch date",
+      "default": "January 4, 2027."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Optional link label"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Optional link URL"
+    },
+    {
+      "type": "header",
+      "content": "Styling & Display"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sparkles",
+      "label": "Show gold star accents",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_close_btn",
+      "label": "Allow visitor to dismiss notice",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#231F1C"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#FAF6F0"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Gold highlight color",
+      "default": "#E4C594"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Bottom hairline border color",
+      "default": "#C5A880"
+    },
+    {
+      "type": "range",
+      "id": "padding_y",
+      "min": 6,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Vertical padding",
+      "default": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "Holiday Break Notice"
+    }
+  ]
+}
+{% endschema %}

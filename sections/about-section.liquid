@@ -1,0 +1,767 @@
+{%- comment -%}
+  Premium Editorial Redesign for the About Us Section
+  Integrating all design references (Arch masks, Ripped paper with gold pin, Leaf shadow overlays, Founder block with star credentials)
+{%- endcomment -%}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+  .about-section-wrapper {
+    background-color: #f7f3ef;
+    color: #2e2620;
+    font-family: 'Montserrat', sans-serif;
+    padding: 100px 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Reference 3: Leaf Shadow Cast Overlay Effect on Background */
+  .about-shadow-overlay {
+    position: absolute;
+    top: 5%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 1;
+    transform: rotate(-15deg);
+  }
+
+  /* Typography */
+  .about-serif-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 3rem;
+    line-height: 1.15;
+    color: #2e2620;
+    margin: 0 0 20px 0;
+  }
+
+  .about-script-accent {
+    font-family: 'Alex Brush', cursive;
+    font-size: 4rem;
+    color: #8b624c;
+    line-height: 0.8;
+    margin-bottom: 5px;
+    display: block;
+    font-weight: normal;
+  }
+
+  .about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Reference 1: Hero Grid with Arch/Oval Mask */
+  /* Hero grid column sizing: slightly wider for the image side */
+  .about-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 120px;
+  }
+
+  /* Editorial portrait frame — replaces the oval pill */
+  .about-oval-image-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+  }
+
+  /* Terracotta accent bar on left edge */
+  .about-oval-image-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: -16px;
+    width: 4px;
+    height: calc(100% - 60px);
+    background: linear-gradient(to bottom, #8b624c, #c8a882);
+    border-radius: 2px;
+    z-index: 2;
+  }
+
+  .about-oval-image-inner {
+    width: 100%;
+    aspect-ratio: 0.72;
+    overflow: hidden;
+    border-radius: 3px;
+    box-shadow: 14px 14px 0 0 #efeae4, 16px 16px 0 0 rgba(139,98,76,0.18);
+  }
+
+  .about-oval-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .about-oval-image-wrapper:hover img {
+    transform: scale(1.04);
+  }
+
+  .about-hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .about-hero-content p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: #5a4f46;
+    margin: 15px 0 0 0;
+  }
+
+  .about-btn-minimal {
+    margin-top: 35px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #2e2620;
+    border: 1px solid #2e2620;
+    padding: 14px 38px;
+    background: transparent;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .about-btn-minimal:hover {
+    background: #8b624c;
+    border-color: #8b624c;
+    color: #f3e5b6;
+  }
+
+  /* Reference 2: Quote Box styled as Torn Ripped Paper Card with Pin */
+  .about-quote-section {
+    padding: 80px 0 140px 0;
+    background: #eae2d8;
+    position: relative;
+    margin-bottom: 120px;
+  }
+
+  .about-torn-card-container {
+    position: relative;
+    max-width: 820px;
+    margin: 0 auto;
+    filter: drop-shadow(0 15px 35px rgba(46, 38, 32, 0.12));
+    padding: 10px; /* buffer for rotation & drop-shadow */
+  }
+
+  .about-kraft-backing {
+    position: absolute;
+    inset: 15px 5px 5px 15px;
+    background-color: #c4b09c;
+    z-index: 1;
+    transform: rotate(-1.8deg);
+    /* Irregular torn path for kraft paper backing */
+    clip-path: polygon(
+      0% 3%, 5% 0%, 10% 4%, 15% 1%, 20% 4%, 25% 0%, 30% 3%, 35% 1%, 40% 4%, 45% 0%, 50% 3%, 55% 1%, 60% 4%, 65% 0%, 70% 3%, 75% 1%, 80% 4%, 85% 0%, 90% 3%, 95% 1%, 100% 4%,
+      97% 20%, 99% 40%, 96% 60%, 98% 80%, 97% 95%, 100% 97%,
+      95% 96%, 90% 100%, 85% 96%, 80% 99%, 75% 96%, 70% 100%, 65% 96%, 60% 99%, 55% 96%, 50% 100%, 45% 96%, 40% 99%, 35% 96%, 30% 100%, 25% 96%, 20% 99%, 15% 96%, 10% 100%, 5% 96%, 0% 98%,
+      3% 80%, 1% 60%, 4% 40%, 2% 20%
+    );
+  }
+
+  .about-torn-card {
+    background: #ffffff;
+    padding: 70px 60px;
+    position: relative;
+    z-index: 2;
+    transform: rotate(0.6deg);
+    /* Simulate a highly realistic deckled/torn paper edge */
+    clip-path: polygon(
+      0% 2%, 3% 0%, 7% 3%, 11% 0%, 15% 2%, 20% 0%, 24% 3%, 28% 1%, 32% 3%, 37% 0%, 41% 2%, 45% 0%, 50% 3%, 54% 1%, 58% 3%, 63% 0%, 67% 2%, 72% 0%, 76% 3%, 81% 1%, 85% 3%, 89% 0%, 93% 2%, 97% 0%, 100% 3%,
+      98% 15%, 100% 25%, 97% 35%, 99% 45%, 98% 55%, 100% 65%, 97% 75%, 99% 85%, 98% 95%, 100% 98%,
+      95% 97%, 90% 100%, 85% 97%, 80% 99%, 75% 97%, 70% 100%, 65% 97%, 60% 99%, 55% 97%, 50% 100%, 45% 97%, 40% 99%, 35% 97%, 30% 100%, 25% 97%, 20% 99%, 15% 97%, 10% 100%, 5% 97%, 0% 99%,
+      2% 85%, 0% 75%, 3% 65%, 1% 55%, 2% 45%, 0% 35%, 3% 25%, 1% 15%
+    );
+  }
+
+  /* 3D Metallic Gold Push Pin/Tack */
+  .about-gold-pin {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ffffff 0%, #f4e5b6 25%, #d8b87c 65%, #a48247 90%, #5c441a 100%);
+    box-shadow: 0 4px 8px rgba(46, 38, 32, 0.45);
+    z-index: 10;
+  }
+
+  .about-quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.35rem;
+    line-height: 1.55;
+    font-style: italic;
+    text-align: center;
+    color: #2e2620;
+    margin: 0;
+  }
+
+  /* Story Section */
+  .about-story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 80px;
+    margin-bottom: 120px;
+  }
+
+  .about-story-col-left {
+    border-right: 1px solid rgba(46, 38, 32, 0.15);
+    padding-right: 80px;
+  }
+
+  .about-story-col-right {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .about-story-col-left p, .about-story-col-right p {
+    font-size: 1.02rem;
+    line-height: 1.8;
+    color: #5a4f46;
+    margin: 0 0 20px 0;
+  }
+
+  .about-story-image {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  }
+
+  .about-story-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Reference 4: Founder Credentials Block with Thin Borders & Star Bullets */
+  .about-founders-section {
+    border-top: 1px solid rgba(46, 38, 32, 0.15);
+    border-bottom: 1px solid rgba(46, 38, 32, 0.15);
+    padding: 80px 0;
+    margin-bottom: 120px;
+  }
+
+  .about-founders-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-founders-images {
+    display: block;
+    max-width: 380px;
+    width: 100%;
+  }
+
+  .about-founder-pic {
+    width: 100%;
+    aspect-ratio: 0.75;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 10px 10px 0 0 #efeae4, 12px 12px 0 0 rgba(139,98,76,0.15);
+  }
+
+  .about-founder-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+
+  .about-founder-pic:hover img {
+    transform: scale(1.04);
+  }
+
+  .about-founders-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-founders-intro {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #5a4f46;
+    margin-bottom: 35px;
+  }
+
+  .about-credentials-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-credential-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px dashed rgba(46, 38, 32, 0.12);
+  }
+
+  .about-credential-item:last-child {
+    border-bottom: none;
+  }
+
+  .about-credential-star {
+    color: #8b624c;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .about-credential-text {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #2e2620;
+    font-weight: 500;
+  }
+
+  /* Values Section */
+  .about-values-section {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .about-values-heading {
+    margin-bottom: 60px;
+  }
+
+  .about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .about-value-card {
+    background: linear-gradient(180deg, #fffdfb 0%, #f8f2eb 100%);
+    padding: 44px 34px;
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(46, 38, 32, 0.05);
+    border: 1px solid rgba(139, 98, 76, 0.08);
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+
+  .about-value-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .about-value-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(139, 98, 76, 0.16);
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(239,231,222,0.95));
+    color: #8b624c;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.75);
+  }
+
+  .about-value-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    margin: 0 0 15px 0;
+    color: #2e2620;
+    font-weight: 500;
+  }
+
+  .about-value-card p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: #5a4f46;
+    margin: 0;
+  }
+
+  /* Social Banner */
+  .about-social-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 0;
+    border-top: 1px solid rgba(46, 38, 32, 0.1);
+    margin-top: 80px;
+  }
+
+  .about-social-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: #2e2620;
+  }
+
+  .about-social-links {
+    display: flex;
+    gap: 15px;
+  }
+
+  .about-social-link-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(46, 38, 32, 0.15);
+    color: #2e2620;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .about-social-link-icon:hover {
+    background: #8b624c;
+    border-color: #8b624c;
+    color: #ffffff;
+  }
+
+  /* Responsiveness */
+  @media screen and (max-width: 999px) {
+    .about-hero-grid, .about-story-grid, .about-founders-grid {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+    .about-story-col-left {
+      border-right: none;
+      padding-right: 0;
+    }
+    .about-values-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    .about-social-banner {
+      flex-direction: column;
+      gap: 20px;
+      text-align: center;
+    }
+    .about-oval-image-wrapper {
+      margin: 0 auto;
+      max-width: 320px;
+    }
+  }
+</style>
+
+<div class="about-section-wrapper">
+  
+  <!-- Reference 3: Branch/Leaf Shadow Overlay Effect -->
+  <svg class="about-shadow-overlay" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#2e2620" d="M10 80 Q 20 50 50 40 T 90 20 M 50 40 Q 40 30 30 35 M 65 33 Q 60 20 50 25 M 35 55 Q 25 45 15 50 M 45 42 Q 55 55 65 50" stroke="#2e2620" stroke-width="1.5" fill-opacity="0.3" stroke-linecap="round"/>
+    <path d="M50 40 C 45 35 48 30 55 33 C 58 35 55 42 50 40 Z" fill="#2e2620" fill-opacity="0.4"/>
+    <path d="M30 35 C 25 30 28 25 35 28 C 38 30 35 37 30 35 Z" fill="#2e2620" fill-opacity="0.4"/>
+    <path d="M65 33 C 60 28 63 23 70 26 C 73 28 70 35 65 33 Z" fill="#2e2620" fill-opacity="0.4"/>
+    <path d="M35 55 C 30 50 33 45 40 48 C 43 50 40 57 35 55 Z" fill="#2e2620" fill-opacity="0.4"/>
+  </svg>
+
+  <div class="about-container">
+    
+    <!-- Hero Section with Arch/Oval Mask (Reference 1) -->
+    <div class="about-hero-grid">
+      <div class="about-oval-image-wrapper">
+        <div class="about-oval-image-inner">
+          {%- if section.settings.hero_image != blank -%}
+            <img src="{{ section.settings.hero_image | img_url: '900x' }}" alt="{{ section.settings.hero_heading | escape }}">
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="about-hero-content">
+        <span class="about-script-accent">{{ section.settings.hero_script }}</span>
+        <h1 class="about-serif-title">{{ section.settings.hero_heading }}</h1>
+        <p>{{ section.settings.hero_text }}</p>
+        {%- if section.settings.btn_text != blank -%}
+          <a href="{{ section.settings.btn_link | default: '#' }}" class="about-btn-minimal">{{ section.settings.btn_text }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Reference 2: Quote Box styled as Torn Ripped Paper Card with Pin -->
+  <div class="about-quote-section">
+    <div class="about-torn-card-container">
+      <div class="about-kraft-backing"></div>
+      <div class="about-torn-card">
+        <span class="about-gold-pin"></span>
+        <blockquote class="about-quote-text">
+          {{ section.settings.quote_text }}
+        </blockquote>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-container">
+
+    <!-- Story Section -->
+    <div class="about-story-grid">
+      <div class="about-story-col-left">
+        <span class="about-script-accent">{{ section.settings.story_script }}</span>
+        <h2 class="about-serif-title">{{ section.settings.story_heading }}</h2>
+        {%- if section.settings.story_intro != blank -%}
+          <p class="about-story-intro-p" style="font-size: 1.15rem; font-weight: 500; line-height: 1.7; margin-bottom: 25px; color: #8b624c;">
+            {{ section.settings.story_intro }}
+          </p>
+        {%- endif -%}
+        <div class="about-story-desc">
+          {{ section.settings.story_text_left }}
+        </div>
+      </div>
+      <div class="about-story-col-right">
+        <div class="about-story-image">
+          {%- if section.settings.story_image != blank -%}
+            <img src="{{ section.settings.story_image | img_url: '800x' }}" alt="Our studio and craft">
+          {%- else -%}
+            <img src="https://cdn.shopify.com/s/files/1/0920/2194/8800/files/tjs-london-jaipur-workshop-3.jpg?v=1750139173" alt="TJS Jaipur Workshop">
+          {%- endif -%}
+        </div>
+        <div>
+          {{ section.settings.story_text_right }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Reference 4: Founder Block with Thin Borders & Star Bullets -->
+    <div class="about-founders-section">
+      <div class="about-founders-grid">
+        <div class="about-founders-images">
+          <div class="about-founder-pic">
+            {%- if section.settings.founder_1_image != blank -%}
+              <img src="{{ section.settings.founder_1_image | img_url: '800x' }}" alt="Nidhi Jajodia Saria">
+            {%- endif -%}
+          </div>
+        </div>
+        <div class="about-founders-content">
+          <h2 class="about-serif-title">Nidhi Jajodia Saria</h2>
+          <div class="about-founders-intro">
+            <p>Founder-led and family rooted, The Jewellery Store London was created for the dynamic woman who wants jewellery that feels refined, resilient, and deeply personal.</p>
+          </div>
+          <div class="about-credentials-list">
+            <div class="about-credential-item">
+              <span class="about-credential-star">✦</span>
+              <span class="about-credential-text">Founder-led family company shaped by Nidhi's story and vision</span>
+            </div>
+            <div class="about-credential-item">
+              <span class="about-credential-star">✦</span>
+              <span class="about-credential-text">Designed in London with a global, editorial point of view</span>
+            </div>
+            <div class="about-credential-item">
+              <span class="about-credential-star">✦</span>
+              <span class="about-credential-text">Crafted to last through thoughtful materials and slow luxury techniques</span>
+            </div>
+            <div class="about-credential-item">
+              <span class="about-credential-star">✦</span>
+              <span class="about-credential-text">Sustainable by design, with conscious sourcing at the core</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Philosophy & Values Section -->
+    <div class="about-values-section">
+      <div class="about-values-heading">
+        <span class="about-script-accent">{{ section.settings.values_script }}</span>
+        <h2 class="about-serif-title">{{ section.settings.values_heading }}</h2>
+      </div>
+      <div class="about-values-grid">
+        <div class="about-value-card">
+          <span class="about-value-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3c3 0 5 2.5 5 5.5 0 3.6-5 12.5-5 12.5S7 12.1 7 8.5C7 5.5 9 3 12 3z"></path>
+              <path d="M10 8.5l2 2 3-3"></path>
+            </svg>
+          </span>
+          <h3>Ethically Sourced</h3>
+          <p>Conscious materials and respectful sourcing sit at the heart of every piece we make.</p>
+        </div>
+
+        <div class="about-value-card">
+          <span class="about-value-icon" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 18h18"></path>
+              <path d="M5 18V9l4-3v12"></path>
+              <path d="M11 18V6l4 2v10"></path>
+              <path d="M17 18V11l4-2v9"></path>
+            </svg>
+          </span>
+          <h3>Designed in London</h3>
+          <p>Every design is shaped with a London sensibility: refined, modern, and quietly luxurious.</p>
+        </div>
+
+        <div class="about-value-card">
+          <span class="about-value-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3h12"></path>
+              <path d="M8 3v4a4 4 0 0 0 8 0V3"></path>
+              <path d="M8 21v-4a4 4 0 0 1 8 0v4"></path>
+              <path d="M6 21h12"></path>
+            </svg>
+          </span>
+          <h3>Crafted to Last</h3>
+          <p>Slow luxury pieces made to be lived in, travelled in, and passed down with meaning.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Social Platforms Footer Banner -->
+    <div class="about-social-banner">
+      <span class="about-social-text">Follow us on our social platforms</span>
+      <div class="about-social-links">
+        <a href="https://facebook.com" class="about-social-link-icon" target="_blank" aria-label="Facebook">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+        </a>
+        <a href="https://instagram.com" class="about-social-link-icon" target="_blank" aria-label="Instagram">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "About Us Page Redesign",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero Section"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Oval Image"
+    },
+    {
+      "type": "text",
+      "id": "hero_script",
+      "label": "Hero Script Subheading",
+      "default": "a note from nidhi"
+    },
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Hero Heading",
+      "default": "Our Story"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_text",
+      "label": "Hero Introduction",
+      "default": "Designed in London. Inspired by the world. Crafted for the dynamic woman. We create conscious, slow luxury that can move through your life and become part of your story."
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button Text",
+      "default": "Explore Collection"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Quote Section"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_text",
+      "label": "Quote Text",
+      "default": "\"To me, a piece of jewellery is never just an accessory. It is a visual diary of a life fully lived - the tangible memory of a place, a moment, or a feeling that changed you.\" - Nidhi"
+    },
+    {
+      "type": "header",
+      "content": "Story Section"
+    },
+    {
+      "type": "text",
+      "id": "story_script",
+      "label": "Story Script Subheading",
+      "default": "designed in london"
+    },
+    {
+      "type": "text",
+      "id": "story_heading",
+      "label": "Story Main Heading",
+      "default": "A Note from Nidhi: Our Story"
+    },
+    {
+      "type": "textarea",
+      "id": "story_intro",
+      "label": "Story Introduction Paragraph",
+      "default": "Designed in London. Inspired by the world. Crafted for the dynamic woman."
+    },
+    {
+      "type": "richtext",
+      "id": "story_text_left",
+      "label": "Story Left Column Text",
+      "default": "<p>For as long as I can remember, my life has been shaped by two great loves: the rhythm of travel, and the quiet, enduring power of a beautifully crafted piece of jewellery.</p><p>Every place I have ever traveled has left its mark on me, shaping how I see form, light, and elegance. That is why I wanted to create jewellery that feels lived in, loved, and ready for the pace of a modern life.</p><p>We founded The Jewellery Store London alongside my family to offer conscious, slow luxury: pieces resilient enough for the daily office hustle, elegant enough for an evening out, and crafted with a global point of view.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "story_text_right",
+      "label": "Story Right Column Text",
+      "default": "<p>We do not create jewellery to be tucked away in a box. We create conscious, slow luxury meant to be lived in, travelled in, and eventually passed down to the next generation.</p><p>As a family-led, female-founded company, our values are our family code. We choose fewer, better pieces, made with care and a deep respect for the hands that craft them.</p><p>When you wear a piece from The Jewellery Store London, you are wearing a commitment to a cleaner planet, a thoughtful process, and a story worth keeping.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "story_image",
+      "label": "Story Image"
+    },
+    {
+      "type": "header",
+      "content": "Founders Section"
+    },
+    {
+      "type": "image_picker",
+      "id": "founder_1_image",
+      "label": "Founder Image (Nidhi Jajodia Saria)"
+    },
+    {
+      "type": "image_picker",
+      "id": "founder_2_image",
+      "label": "Founder 2 Image (Anuj)"
+    },
+    {
+      "type": "header",
+      "content": "Philosophy Section"
+    },
+    {
+      "type": "text",
+      "id": "values_script",
+      "label": "Philosophy Script Subheading",
+      "default": "our values"
+    },
+    {
+      "type": "text",
+      "id": "values_heading",
+      "label": "Philosophy Heading",
+      "default": "Luxury with purpose"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Us Page Redesign",
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}

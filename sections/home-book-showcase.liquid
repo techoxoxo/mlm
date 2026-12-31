@@ -1,0 +1,636 @@
+<section class="book-showcase" data-section-id="{{ section.id }}">
+  <div class="book-showcase__container">
+    <div class="book-scene" id="book-{{ section.id }}">
+      <div class="book-wrapper">
+        
+        <!-- COVER PAGE -->
+        <div class="book-page">
+          <div class="page-front">
+            <div class="intro-content">
+              <h2 class="book-showcase__title">{{ section.settings.title }}</h2>
+              <p class="book-showcase__subtitle">{{ section.settings.subtitle }}</p>
+              <div class="book-showcase__instructions">
+                CLICK TO EXPLORE &rarr;
+              </div>
+            </div>
+          </div>
+          <div class="page-back">
+            {% if section.settings.product_list != blank %}
+              <div class="product-details">
+                {% for p in section.settings.product_list limit: 1 %}
+                  <h3 class="book-showcase__product-title">{{ p.title }}</h3>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- PRODUCT PAGES -->
+        {% for product in section.settings.product_list %}
+          <div class="book-page">
+            <div class="page-front">
+              <div class="product-image-wrapper">
+                 {% if product.featured_image %}
+                   <img src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.title | escape }}" class="product-image book-showcase__img-primary" loading="lazy">
+                   {% if product.media.size > 1 %}
+                     <img src="{{ product.media[1] | image_url: width: 800 }}" alt="{{ product.media[1].alt | default: product.title | escape }}" class="product-image book-showcase__img-secondary" loading="lazy">
+                   {% endif %}
+                 {% else %}
+                   {% assign p_index = forloop.index | modulo: 6 | plus: 1 %}
+                   {% assign placeholder = 'product-' | append: p_index %}
+                   {{ placeholder | placeholder_svg_tag: 'product-image placeholder-svg' }}
+                 {% endif %}
+              </div>
+              <a href="{{ product.url }}" class="book-showcase__view-btn">Discover Piece</a>
+            </div>
+            <div class="page-back">
+              {% if forloop.last == false %}
+                {% assign next_index = forloop.index %}
+                <div class="product-details">
+                  {% for p in section.settings.product_list %}
+                    {% if forloop.index0 == next_index %}
+                      <h3 class="book-showcase__product-title">{{ p.title }}</h3>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              {% else %}
+                <div class="intro-content">
+                  <!-- Empty closing page / Back Cover endpaper -->
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+        
+      </div>
+
+      <!-- Navigation Guides (Prev / Next Buttons) -->
+      <button class="book-showcase__nav-btn book-showcase__nav-btn--prev" aria-label="Previous Page" style="opacity: 0; pointer-events: none;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="book-showcase__nav-btn book-showcase__nav-btn--next" aria-label="Next Page">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+  .book-showcase {
+    padding: 120px 0;
+    background-color: {{ section.settings.bg_color }};
+    overflow: hidden;
+  }
+  .book-showcase__container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+  }
+  .book-showcase__nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 500;
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+  }
+  .book-showcase__nav-btn:hover {
+    background: #1a1a1a;
+    color: #fff;
+    transform: translateY(-50%) scale(1.08);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  }
+  .book-showcase__nav-btn--prev {
+    left: -24px;
+  }
+  .book-showcase__nav-btn--next {
+    right: -24px;
+  }
+  @media screen and (max-width: 1200px) {
+    .book-showcase__nav-btn--prev {
+      left: 10px;
+    }
+    .book-showcase__nav-btn--next {
+      right: 10px;
+    }
+  }
+  @media screen and (max-width: 768px) {
+    .book-showcase__nav-btn {
+      width: 40px;
+      height: 40px;
+    }
+  }
+  .book-scene {
+    width: 100%;
+    height: 600px;
+    perspective: 2500px;
+    position: relative;
+    /* Hardcover styling */
+    background: {{ section.settings.book_cover_color }}; /* Light brown leather cover */
+    box-shadow: 
+      0 20px 40px rgba(0,0,0,0.4), /* Drop shadow on table */
+      inset 2px 2px 0 rgba(255,255,255,0.1),
+      inset -2px -2px 0 rgba(0,0,0,0.3);
+    border-radius: 4px;
+  }
+  
+  /* The gold rim inside the left cover */
+  .book-scene::before {
+    content: '';
+    position: absolute;
+    top: 6px; bottom: 6px; left: 10px; right: 6px;
+    border-left: 2px solid #d4af37; /* Bright gold leaf rim */
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* Center Spine Binding (The Gutter Shadow) - Made much tighter and darker */
+  .book-scene::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    bottom: 15px; /* Shorter at bottom to show cover */
+    left: calc(50% - 15px);
+    width: 30px;
+    background: linear-gradient(to right, 
+      rgba(0,0,0,0) 0%, 
+      rgba(0,0,0,0.05) 30%,
+      rgba(0,0,0,0.2) 45%,
+      rgba(0,0,0,0.4) 50%, 
+      rgba(0,0,0,0.2) 55%,
+      rgba(0,0,0,0.05) 70%, 
+      rgba(0,0,0,0) 100%);
+    z-index: 100;
+    pointer-events: none;
+  }
+  
+  .book-wrapper {
+    /* Create the cover margins - larger on left and bottom to match reference */
+    width: calc(100% - 45px); /* 35px left, 10px right */
+    height: calc(100% - 25px); /* 10px top, 15px bottom */
+    position: absolute;
+    top: 10px;
+    left: 35px; /* Pushed right to show left cover and gold rim */
+    border-radius: 4px;
+    /* Base open pages background with realistic reflections */
+    background-color: {{ section.settings.page_color }}; /* White to match product backgrounds */
+    background-image: 
+      /* Left page reflection */
+      linear-gradient(to right, rgba(0,0,0,0.02) 0%, rgba(255,255,255,0.5) 15%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.02) 50%),
+      /* Right page reflection */
+      linear-gradient(to left, rgba(0,0,0,0.02) 0%, rgba(255,255,255,0.5) 15%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.02) 50%);
+    
+    /* Page thickness illusion (stack) - Fanning out on the left! */
+    box-shadow: 
+      /* Right page stack (Thin, few pages) */
+      1px 1px 0 #e6e6e6, 2px 2px 0 #ffffff, 3px 3px 0 #e6e6e6,
+      /* Inner Vignette */
+      inset 0 0 50px rgba(0, 0, 0, 0.04),
+      /* Left page stack (THICK, fanned out pages) */
+      -1px 1px 0 #e6e6e6, -2px 2px 0 #ffffff, -3px 3px 0 #d4d4d4, 
+      -4px 4px 0 #ffffff, -5px 5px 0 #e6e6e6, -6px 6px 0 #ffffff,
+      -7px 7px 0 #d4d4d4, -8px 8px 0 #ffffff, -9px 9px 0 #e6e6e6,
+      -10px 10px 0 #ffffff, -11px 11px 0 #d4d4d4, -12px 12px 0 #ffffff;
+  }
+  
+  .book-page {
+    width: 50%;
+    height: 100%;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1);
+    cursor: pointer;
+    transform: translateZ(var(--tz, 0px));
+  }
+  
+  .book-page.flipped {
+    transform: rotateY(-180deg) translateZ(var(--tz, 0px));
+  }
+
+  .page-front, .page-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+  }
+  
+  .page-front {
+    border-radius: 0 4px 4px 0;
+    background-color: {{ section.settings.page_color }};
+    /* Gutter shadow on left */
+    box-shadow: 
+      inset 15px 0 25px -10px rgba(0,0,0,0.1), /* Lighter spine crease */
+      inset 0 0 50px rgba(0,0,0,0.02); /* Extremely subtle clean vignette */
+  }
+  
+  .page-back {
+    border-radius: 4px 0 0 4px;
+    transform: rotateY(180deg);
+    background-color: {{ section.settings.page_color }};
+    /* Gutter shadow on right (since it flipped) */
+    box-shadow: 
+      inset -15px 0 25px -10px rgba(0,0,0,0.1),
+      inset 0 0 50px rgba(0,0,0,0.02);
+  }
+
+  .intro-content, .product-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 60px;
+    text-align: center;
+  }
+  
+  .book-showcase__title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: {{ section.settings.text_color }};
+    line-height: 1.1;
+    margin-bottom: 25px;
+    font-weight: 400;
+  }
+  .book-showcase__title em {
+    font-style: italic;
+  }
+  
+  .book-showcase__subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    color: {{ section.settings.text_color }};
+    opacity: 0.8;
+    line-height: 1.6;
+    margin-bottom: 60px;
+    max-width: 350px;
+  }
+  
+  .book-showcase__instructions {
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.75rem;
+    color: #b8a379;
+    font-weight: 600;
+  }
+  
+  .product-image-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+    position: relative;
+  }
+  
+  .product-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: opacity 0.4s ease, transform 0.6s ease;
+  }
+
+  .book-showcase__img-primary {
+    position: relative;
+    opacity: 1;
+  }
+
+  .book-showcase__img-secondary {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  @media screen and (pointer: fine) and (hover: hover) {
+    .page-front:hover .book-showcase__img-primary {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+    }
+    .page-front:hover .book-showcase__img-secondary {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1.04);
+    }
+  }
+  .placeholder-svg {
+    width: 100%;
+    height: 100%;
+    background: #fdfdfd;
+  }
+  
+  .book-showcase__view-btn {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1a1a;
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 40px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    z-index: 10;
+    transition: all 0.3s ease;
+    opacity: 0.9;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    border: none;
+    cursor: pointer;
+  }
+  
+  .book-showcase__view-btn:hover {
+    background: #333;
+    transform: translateX(-50%) translateY(-2px);
+    opacity: 1;
+  }
+  
+  .book-showcase__product-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem; /* Reduced from 3.8rem */
+    margin-bottom: 25px;
+    color: #666666; /* Elegant grey */
+    font-weight: 400;
+    line-height: 1.4;
+  }
+  
+  .page-front::after, .page-back::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.06);
+    opacity: 0;
+    transition: opacity 0.9s ease;
+    pointer-events: none;
+  }
+  .book-page.flipped .page-front::after {
+    opacity: 1; 
+  }
+  .book-page:not(.flipped) .page-back::after {
+    opacity: 1; 
+  }
+
+  @media screen and (max-width: 900px) {
+    .book-showcase {
+      padding: 40px 0;
+    }
+    .book-scene {
+      height: 320px; /* Further reduced height */
+      perspective: 1200px; 
+    }
+    .book-showcase__title,
+    .book-showcase__subtitle,
+    .book-showcase__product-title {
+      color: #666666 !important; /* Grey text */
+    }
+    .book-showcase__title {
+      font-size: clamp(1.8rem, 6vw, 2.2rem);
+    }
+    .book-showcase__subtitle {
+      font-size: 0.8rem;
+      margin-bottom: 15px;
+    }
+    .book-showcase__product-title {
+      font-size: clamp(1.4rem, 5vw, 1.8rem); /* Smaller left page text */
+    }
+    .intro-content, .product-details {
+      padding: 15px;
+    }
+    .product-image-wrapper {
+      padding: 15px;
+    }
+    .book-showcase__view-btn {
+      font-size: 0.55rem;
+      padding: 8px 16px;
+      bottom: 10px;
+      white-space: nowrap;
+      letter-spacing: 1px;
+    }
+    /* Hide the gutter shadow that might be too thick on mobile */
+    .book-scene::after {
+      width: 15px;
+      left: calc(50% - 7.5px);
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const sections = document.querySelectorAll('.book-showcase');
+    
+    sections.forEach(section => {
+      const pages = section.querySelectorAll('.book-page');
+      let currentIndex = 0;
+      
+      const prevBtn = section.querySelector('.book-showcase__nav-btn--prev');
+      const nextBtn = section.querySelector('.book-showcase__nav-btn--next');
+
+      function updateNavButtons() {
+        if (!prevBtn || !nextBtn) return;
+        if (currentIndex === 0) {
+          prevBtn.style.opacity = '0';
+          prevBtn.style.pointerEvents = 'none';
+        } else {
+          prevBtn.style.opacity = '1';
+          prevBtn.style.pointerEvents = 'auto';
+        }
+        if (currentIndex === pages.length) {
+          nextBtn.style.opacity = '0';
+          nextBtn.style.pointerEvents = 'none';
+        } else {
+          nextBtn.style.opacity = '1';
+          nextBtn.style.pointerEvents = 'auto';
+        }
+      }
+
+      function updateZIndex() {
+        pages.forEach((page, index) => {
+          if (index < currentIndex) {
+            // Flipped pages (left side)
+            page.style.zIndex = index + 1;
+            page.style.setProperty('--tz', `${index + 1}px`);
+          } else {
+            // Unflipped pages (right side)
+            page.style.zIndex = pages.length - index;
+            page.style.setProperty('--tz', `${pages.length - index}px`);
+          }
+        });
+        updateNavButtons();
+      }
+      
+      // Initialize
+      updateZIndex();
+      
+      pages.forEach((page, i) => {
+        page.addEventListener('click', (e) => {
+          // If the user clicks the Discover Piece button, navigate directly
+          const viewBtn = e.target.closest('.book-showcase__view-btn');
+          if (viewBtn) {
+            window.location.href = viewBtn.href;
+            return;
+          }
+          
+          // Flipping is now enabled on all screen sizes
+          if (i === currentIndex) {
+            // Flip forward
+            page.style.zIndex = 100;
+            page.classList.add('flipped');
+            currentIndex++;
+            setTimeout(updateZIndex, 900);
+          } else if (i === currentIndex - 1) {
+            // Flip backward
+            page.style.zIndex = 100;
+            page.classList.remove('flipped');
+            currentIndex--;
+            setTimeout(updateZIndex, 900);
+          }
+        });
+      });
+
+      if (prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (currentIndex > 0) {
+            const pageToFlip = pages[currentIndex - 1];
+            pageToFlip.style.zIndex = 100;
+            pageToFlip.classList.remove('flipped');
+            currentIndex--;
+            setTimeout(updateZIndex, 900);
+          }
+        });
+
+        nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (currentIndex < pages.length) {
+            const pageToFlip = pages[currentIndex];
+            pageToFlip.style.zIndex = 100;
+            pageToFlip.classList.add('flipped');
+            currentIndex++;
+            setTimeout(updateZIndex, 900);
+          }
+        });
+      }
+      
+      // GSAP Animations
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        const header = section.querySelector('.book-showcase__header');
+        if (header) {
+          gsap.from(header, {
+            scrollTrigger: {
+              trigger: section,
+              start: "top 80%",
+              toggleActions: "play none none reverse"
+            },
+            y: 30,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power2.out"
+          });
+        }
+        
+        const bookContainer = section.querySelector('.book-wrapper');
+        if (bookContainer) {
+          gsap.from(bookContainer, {
+            scrollTrigger: {
+              trigger: section,
+              start: "top 75%",
+              toggleActions: "play none none reverse"
+            },
+            scale: 0.9,
+            opacity: 0,
+            duration: 1.2,
+            ease: "power3.out"
+          });
+        }
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Book Showcase",
+  "settings": [
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Heading",
+      "default": "The <em>Lookbook</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Flip through our curated collection of masterfully crafted pieces."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f3f3f3"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "book_cover_color",
+      "label": "Book Cover Color",
+      "default": "#8c6239"
+    },
+    {
+      "type": "color",
+      "id": "page_color",
+      "label": "Book Page Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Products"
+    },
+    {
+      "type": "product_list",
+      "id": "product_list",
+      "label": "Select Products for the Lookbook"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Book Showcase"
+    }
+  ]
+}
+{% endschema %}

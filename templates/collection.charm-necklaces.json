@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_wDPb4R": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<h3>Wear What Means Something</h3><p>Some jewellery tells a story without saying a word. Our Charm Necklaces collection celebrates the little symbols, details, and personal touches that make a necklace feel uniquely yours. Designed to be worn close and remembered often, these pieces bring sentiment and style together effortlessly.</p><p>Discover charm-led necklaces created to add personality to your everyday jewellery wardrobe. Wear a single charm as a subtle signature, layer several pieces to tell a more personal story, or choose a meaningful design as a gift for someone whose story matters to you.</p><p>A charm can represent a memory, a relationship, a belief, a milestone, or simply something you love. That is what makes charm jewellery so personal - it allows the wearer to decide what the piece means. Over time, another charm can become another chapter, creating a necklace that evolves alongside you.</p><p>Whether you are looking for an everyday necklace with character or a thoughtful piece to mark a special moment, explore designs made with care and intention. Beautiful on their own and even more personal when layered, these are necklaces made to carry meaning beautifully.</p><p>Choose a charm. Give it meaning. Make it yours.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_wDPb4R"
+  ]
+}

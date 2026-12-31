@@ -1,0 +1,409 @@
+{{ 'gifting.css' | asset_url | stylesheet_tag }}
+
+<section class="gifts-values-split-combined" style="background-color: {{ section.settings.bg_color | default: '#fdfcfb' }}; padding: 80px 0;">
+  <div class="gifts-values-split-container">
+    
+    <!-- Left Column: Banner -->
+    <div class="gifts-values-banner-col">
+      <div class="gifts-values-banner-inner">
+        <div class="gifts-value-image-wrapper">
+          {%- if section.settings.row3_image != blank -%}
+            <img class="gifts-value-image" src="{{ section.settings.row3_image | img_url: '1200x' }}" alt="Stylish" loading="lazy">
+          {%- else -%}
+            <img class="gifts-value-image" src="{{ 'gifts_split_3.png' | asset_url }}" alt="Stylish" loading="lazy">
+          {%- endif -%}
+        </div>
+        <div class="gifts-value-content" style="color: {{ section.settings.text_color | default: '#ffffff' }}; background: linear-gradient(to top, {{ section.settings.overlay_color | default: 'rgba(0,0,0,0.5)' }}, transparent);">
+          {%- if section.settings.row3_title != blank -%}
+            <h3 class="gifting-serif-title" style="color: {{ section.settings.text_color | default: '#ffffff' }} !important; font-size: 38px; letter-spacing: 1px; margin: 0 0 10px 0;">{{ section.settings.row3_title }}</h3>
+          {%- endif -%}
+          {%- if section.settings.row3_text != blank -%}
+            <p class="gifts-value-desc" style="color: {{ section.settings.text_color | default: '#ffffff' }} !important; opacity: 0.9; font-size: 15px; margin: 0 0 24px 0;">{{ section.settings.row3_text }}</p>
+          {%- endif -%}
+          {%- if section.settings.row3_btn_text != blank -%}
+            <a class="gifts-value-btn" href="{{ section.settings.row3_btn_link }}" style="color: {{ section.settings.btn_color | default: '#ffffff' }}; border-color: {{ section.settings.btn_color | default: '#ffffff' }}; display: inline-block; padding: 12px 30px; border: 1px solid; border-radius: 4px; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;">{{ section.settings.row3_btn_text }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Products Carousel -->
+    <div class="gifts-values-carousel-col">
+      {%- if section.settings.collection != blank -%}
+        {%- if section.settings.collection.handle != blank -%}
+          {%- assign selected_collection = section.settings.collection -%}
+        {%- else -%}
+          {%- assign selected_collection = collections[section.settings.collection] -%}
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if selected_collection != blank -%}
+        {%- assign values_collection = selected_collection -%}
+      {%- else -%}
+        {%- assign values_collection = collections['all-jewellery-sets'] -%}
+        {%- if values_collection == blank or values_collection.products.size == 0 -%}
+          {%- assign values_collection = collections['rings'] -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- if values_collection.products.size > 0 -%}
+        <div class="values-carousel-wrap">
+          {%- if section.settings.carousel_title != blank -%}
+            <div class="values-carousel-header">
+              <h2 class="gifting-serif-title" style="font-size: 32px; color: #111111; margin: 0 0 10px 0;">{{ section.settings.carousel_title }}</h2>
+            </div>
+          {%- endif -%}
+          <div class="gifts-carousel-relative-container">
+            <button class="carousel-nav-btn prev-btn" aria-label="Previous">{%- render 'icon' with 'nav-arrow-left' -%}</button>
+            <div class="values-products-inner hide-scrollbar">
+              {%- assign sorted_products = values_collection.products | sort: 'published_at' | reverse -%}
+              {%- for product in sorted_products limit: 6 -%}
+                <a href="{{ product.url }}" class="gifts-inline-product-card values-style">
+                  <div class="gifts-inline-img-wrap">
+                    <img src="{{ product.featured_image | image_url: width: 350, height: 350, crop: 'center' }}" alt="{{ product.title | escape }}" loading="lazy">
+                  </div>
+                  <div class="gifts-inline-info" style="text-align: center;">
+                    <h4 class="gifts-inline-product-title">{{ product.title | truncate: 35 }}</h4>
+                    <span class="gifts-inline-product-price">{{ product.price | money }}</span>
+                  </div>
+                </a>
+              {%- endfor -%}
+            </div>
+            <button class="carousel-nav-btn next-btn" aria-label="Next">{%- render 'icon' with 'nav-arrow-right' -%}</button>
+          </div>
+          {%- assign values_cta_url = '#' -%}
+          {%- if selected_collection != blank -%}
+            {%- assign values_cta_url = selected_collection.url -%}
+          {%- elsif values_collection != blank -%}
+            {%- assign values_cta_url = values_collection.url -%}
+          {%- endif -%}
+          <div style="text-align: left; margin-top: 30px;">
+            <a href="{{ values_cta_url }}" class="values-cta-btn">
+              Shop The Collection →
+            </a>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+
+  </div>
+  
+  <script>
+    (function() {
+      const initScroller = () => {
+        const container = document.querySelector('#shopify-section-{{ section.id }} .gifts-carousel-relative-container');
+        if (!container) return;
+        const scroller = container.querySelector('.values-products-inner');
+        if (!scroller) return;
+
+        let active = true;
+        let scrollAccumulator = scroller.scrollLeft;
+        let resumeTimeout = null;
+        
+        function scrollMarquee() {
+          if (active && scroller.scrollWidth > scroller.clientWidth) {
+            scrollAccumulator += 0.5;
+            scroller.scrollLeft = Math.floor(scrollAccumulator);
+            if (scroller.scrollLeft >= (scroller.scrollWidth - scroller.clientWidth - 4)) {
+              scrollAccumulator = 0;
+              scroller.scrollLeft = 0;
+            }
+          }
+          requestAnimationFrame(scrollMarquee);
+        }
+        requestAnimationFrame(scrollMarquee);
+        
+        // Hide arrows if no overflow after layout stabilizes
+        setTimeout(() => {
+          if (scroller.scrollWidth <= scroller.clientWidth) {
+            container.querySelectorAll('.carousel-nav-btn').forEach(btn => {
+              btn.style.setProperty('display', 'none', 'important');
+            });
+          }
+        }, 600);
+
+        scroller.addEventListener('mouseenter', () => active = false);
+        scroller.addEventListener('mouseleave', () => { active = true; scrollAccumulator = scroller.scrollLeft; });
+        scroller.addEventListener('touchstart', () => active = false, {passive: true});
+        scroller.addEventListener('touchend', () => { active = true; scrollAccumulator = scroller.scrollLeft; }, {passive: true});
+        scroller.addEventListener('scroll', () => {
+          if (!active) {
+            scrollAccumulator = scroller.scrollLeft;
+          }
+        }, {passive: true});
+
+        const prevBtn = container.querySelector('.prev-btn');
+        const nextBtn = container.querySelector('.next-btn');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            active = false;
+            clearTimeout(resumeTimeout);
+            scroller.scrollBy({ left: -264, behavior: 'smooth' });
+            resumeTimeout = setTimeout(() => { scrollAccumulator = scroller.scrollLeft; active = true; }, 2500);
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            active = false;
+            clearTimeout(resumeTimeout);
+            scroller.scrollBy({ left: 264, behavior: 'smooth' });
+            resumeTimeout = setTimeout(() => { scrollAccumulator = scroller.scrollLeft; active = true; }, 2500);
+          });
+        }
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initScroller);
+      } else {
+        initScroller();
+      }
+    })();
+  </script>
+</section>
+
+<style>
+  .gifts-values-split-combined {
+    position: relative;
+    overflow: visible;
+  }
+  .gifts-values-split-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 40px;
+    gap: 40px;
+  }
+  .gifts-values-banner-col {
+    flex: 1 1 40%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .gifts-values-banner-inner {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 100%;
+    min-height: 520px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  }
+  .gifts-value-image-wrapper {
+    width: 100%;
+    height: 100%;
+  }
+  .gifts-value-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .gifts-value-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px;
+    box-sizing: border-box;
+  }
+  .gifts-values-carousel-col {
+    flex: 1 1 55%;
+    min-width: 0;
+  }
+  .gifts-carousel-relative-container {
+    position: relative !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+  .carousel-nav-btn {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(0,0,0,0.06) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    z-index: 100 !important;
+    transition: all 0.3s ease !important;
+    color: #2c2927 !important;
+    padding: 0 !important;
+  }
+  .carousel-nav-btn:hover {
+    background: #ac927e !important;
+    color: #ffffff !important;
+  }
+  .prev-btn {
+    left: -22px !important;
+  }
+  .next-btn {
+    right: -22px !important;
+  }
+  .carousel-nav-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  @media screen and (max-width: 991px) {
+    .carousel-nav-btn {
+      display: none !important;
+    }
+    .gifts-values-split-container {
+      flex-direction: column !important;
+      padding: 0 20px !important;
+      gap: 40px !important;
+    }
+    .gifts-values-banner-col,
+    .gifts-values-carousel-col {
+      width: 100% !important;
+    }
+    .gifts-values-banner-inner {
+      height: 400px !important;
+    }
+  }
+  .values-cta-btn {
+    background: linear-gradient(90deg, #c5a880 0%, #b39265 100%) !important;
+    color: #ffffff !important;
+    padding: 14px 36px !important;
+    text-transform: uppercase !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: 1.5px !important;
+    border-radius: 6px !important;
+    box-shadow: 0 6px 20px rgba(179, 146, 101, 0.2) !important;
+    transition: all 0.3s ease !important;
+    display: inline-block !important;
+    text-decoration: none !important;
+    text-align: center !important;
+  }
+  .values-cta-btn:hover {
+    filter: brightness(0.95) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(179, 146, 101, 0.3) !important;
+  }
+  .values-carousel-wrap {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0;
+    overflow: visible;
+    position: relative;
+    z-index: 2;
+  }
+  .values-products-inner {
+    display: flex !important;
+    gap: 24px !important;
+    overflow-x: auto !important;
+    padding: 10px 20px !important;
+    margin: 0 -20px !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .values-products-inner::after {
+    content: '';
+    flex: 0 0 20px;
+    width: 20px;
+    display: block;
+  }
+  .gifts-inline-product-card.values-style {
+    flex: 0 0 240px !important;
+    scroll-snap-align: start !important;
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    padding: 14px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03) !important;
+    text-decoration: none !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .gifts-inline-product-card.values-style:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08) !important;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Gifts Values Split",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#fdfcfb"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay Shadow Color",
+      "default": "rgba(0,0,0,0.4)"
+    },
+    {
+      "type": "color",
+      "id": "btn_color",
+      "label": "Button Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Row 3: Stylish"
+    },
+    {
+      "type": "text",
+      "id": "row3_title",
+      "label": "Title",
+      "default": "Stylish."
+    },
+    {
+      "type": "textarea",
+      "id": "row3_text",
+      "label": "Text",
+      "default": "Responsibly sourced wedding and anniversary rings"
+    },
+    {
+      "type": "text",
+      "id": "row3_btn_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "row3_btn_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "row3_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "carousel_title",
+      "label": "Carousel Title",
+      "default": "Featured Jewelry Sets"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection for Carousel"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gifts Values Split",
+      "category": "Gifting"
+    }
+  ]
+}
+{% endschema %}

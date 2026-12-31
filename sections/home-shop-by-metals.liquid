@@ -1,0 +1,1339 @@
+{%- comment -%}
+  Shop by Metals — Full-Width Atelier Trio (#d3c8bb seamlessly blended top & bottom)
+  - Card 1: Typographic vertical split + sterling silver portrait
+  - Card 2: Hero vermeil image + medallion inset separated by fine vertical gold rule
+  - Card 3: 2x2 collage highlighting ring, herringbone chain, and solitaire bracelet + Solid Gold text
+  - 100% editable in Shopify Theme Editor
+{%- endcomment -%}
+
+{%- liquid
+  assign bg_top = section.settings.bg_top | default: '#e6dfd8'
+  assign bg_center = section.settings.bg_mid | default: '#d3c8bb'
+  assign bg_bottom = section.settings.bg_bottom | default: '#e6dfd8'
+  assign card_bg = section.settings.card_bg | default: '#F5EFE6'
+  assign card_border = section.settings.card_border | default: '#D4B788'
+  assign ink_dark = section.settings.ink_dark | default: '#231F1C'
+  assign ink_muted = section.settings.ink_muted | default: '#4A423A'
+  assign accent_gold = section.settings.accent_gold | default: '#a47843'
+  assign eyebrow_color = section.settings.eyebrow_color | default: '#5C4936'
+  assign subtitle_color = section.settings.subtitle_color | default: '#3D352E'
+-%}
+
+<section
+  id="tjs-shop-metals-{{ section.id }}"
+  class="tjs-sm-section"
+  style="
+    --sm-bg-top: {{ bg_top }};
+    --sm-bg-mid: {{ bg_center }};
+    --sm-bg-bottom: {{ bg_bottom }};
+    --sm-card: {{ card_bg }};
+    --sm-border: {{ card_border }};
+    --sm-ink: {{ ink_dark }};
+    --sm-muted: {{ ink_muted }};
+    --sm-gold: {{ accent_gold }};
+    --sm-eyebrow-color: {{ eyebrow_color }};
+    --sm-subtitle-color: {{ subtitle_color }};
+    --sm-heading-size: {{ section.settings.heading_size_desktop | default: 44 }}px;
+    --sm-card-height: {{ section.settings.card_height_desktop | default: 465 }}px;
+    --sm-card-radius: {{ section.settings.card_radius | default: 10 }}px;
+    --sm-pt: {{ section.settings.padding_top | default: 36 }}px;
+    --sm-pb: {{ section.settings.padding_bottom | default: 68 }}px;
+  "
+  aria-labelledby="tjs-sm-heading-{{ section.id }}"
+>
+  <div class="tjs-sm-container">
+    <header class="tjs-sm-header">
+      {%- if section.settings.eyebrow != blank -%}
+        <div class="tjs-sm-eyebrow-wrap">
+          {%- if section.settings.show_eyebrow_rules -%}<span class="tjs-sm-eyebrow-rule tjs-sm-eyebrow-rule--left" aria-hidden="true"></span>{%- endif -%}
+          <p class="tjs-sm-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- if section.settings.show_eyebrow_rules -%}<span class="tjs-sm-eyebrow-rule tjs-sm-eyebrow-rule--right" aria-hidden="true"></span>{%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <h2 id="tjs-sm-heading-{{ section.id }}" class="tjs-sm-title">
+        {%- if section.settings.heading_prefix != blank -%}
+          <span>{{ section.settings.heading_prefix | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading_accent != blank -%}
+          <em class="tjs-sm-title-italic">{{ section.settings.heading_accent | escape }}</em>
+        {%- endif -%}
+      </h2>
+
+      {%- if section.settings.subtitle != blank -%}
+        <p class="tjs-sm-subtitle">{{ section.settings.subtitle | escape }}</p>
+      {%- endif -%}
+    </header>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="tjs-sm-trio" data-sm-cards-count="{{ section.blocks.size }}">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign tone = block.settings.metal_tone | default: 'vermeil'
+            assign layout_mode = block.settings.card_layout | default: 'split_vertical'
+            assign card_href = block.settings.link_url | default: '/collections/all'
+            assign main_img = ''
+
+            if block.settings.image != blank
+              assign main_img = block.settings.image | image_url: width: 1000
+            else
+              case tone
+                when 'silver'
+                  assign main_img = 'metal-sterling-silver.jpg' | asset_url
+                when 'solid_gold'
+                  assign main_img = 'metal-solid-gold.jpg' | asset_url
+                else
+                  assign main_img = 'metal-gold-vermeil.jpg' | asset_url
+              endcase
+            endif
+
+            assign detail_img_1 = main_img
+            assign detail_img_2 = main_img
+            if block.settings.detail_image_1 != blank
+              assign detail_img_1 = block.settings.detail_image_1 | image_url: width: 700
+            endif
+            if block.settings.detail_image_2 != blank
+              assign detail_img_2 = block.settings.detail_image_2 | image_url: width: 700
+            endif
+          -%}
+
+          <article class="tjs-sm-card tjs-sm-card--{{ layout_mode }} tjs-sm-card--{{ tone }}" {{ block.shopify_attributes }}>
+            <a
+              href="{{ card_href }}"
+              class="tjs-sm-card-anchor"
+              aria-label="{{ block.settings.title | escape }} - {{ block.settings.link_label | default: 'Explore' | escape }}"
+            >
+              {%- case layout_mode -%}
+                {%- when 'split_vertical' -%}
+                  <div class="tjs-sm-split-v">
+                    <div class="tjs-sm-text-pane tjs-sm-text-pane--v">
+                      <div class="tjs-sm-copy-top">
+                        {%- if block.settings.hallmark_code != blank -%}
+                          <span class="tjs-sm-kicker">{{ block.settings.hallmark_code | escape }}</span>
+                        {%- endif -%}
+                        <h3 class="tjs-sm-metal-heading tjs-sm-metal-heading--stacked">
+                          {%- if block.settings.title_line_1 != blank -%}<span>{{ block.settings.title_line_1 | escape }}</span>{%- endif -%}
+                          {%- if block.settings.title_line_2 != blank -%}<span>{{ block.settings.title_line_2 | escape }}</span>{%- endif -%}
+                          {%- if block.settings.title_line_3 != blank -%}<span>{{ block.settings.title_line_3 | escape }}</span>{%- endif -%}
+                        </h3>
+                        {%- if block.settings.description != blank -%}
+                          <p class="tjs-sm-desc">{{ block.settings.description | escape }}</p>
+                        {%- endif -%}
+                      </div>
+
+                      <div class="tjs-sm-cta-wrap">
+                        <span class="tjs-sm-cta-link">
+                          <span>{{ block.settings.link_label | default: 'Explore Silver' | escape }}</span>
+                          <span class="tjs-sm-arrow" aria-hidden="true">&#8594;</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="tjs-sm-photo-pane tjs-sm-photo-pane--full">
+                      <img src="{{ main_img }}" alt="{{ block.settings.image_alt | default: block.settings.image.alt | default: block.settings.title | escape }}" loading="lazy" width="720" height="960">
+                    </div>
+                  </div>
+
+                {%- when 'split_top_mosaic' -%}
+                  <div class="tjs-sm-mosaic">
+                    <div class="tjs-sm-mosaic-hero">
+                      <img src="{{ main_img }}" alt="{{ block.settings.image_alt | default: block.settings.image.alt | default: block.settings.title | escape }}" loading="lazy" width="800" height="720">
+                    </div>
+
+                    <div class="tjs-sm-mosaic-bottom">
+                      <div class="tjs-sm-mosaic-swatch">
+                        <img
+                          src="{{ detail_img_1 }}"
+                          alt="{{ block.settings.detail_image_1_alt | default: block.settings.detail_image_1.alt | default: block.settings.title | escape }}"
+                          class="{% if block.settings.detail_image_1 == blank and block.settings.enable_macro_crops != false %}is-medallion-crop{% endif %}"
+                          loading="lazy"
+                          width="360"
+                          height="360"
+                        >
+                      </div>
+
+                      <div class="tjs-sm-mosaic-divider" aria-hidden="true"></div>
+
+                      <div class="tjs-sm-text-pane tjs-sm-text-pane--h">
+                        <div class="tjs-sm-copy-top">
+                          {%- if block.settings.hallmark_code != blank -%}
+                            <span class="tjs-sm-kicker">{{ block.settings.hallmark_code | escape }}</span>
+                          {%- endif -%}
+                          <h3 class="tjs-sm-metal-heading tjs-sm-metal-heading--single">
+                            {{ block.settings.title_line_1 | default: block.settings.title | escape }}{% if block.settings.title_line_2 != blank %} {{ block.settings.title_line_2 | escape }}{% endif %}
+                          </h3>
+                          {%- if block.settings.description != blank -%}
+                            <p class="tjs-sm-desc">{{ block.settings.description | escape }}</p>
+                          {%- endif -%}
+                        </div>
+
+                        <div class="tjs-sm-cta-wrap">
+                          <span class="tjs-sm-cta-link">
+                            <span>{{ block.settings.link_label | default: 'Explore Gold Vermeil' | escape }}</span>
+                            <span class="tjs-sm-arrow" aria-hidden="true">&#8594;</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                {%- else -%}
+                  <div class="tjs-sm-bento">
+                    <div class="tjs-sm-bento-tile tjs-sm-bento-tile--tl">
+                      <img
+                        src="{{ main_img }}"
+                        alt="{{ block.settings.image_alt | default: block.settings.image.alt | default: block.settings.title | escape }}"
+                        class="{% if block.settings.image == blank and block.settings.enable_macro_crops != false %}is-ring-crop{% endif %}"
+                        loading="lazy"
+                        width="500"
+                        height="500"
+                      >
+                    </div>
+
+                    <div class="tjs-sm-text-pane tjs-sm-text-pane--bento">
+                      <div class="tjs-sm-copy-top">
+                        {%- if block.settings.hallmark_code != blank -%}
+                          <span class="tjs-sm-kicker">{{ block.settings.hallmark_code | escape }}</span>
+                        {%- endif -%}
+                        <h3 class="tjs-sm-metal-heading tjs-sm-metal-heading--single">
+                          {{ block.settings.title_line_1 | default: block.settings.title | escape }}{% if block.settings.title_line_2 != blank %} {{ block.settings.title_line_2 | escape }}{% endif %}
+                        </h3>
+                        {%- if block.settings.description != blank -%}
+                          <p class="tjs-sm-desc">{{ block.settings.description | escape }}</p>
+                        {%- endif -%}
+                      </div>
+
+                      <div class="tjs-sm-cta-wrap">
+                        <span class="tjs-sm-cta-link">
+                          <span>{{ block.settings.link_label | default: 'Explore Solid Gold' | escape }}</span>
+                          <span class="tjs-sm-arrow" aria-hidden="true">&#8594;</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="tjs-sm-bento-tile tjs-sm-bento-tile--bl">
+                      <img
+                        src="{{ detail_img_1 }}"
+                        alt="{{ block.settings.detail_image_1_alt | default: block.settings.detail_image_1.alt | default: block.settings.title | escape }}"
+                        class="{% if block.settings.detail_image_1 == blank and block.settings.enable_macro_crops != false %}is-chain-crop{% endif %}"
+                        loading="lazy"
+                        width="500"
+                        height="500"
+                      >
+                    </div>
+
+                    <div class="tjs-sm-bento-tile tjs-sm-bento-tile--br">
+                      <img
+                        src="{{ detail_img_2 }}"
+                        alt="{{ block.settings.detail_image_2_alt | default: block.settings.detail_image_2.alt | default: block.settings.title | escape }}"
+                        class="{% if block.settings.detail_image_2 == blank and block.settings.enable_macro_crops != false %}is-bracelet-crop{% endif %}"
+                        loading="lazy"
+                        width="500"
+                        height="500"
+                      >
+                    </div>
+                  </div>
+              {%- endcase -%}
+            </a>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show_compare_guide and section.blocks.size > 0 -%}
+      <div class="tjs-sm-bottom-bar">
+        {%- if section.settings.script_note != blank -%}
+          <span class="tjs-sm-script-hint">{{ section.settings.script_note | escape }}</span>
+        {%- endif -%}
+
+        <button
+          type="button"
+          class="tjs-sm-compare-toggle"
+          data-sm-compare-btn
+          aria-expanded="false"
+          aria-controls="tjs-sm-ledger-{{ section.id }}"
+        >
+          <span>{{ section.settings.compare_toggle_label | default: 'Compare Metal Finishes & Care' | escape }}</span>
+          <svg class="tjs-sm-chevron" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="tjs-sm-ledger-{{ section.id }}" class="tjs-sm-ledger" data-sm-ledger hidden>
+        <div class="tjs-sm-ledger-inner">
+          <div class="tjs-sm-ledger-head">
+            {%- if section.settings.ledger_eyebrow != blank -%}
+              <p class="tjs-sm-ledger-eyebrow">{{ section.settings.ledger_eyebrow | escape }}</p>
+            {%- endif -%}
+            {%- if section.settings.ledger_title != blank -%}
+              <h3 class="tjs-sm-ledger-title">{{ section.settings.ledger_title | escape }}</h3>
+            {%- endif -%}
+          </div>
+
+          <div class="tjs-sm-ledger-grid">
+            {%- for block in section.blocks -%}
+              {%- assign tone = block.settings.metal_tone | default: 'vermeil' -%}
+              <div class="tjs-sm-ledger-col">
+                <div class="tjs-sm-ledger-col-top">
+                  <span class="tjs-sm-swatch-dot tjs-sm-swatch-dot--{{ tone }}" aria-hidden="true"></span>
+                  <strong>{{ block.settings.title | escape }}</strong>
+                </div>
+                <dl class="tjs-sm-ledger-dl">
+                  {%- if block.settings.compare_composition != blank -%}
+                    <div>
+                      <dt>{{ section.settings.ledger_label_composition | default: 'Composition' | escape }}</dt>
+                      <dd>{{ block.settings.compare_composition | escape }}</dd>
+                    </div>
+                  {%- endif -%}
+                  {%- if block.settings.compare_wear != blank -%}
+                    <div>
+                      <dt>{{ section.settings.ledger_label_wear | default: 'Wear & Care' | escape }}</dt>
+                      <dd>{{ block.settings.compare_wear | escape }}</dd>
+                    </div>
+                  {%- endif -%}
+                  {%- if block.settings.compare_ideal != blank -%}
+                    <div>
+                      <dt>{{ section.settings.ledger_label_ideal | default: 'Best For' | escape }}</dt>
+                      <dd>{{ block.settings.compare_ideal | escape }}</dd>
+                    </div>
+                  {%- endif -%}
+                </dl>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  #tjs-shop-metals-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(
+      180deg,
+      var(--sm-bg-top, #e6dfd8) 0%,
+      var(--sm-bg-top, #e6dfd8) 5%,
+      color-mix(in srgb, var(--sm-bg-top, #e6dfd8) 92%, var(--sm-bg-mid, #d3c8bb)) 10%,
+      color-mix(in srgb, var(--sm-bg-top, #e6dfd8) 76%, var(--sm-bg-mid, #d3c8bb)) 16%,
+      color-mix(in srgb, var(--sm-bg-top, #e6dfd8) 50%, var(--sm-bg-mid, #d3c8bb)) 23%,
+      color-mix(in srgb, var(--sm-bg-top, #e6dfd8) 22%, var(--sm-bg-mid, #d3c8bb)) 29%,
+      var(--sm-bg-mid, #d3c8bb) 36%,
+      var(--sm-bg-mid, #d3c8bb) 70%,
+      color-mix(in srgb, var(--sm-bg-bottom, #e6dfd8) 22%, var(--sm-bg-mid, #d3c8bb)) 77%,
+      color-mix(in srgb, var(--sm-bg-bottom, #e6dfd8) 50%, var(--sm-bg-mid, #d3c8bb)) 83%,
+      color-mix(in srgb, var(--sm-bg-bottom, #e6dfd8) 76%, var(--sm-bg-mid, #d3c8bb)) 89%,
+      color-mix(in srgb, var(--sm-bg-bottom, #e6dfd8) 92%, var(--sm-bg-mid, #d3c8bb)) 94%,
+      var(--sm-bg-bottom, #e6dfd8) 97%,
+      var(--sm-bg-bottom, #e6dfd8) 100%
+    );
+    padding: var(--sm-pt, 72px) clamp(18px, 3vw, 48px) var(--sm-pb, 72px);
+    color: var(--sm-ink, #231F1C);
+    font-family: 'Montserrat', 'Inter', var(--text-font-family, sans-serif);
+    overflow: hidden;
+  }
+
+  #tjs-shop-metals-{{ section.id }} *,
+  #tjs-shop-metals-{{ section.id }} *::before,
+  #tjs-shop-metals-{{ section.id }} *::after {
+    box-sizing: border-box;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-container {
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 36px;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-eyebrow-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-eyebrow-rule {
+    width: 58px;
+    height: 1px;
+    opacity: 0.75;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-eyebrow-rule--left {
+    background: linear-gradient(90deg, transparent 0%, var(--sm-gold, #a47843) 100%);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-eyebrow-rule--right {
+    background: linear-gradient(270deg, transparent 0%, var(--sm-gold, #a47843) 100%);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-eyebrow {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--sm-eyebrow-color, #5C4936);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-title {
+    margin: 0 0 12px;
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-weight: 600;
+    font-size: clamp(32px, 3.3vw, var(--sm-heading-size, 44px));
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: var(--sm-ink, #231F1C);
+    text-transform: none !important;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-title-italic {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--sm-gold, #a47843);
+    margin-left: 0.2em;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-subtitle {
+    margin: 0 auto;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--sm-subtitle-color, #3D352E);
+  }
+
+  /* Full-Width 3-Card Framed Mosaic Trio */
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-trio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-card {
+    background-color: var(--sm-card, #F5EFE6);
+    border: 1.5px solid var(--sm-border, #D4B788);
+    border-radius: var(--sm-card-radius, 10px);
+    box-shadow: 0 14px 34px rgba(46, 37, 30, 0.08);
+    height: var(--sm-card-height, 465px);
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 46px rgba(46, 37, 30, 0.13);
+    border-color: var(--sm-gold, #a47843);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-card-anchor {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none !important;
+    color: inherit !important;
+  }
+
+  /* Typography Inside Framed Cards */
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-text-pane {
+    background-color: var(--sm-card, #F5EFE6);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    min-height: 0;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-kicker {
+    display: block;
+    margin: 0 0 10px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sm-ink, #231F1C);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-metal-heading {
+    margin: 0 0 12px;
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    color: var(--sm-ink, #231F1C);
+    text-transform: none !important;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-metal-heading--stacked {
+    font-size: clamp(28px, 2.25vw, 34px);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-metal-heading--stacked span {
+    display: block;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-metal-heading--single {
+    font-size: clamp(22px, 1.75vw, 27px);
+    margin-bottom: 8px;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-desc {
+    margin: 0;
+    font-size: 12.2px;
+    line-height: 1.56;
+    color: var(--sm-muted, #4A423A);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-cta-wrap {
+    margin-top: 14px;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--sm-ink, #231F1C);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-arrow {
+    color: var(--sm-gold, #a47843);
+    font-size: 13px;
+    line-height: 1;
+    transition: transform 0.25s ease;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-card:hover .tjs-sm-arrow {
+    transform: translateX(4px);
+  }
+
+  /* CARD 1: Vertical Editorial Split */
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-split-v {
+    display: grid;
+    grid-template-columns: 44% 56%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-text-pane--v {
+    padding: 28px 18px 24px 24px;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-photo-pane--full {
+    position: relative;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background-color: #E7E0D6;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-photo-pane--full img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 36% 50%;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-card:hover .tjs-sm-photo-pane--full img {
+    transform: scale(1.04);
+  }
+
+  /* CARD 2: Top Hero + Medallion Inset & Fine Vertical Gold Rule */
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-mosaic {
+    display: grid;
+    grid-template-rows: 58% 42%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-mosaic-hero {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    border-bottom: 5px solid var(--sm-card, #F5EFE6);
+    background-color: #E7E0D6;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-mosaic-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-card:hover .tjs-sm-mosaic-hero img {
+    transform: scale(1.04);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-mosaic-bottom {
+    display: grid;
+    grid-template-columns: 33% 1px 1fr;
+    gap: 16px;
+    padding: 14px 20px 18px 16px;
+    min-height: 0;
+    align-items: stretch;
+    background-color: var(--sm-card, #F5EFE6);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-mosaic-swatch {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    background-color: #E6DBD0;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-mosaic-swatch img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-mosaic-swatch img.is-medallion-crop {
+    transform-origin: 45% 68%;
+    transform: scale(2.05);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-card:hover .tjs-sm-mosaic-swatch img.is-medallion-crop {
+    transform: scale(2.15);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-mosaic-divider {
+    width: 1px;
+    height: 100%;
+    background-color: rgba(164, 120, 67, 0.45);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-text-pane--h {
+    padding: 2px 0;
+  }
+
+  /* CARD 3: 2x2 Architectural Bento Collage */
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-bento {
+    display: grid;
+    grid-template-columns: 48% 52%;
+    grid-template-rows: 52% 48%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-bento-tile {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    background-color: #E7E0D6;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-bento-tile--bl {
+    border-top: 5px solid var(--sm-card, #F5EFE6);
+    border-right: 2.5px solid var(--sm-card, #F5EFE6);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-bento-tile--br {
+    border-top: 5px solid var(--sm-card, #F5EFE6);
+    border-left: 2.5px solid var(--sm-card, #F5EFE6);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-bento-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-bento-tile img.is-ring-crop {
+    transform-origin: 48% 43%;
+    transform: scale(2.3);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-bento-tile img.is-chain-crop {
+    transform-origin: 20% 84%;
+    transform: scale(2.55);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-bento-tile img.is-bracelet-crop {
+    transform-origin: 84% 78%;
+    transform: scale(2.35);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-card:hover .tjs-sm-bento-tile img.is-ring-crop { transform: scale(2.4); }
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-card:hover .tjs-sm-bento-tile img.is-chain-crop { transform: scale(2.65); }
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-card:hover .tjs-sm-bento-tile img.is-bracelet-crop { transform: scale(2.45); }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-text-pane--bento {
+    padding: 20px 18px 18px 20px;
+  }
+
+  /* Optional Comparison Guide */
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-bottom-bar {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 18px;
+    text-align: center;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-script-hint {
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--sm-gold, #a47843);
+    line-height: 1;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-compare-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(164, 120, 67, 0.45);
+    background-color: rgba(245, 239, 230, 0.92);
+    color: var(--sm-ink, #231F1C);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-compare-toggle:hover {
+    background-color: #FCF9F4;
+    border-color: var(--sm-gold, #a47843);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-chevron {
+    transition: transform 0.25s ease;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-compare-toggle[aria-expanded="true"] .tjs-sm-chevron {
+    transform: rotate(180deg);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-ledger {
+    margin-top: 22px;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-ledger-inner {
+    background-color: var(--sm-card, #F5EFE6);
+    border: 1.5px solid var(--sm-border, #D4B788);
+    border-radius: 10px;
+    padding: 28px 30px;
+    box-shadow: 0 14px 34px rgba(46, 37, 30, 0.06);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-ledger-head {
+    text-align: center;
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(164, 120, 67, 0.2);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-ledger-eyebrow {
+    margin: 0 0 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8c6239;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-ledger-title {
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: 21px;
+    font-weight: 500;
+    color: var(--sm-ink, #231F1C);
+    text-transform: none !important;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-ledger-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-ledger-col-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 17px;
+    color: var(--sm-ink, #231F1C);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-swatch-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1px solid rgba(35, 31, 28, 0.16);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-swatch-dot--silver {
+    background: radial-gradient(circle at 32% 32%, #FFFFFF, #BDC2C7 68%, #8F9499 100%);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-swatch-dot--vermeil {
+    background: radial-gradient(circle at 32% 32%, #FFF3D1, #E0B973 65%, #A67B3C 100%);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-swatch-dot--solid_gold {
+    background: radial-gradient(circle at 32% 32%, #FCE8B2, #CFA256 65%, #8D6224 100%);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-swatch-dot--rose_gold {
+    background: radial-gradient(circle at 32% 32%, #FCE4DE, #D59A8B 65%, #9B6153 100%);
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-ledger-dl {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-ledger-dl dt {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8c6239;
+    margin-bottom: 2px;
+  }
+
+  #tjs-shop-metals-{{ section.id }} .tjs-sm-ledger-dl dd {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--sm-muted, #4A423A);
+  }
+
+  @media (max-width: 1180px) {
+    #tjs-shop-metals-{{ section.id }} .tjs-sm-trio {
+      grid-template-columns: 1fr;
+      max-width: 500px;
+      margin: 0 auto;
+      gap: 24px;
+    }
+
+    #tjs-shop-metals-{{ section.id }} .tjs-sm-card {
+      height: auto;
+    }
+
+    #tjs-shop-metals-{{ section.id }} .tjs-sm-split-v {
+      min-height: 410px;
+    }
+
+    #tjs-shop-metals-{{ section.id }} .tjs-sm-mosaic {
+      grid-template-rows: 250px auto;
+    }
+
+    #tjs-shop-metals-{{ section.id }} .tjs-sm-bento {
+      grid-template-rows: 225px 205px;
+    }
+  }
+
+  @media (max-width: 575px) {
+    #tjs-shop-metals-{{ section.id }} {
+      padding: 50px 14px 48px;
+    }
+
+    #tjs-shop-metals-{{ section.id }} .tjs-sm-header {
+      margin-bottom: 28px;
+    }
+
+    #tjs-shop-metals-{{ section.id }} .tjs-sm-eyebrow-rule {
+      width: 28px;
+    }
+
+    #tjs-shop-metals-{{ section.id }} .tjs-sm-title-italic {
+      display: block;
+      margin-left: 0;
+    }
+
+    #tjs-shop-metals-{{ section.id }} .tjs-sm-split-v {
+      grid-template-columns: 48% 52%;
+      min-height: 360px;
+    }
+
+    #tjs-shop-metals-{{ section.id }} .tjs-sm-text-pane--v {
+      padding: 20px 14px 18px 16px;
+    }
+
+    #tjs-shop-metals-{{ section.id }} .tjs-sm-mosaic {
+      grid-template-rows: 220px auto;
+    }
+
+    #tjs-shop-metals-{{ section.id }} .tjs-sm-mosaic-bottom {
+      grid-template-columns: 31% 1px 1fr;
+      gap: 12px;
+      padding: 14px 14px 16px;
+    }
+
+    #tjs-shop-metals-{{ section.id }} .tjs-sm-bento {
+      grid-template-columns: 46% 54%;
+      grid-template-rows: 205px 175px;
+    }
+
+    #tjs-shop-metals-{{ section.id }} .tjs-sm-text-pane--bento {
+      padding: 16px 14px;
+    }
+
+    #tjs-shop-metals-{{ section.id }} .tjs-sm-metal-heading--stacked {
+      font-size: 23px;
+    }
+
+    #tjs-shop-metals-{{ section.id }} .tjs-sm-metal-heading--single {
+      font-size: 21px;
+    }
+
+    #tjs-shop-metals-{{ section.id }} .tjs-sm-desc {
+      font-size: 11px;
+      line-height: 1.5;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const root = document.getElementById('tjs-shop-metals-{{ section.id }}');
+    if (!root) return;
+    const btn = root.querySelector('[data-sm-compare-btn]');
+    const ledger = root.querySelector('[data-sm-ledger]');
+    if (!btn || !ledger) return;
+
+    btn.addEventListener('click', function () {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      ledger.hidden = expanded;
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Shop by Metals",
+  "tag": "section",
+  "class": "shopify-section--home-shop-by-metals",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Palette & Seamless Blend"
+    },
+    {
+      "type": "color",
+      "id": "bg_top",
+      "label": "Top seamless blend color",
+      "default": "#e6dfd8"
+    },
+    {
+      "type": "color",
+      "id": "bg_mid",
+      "label": "Main background color",
+      "default": "#d3c8bb"
+    },
+    {
+      "type": "color",
+      "id": "bg_bottom",
+      "label": "Bottom seamless blend color",
+      "default": "#e6dfd8"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card cream paper color",
+      "default": "#F5EFE6"
+    },
+    {
+      "type": "color",
+      "id": "card_border",
+      "label": "Card gold border color",
+      "default": "#D4B788"
+    },
+    {
+      "type": "color",
+      "id": "ink_dark",
+      "label": "Primary ink",
+      "default": "#231F1C"
+    },
+    {
+      "type": "color",
+      "id": "ink_muted",
+      "label": "Body ink",
+      "default": "#4A423A"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow color",
+      "default": "#5C4936"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#3D352E"
+    },
+    {
+      "type": "color",
+      "id": "accent_gold",
+      "label": "Warm gold accent",
+      "default": "#a47843"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Card Proportions"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 28,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop heading size",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "card_height_desktop",
+      "min": 400,
+      "max": 580,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop card height",
+      "default": 465
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Card corner roundness",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 68
+    },
+    {
+      "type": "header",
+      "content": "Editorial Header"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_eyebrow_rules",
+      "label": "Show gold hairline dividers beside eyebrow",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "THE PRECIOUS METALS"
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading main",
+      "default": "Choose Your"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading italic gold accent",
+      "default": "Precious Finish"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Hand-crafted in ethically recycled 925 sterling silver, thick 2.5-micron 18ct gold vermeil, and timeless solid gold."
+    },
+    {
+      "type": "header",
+      "content": "Interactive Assay Guide"
+    },
+    {
+      "type": "text",
+      "id": "script_note",
+      "label": "Handwritten helper prompt",
+      "default": "Unsure which finish suits you?"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_compare_guide",
+      "label": "Show metal comparison drawer toggle",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "compare_toggle_label",
+      "label": "Comparison button text",
+      "default": "Compare Metal Finishes & Care"
+    },
+    {
+      "type": "text",
+      "id": "ledger_eyebrow",
+      "label": "Drawer eyebrow",
+      "default": "ATELIER ASSAY GUIDE"
+    },
+    {
+      "type": "text",
+      "id": "ledger_title",
+      "label": "Drawer heading",
+      "default": "Finding the Finish Made for You"
+    },
+    {
+      "type": "text",
+      "id": "ledger_label_composition",
+      "label": "Composition row label",
+      "default": "Composition"
+    },
+    {
+      "type": "text",
+      "id": "ledger_label_wear",
+      "label": "Wear & care row label",
+      "default": "Wear & Care"
+    },
+    {
+      "type": "text",
+      "id": "ledger_label_ideal",
+      "label": "Best for row label",
+      "default": "Best For"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "metal",
+      "name": "Precious Metal",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select",
+          "id": "card_layout",
+          "label": "Card Mosaic Layout",
+          "options": [
+            { "value": "split_vertical", "label": "Vertical Typographic Split" },
+            { "value": "split_top_mosaic", "label": "Hero Image + Medallion Inset" },
+            { "value": "collage_bento", "label": "2x2 Bento Collage" }
+          ],
+          "default": "split_vertical"
+        },
+        {
+          "type": "select",
+          "id": "metal_tone",
+          "label": "Metal finish preset",
+          "options": [
+            { "value": "silver", "label": "925 Sterling Silver" },
+            { "value": "vermeil", "label": "18ct Gold Vermeil" },
+            { "value": "solid_gold", "label": "Solid Gold" },
+            { "value": "rose_gold", "label": "Rose Gold" }
+          ],
+          "default": "vermeil"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Main metal photo override"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Main photo alt text (optional)"
+        },
+        {
+          "type": "image_picker",
+          "id": "detail_image_1",
+          "label": "Secondary crop/inset photo 1 (optional)"
+        },
+        {
+          "type": "text",
+          "id": "detail_image_1_alt",
+          "label": "Secondary photo 1 alt text (optional)"
+        },
+        {
+          "type": "image_picker",
+          "id": "detail_image_2",
+          "label": "Secondary crop/inset photo 2 (optional)"
+        },
+        {
+          "type": "text",
+          "id": "detail_image_2_alt",
+          "label": "Secondary photo 2 alt text (optional)"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_macro_crops",
+          "label": "Auto-zoom studio image into piece details",
+          "info": "Applies when no separate secondary detail photos are selected.",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "hallmark_code",
+          "label": "Top uppercase kicker (e.g. COOL & LUMINOUS)",
+          "default": "SIGNATURE RADIANCE"
+        },
+        {
+          "type": "text",
+          "id": "title_line_1",
+          "label": "Heading line 1 (or single-line prefix)",
+          "default": "18ct Gold"
+        },
+        {
+          "type": "text",
+          "id": "title_line_2",
+          "label": "Heading line 2",
+          "default": "Vermeil"
+        },
+        {
+          "type": "text",
+          "id": "title_line_3",
+          "label": "Heading line 3 (stacked layout only)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Full metal name",
+          "default": "18ct Gold Vermeil"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Editorial copy",
+          "default": "A generous 2.5-micron layer of 18ct gold over solid sterling silver — crafted for rich warmth and gentle comfort."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Button text",
+          "default": "Explore Gold Vermeil"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Metal collection link"
+        },
+        {
+          "type": "header",
+          "content": "Comparison Drawer Details"
+        },
+        {
+          "type": "text",
+          "id": "compare_composition",
+          "label": "Composition",
+          "default": "Minimum 2.5 microns of 18ct gold over 925 sterling silver."
+        },
+        {
+          "type": "text",
+          "id": "compare_wear",
+          "label": "Wear & Care",
+          "default": "Remove before swimming or spraying perfume; buff gently with a soft cloth."
+        },
+        {
+          "type": "text",
+          "id": "compare_ideal",
+          "label": "Best For",
+          "default": "Accessible luxury golden warmth and layered statement gifting."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by Metals",
+      "blocks": [
+        {
+          "type": "metal",
+          "settings": {
+            "card_layout": "split_vertical",
+            "metal_tone": "silver",
+            "hallmark_code": "COOL & LUMINOUS",
+            "title_line_1": "925",
+            "title_line_2": "Sterling",
+            "title_line_3": "Silver",
+            "title": "925 Sterling Silver",
+            "description": "Ethically recycled fine silver offering crisp mirror brilliance and effortless versatility from morning to evening.",
+            "link_label": "Explore Silver",
+            "link_url": "/pages/sterling-silver"
+          }
+        },
+        {
+          "type": "metal",
+          "settings": {
+            "card_layout": "split_top_mosaic",
+            "metal_tone": "vermeil",
+            "hallmark_code": "SIGNATURE RADIANCE",
+            "title_line_1": "18ct Gold",
+            "title_line_2": "Vermeil",
+            "title_line_3": "",
+            "title": "18ct Gold Vermeil",
+            "description": "A generous 2.5-micron layer of 18ct gold over solid sterling silver — crafted for rich warmth and gentle comfort.",
+            "link_label": "Explore Gold Vermeil",
+            "link_url": "/pages/gold-vermeil"
+          }
+        },
+        {
+          "type": "metal",
+          "settings": {
+            "card_layout": "collage_bento",
+            "metal_tone": "solid_gold",
+            "hallmark_code": "FOREVER HEIRLOOM",
+            "title_line_1": "Solid",
+            "title_line_2": "Gold",
+            "title_line_3": "",
+            "title": "Solid Gold",
+            "description": "Pure solid gold jewellery crafted never to fade or tarnish — destined to be worn every day and passed down.",
+            "link_label": "Explore Solid Gold",
+            "link_url": "/pages/gold-jewellery"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,5384 @@
+{%- comment -%}
+  -----------------------------------------------------------------------------
+  THE JEWELLERY STORE LONDON - DEDICATED CHRISTMAS LANDING MASTERPIECE
+  Every section and complete content is 100% editable from the Shopify Theme Editor:
+  1. Hero: Santa + Christmas Edit Headline + Trust Hallmarks + Wave Divider
+  2. Category Pods: "Find the Perfect Gift" (6 Pods with custom images, titles, links)
+  3. Featured Collection (Deep Emerald Green): Model Arch + Rotating Atelier Seal + 2x2 Grid
+  4. Curated Keepsakes: Left Editorial + Interactive Tabs + Product Slider
+  5. Dedicated Showcase: The "You Are Loved" Collection (Products Carousel + CTA)
+  6. Dedicated Showcase: The "Venus" Pearl Collection (Solid Gold Atelier + CTA)
+  7. Dedicated Showcase: The "Sovereign" Collection (Power of Self + CTA)
+  8. Dedicated Showcase: Festive Jewellery Sets (Luxury Packaging + CTA)
+  9. Luxury Packaging & Perks: "Gifts That Say More" + 3 Feature Perks
+  10. Reviews & Social Proof: Verified Stats Bar + 3 Photo/Review Pairs + Share the Joy Card
+  -----------------------------------------------------------------------------
+{%- endcomment -%}
+
+<div id="xmas-page-root" class="xmas-exact-page">
+
+  {%- comment -%}
+    Real Dynamic Shopify Collections for Landing Page
+  {%- endcomment -%}
+  {%- assign col_yal = section.settings.yal_collection | default: collections['you-are-loved'] -%}
+  {%- assign col_venus = section.settings.venus_collection | default: collections['venus-pearl-collection'] -%}
+  {%- assign col_sov = section.settings.sov_collection | default: collections['sovereign-the-power-of-self'] -%}
+  {%- assign col_sets = section.settings.sets_collection | default: collections['jewellery-sets'] -%}
+  {%- assign col_horatio = section.settings.horatio_collection | default: collections['horatios-garden-collection'] -%}
+
+  <!-- =========================================================================
+       1. HERO SECTION (Exact Reference Mockup Layout)
+       ========================================================================= -->
+  {%- if section.settings.show_hero -%}
+  <section class="xmas-exact-hero">
+    <!-- Full-Bleed Atmospheric Background Image -->
+    <div class="xmas-exact-hero-bg">
+      {%- if section.settings.hero_bg_image != blank -%}
+        <picture>
+          {%- if section.settings.hero_bg_image_mobile != blank -%}
+            <source media="(max-width: 767px)" srcset="{{ section.settings.hero_bg_image_mobile | image_url: width: 900 }}">
+          {%- endif -%}
+          <img
+            src="{{ section.settings.hero_bg_image | image_url: width: 2400 }}"
+            alt="{{ section.settings.hero_title | escape }} - The Jewellery Store London"
+            class="xmas-exact-hero-bg-img"
+            loading="eager"
+            width="{{ section.settings.hero_bg_image.width }}"
+            height="{{ section.settings.hero_bg_image.height }}"
+          >
+        </picture>
+      {%- else -%}
+        <img
+          src="{{ 'xmas-hero-santa-2024.jpg' | asset_url }}"
+          alt="Santa Claus with The Jewellery Store London Luxury Gift Box"
+          class="xmas-exact-hero-bg-img"
+          width="1920"
+          height="1080"
+          loading="eager"
+        >
+      {%- endif -%}
+      <div class="xmas-exact-hero-overlay"></div>
+    </div>
+
+    <div class="xmas-exact-container xmas-exact-hero-container">
+      <div class="xmas-exact-hero-content">
+        
+        <!-- Luxury Eyebrow -->
+        {%- if section.settings.hero_eyebrow != blank -%}
+          <div class="xmas-exact-hero-eyebrow">
+            <span>{{ section.settings.hero_eyebrow }}</span>
+          </div>
+        {%- endif -%}
+
+        <!-- Main Title: Elevated Editorial Serif -->
+        {%- if section.settings.hero_title != blank -%}
+          <h1 class="xmas-exact-hero-title">
+            {{ section.settings.hero_title }}
+          </h1>
+        {%- endif -%}
+
+        <!-- Bespoke Subtitle -->
+        {%- if section.settings.hero_subtitle != blank -%}
+          <p class="xmas-exact-hero-sub">
+            {{ section.settings.hero_subtitle }}
+          </p>
+        {%- endif -%}
+
+        <!-- Tailored Luxury CTA Button -->
+        {%- if section.settings.hero_btn_text != blank -%}
+          {%- assign hero_btn_href = section.settings.hero_btn_url | default: '/collections/all' -%}
+          {%- assign hero_btn_first_char = hero_btn_href | slice: 0, 1 -%}
+          <div class="xmas-exact-hero-cta">
+            <a href="{{ hero_btn_href }}" class="xmas-exact-btn-gold" {% if hero_btn_first_char == '#' %}data-smooth-scroll{% endif %}>
+              <span>{{ section.settings.hero_btn_text }}</span>
+              <span class="xmas-exact-btn-arrow">&rarr;</span>
+            </a>
+          </div>
+        {%- endif -%}
+
+        <!-- Refined Luxury Hallmarks Row -->
+        {%- if section.settings.hero_trust_1 != blank or section.settings.hero_trust_2 != blank or section.settings.hero_trust_3 != blank -%}
+          <div class="xmas-exact-hero-trust">
+            {%- if section.settings.hero_trust_1 != blank -%}
+              <span class="xmas-exact-trust-text">{{ section.settings.hero_trust_1 }}</span>
+            {%- endif -%}
+            {%- if section.settings.hero_trust_2 != blank -%}
+              <span class="xmas-exact-trust-divider" aria-hidden="true">&bull;</span>
+              <span class="xmas-exact-trust-text">{{ section.settings.hero_trust_2 }}</span>
+            {%- endif -%}
+            {%- if section.settings.hero_trust_3 != blank -%}
+              <span class="xmas-exact-trust-divider" aria-hidden="true">&bull;</span>
+              <span class="xmas-exact-trust-text">{{ section.settings.hero_trust_3 }}</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+      </div>
+    </div>
+
+    <!-- 1. Smooth Organic Wave Transition from Dark Hero into Cream Section with Gold Contour Ribbon -->
+    <div class="xmas-exact-wave-divider xmas-wave-bottom" aria-hidden="true">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="goldWaveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#dfa338" stop-opacity="0.25"/>
+            <stop offset="25%" stop-color="#fce2a6" stop-opacity="0.9"/>
+            <stop offset="65%" stop-color="#dfa338" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#c5a880" stop-opacity="0.3"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,62 C240,127 480,127 720,62 C960,-3 1200,-3 1440,62" fill="none" stroke="url(#goldWaveGrad1)" stroke-width="2.5"></path>
+        <path d="M0,70 C240,135 480,135 720,70 C960,5 1200,5 1440,70 L1440,140 L0,140 Z" fill="#fcfbf9"></path>
+      </svg>
+    </div>
+  </section>
+  {%- endif -%}
+
+  <!-- =========================================================================
+       2. CATEGORY PODS ("Find the Perfect Gift") on Cream Background
+       ========================================================================= -->
+  {%- if section.settings.show_categories -%}
+  <section class="xmas-exact-sec xmas-exact-cat-sec">
+    <div class="xmas-exact-container">
+      
+      <div class="xmas-exact-sec-header">
+        {%- if section.settings.cat_eyebrow != blank -%}
+          <div class="xmas-exact-sec-eyebrow">
+            <span>{{ section.settings.cat_eyebrow }}</span>
+          </div>
+        {%- endif -%}
+        <h2 class="xmas-exact-sec-title">{{ section.settings.cat_title | default: 'Find the Perfect Gift' }}</h2>
+        <p class="xmas-exact-sec-sub">{{ section.settings.cat_subtitle | default: 'From timeless classics to modern favourites, explore jewellery for every moment.' }}</p>
+      </div>
+
+      <!-- 6 Fluid Pods Row -->
+      <div class="xmas-exact-cat-grid">
+        <!-- Pod 1 -->
+        {%- if section.settings.cat1_title != blank -%}
+          <a href="{{ section.settings.cat1_url | default: '/collections/rings' }}" class="xmas-exact-cat-card">
+            <div class="xmas-exact-cat-blob">
+              {%- if section.settings.cat1_img != blank -%}
+                <img src="{{ section.settings.cat1_img | image_url: width: 360 }}" alt="{{ section.settings.cat1_title | escape }}" class="xmas-exact-cat-img" width="160" height="160" loading="lazy">
+              {%- else -%}
+                <img src="{{ 'xmas-cat-rings-hd.jpg' | asset_url }}" alt="{{ section.settings.cat1_title | escape }}" class="xmas-exact-cat-img" width="160" height="160" loading="lazy">
+              {%- endif -%}
+            </div>
+            <span class="xmas-exact-cat-name">{{ section.settings.cat1_title }}</span>
+            <span class="xmas-exact-cat-link">{{ section.settings.cat1_link_text | default: 'Explore &rarr;' }}</span>
+          </a>
+        {%- endif -%}
+
+        <!-- Pod 2 -->
+        {%- if section.settings.cat2_title != blank -%}
+          <a href="{{ section.settings.cat2_url | default: '/collections/necklaces' }}" class="xmas-exact-cat-card">
+            <div class="xmas-exact-cat-blob">
+              {%- if section.settings.cat2_img != blank -%}
+                <img src="{{ section.settings.cat2_img | image_url: width: 360 }}" alt="{{ section.settings.cat2_title | escape }}" class="xmas-exact-cat-img" width="160" height="160" loading="lazy">
+              {%- else -%}
+                <img src="{{ 'xmas-cat-necklaces-hd.jpg' | asset_url }}" alt="{{ section.settings.cat2_title | escape }}" class="xmas-exact-cat-img" width="160" height="160" loading="lazy">
+              {%- endif -%}
+            </div>
+            <span class="xmas-exact-cat-name">{{ section.settings.cat2_title }}</span>
+            <span class="xmas-exact-cat-link">{{ section.settings.cat2_link_text | default: 'Explore &rarr;' }}</span>
+          </a>
+        {%- endif -%}
+
+        <!-- Pod 3 -->
+        {%- if section.settings.cat3_title != blank -%}
+          <a href="{{ section.settings.cat3_url | default: '/collections/earrings' }}" class="xmas-exact-cat-card">
+            <div class="xmas-exact-cat-blob">
+              {%- if section.settings.cat3_img != blank -%}
+                <img src="{{ section.settings.cat3_img | image_url: width: 360 }}" alt="{{ section.settings.cat3_title | escape }}" class="xmas-exact-cat-img" width="160" height="160" loading="lazy">
+              {%- else -%}
+                <img src="{{ 'xmas-cat-earrings-hd.jpg' | asset_url }}" alt="{{ section.settings.cat3_title | escape }}" class="xmas-exact-cat-img" width="160" height="160" loading="lazy">
+              {%- endif -%}
+            </div>
+            <span class="xmas-exact-cat-name">{{ section.settings.cat3_title }}</span>
+            <span class="xmas-exact-cat-link">{{ section.settings.cat3_link_text | default: 'Explore &rarr;' }}</span>
+          </a>
+        {%- endif -%}
+
+        <!-- Pod 4 -->
+        {%- if section.settings.cat4_title != blank -%}
+          <a href="{{ section.settings.cat4_url | default: '/collections/bracelets' }}" class="xmas-exact-cat-card">
+            <div class="xmas-exact-cat-blob">
+              {%- if section.settings.cat4_img != blank -%}
+                <img src="{{ section.settings.cat4_img | image_url: width: 360 }}" alt="{{ section.settings.cat4_title | escape }}" class="xmas-exact-cat-img" width="160" height="160" loading="lazy">
+              {%- else -%}
+                <img src="{{ 'xmas-cat-bracelets-hd.jpg' | asset_url }}" alt="{{ section.settings.cat4_title | escape }}" class="xmas-exact-cat-img" width="160" height="160" loading="lazy">
+              {%- endif -%}
+            </div>
+            <span class="xmas-exact-cat-name">{{ section.settings.cat4_title }}</span>
+            <span class="xmas-exact-cat-link">{{ section.settings.cat4_link_text | default: 'Explore &rarr;' }}</span>
+          </a>
+        {%- endif -%}
+
+        <!-- Pod 5 -->
+        {%- if section.settings.cat5_title != blank -%}
+          <a href="{{ section.settings.cat5_url | default: '/collections/hoop-earrings' }}" class="xmas-exact-cat-card">
+            <div class="xmas-exact-cat-blob">
+              {%- if section.settings.cat5_img != blank -%}
+                <img src="{{ section.settings.cat5_img | image_url: width: 360 }}" alt="{{ section.settings.cat5_title | escape }}" class="xmas-exact-cat-img" width="160" height="160" loading="lazy">
+              {%- else -%}
+                <img src="{{ 'xmas-cat-hoops-hd.jpg' | asset_url }}" alt="{{ section.settings.cat5_title | escape }}" class="xmas-exact-cat-img" width="160" height="160" loading="lazy">
+              {%- endif -%}
+            </div>
+            <span class="xmas-exact-cat-name">{{ section.settings.cat5_title }}</span>
+            <span class="xmas-exact-cat-link">{{ section.settings.cat5_link_text | default: 'Explore &rarr;' }}</span>
+          </a>
+        {%- endif -%}
+
+        <!-- Pod 6 -->
+        {%- if section.settings.cat6_title != blank -%}
+          <a href="{{ section.settings.cat6_url | default: '/collections/all' }}" class="xmas-exact-cat-card">
+            <div class="xmas-exact-cat-blob">
+              {%- if section.settings.cat6_img != blank -%}
+                <img src="{{ section.settings.cat6_img | image_url: width: 360 }}" alt="{{ section.settings.cat6_title | escape }}" class="xmas-exact-cat-img" width="160" height="160" loading="lazy">
+              {%- else -%}
+                <img src="{{ 'xmas-cat-under200-hd.jpg' | asset_url }}" alt="{{ section.settings.cat6_title | escape }}" class="xmas-exact-cat-img" width="160" height="160" loading="lazy">
+              {%- endif -%}
+            </div>
+            <span class="xmas-exact-cat-name">{{ section.settings.cat6_title }}</span>
+            <span class="xmas-exact-cat-link">{{ section.settings.cat6_link_text | default: 'Explore &rarr;' }}</span>
+          </a>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </section>
+  {%- endif -%}
+
+  <!-- =========================================================================
+       3. FEATURED COLLECTION (Deep Emerald Green + Model Arch + 2x2 Grid)
+       ========================================================================= -->
+  {%- if section.settings.show_featured -%}
+  <section class="xmas-exact-sec xmas-exact-emerald-sec">
+    <!-- 2. Smooth Organic Wave Transition from Cream into Dark Emerald with Gold Contour Ribbon -->
+    <div class="xmas-exact-wave-divider xmas-wave-top" aria-hidden="true">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="goldWaveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#dfa338" stop-opacity="0.25"/>
+            <stop offset="35%" stop-color="#fce2a6" stop-opacity="0.9"/>
+            <stop offset="70%" stop-color="#dfa338" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#c5a880" stop-opacity="0.3"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,0 L1440,0 L1440,70 C1200,135 960,135 720,70 C480,5 240,5 0,70 Z" fill="#fcfbf9"></path>
+        <path d="M0,78 C240,13 480,13 720,78 C960,143 1200,143 1440,78" fill="none" stroke="url(#goldWaveGrad2)" stroke-width="2.5"></path>
+      </svg>
+    </div>
+
+    <!-- Festive Starlight Background Atmosphere -->
+    <div class="xmas-emerald-stars" aria-hidden="true">
+      <span class="xmas-emerald-star xmas-star-1">✦</span>
+      <span class="xmas-emerald-star xmas-star-2">✧</span>
+      <span class="xmas-emerald-star xmas-star-3">✦</span>
+      <span class="xmas-emerald-star xmas-star-4">★</span>
+      <span class="xmas-emerald-star xmas-star-5">✧</span>
+      <div class="xmas-emerald-glow-orb xmas-glow-1"></div>
+      <div class="xmas-emerald-glow-orb xmas-glow-2"></div>
+    </div>
+
+    <div class="xmas-exact-container">
+      
+      <div class="xmas-exact-emerald-layout">
+        
+        <!-- Far Left Tagline -->
+        {%- if section.settings.feat_vertical_tag != blank -%}
+          <div class="xmas-exact-emerald-vertical-tag" aria-hidden="true">
+            <span>{{ section.settings.feat_vertical_tag }}</span>
+          </div>
+        {%- endif -%}
+
+        <!-- Model Portrait with Arch Top & Rotating Atelier Seal -->
+        <div class="xmas-exact-model-wrap">
+          <div class="xmas-exact-model-arch">
+            {%- if section.settings.feat_model_img != blank -%}
+              <img
+                src="{{ section.settings.feat_model_img | image_url: width: 600 }}"
+                alt="{{ section.settings.feat_title | escape }}"
+                class="xmas-exact-model-img"
+                width="450"
+                height="600"
+                loading="lazy"
+              >
+            {%- else -%}
+              <img
+                src="{{ 'xmas-feat-model-luxury.jpg' | asset_url }}"
+                alt="Holiday Fine Jewellery Model"
+                class="xmas-exact-model-img"
+                width="450"
+                height="600"
+                loading="lazy"
+              >
+            {%- endif -%}
+          </div>
+
+          <!-- Creative Rotating Atelier Seal Stamp -->
+          <div class="xmas-atelier-seal" aria-hidden="true" title="Handcrafted in London">
+            <svg class="xmas-seal-svg" viewBox="0 0 100 100">
+              <path id="sealPath" d="M 50, 50 m -35, 0 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0" fill="none" />
+              <text font-size="7.5" letter-spacing="2.2" fill="#fce2a6" font-family="'Poppins', sans-serif" font-weight="600">
+                <textPath href="#sealPath" startOffset="0%">
+                  {{ section.settings.feat_seal_text | default: '• THE JEWELLERY STORE • LONDON ATELIER' }}
+                </textPath>
+              </text>
+            </svg>
+            <div class="xmas-seal-star">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#dfa338">
+                <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Editorial Column -->
+        <div class="xmas-exact-emerald-center">
+          <div class="xmas-exact-snowflake-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#dfa338" stroke-width="1.4">
+              <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07l14.14-14.14"/>
+              <circle cx="12" cy="12" r="2.2" fill="#dfa338"/>
+            </svg>
+          </div>
+
+          {%- if section.settings.feat_eyebrow != blank -%}
+            <div class="xmas-exact-emerald-eyebrow">{{ section.settings.feat_eyebrow }}</div>
+          {%- endif -%}
+
+          <h2 class="xmas-exact-emerald-title">
+            {{ section.settings.feat_title | default: 'Moments of Wonder,<br><em>Wrapped in Gold</em>' }}
+          </h2>
+
+          {%- if section.settings.feat_handnote != blank -%}
+            <div class="xmas-emerald-handnote" aria-hidden="true">
+              <span class="xmas-handnote-text">{{ section.settings.feat_handnote }}</span>
+              <span class="xmas-handnote-heart">♡</span>
+            </div>
+          {%- endif -%}
+
+          <p class="xmas-exact-emerald-sub">
+            {{ section.settings.feat_sub | default: 'Discover our handpicked collections, made for the season of giving.' }}
+          </p>
+
+          {%- if section.settings.feat_btn_text != blank -%}
+            {%- assign feat_btn_href = section.settings.feat_url | default: '#xmas-combined-grid' -%}
+            {%- assign feat_btn_first_char = feat_btn_href | slice: 0, 1 -%}
+            <a href="{{ feat_btn_href }}" class="xmas-exact-btn-champagne" {% if feat_btn_first_char == '#' %}data-smooth-scroll{% endif %}>
+              <span>{{ section.settings.feat_btn_text }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+
+        <!-- Right 2x2 Grid of 4 Hero Collections -->
+        <div class="xmas-exact-emerald-cards">
+          <!-- Card 1 -->
+          {%- assign card1_col = section.settings.feat_card1_col | default: col_yal -%}
+          <a href="{{ section.settings.feat_card1_url | default: card1_col.url | default: '/collections/you-are-loved' }}" class="xmas-exact-sub-card">
+            <div class="xmas-exact-sub-card-media">
+              <span class="xmas-sub-card-tag">{{ section.settings.feat_card1_tag | default: '✦ You Are Loved' }}</span>
+              {%- if section.settings.feat_card1_img != blank -%}
+                <img src="{{ section.settings.feat_card1_img | image_url: width: 360 }}" alt="{{ section.settings.feat_card1_title | default: 'You Are Loved' | escape }}" width="220" height="160" loading="lazy">
+              {%- elsif card1_col.products.first.featured_image -%}
+                <img src="{{ card1_col.products.first.featured_image | image_url: width: 360 }}" alt="{{ section.settings.feat_card1_title | default: 'You Are Loved' | escape }}" width="220" height="160" loading="lazy">
+              {%- else -%}
+                <img src="{{ 'xmas-tile-signature.jpg' | asset_url }}" alt="You Are Loved" width="220" height="160" loading="lazy">
+              {%- endif -%}
+            </div>
+            <div class="xmas-exact-sub-card-body">
+              <h4>{{ section.settings.feat_card1_title | default: 'You Are Loved' }}</h4>
+              <span class="xmas-exact-sub-card-link">{{ section.settings.feat_card1_link_text | default: 'Explore Talismans &rarr;' }}</span>
+            </div>
+          </a>
+
+          <!-- Card 2 -->
+          {%- assign card2_col = section.settings.feat_card2_col | default: col_venus -%}
+          <a href="{{ section.settings.feat_card2_url | default: card2_col.url | default: '/collections/venus-pearl-collection' }}" class="xmas-exact-sub-card">
+            <div class="xmas-exact-sub-card-media">
+              <span class="xmas-sub-card-tag">{{ section.settings.feat_card2_tag | default: '✦ Solid Gold Pearls' }}</span>
+              {%- if section.settings.feat_card2_img != blank -%}
+                <img src="{{ section.settings.feat_card2_img | image_url: width: 360 }}" alt="{{ section.settings.feat_card2_title | default: 'Venus Pearl Collection' | escape }}" width="220" height="160" loading="lazy">
+              {%- elsif card2_col.products.first.featured_image -%}
+                <img src="{{ card2_col.products.first.featured_image | image_url: width: 360 }}" alt="{{ section.settings.feat_card2_title | default: 'Venus Pearl Collection' | escape }}" width="220" height="160" loading="lazy">
+              {%- else -%}
+                <img src="{{ 'xmas-tile-timeless.jpg' | asset_url }}" alt="Venus Pearl" width="220" height="160" loading="lazy">
+              {%- endif -%}
+            </div>
+            <div class="xmas-exact-sub-card-body">
+              <h4>{{ section.settings.feat_card2_title | default: 'Venus Pearl Collection' }}</h4>
+              <span class="xmas-exact-sub-card-link">{{ section.settings.feat_card2_link_text | default: 'Explore Pearls &rarr;' }}</span>
+            </div>
+          </a>
+
+          <!-- Card 3 -->
+          {%- assign card3_col = section.settings.feat_card3_col | default: col_sov -%}
+          <a href="{{ section.settings.feat_card3_url | default: card3_col.url | default: '/collections/sovereign-the-power-of-self' }}" class="xmas-exact-sub-card">
+            <div class="xmas-exact-sub-card-media">
+              <span class="xmas-sub-card-tag">{{ section.settings.feat_card3_tag | default: '✦ Power of Self' }}</span>
+              {%- if section.settings.feat_card3_img != blank -%}
+                <img src="{{ section.settings.feat_card3_img | image_url: width: 360 }}" alt="{{ section.settings.feat_card3_title | default: 'The Sovereign' | escape }}" width="220" height="160" loading="lazy">
+              {%- elsif card3_col.products.first.featured_image -%}
+                <img src="{{ card3_col.products.first.featured_image | image_url: width: 360 }}" alt="{{ section.settings.feat_card3_title | default: 'The Sovereign' | escape }}" width="220" height="160" loading="lazy">
+              {%- else -%}
+                <img src="{{ 'xmas-card-everyday.jpg' | asset_url }}" alt="The Sovereign" width="220" height="160" loading="lazy">
+              {%- endif -%}
+            </div>
+            <div class="xmas-exact-sub-card-body">
+              <h4>{{ section.settings.feat_card3_title | default: 'The Sovereign' }}</h4>
+              <span class="xmas-exact-sub-card-link">{{ section.settings.feat_card3_link_text | default: 'Explore Medallions &rarr;' }}</span>
+            </div>
+          </a>
+
+          <!-- Card 4 -->
+          {%- assign card4_col = section.settings.feat_card4_col | default: col_sets -%}
+          <a href="{{ section.settings.feat_card4_url | default: card4_col.url | default: '/collections/jewellery-sets' }}" class="xmas-exact-sub-card">
+            <div class="xmas-exact-sub-card-media">
+              <span class="xmas-sub-card-tag">{{ section.settings.feat_card4_tag | default: '✦ Gift Sets' }}</span>
+              {%- if section.settings.feat_card4_img != blank -%}
+                <img src="{{ section.settings.feat_card4_img | image_url: width: 360 }}" alt="{{ section.settings.feat_card4_title | default: 'Jewellery Sets' | escape }}" width="220" height="160" loading="lazy">
+              {%- elsif card4_col.products.first.featured_image -%}
+                <img src="{{ card4_col.products.first.featured_image | image_url: width: 360 }}" alt="{{ section.settings.feat_card4_title | default: 'Jewellery Sets' | escape }}" width="220" height="160" loading="lazy">
+              {%- else -%}
+                <img src="{{ 'xmas-card-festive.jpg' | asset_url }}" alt="Jewellery Sets" width="220" height="160" loading="lazy">
+              {%- endif -%}
+            </div>
+            <div class="xmas-exact-sub-card-body">
+              <h4>{{ section.settings.feat_card4_title | default: 'Jewellery Sets' }}</h4>
+              <span class="xmas-exact-sub-card-link">{{ section.settings.feat_card4_link_text | default: 'Explore Sets &rarr;' }}</span>
+            </div>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- 3. Smooth Organic Wave Transition from Dark Emerald into Cream Keepsakes with Gold Contour Ribbon -->
+    <div class="xmas-exact-wave-divider xmas-wave-bottom" aria-hidden="true">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="goldWaveGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#dfa338" stop-opacity="0.3"/>
+            <stop offset="40%" stop-color="#fce2a6" stop-opacity="0.9"/>
+            <stop offset="75%" stop-color="#dfa338" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#c5a880" stop-opacity="0.25"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,62 C240,127 480,127 720,62 C960,-3 1200,-3 1440,62" fill="none" stroke="url(#goldWaveGrad3)" stroke-width="2.5"></path>
+        <path d="M0,70 C240,135 480,135 720,70 C960,5 1200,5 1440,70 L1440,140 L0,140 Z" fill="#fcfbf9"></path>
+      </svg>
+    </div>
+  </section>
+  {%- endif -%}
+
+  <!-- =========================================================================
+       4. CURATED FESTIVE KEEPSAKES (Left Editorial + Center Carousel + Right Arch)
+       ========================================================================= -->
+  {%- if section.settings.show_keepsakes -%}
+  <section class="xmas-exact-sec xmas-exact-keepsakes-sec">
+    <div class="xmas-exact-container">
+      
+      <div class="xmas-exact-keepsakes-layout">
+        
+        <!-- Left Editorial Info -->
+        <div class="xmas-exact-keepsakes-left">
+          <div class="xmas-exact-sec-eyebrow" style="text-align: left;">
+            <span>{{ section.settings.keepsake_eyebrow | default: '✦ CURATED FESTIVE KEEPSAKES' }}</span>
+          </div>
+          <h2 class="xmas-exact-keepsakes-title">
+            {{ section.settings.keepsake_title | default: 'Thoughtful. Timeless.<br>Truly Yours.' }}
+          </h2>
+          <p class="xmas-exact-keepsakes-sub">
+            {{ section.settings.keepsake_sub | default: 'Our Christmas edit brings together heartfelt pieces, elegant designs, and meaningful gifts — because the best moments deserve to be remembered.' }}
+          </p>
+
+          <!-- Interactive Collection Filter Tabs -->
+          <div class="xmas-keepsakes-tabs">
+            <button type="button" class="xmas-tab-pill active" data-filter="all">{{ section.settings.keepsake_tab1_label | default: '✦ All Curations' }}</button>
+            <button type="button" class="xmas-tab-pill" data-filter="yal">{{ section.settings.keepsake_tab2_label | default: 'You Are Loved' }}</button>
+            <button type="button" class="xmas-tab-pill" data-filter="venus">{{ section.settings.keepsake_tab3_label | default: 'Venus Pearl' }}</button>
+            <button type="button" class="xmas-tab-pill" data-filter="sovereign">{{ section.settings.keepsake_tab4_label | default: 'The Sovereign' }}</button>
+            <button type="button" class="xmas-tab-pill" data-filter="sets">{{ section.settings.keepsake_tab5_label | default: 'Jewellery Sets' }}</button>
+            <button type="button" class="xmas-tab-pill" data-filter="horatio">{{ section.settings.keepsake_tab6_label | default: "Horatio's Garden" }}</button>
+          </div>
+
+          {%- if section.settings.keepsake_btn_text != blank -%}
+            {%- assign keepsake_btn_href = section.settings.keepsake_btn_url | default: '#xmas-combined-grid' -%}
+            {%- assign keepsake_btn_first_char = keepsake_btn_href | slice: 0, 1 -%}
+            <a href="{{ keepsake_btn_href }}" class="xmas-exact-btn-dark" {% if keepsake_btn_first_char == '#' %}data-smooth-scroll{% endif %}>
+              <span>{{ section.settings.keepsake_btn_text }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+
+        <!-- Center Slider with Dynamic Product Cards from 4 Collections -->
+        <div class="xmas-exact-keepsakes-center">
+          <button type="button" class="xmas-exact-arrow xmas-exact-arrow--prev" id="xmas-prev-btn" aria-label="Previous">&lsaquo;</button>
+          
+          <div class="xmas-exact-cards-track" id="xmas-keepsakes-track">
+            {%- comment -%} 1. You Are Loved Curated Picks {%- endcomment -%}
+            {%- for product in col_yal.products limit: 4 -%}
+              <a href="{{ product.url }}" class="xmas-exact-prod-card" data-category="yal">
+                <div class="xmas-exact-prod-media">
+                  {%- if product.featured_image -%}
+                    <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-main" width="260" height="270" loading="eager">
+                  {%- endif -%}
+                  {%- if product.images.size > 1 -%}
+                    <img src="{{ product.images[1] | image_url: width: 600 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-hover" width="260" height="270" loading="lazy">
+                  {%- endif -%}
+                </div>
+                <div class="xmas-exact-prod-info">
+                  <h4 title="{{ product.title | escape }}">{{ product.title }}</h4>
+                  <div class="xmas-exact-prod-price">{{ product.price | money }}</div>
+                  <div class="xmas-exact-prod-rating">★★★★★</div>
+                </div>
+              </a>
+            {%- endfor -%}
+
+            {%- comment -%} 2. Venus Pearl Curated Picks {%- endcomment -%}
+            {%- for product in col_venus.products limit: 4 -%}
+              <a href="{{ product.url }}" class="xmas-exact-prod-card" data-category="venus">
+                <div class="xmas-exact-prod-media">
+                  {%- if product.featured_image -%}
+                    <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-main" width="260" height="270" loading="eager">
+                  {%- endif -%}
+                  {%- if product.images.size > 1 -%}
+                    <img src="{{ product.images[1] | image_url: width: 600 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-hover" width="260" height="270" loading="lazy">
+                  {%- endif -%}
+                </div>
+                <div class="xmas-exact-prod-info">
+                  <h4 title="{{ product.title | escape }}">{{ product.title }}</h4>
+                  <div class="xmas-exact-prod-price">{{ product.price | money }}</div>
+                  <div class="xmas-exact-prod-rating">★★★★★</div>
+                </div>
+              </a>
+            {%- endfor -%}
+
+            {%- comment -%} 3. Sovereign Curated Picks {%- endcomment -%}
+            {%- for product in col_sov.products limit: 4 -%}
+              <a href="{{ product.url }}" class="xmas-exact-prod-card" data-category="sovereign">
+                <div class="xmas-exact-prod-media">
+                  {%- if product.featured_image -%}
+                    <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-main" width="260" height="270" loading="eager">
+                  {%- endif -%}
+                  {%- if product.images.size > 1 -%}
+                    <img src="{{ product.images[1] | image_url: width: 600 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-hover" width="260" height="270" loading="lazy">
+                  {%- endif -%}
+                </div>
+                <div class="xmas-exact-prod-info">
+                  <h4 title="{{ product.title | escape }}">{{ product.title }}</h4>
+                  <div class="xmas-exact-prod-price">{{ product.price | money }}</div>
+                  <div class="xmas-exact-prod-rating">★★★★★</div>
+                </div>
+              </a>
+            {%- endfor -%}
+
+            {%- comment -%} 4. Jewellery Sets Curated Picks {%- endcomment -%}
+            {%- for product in col_sets.products limit: 4 -%}
+              <a href="{{ product.url }}" class="xmas-exact-prod-card" data-category="sets">
+                <div class="xmas-exact-prod-media">
+                  {%- if product.featured_image -%}
+                    <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-main" width="260" height="270" loading="eager">
+                  {%- endif -%}
+                  {%- if product.images.size > 1 -%}
+                    <img src="{{ product.images[1] | image_url: width: 600 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-hover" width="260" height="270" loading="lazy">
+                  {%- endif -%}
+                </div>
+                <div class="xmas-exact-prod-info">
+                  <h4 title="{{ product.title | escape }}">{{ product.title }}</h4>
+                  <div class="xmas-exact-prod-price">{{ product.price | money }}</div>
+                  <div class="xmas-exact-prod-rating">★★★★★</div>
+                </div>
+              </a>
+            {%- endfor -%}
+
+            {%- comment -%} 5. Horatio's Garden Curated Picks {%- endcomment -%}
+            {%- for product in col_horatio.products limit: 4 -%}
+              <a href="{{ product.url }}" class="xmas-exact-prod-card" data-category="horatio">
+                <div class="xmas-exact-prod-media">
+                  {%- if product.featured_image -%}
+                    <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-main" width="260" height="270" loading="eager">
+                  {%- endif -%}
+                  {%- if product.images.size > 1 -%}
+                    <img src="{{ product.images[1] | image_url: width: 600 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-hover" width="260" height="270" loading="lazy">
+                  {%- endif -%}
+                </div>
+                <div class="xmas-exact-prod-info">
+                  <h4 title="{{ product.title | escape }}">{{ product.title }}</h4>
+                  <div class="xmas-exact-prod-price">{{ product.price | money }}</div>
+                  <div class="xmas-exact-prod-rating">★★★★★</div>
+                </div>
+              </a>
+            {%- endfor -%}
+          </div>
+
+          <button type="button" class="xmas-exact-arrow xmas-exact-arrow--next" id="xmas-next-btn" aria-label="Next">&rsaquo;</button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+  {%- endif -%}
+
+  <!-- =========================================================================
+       5. DEDICATED SHOWCASE: THE "YOU ARE LOVED" COLLECTION
+       ========================================================================= -->
+  {%- if section.settings.show_yal -%}
+  <section class="xmas-exact-sec xmas-showcase-yal-sec">
+    <div class="xmas-contour-band" aria-hidden="true">
+      <div class="xmas-contour-line"></div>
+      <span class="xmas-contour-gem">✦</span>
+      <div class="xmas-contour-line"></div>
+    </div>
+
+    <div class="xmas-exact-container">
+      
+      <!-- Section Header -->
+      <div class="xmas-exact-sec-header">
+        {%- if section.settings.yal_eyebrow != blank -%}
+          <div class="xmas-exact-sec-eyebrow">
+            <span>{{ section.settings.yal_eyebrow }}</span>
+          </div>
+        {%- endif -%}
+        <h2 class="xmas-exact-sec-title">{{ section.settings.yal_title | default: 'The "You Are Loved" Collection' }}</h2>
+        {%- if section.settings.yal_handnote != blank -%}
+          <div class="xmas-emerald-handnote" aria-hidden="true" style="margin: 4px 0 14px 0;">
+            <span class="xmas-handnote-text" style="color: #c5973b;">{{ section.settings.yal_handnote }}</span>
+            <span class="xmas-handnote-heart">♡</span>
+          </div>
+        {%- endif -%}
+        <p class="xmas-exact-sec-sub">
+          {{ section.settings.yal_sub | default: 'Crafted to be an intimate daily embrace of love and reassurance. Hand-engraved with "You Are Loved" and paired with natural iridescent Moonstone and protective Labradorite.' }}
+        </p>
+      </div>
+
+      <!-- Carousel & Dynamic Products Showcase -->
+      <div class="xmas-collection-carousel-wrap" id="xmas-yal-carousel">
+        <button type="button" class="xmas-exact-arrow xmas-exact-arrow--prev" id="xmas-yal-prev" aria-label="Previous">&lsaquo;</button>
+
+        <div class="xmas-collection-track" id="xmas-yal-track">
+          {%- assign yal_limit = section.settings.yal_product_limit | default: 8 -%}
+          {%- for product in col_yal.products limit: yal_limit -%}
+            <div class="xmas-collection-card">
+              <a href="{{ product.url }}" class="xmas-collection-media">
+                {%- if product.featured_image -%}
+                  <img src="{{ product.featured_image | image_url: width: 500 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-main" width="280" height="340" loading="eager">
+                {%- endif -%}
+                {%- if product.images.size > 1 -%}
+                  <img src="{{ product.images[1] | image_url: width: 500 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-hover" width="280" height="340" loading="lazy">
+                {%- endif -%}
+              </a>
+              <div class="xmas-collection-card-body">
+                <h3 class="xmas-collection-title">
+                  <a href="{{ product.url }}">{{ product.title }}</a>
+                </h3>
+                <div class="xmas-collection-price-row">
+                  <span class="xmas-collection-price">{{ product.price | money }}</span>
+                  {%- if product.compare_at_price > product.price -%}
+                    <span class="xmas-collection-compare">{{ product.compare_at_price | money }}</span>
+                  {%- endif -%}
+                </div>
+                <div class="xmas-collection-action">
+                  <a href="{{ product.url }}" class="xmas-collection-btn">{{ section.settings.yal_card_btn | default: 'Explore Talisman &rarr;' }}</a>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <button type="button" class="xmas-exact-arrow xmas-exact-arrow--next" id="xmas-yal-next" aria-label="Next">&rsaquo;</button>
+      </div>
+
+      <!-- Bottom Collection CTA -->
+      {%- if section.settings.yal_footer_btn_text != blank -%}
+        <div class="xmas-collection-footer-cta">
+          <a href="{{ section.settings.yal_footer_btn_url | default: col_yal.url | default: '/collections/you-are-loved' }}" class="xmas-exact-btn-champagne" style="box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+            <span>{{ section.settings.yal_footer_btn_text }}</span>
+          </a>
+        </div>
+      {%- endif -%}
+
+    </div>
+
+    <!-- Smooth Organic Wave Transition from Cashmere Cream into Deep Royal Emerald Venus Section -->
+    <div class="xmas-exact-wave-divider xmas-wave-bottom" aria-hidden="true">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="goldWaveGradYal" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#dfa338" stop-opacity="0.25"/>
+            <stop offset="35%" stop-color="#fce2a6" stop-opacity="0.9"/>
+            <stop offset="70%" stop-color="#dfa338" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#c5a880" stop-opacity="0.3"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,62 C240,127 480,127 720,62 C960,-3 1200,-3 1440,62" fill="none" stroke="url(#goldWaveGradYal)" stroke-width="2.5"></path>
+        <path d="M0,70 C240,135 480,135 720,70 C960,5 1200,5 1440,70 L1440,140 L0,140 Z" fill="#091f16"></path>
+      </svg>
+    </div>
+  </section>
+  {%- endif -%}
+
+  <!-- =========================================================================
+       6. DEDICATED SHOWCASE: THE "VENUS" PEARL COLLECTION (Solid Gold Atelier)
+       ========================================================================= -->
+  {%- if section.settings.show_venus -%}
+  <section class="xmas-exact-sec xmas-showcase-venus-sec">
+    <!-- Festive Starlight Background Atmosphere -->
+    <div class="xmas-emerald-stars" aria-hidden="true">
+      <span class="xmas-emerald-star xmas-star-1">✦</span>
+      <span class="xmas-emerald-star xmas-star-2">✧</span>
+      <span class="xmas-emerald-star xmas-star-3">✦</span>
+      <span class="xmas-emerald-star xmas-star-4">★</span>
+      <span class="xmas-emerald-star xmas-star-5">✧</span>
+      <div class="xmas-emerald-glow-orb xmas-glow-1"></div>
+      <div class="xmas-emerald-glow-orb xmas-glow-2"></div>
+    </div>
+
+    <div class="xmas-exact-container">
+      
+      <!-- Section Header -->
+      <div class="xmas-exact-sec-header" style="color: #ffffff;">
+        {%- if section.settings.venus_eyebrow != blank -%}
+          <div class="xmas-exact-sec-eyebrow" style="color: var(--xmas-gold);">
+            <span>{{ section.settings.venus_eyebrow }}</span>
+          </div>
+        {%- endif -%}
+        <h2 class="xmas-exact-sec-title" style="color: #ffffff;">{{ section.settings.venus_title | default: 'The Venus Pearl Collection' }}</h2>
+        {%- if section.settings.venus_handnote != blank -%}
+          <div class="xmas-emerald-handnote" aria-hidden="true" style="margin: 4px 0 14px 0;">
+            <span class="xmas-handnote-text">{{ section.settings.venus_handnote }}</span>
+            <span class="xmas-handnote-heart">♡</span>
+          </div>
+        {%- endif -%}
+        <p class="xmas-exact-sec-sub" style="color: rgba(255, 255, 255, 0.85);">
+          {{ section.settings.venus_sub | default: 'Inspired by the Roman goddess of love and ocean grace. Organic baroque and Keshi pearls hand-set with genuine Colombian emeralds, deep sapphires, rubies, and diamonds in recycled solid gold.' }}
+        </p>
+      </div>
+
+      <!-- Carousel & Dynamic Products Showcase in Dark Velvet Theme -->
+      <div class="xmas-collection-carousel-wrap" id="xmas-venus-carousel">
+        <button type="button" class="xmas-exact-arrow xmas-exact-arrow--prev xmas-arrow-dark" id="xmas-venus-prev" aria-label="Previous">&lsaquo;</button>
+
+        <div class="xmas-collection-track" id="xmas-venus-track">
+          {%- assign venus_limit = section.settings.venus_product_limit | default: 8 -%}
+          {%- for product in col_venus.products limit: venus_limit -%}
+            <div class="xmas-collection-card xmas-card-dark">
+              <a href="{{ product.url }}" class="xmas-collection-media">
+                {%- if product.featured_image -%}
+                  <img src="{{ product.featured_image | image_url: width: 500 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-main" width="280" height="340" loading="eager">
+                {%- endif -%}
+                {%- if product.images.size > 1 -%}
+                  <img src="{{ product.images[1] | image_url: width: 500 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-hover" width="280" height="340" loading="lazy">
+                {%- endif -%}
+              </a>
+              <div class="xmas-collection-card-body">
+                <h3 class="xmas-collection-title">
+                  <a href="{{ product.url }}" style="color: #ffffff;">{{ product.title }}</a>
+                </h3>
+                <div class="xmas-collection-price-row">
+                  <span class="xmas-collection-price" style="color: #fce2a6;">{{ product.price | money }}</span>
+                  {%- if product.compare_at_price > product.price -%}
+                    <span class="xmas-collection-compare" style="color: rgba(255,255,255,0.5);">{{ product.compare_at_price | money }}</span>
+                  {%- endif -%}
+                </div>
+                <div class="xmas-collection-action">
+                  <a href="{{ product.url }}" class="xmas-collection-btn xmas-btn-dark-gold">{{ section.settings.venus_card_btn | default: 'Discover Venus &rarr;' }}</a>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <button type="button" class="xmas-exact-arrow xmas-exact-arrow--next xmas-arrow-dark" id="xmas-venus-next" aria-label="Next">&rsaquo;</button>
+      </div>
+
+      <!-- Bottom Collection CTA -->
+      {%- if section.settings.venus_footer_btn_text != blank -%}
+        <div class="xmas-collection-footer-cta">
+          <a href="{{ section.settings.venus_footer_btn_url | default: col_venus.url | default: '/collections/venus-pearl-collection' }}" class="xmas-exact-btn-champagne">
+            <span>{{ section.settings.venus_footer_btn_text }}</span>
+          </a>
+        </div>
+      {%- endif -%}
+
+    </div>
+
+    <!-- Smooth Organic Wave Transition from Dark Venus Emerald into Cream Sovereign Section -->
+    <div class="xmas-exact-wave-divider xmas-wave-bottom" aria-hidden="true">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="goldWaveGradVenus" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#dfa338" stop-opacity="0.3"/>
+            <stop offset="40%" stop-color="#fce2a6" stop-opacity="0.9"/>
+            <stop offset="75%" stop-color="#dfa338" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#c5a880" stop-opacity="0.25"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,62 C240,127 480,127 720,62 C960,-3 1200,-3 1440,62" fill="none" stroke="url(#goldWaveGradVenus)" stroke-width="2.5"></path>
+        <path d="M0,70 C240,135 480,135 720,70 C960,5 1200,5 1440,70 L1440,140 L0,140 Z" fill="#fcfbf9"></path>
+      </svg>
+    </div>
+  </section>
+  {%- endif -%}
+
+  <!-- =========================================================================
+       7. DEDICATED SHOWCASE: THE "SOVEREIGN" COLLECTION (Power of Self)
+       ========================================================================= -->
+  {%- if section.settings.show_sovereign -%}
+  <section class="xmas-exact-sec xmas-showcase-sov-sec">
+    <div class="xmas-exact-container">
+      
+      <!-- Section Header -->
+      <div class="xmas-exact-sec-header">
+        {%- if section.settings.sov_eyebrow != blank -%}
+          <div class="xmas-exact-sec-eyebrow">
+            <span>{{ section.settings.sov_eyebrow }}</span>
+          </div>
+        {%- endif -%}
+        <h2 class="xmas-exact-sec-title">{{ section.settings.sov_title | default: 'The Sovereign Collection' }}</h2>
+        {%- if section.settings.sov_handnote != blank -%}
+          <div class="xmas-emerald-handnote" aria-hidden="true" style="margin: 4px 0 14px 0;">
+            <span class="xmas-handnote-text" style="color: #c5973b;">{{ section.settings.sov_handnote }}</span>
+            <span class="xmas-handnote-heart">♡</span>
+          </div>
+        {%- endif -%}
+        <p class="xmas-exact-sec-sub">
+          {{ section.settings.sov_sub | default: 'A declaration of individuality and self-trust. Architectural coin medallions, the iconic Hive hoops, and tactile core bands designed for fearless everyday radiance.' }}
+        </p>
+      </div>
+
+      <!-- Carousel & Dynamic Products Showcase -->
+      <div class="xmas-collection-carousel-wrap" id="xmas-sov-carousel">
+        <button type="button" class="xmas-exact-arrow xmas-exact-arrow--prev" id="xmas-sov-prev" aria-label="Previous">&lsaquo;</button>
+
+        <div class="xmas-collection-track" id="xmas-sov-track">
+          {%- assign sov_limit = section.settings.sov_product_limit | default: 8 -%}
+          {%- for product in col_sov.products limit: sov_limit -%}
+            <div class="xmas-collection-card">
+              <a href="{{ product.url }}" class="xmas-collection-media">
+                {%- if product.featured_image -%}
+                  <img src="{{ product.featured_image | image_url: width: 500 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-main" width="280" height="340" loading="eager">
+                {%- endif -%}
+                {%- if product.images.size > 1 -%}
+                  <img src="{{ product.images[1] | image_url: width: 500 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-hover" width="280" height="340" loading="lazy">
+                {%- endif -%}
+              </a>
+              <div class="xmas-collection-card-body">
+                <h3 class="xmas-collection-title">
+                  <a href="{{ product.url }}">{{ product.title }}</a>
+                </h3>
+                <div class="xmas-collection-price-row">
+                  <span class="xmas-collection-price">{{ product.price | money }}</span>
+                  {%- if product.compare_at_price > product.price -%}
+                    <span class="xmas-collection-compare">{{ product.compare_at_price | money }}</span>
+                  {%- endif -%}
+                </div>
+                <div class="xmas-collection-action">
+                  <a href="{{ product.url }}" class="xmas-collection-btn">{{ section.settings.sov_card_btn | default: 'Explore Design &rarr;' }}</a>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <button type="button" class="xmas-exact-arrow xmas-exact-arrow--next" id="xmas-sov-next" aria-label="Next">&rsaquo;</button>
+      </div>
+
+      <!-- Bottom Collection CTA -->
+      {%- if section.settings.sov_footer_btn_text != blank -%}
+        <div class="xmas-collection-footer-cta">
+          <a href="{{ section.settings.sov_footer_btn_url | default: col_sov.url | default: '/collections/sovereign-the-power-of-self' }}" class="xmas-exact-btn-dark">
+            <span>{{ section.settings.sov_footer_btn_text }}</span>
+          </a>
+        </div>
+      {%- endif -%}
+
+    </div>
+
+    <!-- Smooth Organic Wave Transition from Cream Sovereign into Deep Obsidian Jewellery Sets -->
+    <div class="xmas-exact-wave-divider xmas-wave-bottom" aria-hidden="true">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="goldWaveGradSets" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#dfa338" stop-opacity="0.25"/>
+            <stop offset="35%" stop-color="#fce2a6" stop-opacity="0.9"/>
+            <stop offset="70%" stop-color="#dfa338" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#c5a880" stop-opacity="0.3"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,62 C240,127 480,127 720,62 C960,-3 1200,-3 1440,62" fill="none" stroke="url(#goldWaveGradSets)" stroke-width="2.5"></path>
+        <path d="M0,70 C240,135 480,135 720,70 C960,5 1200,5 1440,70 L1440,140 L0,140 Z" fill="#09160e"></path>
+      </svg>
+    </div>
+  </section>
+  {%- endif -%}
+
+  <!-- =========================================================================
+       8. DEDICATED SHOWCASE: FESTIVE JEWELLERY SETS (Gift Ready Pairings)
+       ========================================================================= -->
+  {%- if section.settings.show_sets -%}
+  <section class="xmas-exact-sec xmas-showcase-sets-sec">
+    <!-- Ambient Festive Sparkles -->
+    <div class="xmas-emerald-stars" aria-hidden="true">
+      <span class="xmas-emerald-star xmas-star-1">✦</span>
+      <span class="xmas-emerald-star xmas-star-3">✧</span>
+      <span class="xmas-emerald-star xmas-star-5">★</span>
+      <div class="xmas-emerald-glow-orb xmas-glow-1"></div>
+    </div>
+
+    <div class="xmas-exact-container">
+      
+      <!-- Section Header -->
+      <div class="xmas-exact-sec-header" style="color: #ffffff;">
+        {%- if section.settings.sets_eyebrow != blank -%}
+          <div class="xmas-exact-sec-eyebrow" style="color: var(--xmas-gold);">
+            <span>{{ section.settings.sets_eyebrow }}</span>
+          </div>
+        {%- endif -%}
+        <h2 class="xmas-exact-sec-title" style="color: #ffffff;">{{ section.settings.sets_title | default: 'Festive Jewellery Sets' }}</h2>
+        {%- if section.settings.sets_handnote != blank -%}
+          <div class="xmas-emerald-handnote" aria-hidden="true" style="margin: 4px 0 14px 0;">
+            <span class="xmas-handnote-text">{{ section.settings.sets_handnote }}</span>
+            <span class="xmas-handnote-heart">♡</span>
+          </div>
+        {%- endif -%}
+        <p class="xmas-exact-sec-sub" style="color: rgba(255, 255, 255, 0.85);">
+          {{ section.settings.sets_sub | default: 'Effortless festive gifting made unforgettable. Each set pairs genuine natural birthstone studs with signature charm necklaces, pre-packaged inside our emerald presentation box with a personalized card.' }}
+        </p>
+      </div>
+
+      <!-- Carousel & Dynamic Products Showcase in Obsidian Green Theme -->
+      <div class="xmas-collection-carousel-wrap" id="xmas-sets-carousel">
+        <button type="button" class="xmas-exact-arrow xmas-exact-arrow--prev xmas-arrow-dark" id="xmas-sets-prev" aria-label="Previous">&lsaquo;</button>
+
+        <div class="xmas-collection-track" id="xmas-sets-track">
+          {%- assign sets_limit = section.settings.sets_product_limit | default: 8 -%}
+          {%- for product in col_sets.products limit: sets_limit -%}
+            <div class="xmas-collection-card xmas-card-dark">
+              <a href="{{ product.url }}" class="xmas-collection-media">
+                {%- if product.featured_image -%}
+                  <img src="{{ product.featured_image | image_url: width: 500 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-main" width="280" height="340" loading="eager">
+                {%- endif -%}
+                {%- if product.images.size > 1 -%}
+                  <img src="{{ product.images[1] | image_url: width: 500 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-hover" width="280" height="340" loading="lazy">
+                {%- endif -%}
+              </a>
+              <div class="xmas-collection-card-body">
+                <h3 class="xmas-collection-title">
+                  <a href="{{ product.url }}" style="color: #ffffff;">{{ product.title }}</a>
+                </h3>
+                <div class="xmas-collection-price-row">
+                  <span class="xmas-collection-price" style="color: #fce2a6;">{{ product.price | money }}</span>
+                  {%- if product.compare_at_price > product.price -%}
+                    <span class="xmas-collection-compare" style="color: rgba(255,255,255,0.5);">{{ product.compare_at_price | money }}</span>
+                  {%- endif -%}
+                </div>
+                <div class="xmas-collection-action">
+                  <a href="{{ product.url }}" class="xmas-collection-btn xmas-btn-dark-gold">{{ section.settings.sets_card_btn | default: 'View Jewellery Set &rarr;' }}</a>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <button type="button" class="xmas-exact-arrow xmas-exact-arrow--next xmas-arrow-dark" id="xmas-sets-next" aria-label="Next">&rsaquo;</button>
+      </div>
+
+      <!-- Bottom Collection CTA -->
+      {%- if section.settings.sets_footer_btn_text != blank -%}
+        <div class="xmas-collection-footer-cta">
+          <a href="{{ section.settings.sets_footer_btn_url | default: col_sets.url | default: '/collections/jewellery-sets' }}" class="xmas-exact-btn-champagne">
+            <span>{{ section.settings.sets_footer_btn_text }}</span>
+          </a>
+        </div>
+      {%- endif -%}
+
+    </div>
+
+    <!-- Festive Gold Contour Ribbon Line Divider into Horatio Showcase -->
+    <div class="xmas-contour-band xmas-contour-band-dark" aria-hidden="true" style="margin-top: 80px;">
+      <div class="xmas-contour-line xmas-line-gold"></div>
+      <span class="xmas-contour-gem">✦</span>
+      <div class="xmas-contour-line xmas-line-gold"></div>
+    </div>
+  </section>
+  {%- endif -%}
+
+  <!-- =========================================================================
+       8B. DEDICATED SHOWCASE: THE HORATIO'S GARDEN COLLECTION (Charity Impact)
+       ========================================================================= -->
+  {%- if section.settings.show_horatio -%}
+  <section class="xmas-exact-sec xmas-showcase-horatio-sec">
+    <!-- Ambient Festive Botanical Sparkles -->
+    <div class="xmas-emerald-stars" aria-hidden="true">
+      <span class="xmas-emerald-star xmas-star-1">✦</span>
+      <span class="xmas-emerald-star xmas-star-3">✧</span>
+      <span class="xmas-emerald-star xmas-star-5">★</span>
+      <div class="xmas-emerald-glow-orb xmas-glow-1"></div>
+    </div>
+
+    <div class="xmas-exact-container">
+      
+      <!-- Section Header -->
+      <div class="xmas-exact-sec-header" style="color: #ffffff;">
+        {%- if section.settings.horatio_eyebrow != blank -%}
+          <div class="xmas-exact-sec-eyebrow" style="color: #a3d9b8;">
+            <span>{{ section.settings.horatio_eyebrow }}</span>
+          </div>
+        {%- endif -%}
+        <h2 class="xmas-exact-sec-title" style="color: #ffffff;">{{ section.settings.horatio_title | default: "The Horatio's Garden Collection" }}</h2>
+        {%- if section.settings.horatio_handnote != blank -%}
+          <div class="xmas-emerald-handnote" aria-hidden="true" style="margin: 4px 0 14px 0;">
+            <span class="xmas-handnote-text">{{ section.settings.horatio_handnote }}</span>
+            <span class="xmas-handnote-heart">♡</span>
+          </div>
+        {%- endif -%}
+        <p class="xmas-exact-sec-sub" style="color: rgba(255, 255, 255, 0.88);">
+          {{ section.settings.horatio_sub | default: "Jewellery with purposeful meaning. Handcrafted botanical forms, acorn talismans, and organic pearls inspired by nature's quiet healing power. For every piece purchased, 25% of net proceeds are donated directly to Horatio’s Garden Charity — helping build restorative gardens in NHS spinal injury centres." }}
+        </p>
+
+        <!-- Charity Net Impact Callout Banner -->
+        <div class="xmas-charity-impact-pill">
+          <span class="xmas-charity-icon">🌿</span>
+          <span class="xmas-charity-text"><strong>25% of Every Purchase Donated</strong> to Horatio’s Garden Charity (NHS Spinal Injury Sanctuaries)</span>
+        </div>
+      </div>
+
+      <!-- Carousel & Dynamic Products Showcase in Forest Sanctuary Theme -->
+      <div class="xmas-collection-carousel-wrap" id="xmas-horatio-carousel">
+        <button type="button" class="xmas-exact-arrow xmas-exact-arrow--prev xmas-arrow-dark" id="xmas-horatio-prev" aria-label="Previous">&lsaquo;</button>
+
+        <div class="xmas-collection-track" id="xmas-horatio-track">
+          {%- assign horatio_limit = section.settings.horatio_product_limit | default: 8 -%}
+          {%- for product in col_horatio.products limit: horatio_limit -%}
+            <div class="xmas-collection-card xmas-card-dark">
+              <a href="{{ product.url }}" class="xmas-collection-media">
+                {%- if product.featured_image -%}
+                  <img src="{{ product.featured_image | image_url: width: 500 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-main" width="280" height="340" loading="eager">
+                {%- endif -%}
+                {%- if product.images.size > 1 -%}
+                  <img src="{{ product.images[1] | image_url: width: 500 }}" alt="{{ product.title | escape }}" class="xmas-prod-img-hover" width="280" height="340" loading="lazy">
+                {%- endif -%}
+              </a>
+              <div class="xmas-collection-card-body">
+                <h3 class="xmas-collection-title">
+                  <a href="{{ product.url }}" style="color: #ffffff;">{{ product.title }}</a>
+                </h3>
+                <div class="xmas-collection-price-row">
+                  <span class="xmas-collection-price" style="color: #fce2a6;">{{ product.price | money }}</span>
+                  {%- if product.compare_at_price > product.price -%}
+                    <span class="xmas-collection-compare" style="color: rgba(255,255,255,0.5);">{{ product.compare_at_price | money }}</span>
+                  {%- endif -%}
+                </div>
+                <div class="xmas-collection-action">
+                  <a href="{{ product.url }}" class="xmas-collection-btn xmas-btn-dark-gold">{{ section.settings.horatio_card_btn | default: 'Support The Cause &rarr;' }}</a>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <button type="button" class="xmas-exact-arrow xmas-exact-arrow--next xmas-arrow-dark" id="xmas-horatio-next" aria-label="Next">&rsaquo;</button>
+      </div>
+
+      <!-- Bottom Collection CTA -->
+      {%- if section.settings.horatio_footer_btn_text != blank -%}
+        <div class="xmas-collection-footer-cta">
+          <a href="{{ section.settings.horatio_footer_btn_url | default: col_horatio.url | default: '/collections/horatios-garden-collection' }}" class="xmas-exact-btn-champagne">
+            <span>{{ section.settings.horatio_footer_btn_text }}</span>
+          </a>
+        </div>
+      {%- endif -%}
+
+    </div>
+
+    <!-- Festive Gold Contour Ribbon Line Divider into Say More -->
+    <div class="xmas-contour-band xmas-contour-band-dark" aria-hidden="true" style="margin-top: 80px;">
+      <div class="xmas-contour-line xmas-line-gold"></div>
+      <span class="xmas-contour-gem">✦</span>
+      <div class="xmas-contour-line xmas-line-gold"></div>
+    </div>
+  </section>
+  {%- endif -%}
+
+  <!-- =========================================================================
+       9. "GIFTS THAT SAY MORE" LUXURY PACKAGING & PERKS BANNER
+       ========================================================================= -->
+  {%- if section.settings.show_packaging -%}
+  <section class="xmas-exact-sec xmas-exact-saymore-sec">
+    <div class="xmas-exact-container">
+      <div class="xmas-exact-saymore-grid">
+        
+        <!-- Left Column: Title & CTA -->
+        <div class="xmas-exact-saymore-left">
+          {%- if section.settings.saymore_eyebrow != blank -%}
+            <div class="xmas-exact-saymore-eyebrow">{{ section.settings.saymore_eyebrow }}</div>
+          {%- endif -%}
+          <h2 class="xmas-exact-saymore-title">
+            {{ section.settings.saymore_title | default: 'Gifts That<br><em>Say More</em>' }}
+          </h2>
+          {%- if section.settings.saymore_sub != blank -%}
+            <p class="xmas-exact-saymore-sub">{{ section.settings.saymore_sub }}</p>
+          {%- endif -%}
+          {%- if section.settings.saymore_btn_text != blank -%}
+            <a href="{{ section.settings.saymore_btn_url | default: '/collections/all-jewellery-sets' }}" class="xmas-exact-btn-outline-gold">
+              <span>{{ section.settings.saymore_btn_text }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+
+        <!-- Center Column: Green Embossed Box & Card Photo -->
+        <div class="xmas-exact-saymore-center">
+          <div class="xmas-exact-packaging-photo-wrap">
+            {%- if section.settings.saymore_img != blank -%}
+              <img
+                src="{{ section.settings.saymore_img | image_url: width: 600 }}"
+                alt="{{ section.settings.saymore_title | escape }} - The Jewellery Store London Luxury Packaging"
+                class="xmas-exact-packaging-img"
+                width="600"
+                height="340"
+                loading="lazy"
+              >
+            {%- else -%}
+              <img
+                src="{{ 'xmas-packaging-say-more.jpg' | asset_url }}"
+                alt="The Jewellery Store London Luxury Packaging"
+                class="xmas-exact-packaging-img"
+                width="600"
+                height="340"
+                loading="lazy"
+              >
+            {%- endif -%}
+          </div>
+        </div>
+
+        <!-- Right Column: Feature Perks -->
+        <div class="xmas-exact-saymore-right">
+          {%- if section.settings.perk1_title != blank -%}
+            <div class="xmas-exact-perk-item">
+              <span class="xmas-exact-perk-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#dfa338" stroke-width="1.6"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </span>
+              <div class="xmas-exact-perk-content">
+                <strong>{{ section.settings.perk1_title }}</strong>
+                {%- if section.settings.perk1_sub != blank -%}<span>{{ section.settings.perk1_sub }}</span>{%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.perk2_title != blank -%}
+            <div class="xmas-exact-perk-item">
+              <span class="xmas-exact-perk-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#dfa338" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </span>
+              <div class="xmas-exact-perk-content">
+                <strong>{{ section.settings.perk2_title }}</strong>
+                {%- if section.settings.perk2_sub != blank -%}<span>{{ section.settings.perk2_sub }}</span>{%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.perk3_title != blank -%}
+            <div class="xmas-exact-perk-item">
+              <span class="xmas-exact-perk-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#dfa338" stroke-width="1.6"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+              </span>
+              <div class="xmas-exact-perk-content">
+                <strong>{{ section.settings.perk3_title }}</strong>
+                {%- if section.settings.perk3_sub != blank -%}<span>{{ section.settings.perk3_sub }}</span>{%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 5. Smooth Organic Wave Transition from Dark Say More into Cream Reviews Section with Gold Contour Ribbon -->
+    <div class="xmas-exact-wave-divider xmas-wave-bottom" aria-hidden="true">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="goldWaveGrad5" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#dfa338" stop-opacity="0.25"/>
+            <stop offset="40%" stop-color="#fce2a6" stop-opacity="0.9"/>
+            <stop offset="75%" stop-color="#dfa338" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#c5a880" stop-opacity="0.3"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,62 C240,127 480,127 720,62 C960,-3 1200,-3 1440,62" fill="none" stroke="url(#goldWaveGrad5)" stroke-width="2.5"></path>
+        <path d="M0,70 C240,135 480,135 720,70 C960,5 1200,5 1440,70 L1440,140 L0,140 Z" fill="#f8f5f1"></path>
+      </svg>
+    </div>
+  </section>
+  {%- endif -%}
+
+  <!-- =========================================================================
+       10. REVIEWS & SOCIAL PROOF ("Over 17,000+ Cherished Gifts Delivered")
+       ========================================================================= -->
+  {%- if section.settings.show_reviews -%}
+  {%- assign dynamic_rating = shop.metafields.judgeme.all_reviews_rating | default: 4.9 | round: 1 -%}
+  {%- assign dynamic_count = shop.metafields.judgeme.all_reviews_count | default: 509 -%}
+
+  <section class="xmas-exact-sec xmas-exact-reviews-sec">
+    <div class="xmas-exact-container">
+      
+      <!-- Section Header -->
+      <div class="xmas-exact-sec-header">
+        {%- if section.settings.reviews_eyebrow != blank -%}
+          <div class="xmas-exact-sec-eyebrow">
+            <span>{{ section.settings.reviews_eyebrow }}</span>
+          </div>
+        {%- endif -%}
+        <h2 class="xmas-exact-sec-title">{{ section.settings.reviews_title | default: 'Over 8,000+ Cherished Gifts Delivered' }}</h2>
+        <p class="xmas-exact-sec-sub">{{ section.settings.reviews_sub | default: 'Rated 4.9★ across 500+ verified Judge.me reviews — real stories from our London boutique community.' }}</p>
+      </div>
+
+      <!-- Real Store Figures Trust Bar (4 Pillars) -->
+      <div class="xmas-exact-reviews-stats">
+        {%- assign raw_val = section.settings.stat1_val | default: dynamic_rating | remove: '/5' -%}
+        <div class="xmas-exact-stat-item">
+          <div class="xmas-exact-stat-stars">★★★★★</div>
+          <div class="xmas-exact-stat-val">{{ raw_val }}<span class="xmas-exact-stat-denom">/5</span></div>
+          <div class="xmas-exact-stat-lbl">{{ section.settings.stat1_lbl | default: 'AVERAGE RATING' }}</div>
+          <div class="xmas-exact-stat-sub">{{ section.settings.stat1_sub | default: 'Verified on Judge.me' }}</div>
+        </div>
+        <div class="xmas-exact-stat-item">
+          <div class="xmas-exact-stat-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#A78B5A" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div class="xmas-exact-stat-val">{{ section.settings.stat2_val | default: '8,000+' }}</div>
+          <div class="xmas-exact-stat-lbl">{{ section.settings.stat2_lbl | default: 'HAPPY CUSTOMERS' }}</div>
+          <div class="xmas-exact-stat-sub">{{ section.settings.stat2_sub | default: 'Across 40+ countries' }}</div>
+        </div>
+        <div class="xmas-exact-stat-item">
+          <div class="xmas-exact-stat-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#A78B5A" stroke-width="1.8"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <div class="xmas-exact-stat-val">{{ section.settings.stat3_val | default: '100%' }}</div>
+          <div class="xmas-exact-stat-lbl">{{ section.settings.stat3_lbl | default: 'BUYER RECOMMEND' }}</div>
+          <div class="xmas-exact-stat-sub">{{ section.settings.stat3_sub | default: 'Verified real feedback' }}</div>
+        </div>
+        <div class="xmas-exact-stat-item">
+          <div class="xmas-exact-stat-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#A78B5A" stroke-width="1.8"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8C10 5 7 5 7 8M12 8C14 5 17 5 17 8"/></svg>
+          </div>
+          <div class="xmas-exact-stat-val">{{ section.settings.stat4_val | default: 'Since 2012' }}</div>
+          <div class="xmas-exact-stat-lbl">{{ section.settings.stat4_lbl | default: 'LONDON ATELIER' }}</div>
+          <div class="xmas-exact-stat-sub">{{ section.settings.stat4_sub | default: '1-Year guarantee on all pieces' }}</div>
+        </div>
+      </div>
+
+      <!-- Carousel Navigation Header -->
+      <div class="xmas-reviews-nav-header">
+        <div class="xmas-reviews-trust-pill">
+          <svg class="xmas-jdgm-star-icon" viewBox="0 0 24 24" width="15" height="15" fill="#BA9806">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+          <span>Verified Customer Reviews on Judge.me</span>
+        </div>
+        <div class="xmas-reviews-arrows">
+          <button type="button" class="xmas-exact-arrow" id="xmas-reviews-prev" aria-label="Previous Reviews">‹</button>
+          <button type="button" class="xmas-exact-arrow" id="xmas-reviews-next" aria-label="Next Reviews">›</button>
+        </div>
+      </div>
+
+      <!-- Real Judge.me Reviews Swipeable Carousel Track -->
+      <div class="xmas-reviews-track-wrapper">
+        <div class="xmas-reviews-track" id="xmas-reviews-track">
+          
+          <!-- Review 1: Jen Clare -->
+          <div class="xmas-rev-slide">
+            <div class="xmas-exact-rev-card xmas-jdgm-card">
+              <div class="xmas-exact-rev-top">
+                <div class="xmas-rev-author-meta">
+                  <div class="xmas-rev-avatar">JC</div>
+                  <div>
+                    <span class="xmas-exact-rev-author">Jen Clare</span>
+                    <span class="xmas-rev-date">Verified Buyer</span>
+                  </div>
+                </div>
+                <div class="xmas-jdgm-badge">
+                  <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Judge.me Verified</span>
+                </div>
+              </div>
+              <div class="xmas-exact-rev-stars">★★★★★</div>
+              <p class="xmas-exact-rev-text">
+                “Absolutely love my ring. Perfect fit. Beautiful packing will be buying more from this site. Thankyou xx”
+              </p>
+              <a href="/products/om-the-sound-of-universe-ring" class="xmas-rev-prod-chip">
+                <img src="https://cdn.shopify.com/s/files/1/0920/2194/8800/files/om-ring.webp?v=1768540972" alt="Om Ring" class="xmas-rev-prod-thumb" width="38" height="38" loading="lazy">
+                <div class="xmas-rev-prod-text">
+                  <span class="xmas-rev-prod-tag">Reviewed Item</span>
+                  <span class="xmas-rev-prod-title">Om, The Sound of Universe, Ring</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Photo 1: Customer Moment -->
+          <div class="xmas-rev-slide xmas-rev-slide--photo">
+            <div class="xmas-exact-rev-photo">
+              {%- if section.settings.photo1_img != blank -%}
+                <img src="{{ section.settings.photo1_img | image_url: width: 600 }}" alt="{{ section.settings.photo1_tag | default: 'Customer Moment' | escape }}" width="600" height="600" loading="lazy">
+              {%- else -%}
+                <img src="{{ 'gifts_editorial_model_2.png' | asset_url }}" alt="Verified Customer Stacking Rings" width="600" height="600" loading="lazy">
+              {%- endif -%}
+              <span class="xmas-exact-rev-phototag">{{ section.settings.photo1_tag | default: '✓ Customer Moment' }}</span>
+            </div>
+          </div>
+
+          <!-- Review 2: Chris Byrne -->
+          <div class="xmas-rev-slide">
+            <div class="xmas-exact-rev-card xmas-jdgm-card">
+              <div class="xmas-exact-rev-top">
+                <div class="xmas-rev-author-meta">
+                  <div class="xmas-rev-avatar">CB</div>
+                  <div>
+                    <span class="xmas-exact-rev-author">Chris Byrne</span>
+                    <span class="xmas-rev-date">Verified Buyer</span>
+                  </div>
+                </div>
+                <div class="xmas-jdgm-badge">
+                  <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Judge.me Verified</span>
+                </div>
+              </div>
+              <div class="xmas-exact-rev-stars">★★★★★</div>
+              <p class="xmas-exact-rev-text">
+                “Super product. First class quality very tasteful design. I would buy this again.”
+              </p>
+              <a href="/products/january-birthstone-jewellery-set-with-garnet-studs-and-pendant-necklace" class="xmas-rev-prod-chip">
+                <img src="https://cdn.shopify.com/s/files/1/0920/2194/8800/files/garnet.png?v=1784727962" alt="January Birthstone Garnet Set" class="xmas-rev-prod-thumb" width="38" height="38" loading="lazy">
+                <div class="xmas-rev-prod-text">
+                  <span class="xmas-rev-prod-tag">Reviewed Item</span>
+                  <span class="xmas-rev-prod-title">January Birthstone Garnet Jewellery Set</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Review 3: Tanya -->
+          <div class="xmas-rev-slide">
+            <div class="xmas-exact-rev-card xmas-jdgm-card">
+              <div class="xmas-exact-rev-top">
+                <div class="xmas-rev-author-meta">
+                  <div class="xmas-rev-avatar">TY</div>
+                  <div>
+                    <span class="xmas-exact-rev-author">Tanya</span>
+                    <span class="xmas-rev-date">Verified Buyer</span>
+                  </div>
+                </div>
+                <div class="xmas-jdgm-badge">
+                  <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Judge.me Verified</span>
+                </div>
+              </div>
+              <div class="xmas-exact-rev-stars">★★★★★</div>
+              <p class="xmas-exact-rev-text">
+                “I have attached a pendant to it and it hangs perfectly. I’ve worn it constantly including showers! Excellent quality with a strong clasp and little motif pendant. Amazing value and well made.”
+              </p>
+              <a href="/products/fine-diamond-cut-curb-chain-in-sterling-silver-14-16-1820-22-24-length" class="xmas-rev-prod-chip">
+                <img src="https://cdn.shopify.com/s/files/1/0920/2194/8800/files/fine-curb.webp?v=1768540976" alt="Fine Diamond Cut Curb Chain" class="xmas-rev-prod-thumb" width="38" height="38" loading="lazy">
+                <div class="xmas-rev-prod-text">
+                  <span class="xmas-rev-prod-tag">Reviewed Item</span>
+                  <span class="xmas-rev-prod-title">Fine Diamond Cut Curb Chain in Silver</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Photo 2: Signature Packaging -->
+          <div class="xmas-rev-slide xmas-rev-slide--photo">
+            <div class="xmas-exact-rev-photo">
+              {%- if section.settings.photo2_img != blank -%}
+                <img src="{{ section.settings.photo2_img | image_url: width: 600 }}" alt="{{ section.settings.photo2_tag | default: 'Signature Packaging' | escape }}" width="600" height="600" loading="lazy">
+              {%- else -%}
+                <img src="{{ 'xmas-packaging-say-more.jpg' | asset_url }}" alt="Signature Keepsake Emerald Gift Box" width="600" height="600" loading="lazy">
+              {%- endif -%}
+              <span class="xmas-exact-rev-phototag">{{ section.settings.photo2_tag | default: '✓ Signature Packaging' }}</span>
+            </div>
+          </div>
+
+          <!-- Review 4: Anita -->
+          <div class="xmas-rev-slide">
+            <div class="xmas-exact-rev-card xmas-jdgm-card">
+              <div class="xmas-exact-rev-top">
+                <div class="xmas-rev-author-meta">
+                  <div class="xmas-rev-avatar">AN</div>
+                  <div>
+                    <span class="xmas-exact-rev-author">Anita</span>
+                    <span class="xmas-rev-date">Verified Buyer</span>
+                  </div>
+                </div>
+                <div class="xmas-jdgm-badge">
+                  <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Judge.me Verified</span>
+                </div>
+              </div>
+              <div class="xmas-exact-rev-stars">★★★★★</div>
+              <p class="xmas-exact-rev-text">
+                “Gorgeous Arrow ring - very happy 😊 The detail and polish is stunning. Arrived in beautiful presentation.”
+              </p>
+              <a href="/products/adjustable-arrow-ring-in-sterling-silver" class="xmas-rev-prod-chip">
+                <img src="https://cdn.shopify.com/s/files/1/0920/2194/8800/files/arrowadj.webp?v=1768541019" alt="Adjustable Arrow Ring" class="xmas-rev-prod-thumb" width="38" height="38" loading="lazy">
+                <div class="xmas-rev-prod-text">
+                  <span class="xmas-rev-prod-tag">Reviewed Item</span>
+                  <span class="xmas-rev-prod-title">Adjustable Arrow Ring in Sterling Silver</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Review 5: Jacqueline -->
+          <div class="xmas-rev-slide">
+            <div class="xmas-exact-rev-card xmas-jdgm-card">
+              <div class="xmas-exact-rev-top">
+                <div class="xmas-rev-author-meta">
+                  <div class="xmas-rev-avatar">JQ</div>
+                  <div>
+                    <span class="xmas-exact-rev-author">Jacqueline</span>
+                    <span class="xmas-rev-date">Verified Buyer</span>
+                  </div>
+                </div>
+                <div class="xmas-jdgm-badge">
+                  <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Judge.me Verified</span>
+                </div>
+              </div>
+              <div class="xmas-exact-rev-stars">★★★★★</div>
+              <p class="xmas-exact-rev-text">
+                “Lovely chain, light, sparkly, carries my keepsake charm very well. Excellent service too.”
+              </p>
+              <a href="/products/fine-diamond-cut-ball-chain-in-sterling-silver-161820-22length" class="xmas-rev-prod-chip">
+                <img src="https://cdn.shopify.com/s/files/1/0920/2194/8800/files/ball-chain-e1629745920403.jpg?v=1768541060" alt="Fine Diamond Cut Ball Chain" class="xmas-rev-prod-thumb" width="38" height="38" loading="lazy">
+                <div class="xmas-rev-prod-text">
+                  <span class="xmas-rev-prod-tag">Reviewed Item</span>
+                  <span class="xmas-rev-prod-title">Fine Diamond Cut Ball Chain in Silver</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Review 6: Carol Clarke -->
+          <div class="xmas-rev-slide">
+            <div class="xmas-exact-rev-card xmas-jdgm-card">
+              <div class="xmas-exact-rev-top">
+                <div class="xmas-rev-author-meta">
+                  <div class="xmas-rev-avatar">CC</div>
+                  <div>
+                    <span class="xmas-exact-rev-author">Carol Clarke</span>
+                    <span class="xmas-rev-date">Verified Buyer</span>
+                  </div>
+                </div>
+                <div class="xmas-jdgm-badge">
+                  <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Judge.me Verified</span>
+                </div>
+              </div>
+              <div class="xmas-exact-rev-stars">★★★★★</div>
+              <p class="xmas-exact-rev-text">
+                “I have ordered 3 necklaces in different sizes, I love them, very pretty & delicate xxx”
+              </p>
+              <a href="/products/fine-belcher-chain-with-ball-in-sterling-silver-161820-22length" class="xmas-rev-prod-chip">
+                <img src="https://cdn.shopify.com/s/files/1/0920/2194/8800/files/belcher-chain.jpg?v=1768541063" alt="Fine Belcher Chain" class="xmas-rev-prod-thumb" width="38" height="38" loading="lazy">
+                <div class="xmas-rev-prod-text">
+                  <span class="xmas-rev-prod-tag">Reviewed Item</span>
+                  <span class="xmas-rev-prod-title">Fine Belcher Chain with Ball in Silver</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Review 7: abi13morley -->
+          <div class="xmas-rev-slide">
+            <div class="xmas-exact-rev-card xmas-jdgm-card">
+              <div class="xmas-exact-rev-top">
+                <div class="xmas-rev-author-meta">
+                  <div class="xmas-rev-avatar">AM</div>
+                  <div>
+                    <span class="xmas-exact-rev-author">abi13morley</span>
+                    <span class="xmas-rev-date">Verified Buyer</span>
+                  </div>
+                </div>
+                <div class="xmas-jdgm-badge">
+                  <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Judge.me Verified</span>
+                </div>
+              </div>
+              <div class="xmas-exact-rev-stars">★★★★★</div>
+              <p class="xmas-exact-rev-text">
+                “Just what I wanted to add to my other pendant on my necklace. Super cute & well made.”
+              </p>
+              <a href="/products/initials-charms-in-gold-vermeil" class="xmas-rev-prod-chip">
+                <img src="https://cdn.shopify.com/s/files/1/0920/2194/8800/files/006_98a22a6e-b8a5-4f93-9e96-ae0f5caf7421.jpg?v=1768540805" alt="Initials Charms" class="xmas-rev-prod-thumb" width="38" height="38" loading="lazy">
+                <div class="xmas-rev-prod-text">
+                  <span class="xmas-rev-prod-tag">Reviewed Item</span>
+                  <span class="xmas-rev-prod-title">Initials Charms in Gold Vermeil</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Review 8: Gerry Dale -->
+          <div class="xmas-rev-slide">
+            <div class="xmas-exact-rev-card xmas-jdgm-card">
+              <div class="xmas-exact-rev-top">
+                <div class="xmas-rev-author-meta">
+                  <div class="xmas-rev-avatar">GD</div>
+                  <div>
+                    <span class="xmas-exact-rev-author">Gerry Dale</span>
+                    <span class="xmas-rev-date">Verified Buyer</span>
+                  </div>
+                </div>
+                <div class="xmas-jdgm-badge">
+                  <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Judge.me Verified</span>
+                </div>
+              </div>
+              <div class="xmas-exact-rev-stars">★★★★★</div>
+              <p class="xmas-exact-rev-text">
+                “Great website. Wonderful service. Unbelievably quick delivery.”
+              </p>
+              <a href="/products/adjustable-arrow-ring-in-sterling-silver" class="xmas-rev-prod-chip">
+                <img src="https://cdn.shopify.com/s/files/1/0920/2194/8800/files/arrowadj.webp?v=1768541019" alt="Adjustable Arrow Ring" class="xmas-rev-prod-thumb" width="38" height="38" loading="lazy">
+                <div class="xmas-rev-prod-text">
+                  <span class="xmas-rev-prod-tag">Reviewed Item</span>
+                  <span class="xmas-rev-prod-title">Adjustable Arrow Ring in Sterling Silver</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Review 9: Maria Jackson -->
+          <div class="xmas-rev-slide">
+            <div class="xmas-exact-rev-card xmas-jdgm-card">
+              <div class="xmas-exact-rev-top">
+                <div class="xmas-rev-author-meta">
+                  <div class="xmas-rev-avatar">MJ</div>
+                  <div>
+                    <span class="xmas-exact-rev-author">Maria Jackson</span>
+                    <span class="xmas-rev-date">Verified Buyer</span>
+                  </div>
+                </div>
+                <div class="xmas-jdgm-badge">
+                  <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <span>Judge.me Verified</span>
+                </div>
+              </div>
+              <div class="xmas-exact-rev-stars">★★★★★</div>
+              <p class="xmas-exact-rev-text">
+                “Really fast delivery and the product is amazing for the price, thank you so much :)”
+              </p>
+              <a href="/products/fine-diamond-cut-curb-chain-in-sterling-silver-14-16-1820-22-24-length" class="xmas-rev-prod-chip">
+                <img src="https://cdn.shopify.com/s/files/1/0920/2194/8800/files/fine-curb.webp?v=1768540976" alt="Fine Diamond Cut Curb Chain" class="xmas-rev-prod-thumb" width="38" height="38" loading="lazy">
+                <div class="xmas-rev-prod-text">
+                  <span class="xmas-rev-prod-tag">Reviewed Item</span>
+                  <span class="xmas-rev-prod-title">Fine Diamond Cut Curb Chain in Silver</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Final Card: Verified Stories #TJSLondon -->
+          <div class="xmas-rev-slide xmas-rev-slide--badge">
+            <div class="xmas-exact-rev-card xmas-exact-rev-badge">
+              <div class="xmas-exact-badge-emblem">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#dfa338" stroke-width="1.6">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+              </div>
+              <div class="xmas-exact-share-script">{{ section.settings.share_title | default: 'Verified Stories' }}</div>
+              <div class="xmas-exact-stat-stars">★★★★★</div>
+              <p class="xmas-exact-share-sub">{{ section.settings.share_sub | default: 'Rated 4.9★ by our London boutique community on Judge.me' }}</p>
+              <span class="xmas-exact-share-tag">{{ section.settings.share_tag | default: '#TJSLondon' }}</span>
+              <a href="{{ section.settings.share_btn_url | default: '/pages/happy-customers' }}" class="xmas-exact-share-btn">
+                <span>{{ section.settings.share_btn_text | default: 'READ ALL REVIEWS' }}</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bottom Judge.me Trust Banner with Direct Link -->
+      <div class="xmas-reviews-footer-trust">
+        <div class="xmas-reviews-footer-left">
+          <div class="xmas-jdgm-logo-badge">
+            <span class="xmas-jdgm-logo-icon">★</span>
+            <span class="xmas-jdgm-logo-text">Judge.me</span>
+          </div>
+          <span class="xmas-reviews-footer-note">Customers rate The Jewellery Store London <strong>{{ dynamic_rating }}/5</strong> based on <strong>{{ dynamic_count }}+ verified reviews</strong></span>
+        </div>
+        <a href="{{ section.settings.share_btn_url | default: '/pages/happy-customers' }}" class="xmas-reviews-footer-link">
+          <span>Read All 500+ Verified Customer Reviews</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+      <!-- Optional Live Judge.me Container -->
+      <div class="xmas-jdgm-live-container" style="display:none;">
+        <div class='jdgm-all-reviews-widget' data-element='all-reviews-page'>
+          {{ shop.metafields.judgeme.all_reviews_page }}
+        </div>
+      </div>
+
+    </div>
+  </section>
+  {%- endif -%}
+
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Alex+Brush&display=swap');
+
+
+  .xmas-exact-page {
+    --xmas-gold: #dfa338;
+    --xmas-gold-light: #f7d794;
+    --xmas-gold-champagne: #c5a880;
+    --xmas-emerald: #0d221a;
+    --xmas-emerald-dark: #071510;
+    --xmas-cream: #fcfbf9;
+    --xmas-cream-alt: #f8f5f1;
+    --xmas-text-dark: #1a1a1a;
+    --xmas-text-muted: #5a4f46;
+    --xmas-serif: 'Playfair Display', Georgia, serif;
+    --xmas-sans: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --xmas-script: 'Alex Brush', cursive, 'Playfair Display', serif;
+
+    background-color: var(--xmas-cream);
+    color: var(--xmas-text-dark);
+    font-family: var(--xmas-sans);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  .xmas-exact-container {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* -------------------------------------------------------------------------
+     1. HERO SECTION
+     ------------------------------------------------------------------------- */
+  .xmas-exact-hero {
+    position: relative;
+    min-height: 780px;
+    padding: 60px 0 155px 0;
+    color: #ffffff;
+    overflow: hidden;
+    background-color: #121814;
+    display: flex;
+    align-items: center;
+  }
+
+  .xmas-exact-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .xmas-exact-hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    display: block;
+  }
+
+  .xmas-exact-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgba(10, 16, 13, 0.94) 0%,
+      rgba(10, 16, 13, 0.84) 30%,
+      rgba(10, 16, 13, 0.35) 46%,
+      rgba(10, 16, 13, 0.0) 58%,
+      rgba(10, 16, 13, 0.0) 86%,
+      rgba(10, 16, 13, 0.25) 100%
+    );
+  }
+
+  .xmas-exact-hero-container {
+    max-width: 1440px;
+    width: 100%;
+    margin-left: 0;
+    margin-right: auto;
+    padding-left: clamp(28px, 7.5vw, 110px);
+    padding-right: 24px;
+  }
+
+  .xmas-exact-hero-content {
+    max-width: 530px;
+    position: relative;
+    z-index: 3;
+    margin-left: 0;
+  }
+
+  .xmas-exact-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--xmas-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.8px;
+    color: #e5c583;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    padding: 7px 16px;
+    background: rgba(229, 197, 131, 0.08);
+    border: 1px solid rgba(229, 197, 131, 0.32);
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .xmas-exact-hero-title {
+    font-family: var(--xmas-serif);
+    font-size: clamp(38px, 4.2vw, 56px);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+    margin: 0 0 20px 0;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+  }
+
+  .xmas-exact-hero-title em {
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .xmas-exact-hero-sub {
+    font-family: var(--xmas-sans);
+    font-size: clamp(14px, 1.1vw, 15.5px);
+    font-weight: 300;
+    line-height: 1.7;
+    letter-spacing: 0.15px;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 32px;
+    max-width: 460px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .xmas-exact-hero-cta {
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .xmas-exact-btn-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 36px;
+    background: linear-gradient(135deg, #dfbe82 0%, #edd8a3 50%, #d4aa5c 100%);
+    color: #121814 !important;
+    font-family: var(--xmas-sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .xmas-exact-btn-gold:hover {
+    background: linear-gradient(135deg, #e8cca0 0%, #f4e4bc 50%, #dfbe82 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  .xmas-exact-btn-arrow {
+    font-size: 15px;
+    transition: transform 0.25s ease;
+  }
+
+  .xmas-exact-btn-gold:hover .xmas-exact-btn-arrow {
+    transform: translateX(4px);
+  }
+
+  /* Refined Luxury Hallmarks Row */
+  .xmas-exact-hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: nowrap;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    margin-top: 8px;
+    max-width: 530px;
+  }
+
+  .xmas-exact-trust-divider {
+    color: #e5c583;
+    font-size: 14px;
+    opacity: 0.65;
+    line-height: 1;
+  }
+
+  .xmas-exact-trust-text {
+    font-family: var(--xmas-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.85);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Suppress global floating clipart baubles on showcase page for clean photography */
+  #tjs-xmas-hangings {
+    display: none !important;
+  }
+
+  /* Organic Wave Divider */
+  .xmas-exact-wave-divider {
+    position: absolute;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 110px;
+    z-index: 4;
+    pointer-events: none;
+    line-height: 0;
+  }
+
+  .xmas-wave-top {
+    top: -1px;
+    bottom: auto;
+  }
+
+  .xmas-wave-bottom {
+    bottom: -1px;
+    top: auto;
+  }
+
+  .xmas-exact-wave-divider svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* -------------------------------------------------------------------------
+     2. CATEGORY PODS ("Find the Perfect Gift")
+     ------------------------------------------------------------------------- */
+  .xmas-exact-cat-sec {
+    padding: 85px 0 95px 0;
+    background-color: var(--xmas-cream);
+  }
+
+  .xmas-exact-sec-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 46px auto;
+  }
+
+  .xmas-exact-sec-eyebrow {
+    font-family: var(--xmas-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #9c8a7d;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .xmas-exact-sec-title {
+    font-family: var(--xmas-serif);
+    font-size: clamp(32px, 3.8vw, 46px);
+    font-weight: 600;
+    color: var(--xmas-text-dark);
+    margin: 0 0 12px 0;
+    line-height: 1.2;
+  }
+
+  .xmas-exact-sec-sub {
+    font-family: var(--xmas-sans);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--xmas-text-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .xmas-exact-cat-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .xmas-exact-cat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .xmas-exact-cat-card:hover {
+    transform: translateY(-6px);
+  }
+
+  /* Soft Organic Cream Fluid Blob Pod */
+  .xmas-exact-cat-blob {
+    width: 150px;
+    height: 150px;
+    border-radius: 48% 52% 63% 37% / 41% 44% 56% 59%;
+    background: #f4efe9;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: all 0.35s ease;
+  }
+
+  .xmas-exact-cat-card:hover .xmas-exact-cat-blob {
+    box-shadow: 0 14px 30px rgba(197, 168, 128, 0.25);
+    background: #f0eae2;
+  }
+
+  .xmas-exact-cat-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    transition: transform 0.4s ease;
+  }
+
+  .xmas-exact-cat-card:hover .xmas-exact-cat-img {
+    transform: scale(1.06);
+  }
+
+  .xmas-exact-cat-name {
+    font-family: var(--xmas-sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    color: var(--xmas-text-dark);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .xmas-exact-cat-link {
+    font-family: var(--xmas-sans);
+    font-size: 11px;
+    font-weight: 400;
+    color: #9c8a7d;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.25s ease;
+  }
+
+  .xmas-exact-cat-card:hover .xmas-exact-cat-link {
+    color: var(--xmas-gold);
+    gap: 7px;
+  }
+
+  /* -------------------------------------------------------------------------
+     3. FEATURED COLLECTION (Deep Emerald Green + Model Arch + 2x2 Grid)
+     ------------------------------------------------------------------------- */
+  .xmas-exact-emerald-sec {
+    background: linear-gradient(135deg, #0d221a 0%, #07150f 100%);
+    color: #ffffff;
+    padding: 135px 0 140px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Festive Ambient Starlight Particles & Glow Orbs */
+  .xmas-emerald-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .xmas-emerald-star {
+    position: absolute;
+    color: var(--xmas-gold);
+    opacity: 0.6;
+    animation: twinkleStar 3.6s ease-in-out infinite alternate;
+  }
+  .xmas-star-1 { top: 10%; left: 8%; font-size: 18px; animation-delay: 0s; }
+  .xmas-star-2 { top: 78%; left: 14%; font-size: 13px; animation-delay: 1.2s; }
+  .xmas-star-3 { top: 18%; left: 46%; font-size: 17px; animation-delay: 0.7s; }
+  .xmas-star-4 { top: 84%; left: 60%; font-size: 14px; animation-delay: 1.8s; }
+  .xmas-star-5 { top: 12%; right: 7%; font-size: 20px; animation-delay: 0.4s; }
+
+  @keyframes twinkleStar {
+    0% { transform: scale(0.85) rotate(0deg); opacity: 0.25; filter: drop-shadow(0 0 2px rgba(223, 163, 56, 0.3)); }
+    50% { transform: scale(1.25) rotate(15deg); opacity: 0.95; filter: drop-shadow(0 0 10px rgba(252, 226, 166, 0.9)); }
+    100% { transform: scale(0.9) rotate(30deg); opacity: 0.35; filter: drop-shadow(0 0 3px rgba(223, 163, 56, 0.4)); }
+  }
+
+  .xmas-emerald-glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    opacity: 0.16;
+    animation: floatGlow 14s ease-in-out infinite alternate;
+  }
+  .xmas-glow-1 {
+    width: 340px;
+    height: 340px;
+    background: radial-gradient(circle, #dfa338 0%, rgba(223, 163, 56, 0) 70%);
+    top: -60px;
+    left: 18%;
+  }
+  .xmas-glow-2 {
+    width: 290px;
+    height: 290px;
+    background: radial-gradient(circle, #fce2a6 0%, rgba(252, 226, 166, 0) 70%);
+    bottom: -50px;
+    right: 12%;
+    animation-delay: -7s;
+  }
+
+  @keyframes floatGlow {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(32px, 24px) scale(1.15); }
+  }
+
+  .xmas-exact-emerald-layout {
+    display: grid;
+    grid-template-columns: 48px 340px 1.1fr 1fr;
+    gap: 36px;
+    align-items: center;
+  }
+
+  /* Vertical Tag on Far Left */
+  .xmas-exact-emerald-vertical-tag {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--xmas-sans);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 3.5px;
+    color: rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .xmas-exact-tag-dash {
+    color: var(--xmas-gold);
+  }
+
+  .xmas-exact-tag-heart {
+    font-style: normal;
+    font-size: 13px;
+    color: var(--xmas-gold);
+    display: inline-block;
+    animation: heartBeat 2.4s ease-in-out infinite;
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 transparent); }
+    50% { transform: scale(1.25); filter: drop-shadow(0 0 6px rgba(223, 163, 56, 0.9)); color: #fff; }
+  }
+
+  /* Model Arch Portrait & Creative Jeweler's Seal */
+  .xmas-exact-model-wrap {
+    position: relative;
+  }
+
+  .xmas-exact-model-arch {
+    width: 100%;
+    height: 480px;
+    border-radius: 170px 170px 16px 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 35px rgba(223, 163, 56, 0.2);
+    border: 1.5px solid rgba(223, 163, 56, 0.4);
+    position: relative;
+  }
+
+  .xmas-exact-model-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .xmas-exact-model-arch:hover .xmas-exact-model-img {
+    transform: scale(1.045);
+  }
+
+  /* Rotating Jeweler's Atelier Seal Badge */
+  .xmas-atelier-seal {
+    position: absolute;
+    bottom: 20px;
+    right: -16px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #1a2f24 0%, #0c1a13 100%);
+    border: 1.5px solid rgba(223, 163, 56, 0.7);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6), 0 0 20px rgba(223, 163, 56, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .xmas-atelier-seal:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 25px rgba(223, 163, 56, 0.55);
+  }
+
+  .xmas-seal-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: rotateSeal 22s linear infinite;
+  }
+
+  @keyframes rotateSeal {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .xmas-seal-star {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: sealStarGleam 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes sealStarGleam {
+    0% { transform: scale(0.9); filter: drop-shadow(0 0 2px rgba(223, 163, 56, 0.5)); }
+    100% { transform: scale(1.15); filter: drop-shadow(0 0 8px rgba(252, 226, 166, 0.95)); }
+  }
+
+  /* Center Editorial */
+  .xmas-exact-emerald-center {
+    padding-left: 10px;
+  }
+
+  .xmas-exact-snowflake-icon {
+    margin-bottom: 14px;
+    display: inline-block;
+  }
+
+  .xmas-exact-snowflake-icon svg {
+    animation: rotateSnowflake 24s linear infinite;
+    filter: drop-shadow(0 0 8px rgba(223, 163, 56, 0.7));
+  }
+
+  @keyframes rotateSnowflake {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.08); }
+    100% { transform: rotate(360deg) scale(1); }
+  }
+
+  .xmas-exact-emerald-eyebrow {
+    font-family: var(--xmas-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--xmas-gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .xmas-exact-emerald-title {
+    font-family: var(--xmas-serif);
+    font-size: clamp(32px, 3.6vw, 46px);
+    font-weight: 600;
+    line-height: 1.18;
+    color: #ffffff;
+    margin: 0 0 16px 0;
+  }
+
+  .xmas-exact-emerald-title em {
+    font-family: var(--xmas-serif);
+    font-style: italic;
+    font-weight: 500;
+    color: #fce2a6;
+  }
+
+  .xmas-exact-emerald-sub {
+    font-family: var(--xmas-sans);
+    font-size: 14.5px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.65;
+    margin: 0 0 18px 0;
+    max-width: 360px;
+  }
+
+  /* Artistic Hand-drawn Note */
+  .xmas-emerald-handnote {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: -6px 0 16px 0;
+    font-family: var(--xmas-script);
+    font-size: 23px;
+    color: #fce2a6;
+    transform: rotate(-2deg);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  }
+
+  .xmas-handnote-heart {
+    font-style: normal;
+    color: var(--xmas-gold);
+    font-size: 20px;
+    display: inline-block;
+    animation: heartBeat 2s ease-in-out infinite;
+  }
+
+  .xmas-exact-btn-champagne {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 34px;
+    background: #fce2a6;
+    color: #121814 !important;
+    font-family: var(--xmas-sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 999px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 6px 20px rgba(223, 163, 56, 0.25);
+  }
+
+  .xmas-exact-btn-champagne::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.6),
+      transparent
+    );
+    transition: left 0.6s ease;
+  }
+
+  .xmas-exact-btn-champagne:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(223, 163, 56, 0.45);
+  }
+
+  .xmas-exact-btn-champagne:hover::before {
+    left: 100%;
+  }
+
+  /* Right 2x2 Grid of Cards with Chic Tags & Light Glint */
+  .xmas-exact-emerald-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .xmas-exact-sub-card {
+    display: block;
+    text-decoration: none;
+    background: rgba(18, 32, 25, 0.88);
+    border: 1px solid rgba(223, 163, 56, 0.25);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+  }
+
+  .xmas-exact-sub-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(223, 163, 56, 0.7);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 15px rgba(223, 163, 56, 0.25);
+  }
+
+  .xmas-exact-sub-card-media {
+    width: 100%;
+    height: 135px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .xmas-sub-card-tag {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(10, 24, 18, 0.88);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: #fce2a6;
+    border: 1px solid rgba(223, 163, 56, 0.5);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-family: var(--xmas-sans);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    z-index: 2;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .xmas-exact-sub-card:hover .xmas-sub-card-tag {
+    background: #dfa338;
+    color: #121814;
+    border-color: #dfa338;
+    transform: scale(1.05);
+  }
+
+  .xmas-exact-sub-card-media::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 245, 220, 0.45) 50%,
+      transparent 100%
+    );
+    transform: skewX(-25deg);
+    transition: left 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .xmas-exact-sub-card:hover .xmas-exact-sub-card-media::after {
+    left: 150%;
+  }
+
+  .xmas-exact-sub-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .xmas-exact-sub-card:hover .xmas-exact-sub-card-media img {
+    transform: scale(1.08);
+  }
+
+  .xmas-exact-sub-card-body {
+    padding: 12px 14px;
+  }
+
+  .xmas-exact-sub-card-body h4 {
+    font-family: var(--xmas-sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0 0 4px 0;
+  }
+
+  .xmas-exact-sub-card-link {
+    font-family: var(--xmas-sans);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--xmas-gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: gap 0.25s ease, color 0.25s ease;
+  }
+
+  .xmas-exact-sub-card:hover .xmas-exact-sub-card-link {
+    gap: 7px;
+    color: #ffd685;
+  }
+
+  /* -------------------------------------------------------------------------
+     4. CURATED FESTIVE KEEPSAKES (Left Editorial + Right Product Carousel)
+     ------------------------------------------------------------------------- */
+  .xmas-exact-keepsakes-sec {
+    padding: 85px 0 95px 0;
+    background-color: var(--xmas-cream);
+    overflow: hidden;
+  }
+
+  .xmas-exact-keepsakes-layout {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+
+  .xmas-exact-keepsakes-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .xmas-exact-keepsakes-title {
+    font-family: var(--xmas-serif);
+    font-size: clamp(32px, 3.2vw, 44px);
+    font-weight: 600;
+    color: var(--xmas-text-dark);
+    margin: 0 0 16px 0;
+    line-height: 1.18;
+    letter-spacing: -0.3px;
+  }
+
+  .xmas-exact-keepsakes-sub {
+    font-family: var(--xmas-sans);
+    font-size: 14.5px;
+    font-weight: 400;
+    color: var(--xmas-text-muted);
+    line-height: 1.65;
+    margin: 0 0 24px 0;
+  }
+
+  /* Interactive Collection Tabs */
+  .xmas-keepsakes-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .xmas-tab-pill {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: #4a3e35;
+    font-family: var(--xmas-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    outline: none;
+  }
+
+  .xmas-tab-pill:hover {
+    border-color: var(--xmas-gold);
+    color: #121814;
+    transform: translateY(-1px);
+  }
+
+  .xmas-tab-pill.active {
+    background: #111a14;
+    color: #ffffff;
+    border-color: #111a14;
+    box-shadow: 0 4px 12px rgba(17, 26, 20, 0.2);
+  }
+
+  .xmas-exact-btn-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: #111a14;
+    color: #ffffff !important;
+    font-family: var(--xmas-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 999px;
+    transition: all 0.3s ease;
+    width: fit-content;
+  }
+
+  .xmas-exact-btn-dark:hover {
+    background: var(--xmas-gold);
+    color: #111a14 !important;
+    transform: translateY(-2px);
+  }
+
+  /* Center Product Carousel Track */
+  .xmas-exact-keepsakes-center {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .xmas-exact-cards-track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 10px 0 18px 0;
+  }
+
+  .xmas-exact-cards-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .xmas-exact-prod-card {
+    flex: 0 0 calc((100% - 32px) / 3);
+    width: calc((100% - 32px) / 3);
+    max-width: calc((100% - 32px) / 3);
+    scroll-snap-align: start;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .xmas-exact-prod-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+    border-color: rgba(223, 163, 56, 0.4);
+  }
+
+  .xmas-exact-prod-media {
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+    background: #fbf9f6;
+    position: relative;
+  }
+
+  .xmas-card-badge-pill {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(17, 26, 20, 0.92);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #fce2a6;
+    border: 1px solid rgba(223, 163, 56, 0.45);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-family: var(--xmas-sans);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .xmas-prod-img-main {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+  }
+
+  .xmas-prod-img-hover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    z-index: 2;
+  }
+
+  .xmas-exact-prod-card:hover .xmas-prod-img-hover {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+
+  .xmas-exact-prod-card:hover .xmas-prod-img-main {
+    transform: scale(1.06);
+  }
+
+  .xmas-exact-prod-info {
+    padding: 14px 16px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    text-align: left;
+  }
+
+  .xmas-exact-prod-info h4 {
+    font-family: var(--xmas-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--xmas-text-dark);
+    margin: 0 0 6px 0;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 37px;
+  }
+
+  .xmas-exact-prod-price {
+    font-family: var(--xmas-sans);
+    font-size: 15px;
+    font-weight: 700;
+    color: #111a14;
+    margin-bottom: 6px;
+    letter-spacing: 0.2px;
+  }
+
+  .xmas-exact-prod-rating {
+    font-size: 11.5px;
+    color: #dfa338;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .xmas-rating-count {
+    color: #7a7068;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  /* Carousel Arrows */
+  .xmas-exact-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1.5px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 26px;
+    line-height: 1;
+    color: #111a14;
+    z-index: 10;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .xmas-exact-arrow:hover {
+    background: #111a14;
+    color: #ffffff;
+    border-color: #111a14;
+    transform: translateY(-50%) scale(1.08);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+  }
+
+  .xmas-exact-arrow--prev {
+    left: -20px;
+  }
+
+  .xmas-exact-arrow--next {
+    right: -20px;
+  }
+
+  /* 5 Pagination Dots */
+  .xmas-exact-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .xmas-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #d8cfc5;
+    transition: all 0.25s ease;
+  }
+
+  .xmas-dot.active {
+    background: #111a14;
+    width: 18px;
+    border-radius: 999px;
+  }
+
+  /* Right Side Arch Frame */
+  .xmas-exact-arch-frame {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    border-radius: 190px 190px 20px 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(197, 168, 128, 0.4);
+  }
+
+  .xmas-exact-arch-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .xmas-exact-arch-badge {
+    position: absolute;
+    top: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(197, 168, 128, 0.45);
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    pointer-events: none;
+  }
+
+  .xmas-exact-arch-badge span {
+    font-family: var(--xmas-sans);
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    color: #241c16;
+    line-height: 1.25;
+  }
+
+  /* -------------------------------------------------------------------------
+     DELICATE GOLD CONTOUR RIBBON BANDS
+     ------------------------------------------------------------------------- */
+  .xmas-contour-band {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px 0;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .xmas-contour-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(223, 163, 56, 0.45), transparent);
+  }
+
+  .xmas-line-gold {
+    background: linear-gradient(90deg, transparent, rgba(252, 226, 166, 0.6), transparent);
+  }
+
+  .xmas-contour-gem {
+    color: var(--xmas-gold);
+    font-size: 14px;
+    filter: drop-shadow(0 0 6px rgba(223, 163, 56, 0.4));
+  }
+
+  .xmas-contour-band-dark .xmas-contour-gem {
+    color: #fce2a6;
+    filter: drop-shadow(0 0 8px rgba(252, 226, 166, 0.8));
+  }
+
+  /* -------------------------------------------------------------------------
+     COLLECTION SHOWCASE SECTIONS COMMON STYLING
+     ------------------------------------------------------------------------- */
+  .xmas-showcase-yal-sec {
+    background-color: #faf7f2;
+    padding: 70px 0 140px 0;
+    position: relative;
+  }
+
+  .xmas-showcase-venus-sec {
+    background: linear-gradient(135deg, #091f16 0%, #05130d 100%);
+    color: #ffffff;
+    padding: 130px 0 140px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .xmas-showcase-sov-sec {
+    background-color: var(--xmas-cream);
+    padding: 85px 0 140px 0;
+    position: relative;
+  }
+
+  .xmas-showcase-sets-sec {
+    background: linear-gradient(135deg, #09160e 0%, #050e09 100%);
+    color: #ffffff;
+    padding: 130px 0 110px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .xmas-showcase-horatio-sec {
+    background: linear-gradient(135deg, #0c1f15 0%, #05110a 100%);
+    color: #ffffff;
+    padding: 130px 0 110px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .xmas-charity-impact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(163, 217, 184, 0.12);
+    border: 1px solid rgba(163, 217, 184, 0.35);
+    border-radius: 50px;
+    padding: 10px 22px;
+    margin: 18px auto 0 auto;
+    font-family: var(--xmas-sans);
+    font-size: 13.5px;
+    color: #c9ebd7;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  }
+
+  .xmas-charity-impact-pill strong {
+    color: #fce2a6;
+  }
+
+  .xmas-charity-icon {
+    font-size: 16px;
+  }
+
+  /* -------------------------------------------------------------------------
+     REUSABLE LUXURY COLLECTION CAROUSEL & CARDS
+     ------------------------------------------------------------------------- */
+  .xmas-collection-carousel-wrap {
+    position: relative;
+    margin: 20px 0 40px 0;
+  }
+
+  .xmas-collection-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 14px 0 24px 0;
+  }
+
+  .xmas-collection-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .xmas-collection-card {
+    flex: 0 0 calc((100% - 60px) / 4);
+    width: calc((100% - 60px) / 4);
+    max-width: calc((100% - 60px) / 4);
+    scroll-snap-align: start;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+    position: relative;
+  }
+
+  .xmas-collection-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Dark Theme Card Variant for Venus & Sets */
+  .xmas-card-dark {
+    background: rgba(14, 28, 20, 0.85);
+    border: 1px solid rgba(223, 163, 56, 0.28);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  .xmas-card-dark:hover {
+    border-color: rgba(223, 163, 56, 0.7);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(223, 163, 56, 0.25);
+  }
+
+  /* Card Media / Image */
+  .xmas-collection-media {
+    position: relative;
+    width: 100%;
+    height: 290px;
+    overflow: hidden;
+    background: #f7f5f2;
+    display: block;
+    text-decoration: none;
+  }
+
+  .xmas-card-dark .xmas-collection-media {
+    background: #0d1e16;
+  }
+
+  .xmas-collection-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .xmas-collection-card:hover .xmas-collection-media img {
+    transform: scale(1.06);
+  }
+
+  /* Micro Tags on Card */
+  .xmas-collection-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: #121814;
+    font-family: var(--xmas-sans);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(223, 163, 56, 0.4);
+    z-index: 3;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .xmas-tag-gold {
+    background: rgba(10, 24, 18, 0.92);
+    color: #fce2a6;
+    border-color: rgba(223, 163, 56, 0.5);
+  }
+
+  /* Card Body */
+  .xmas-collection-card-body {
+    padding: 16px 14px 18px 14px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between;
+  }
+
+  .xmas-collection-spec {
+    font-family: var(--xmas-sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #9c8a7d;
+    margin-bottom: 6px;
+  }
+
+  .xmas-collection-title {
+    font-family: var(--xmas-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0 0 10px 0;
+  }
+
+  .xmas-collection-title a {
+    color: var(--xmas-text-dark);
+    text-decoration: none;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color 0.25s ease;
+  }
+
+  .xmas-collection-card:hover .xmas-collection-title a {
+    color: var(--xmas-gold);
+  }
+
+  .xmas-collection-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .xmas-collection-price {
+    font-family: var(--xmas-sans);
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+
+  .xmas-collection-compare {
+    font-family: var(--xmas-sans);
+    font-size: 12.5px;
+    color: #9c8a7d;
+    text-decoration: line-through;
+  }
+
+  .xmas-collection-action {
+    margin-top: auto;
+  }
+
+  .xmas-collection-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 10px 14px;
+    background: #f7f4ee;
+    color: #121814 !important;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
+    font-family: var(--xmas-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+
+  .xmas-collection-btn:hover {
+    background: #111a14;
+    color: #ffffff !important;
+    border-color: #111a14;
+  }
+
+  .xmas-btn-dark-gold {
+    background: rgba(223, 163, 56, 0.12);
+    color: #fce2a6 !important;
+    border-color: rgba(223, 163, 56, 0.4);
+  }
+
+  .xmas-btn-dark-gold:hover {
+    background: #dfa338;
+    color: #121814 !important;
+    border-color: #dfa338;
+    box-shadow: 0 4px 14px rgba(223, 163, 56, 0.4);
+  }
+
+  /* Dark Arrow Buttons */
+  .xmas-arrow-dark {
+    background: rgba(17, 26, 20, 0.95);
+    color: #fce2a6;
+    border: 1px solid rgba(223, 163, 56, 0.4);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  }
+
+  .xmas-arrow-dark:hover {
+    background: #dfa338;
+    color: #121814;
+    border-color: #dfa338;
+  }
+
+  /* Section Bottom CTA */
+  .xmas-collection-footer-cta {
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  /* -------------------------------------------------------------------------
+     5. "GIFTS THAT SAY MORE" LUXURY PACKAGING & PERKS BANNER
+     ------------------------------------------------------------------------- */
+  .xmas-exact-saymore-sec {
+    position: relative;
+    padding: 75px 0 145px 0;
+    background: linear-gradient(135deg, #09160e 0%, #0d1711 100%);
+    color: #ffffff;
+    overflow: hidden;
+  }
+
+  .xmas-exact-saymore-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1.6fr 1.15fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .xmas-exact-saymore-eyebrow {
+    font-family: var(--xmas-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3.5px;
+    color: var(--xmas-gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .xmas-exact-saymore-title {
+    font-family: var(--xmas-serif);
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 600;
+    line-height: 1.15;
+    color: #ffffff;
+    margin: 0 0 12px 0;
+  }
+
+  .xmas-exact-saymore-title em {
+    font-family: var(--xmas-serif);
+    font-style: italic;
+    color: #fce2a6;
+    font-weight: 500;
+  }
+
+  .xmas-exact-saymore-sub {
+    font-family: var(--xmas-sans);
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.75);
+    letter-spacing: 0.05em;
+    margin: 0 0 28px 0;
+  }
+
+  .xmas-exact-btn-outline-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    background: transparent;
+    color: #ffffff !important;
+    border: 1px solid var(--xmas-gold);
+    border-radius: 999px;
+    font-family: var(--xmas-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .xmas-exact-btn-outline-gold:hover {
+    background: var(--xmas-gold);
+    color: #121814 !important;
+    transform: translateY(-2px);
+  }
+
+  /* Packaging Photo */
+  .xmas-exact-packaging-photo-wrap {
+    width: 100%;
+    height: 320px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(223, 163, 56, 0.25);
+  }
+
+  .xmas-exact-packaging-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Right Column Perks */
+  .xmas-exact-saymore-right {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .xmas-exact-perk-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .xmas-exact-perk-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(223, 163, 56, 0.12);
+    border: 1px solid rgba(223, 163, 56, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .xmas-exact-perk-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .xmas-exact-perk-content strong {
+    font-family: var(--xmas-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 2px;
+  }
+
+  .xmas-exact-perk-content span {
+    font-family: var(--xmas-sans);
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  /* -------------------------------------------------------------------------
+     6. REVIEWS & SOCIAL PROOF (Real Store Figures & Verified Customer Reviews)
+     ------------------------------------------------------------------------- */
+  .xmas-exact-reviews-sec {
+    padding: 105px 0 110px 0;
+    background-color: var(--xmas-cream-alt);
+  }
+
+  /* Real Store Figures Trust Bar */
+  .xmas-exact-reviews-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 38px;
+  }
+
+  .xmas-exact-stat-item {
+    background: #ffffff;
+    border: 1px solid rgba(223, 163, 56, 0.22);
+    border-radius: 12px;
+    padding: 22px 18px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .xmas-exact-stat-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(223, 163, 56, 0.12);
+  }
+
+  .xmas-exact-stat-stars {
+    color: #dfa338;
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+    line-height: 1;
+  }
+
+  .xmas-exact-stat-icon {
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .xmas-exact-stat-val {
+    font-family: var(--xmas-serif);
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--xmas-text-dark);
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+
+  .xmas-exact-stat-denom {
+    font-size: 14px;
+    font-weight: 400;
+    color: #8c7b70;
+  }
+
+  .xmas-exact-stat-lbl {
+    font-family: var(--xmas-sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #8c7b70;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .xmas-exact-stat-sub {
+    font-family: var(--xmas-sans);
+    font-size: 11.5px;
+    font-weight: 400;
+    color: #5a4f46;
+  }
+
+  /* Judge.me Reviews Header & Trust Pill */
+  .xmas-reviews-nav-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .xmas-reviews-trust-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid rgba(223, 163, 56, 0.35);
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-family: var(--xmas-sans);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--xmas-text-dark);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  }
+
+  .xmas-reviews-arrows {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Carousel Track Wrapper */
+  .xmas-reviews-track-wrapper {
+    position: relative;
+    overflow: hidden;
+    margin: 0 -8px;
+    padding: 8px 8px 16px 8px;
+  }
+
+  .xmas-reviews-track {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 4px;
+  }
+
+  .xmas-reviews-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .xmas-rev-slide {
+    flex: 0 0 320px;
+    width: 320px;
+    max-width: 320px;
+    display: flex;
+  }
+
+  .xmas-rev-slide--photo {
+    flex: 0 0 260px;
+    width: 260px;
+    max-width: 260px;
+  }
+
+  .xmas-rev-slide--badge {
+    flex: 0 0 280px;
+    width: 280px;
+    max-width: 280px;
+  }
+
+  .xmas-jdgm-card {
+    width: 100%;
+    min-height: 290px;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(223, 163, 56, 0.22);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .xmas-jdgm-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(223, 163, 56, 0.12);
+    border-color: rgba(223, 163, 56, 0.5);
+  }
+
+  .xmas-rev-author-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .xmas-rev-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0d221a 0%, #1e4537 100%);
+    color: #dfa338;
+    font-family: var(--xmas-sans);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(223, 163, 56, 0.35);
+    flex-shrink: 0;
+  }
+
+  .xmas-rev-date {
+    display: block;
+    font-size: 10px;
+    color: #8c7b70;
+    font-family: var(--xmas-sans);
+  }
+
+  .xmas-jdgm-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fbf7ee;
+    color: #BA9806;
+    border: 1px solid rgba(186, 152, 6, 0.3);
+    font-family: var(--xmas-sans);
+    font-size: 9.5px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .xmas-rev-prod-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(248, 245, 241, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 10px;
+    padding: 8px 12px;
+    text-decoration: none;
+    margin-top: 14px;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .xmas-rev-prod-chip:hover {
+    background: #ffffff;
+    border-color: rgba(223, 163, 56, 0.4);
+    transform: translateY(-1px);
+  }
+
+  .xmas-rev-prod-thumb {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #f0ebe4;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .xmas-rev-prod-text {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .xmas-rev-prod-tag {
+    font-family: var(--xmas-sans);
+    font-size: 8.5px;
+    font-weight: 600;
+    color: #8c7b70;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+
+  .xmas-rev-prod-title {
+    font-family: var(--xmas-sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--xmas-text-dark);
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .xmas-exact-rev-photo {
+    height: 100%;
+    min-height: 290px;
+    width: 100%;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .xmas-exact-rev-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .xmas-exact-rev-photo:hover img {
+    transform: scale(1.04);
+  }
+
+  .xmas-exact-rev-phototag {
+    position: absolute;
+    bottom: 12px;
+    left: 10px;
+    right: 10px;
+    background: rgba(13, 34, 26, 0.88);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: #ffffff;
+    font-family: var(--xmas-sans);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    text-align: center;
+    border: 1px solid rgba(223, 163, 56, 0.35);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .xmas-exact-rev-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .xmas-exact-rev-stars {
+    color: #BA9806;
+    font-size: 14px;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .xmas-exact-rev-text {
+    font-family: var(--xmas-sans);
+    font-size: 12.5px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #2b231d;
+    margin: 0 0 12px 0;
+    flex-grow: 1;
+  }
+
+  .xmas-exact-rev-author {
+    font-family: var(--xmas-sans);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--xmas-text-dark);
+  }
+
+  .xmas-exact-rev-badge {
+    background: #ffffff;
+    border: 1px solid rgba(223, 163, 56, 0.45);
+    border-radius: 14px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(223, 163, 56, 0.12);
+    width: 100%;
+    min-height: 290px;
+  }
+
+  .xmas-exact-badge-emblem {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .xmas-exact-share-script {
+    font-family: var(--xmas-script);
+    font-size: 32px;
+    color: var(--xmas-gold);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .xmas-exact-share-sub {
+    font-family: var(--xmas-sans);
+    font-size: 11.5px;
+    font-weight: 400;
+    color: #6a5e55;
+    margin: 8px 0 14px 0;
+    line-height: 1.45;
+  }
+
+  .xmas-exact-share-tag {
+    font-family: var(--xmas-sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--xmas-text-dark);
+    margin-bottom: 16px;
+    display: inline-block;
+  }
+
+  .xmas-exact-share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--xmas-sans);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #dfa338;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(223, 163, 56, 0.4);
+    padding-bottom: 2px;
+    transition: all 0.2s ease;
+  }
+
+  .xmas-exact-share-btn:hover {
+    color: #a47843;
+    border-color: #a47843;
+    transform: translateX(2px);
+  }
+
+  /* Bottom Trust Banner */
+  .xmas-reviews-footer-trust {
+    margin-top: 36px;
+    background: #ffffff;
+    border: 1px solid rgba(223, 163, 56, 0.25);
+    border-radius: 14px;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+  }
+
+  .xmas-reviews-footer-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .xmas-jdgm-logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #0d221a;
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-family: var(--xmas-sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .xmas-jdgm-logo-icon {
+    color: #dfa338;
+    font-size: 14px;
+  }
+
+  .xmas-reviews-footer-note {
+    font-family: var(--xmas-sans);
+    font-size: 13px;
+    color: var(--xmas-text-muted);
+  }
+
+  .xmas-reviews-footer-note strong {
+    color: var(--xmas-text-dark);
+  }
+
+  .xmas-reviews-footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--xmas-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #0d221a;
+    text-decoration: none;
+    border-bottom: 1px solid #0d221a;
+    padding-bottom: 2px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .xmas-reviews-footer-link:hover {
+    color: #dfa338;
+    border-color: #dfa338;
+  }
+
+  /* -------------------------------------------------------------------------
+     RESPONSIVE BREAKPOINTS
+     ------------------------------------------------------------------------- */
+  @media (max-width: 1080px) {
+    .xmas-exact-cat-grid {
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 24px;
+    }
+    .xmas-exact-emerald-layout {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .xmas-exact-emerald-vertical-tag {
+      display: none;
+    }
+    .xmas-exact-model-arch {
+      max-width: 380px;
+      margin: 0 auto;
+      height: 420px;
+    }
+    .xmas-atelier-seal {
+      width: 80px;
+      height: 80px;
+      bottom: -10px;
+      right: calc(50% - 180px);
+    }
+    .xmas-exact-emerald-sub {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .xmas-exact-keepsakes-layout {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 36px;
+    }
+    .xmas-exact-keepsakes-left {
+      align-items: center;
+      text-align: center;
+    }
+    .xmas-exact-keepsakes-left .xmas-exact-sec-eyebrow {
+      text-align: center !important;
+    }
+    .xmas-keepsakes-tabs {
+      justify-content: center;
+    }
+    .xmas-collection-track {
+      gap: 16px;
+    }
+    .xmas-collection-card {
+      flex: 0 0 calc((100% - 32px) / 3);
+      width: calc((100% - 32px) / 3);
+      max-width: calc((100% - 32px) / 3);
+    }
+    .xmas-exact-prod-card {
+      flex: 0 0 calc((100% - 32px) / 3);
+      width: calc((100% - 32px) / 3);
+      max-width: calc((100% - 32px) / 3);
+    }
+    .xmas-exact-arrow--prev {
+      left: 4px;
+    }
+    .xmas-exact-arrow--next {
+      right: 4px;
+    }
+    .xmas-exact-saymore-grid {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .xmas-exact-saymore-right {
+      align-items: center;
+    }
+    .xmas-exact-reviews-stats {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .xmas-exact-reviews-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .xmas-exact-cards-track,
+    .xmas-collection-track {
+      gap: 12px;
+    }
+    .xmas-collection-card,
+    .xmas-exact-prod-card {
+      flex: 0 0 calc((100% - 12px) / 2);
+      width: calc((100% - 12px) / 2);
+      max-width: calc((100% - 12px) / 2);
+    }
+    .xmas-collection-media {
+      height: 230px;
+    }
+    .xmas-exact-prod-media {
+      height: 210px;
+    }
+    .xmas-exact-arrow {
+      width: 36px;
+      height: 36px;
+      font-size: 20px;
+    }
+    .xmas-exact-hero-container {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    .xmas-exact-hero-content {
+      max-width: 100%;
+    }
+    .xmas-exact-cursive-script {
+      font-size: 26px;
+      right: 20px;
+      top: 40px;
+    }
+    .xmas-exact-cat-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .xmas-exact-emerald-cards {
+      grid-template-columns: 1fr;
+    }
+    .xmas-exact-reviews-stats {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .xmas-exact-stat-item {
+      padding: 14px 10px;
+    }
+    .xmas-exact-stat-val {
+      font-size: 19px;
+    }
+    .xmas-exact-stat-sub {
+      font-size: 10.5px;
+    }
+    .xmas-exact-reviews-grid {
+      grid-template-columns: 1fr;
+    }
+    .xmas-exact-hero-trust {
+      gap: 6px 10px;
+      flex-wrap: wrap;
+    }
+    .xmas-exact-trust-text {
+      font-size: 10px;
+      letter-spacing: 0.8px;
+    }
+    .xmas-exact-wave-divider {
+      height: 65px;
+    }
+  }
+
+  /* ==========================================================================
+     Shopify Customer Privacy / Cookie Consent Banner - Luxury Styling
+     ========================================================================== */
+  #shopify-pc__banner,
+  .shopify-pc__banner__dialog,
+  dialog#shopify-pc__banner__dialog {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 18px 32px !important;
+    background-color: #FFFFFF !important;
+    background: #FFFFFF !important;
+    border: none !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 -12px 35px rgba(0, 0, 0, 0.12) !important;
+    z-index: 2147483647 !important;
+    box-sizing: border-box !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  .shopify-pc__banner__wrapper {
+    max-width: 1320px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 32px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .shopify-pc__banner__body {
+    flex: 1 1 auto !important;
+    text-align: left !important;
+  }
+
+  #shopify-pc__banner__body-title,
+  .shopify-pc__banner__body h2 {
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: #111111 !important;
+    margin: 0 0 4px 0 !important;
+    letter-spacing: 0.02em !important;
+    text-transform: none !important;
+    line-height: 1.3 !important;
+  }
+
+  .shopify-pc__banner__body p {
+    font-family: inherit !important;
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+    color: #555555 !important;
+    margin: 0 !important;
+  }
+
+  #shopify-pc__banner__body-policy-link,
+  .shopify-pc__banner__body a {
+    color: #111111 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
+    font-weight: 500 !important;
+    transition: color 0.2s ease !important;
+  }
+
+  #shopify-pc__banner__body-policy-link:hover,
+  .shopify-pc__banner__body a:hover {
+    color: #B5935A !important;
+  }
+
+  .shopify-pc__banner__btns,
+  .shopify-pc__banner__btns-granular {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .shopify-pc__banner__btn-manage-prefs {
+    background: transparent !important;
+    border: none !important;
+    color: #666666 !important;
+    font-size: 12.5px !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
+    cursor: pointer !important;
+    padding: 8px 12px !important;
+    font-weight: 500 !important;
+    transition: color 0.2s ease !important;
+    font-family: inherit !important;
+  }
+
+  .shopify-pc__banner__btn-manage-prefs:hover {
+    color: #111111 !important;
+  }
+
+  .shopify-pc__banner__btn-accept {
+    background: #152219 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #152219 !important;
+    padding: 11px 24px !important;
+    border-radius: 4px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    cursor: pointer !important;
+    text-transform: uppercase !important;
+    transition: all 0.25s ease !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1) !important;
+    font-family: inherit !important;
+  }
+
+  .shopify-pc__banner__btn-accept:hover {
+    background: #B5935A !important;
+    border-color: #B5935A !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1px) !important;
+  }
+
+  .shopify-pc__banner__btn-decline {
+    background: #F7F5F0 !important;
+    color: #222222 !important;
+    border: 1px solid #D8D2C6 !important;
+    padding: 11px 22px !important;
+    border-radius: 4px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    cursor: pointer !important;
+    text-transform: uppercase !important;
+    transition: all 0.25s ease !important;
+    font-family: inherit !important;
+  }
+
+  .shopify-pc__banner__btn-decline:hover {
+    background: #EAE5DB !important;
+    color: #111111 !important;
+    border-color: #B0A89A !important;
+  }
+
+  /* Modal preferences popup */
+  #shopify-pc__modal,
+  .shopify-pc__modal,
+  .shopify-pc__modal__dialog {
+    z-index: 2147483647 !important;
+  }
+
+  @media (max-width: 900px) {
+    #shopify-pc__banner,
+    .shopify-pc__banner__dialog,
+    dialog#shopify-pc__banner__dialog {
+      padding: 16px 20px !important;
+    }
+    .shopify-pc__banner__wrapper {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 16px !important;
+    }
+    .shopify-pc__banner__btns,
+    .shopify-pc__banner__btns-granular {
+      width: 100% !important;
+      flex-wrap: wrap !important;
+      justify-content: flex-end !important;
+      gap: 10px !important;
+    }
+    .shopify-pc__banner__btn-accept,
+    .shopify-pc__banner__btn-decline {
+      flex: 1 1 auto !important;
+      text-align: center !important;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    function setupCarousel(trackId, prevId, nextId) {
+      const track = document.getElementById(trackId);
+      const prev = document.getElementById(prevId);
+      const next = document.getElementById(nextId);
+      if (!track) return;
+
+      function getStep() {
+        const card = track.querySelector('.xmas-collection-card:not([style*="display: none"]), .xmas-exact-prod-card:not([style*="display: none"])');
+        if (card) {
+          const cardRect = card.getBoundingClientRect();
+          const comp = window.getComputedStyle(track);
+          const gap = parseFloat(comp.gap) || 20;
+          return cardRect.width + gap;
+        }
+        return 280;
+      }
+
+      function updateButtons() {
+        if (prev) {
+          const atStart = track.scrollLeft <= 5;
+          prev.style.opacity = atStart ? '0.4' : '1';
+        }
+        if (next) {
+          const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 5;
+          next.style.opacity = atEnd ? '0.4' : '1';
+        }
+      }
+
+      if (prev) {
+        prev.addEventListener('click', function(e) {
+          e.preventDefault();
+          track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+        });
+      }
+
+      if (next) {
+        next.addEventListener('click', function(e) {
+          e.preventDefault();
+          track.scrollBy({ left: getStep(), behavior: 'smooth' });
+        });
+      }
+
+      track.addEventListener('scroll', updateButtons, { passive: true });
+      setTimeout(updateButtons, 300);
+    }
+
+    // 1. Curated Keepsakes Carousel
+    setupCarousel('xmas-keepsakes-track', 'xmas-prev-btn', 'xmas-next-btn');
+
+    // 2. You Are Loved Carousel
+    setupCarousel('xmas-yal-track', 'xmas-yal-prev', 'xmas-yal-next');
+
+    // 3. Venus Pearl Carousel
+    setupCarousel('xmas-venus-track', 'xmas-venus-prev', 'xmas-venus-next');
+
+    // 4. The Sovereign Carousel
+    setupCarousel('xmas-sov-track', 'xmas-sov-prev', 'xmas-sov-next');
+
+    // 5. Jewellery Sets Carousel
+    setupCarousel('xmas-sets-track', 'xmas-sets-prev', 'xmas-sets-next');
+
+    // 6. Horatio's Garden Carousel
+    setupCarousel('xmas-horatio-track', 'xmas-horatio-prev', 'xmas-horatio-next');
+
+    // 7. Judge.me Reviews Carousel
+    setupCarousel('xmas-reviews-track', 'xmas-reviews-prev', 'xmas-reviews-next');
+
+    // Keepsakes Interactive Category Tab Filter
+    const tabBtns = document.querySelectorAll('.xmas-tab-pill');
+    const keepsakeCards = document.querySelectorAll('#xmas-keepsakes-track .xmas-exact-prod-card');
+    const keepsakesTrack = document.getElementById('xmas-keepsakes-track');
+
+    if (tabBtns.length > 0 && keepsakeCards.length > 0) {
+      tabBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          tabBtns.forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+
+          const filter = btn.getAttribute('data-filter');
+          keepsakeCards.forEach(function(card) {
+            const cardCat = card.getAttribute('data-category');
+            if (filter === 'all' || cardCat === filter) {
+              card.style.display = '';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+
+          if (keepsakesTrack) {
+            keepsakesTrack.scrollTo({ left: 0, behavior: 'smooth' });
+            setTimeout(function() {
+              keepsakesTrack.dispatchEvent(new Event('scroll'));
+            }, 60);
+          }
+        });
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Christmas Exact Showcase",
+  "settings": [
+    {
+      "type": "header",
+      "content": "1. Hero Section"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_hero",
+      "label": "Show Hero Section",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_bg_image",
+      "label": "Hero Background Image (Desktop)",
+      "info": "Leave blank for Santa holding emerald box banner."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_bg_image_mobile",
+      "label": "Hero Background Image (Mobile - Optional)"
+    },
+    {
+      "type": "text",
+      "id": "hero_eyebrow",
+      "label": "Hero Eyebrow",
+      "default": "THE CHRISTMAS EDIT"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_title",
+      "label": "Hero Headline (HTML allowed)",
+      "default": "Timeless Gifts,<br>Made to Cherish"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subtitle",
+      "label": "Hero Subtitle Narrative",
+      "default": "Discover handcrafted fine jewellery in solid gold vermeil and sterling silver — thoughtfully presented in our signature velvet keepsake boxes."
+    },
+    {
+      "type": "text",
+      "id": "hero_btn_text",
+      "label": "Hero Button Text",
+      "default": "EXPLORE CHRISTMAS GIFTS"
+    },
+    {
+      "type": "url",
+      "id": "hero_btn_url",
+      "label": "Hero Button Link"
+    },
+    {
+      "type": "text",
+      "id": "hero_trust_1",
+      "label": "Trust Hallmark 1",
+      "default": "Signature Velvet Boxes"
+    },
+    {
+      "type": "text",
+      "id": "hero_trust_2",
+      "label": "Trust Hallmark 2",
+      "default": "Ethically Handcrafted"
+    },
+    {
+      "type": "text",
+      "id": "hero_trust_3",
+      "label": "Trust Hallmark 3",
+      "default": "Worldwide Delivery"
+    },
+    {
+      "type": "header",
+      "content": "2. Shop By Category Pods"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_categories",
+      "label": "Show Category Pods",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cat_eyebrow",
+      "label": "Category Section Eyebrow",
+      "default": "— SHOP BY CATEGORY —"
+    },
+    {
+      "type": "text",
+      "id": "cat_title",
+      "label": "Category Section Title",
+      "default": "Find the Perfect Gift"
+    },
+    {
+      "type": "textarea",
+      "id": "cat_subtitle",
+      "label": "Category Section Subtitle",
+      "default": "From timeless classics to modern favourites, explore jewellery for every moment."
+    },
+    {
+      "type": "image_picker",
+      "id": "cat1_img",
+      "label": "Pod 1 Image (Rings)"
+    },
+    {
+      "type": "text",
+      "id": "cat1_title",
+      "label": "Pod 1 Title",
+      "default": "RINGS"
+    },
+    {
+      "type": "url",
+      "id": "cat1_url",
+      "label": "Pod 1 Link"
+    },
+    {
+      "type": "text",
+      "id": "cat1_link_text",
+      "label": "Pod 1 Button Label",
+      "default": "Explore →"
+    },
+    {
+      "type": "image_picker",
+      "id": "cat2_img",
+      "label": "Pod 2 Image (Necklaces)"
+    },
+    {
+      "type": "text",
+      "id": "cat2_title",
+      "label": "Pod 2 Title",
+      "default": "NECKLACES"
+    },
+    {
+      "type": "url",
+      "id": "cat2_url",
+      "label": "Pod 2 Link"
+    },
+    {
+      "type": "text",
+      "id": "cat2_link_text",
+      "label": "Pod 2 Button Label",
+      "default": "Explore →"
+    },
+    {
+      "type": "image_picker",
+      "id": "cat3_img",
+      "label": "Pod 3 Image (Earrings)"
+    },
+    {
+      "type": "text",
+      "id": "cat3_title",
+      "label": "Pod 3 Title",
+      "default": "EARRINGS"
+    },
+    {
+      "type": "url",
+      "id": "cat3_url",
+      "label": "Pod 3 Link"
+    },
+    {
+      "type": "text",
+      "id": "cat3_link_text",
+      "label": "Pod 3 Button Label",
+      "default": "Explore →"
+    },
+    {
+      "type": "image_picker",
+      "id": "cat4_img",
+      "label": "Pod 4 Image (Bracelets)"
+    },
+    {
+      "type": "text",
+      "id": "cat4_title",
+      "label": "Pod 4 Title",
+      "default": "BRACELETS"
+    },
+    {
+      "type": "url",
+      "id": "cat4_url",
+      "label": "Pod 4 Link"
+    },
+    {
+      "type": "text",
+      "id": "cat4_link_text",
+      "label": "Pod 4 Button Label",
+      "default": "Explore →"
+    },
+    {
+      "type": "image_picker",
+      "id": "cat5_img",
+      "label": "Pod 5 Image (Hoops)"
+    },
+    {
+      "type": "text",
+      "id": "cat5_title",
+      "label": "Pod 5 Title",
+      "default": "HOOPS"
+    },
+    {
+      "type": "url",
+      "id": "cat5_url",
+      "label": "Pod 5 Link"
+    },
+    {
+      "type": "text",
+      "id": "cat5_link_text",
+      "label": "Pod 5 Button Label",
+      "default": "Explore →"
+    },
+    {
+      "type": "image_picker",
+      "id": "cat6_img",
+      "label": "Pod 6 Image (Gifts Under £200)"
+    },
+    {
+      "type": "text",
+      "id": "cat6_title",
+      "label": "Pod 6 Title",
+      "default": "GIFTS UNDER £200"
+    },
+    {
+      "type": "url",
+      "id": "cat6_url",
+      "label": "Pod 6 Link"
+    },
+    {
+      "type": "text",
+      "id": "cat6_link_text",
+      "label": "Pod 6 Button Label",
+      "default": "Explore →"
+    },
+    {
+      "type": "header",
+      "content": "3. Featured Collection (Emerald & Gold)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_featured",
+      "label": "Show Featured Collection Section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "feat_vertical_tag",
+      "label": "Vertical Side Banner Tag",
+      "default": "MORE THAN JUST JEWELLERY — IT'S A FEELING ♡"
+    },
+    {
+      "type": "image_picker",
+      "id": "feat_model_img",
+      "label": "Model Arch Portrait Image"
+    },
+    {
+      "type": "text",
+      "id": "feat_seal_text",
+      "label": "Rotating Atelier Seal Text",
+      "default": "• THE JEWELLERY STORE • LONDON ATELIER"
+    },
+    {
+      "type": "text",
+      "id": "feat_eyebrow",
+      "label": "Featured Eyebrow",
+      "default": "FEATURED COLLECTION"
+    },
+    {
+      "type": "textarea",
+      "id": "feat_title",
+      "label": "Featured Headline (HTML allowed)",
+      "default": "Moments of Wonder,<br><em>Wrapped in Gold</em>"
+    },
+    {
+      "type": "text",
+      "id": "feat_handnote",
+      "label": "Cursive Script Handnote",
+      "default": "“Pure festive radiance to unwrap”"
+    },
+    {
+      "type": "textarea",
+      "id": "feat_sub",
+      "label": "Featured Subtitle Description",
+      "default": "Discover our handpicked collections, made for the season of giving."
+    },
+    {
+      "type": "text",
+      "id": "feat_btn_text",
+      "label": "Featured Button Label",
+      "default": "SHOP THE COLLECTION →"
+    },
+    {
+      "type": "url",
+      "id": "feat_url",
+      "label": "Featured Button Link"
+    },
+    {
+      "type": "collection",
+      "id": "feat_card1_col",
+      "label": "Card 1 Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "feat_card1_img",
+      "label": "Card 1 Custom Image (Optional)"
+    },
+    {
+      "type": "text",
+      "id": "feat_card1_tag",
+      "label": "Card 1 Pill Tag",
+      "default": "✦ You Are Loved"
+    },
+    {
+      "type": "text",
+      "id": "feat_card1_title",
+      "label": "Card 1 Title",
+      "default": "You Are Loved"
+    },
+    {
+      "type": "text",
+      "id": "feat_card1_link_text",
+      "label": "Card 1 Link Label",
+      "default": "Explore Talismans →"
+    },
+    {
+      "type": "url",
+      "id": "feat_card1_url",
+      "label": "Card 1 Custom URL (Optional)"
+    },
+    {
+      "type": "collection",
+      "id": "feat_card2_col",
+      "label": "Card 2 Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "feat_card2_img",
+      "label": "Card 2 Custom Image (Optional)"
+    },
+    {
+      "type": "text",
+      "id": "feat_card2_tag",
+      "label": "Card 2 Pill Tag",
+      "default": "✦ Solid Gold Pearls"
+    },
+    {
+      "type": "text",
+      "id": "feat_card2_title",
+      "label": "Card 2 Title",
+      "default": "Venus Pearl Collection"
+    },
+    {
+      "type": "text",
+      "id": "feat_card2_link_text",
+      "label": "Card 2 Link Label",
+      "default": "Explore Pearls →"
+    },
+    {
+      "type": "url",
+      "id": "feat_card2_url",
+      "label": "Card 2 Custom URL (Optional)"
+    },
+    {
+      "type": "collection",
+      "id": "feat_card3_col",
+      "label": "Card 3 Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "feat_card3_img",
+      "label": "Card 3 Custom Image (Optional)"
+    },
+    {
+      "type": "text",
+      "id": "feat_card3_tag",
+      "label": "Card 3 Pill Tag",
+      "default": "✦ Power of Self"
+    },
+    {
+      "type": "text",
+      "id": "feat_card3_title",
+      "label": "Card 3 Title",
+      "default": "The Sovereign"
+    },
+    {
+      "type": "text",
+      "id": "feat_card3_link_text",
+      "label": "Card 3 Link Label",
+      "default": "Explore Medallions →"
+    },
+    {
+      "type": "url",
+      "id": "feat_card3_url",
+      "label": "Card 3 Custom URL (Optional)"
+    },
+    {
+      "type": "collection",
+      "id": "feat_card4_col",
+      "label": "Card 4 Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "feat_card4_img",
+      "label": "Card 4 Custom Image (Optional)"
+    },
+    {
+      "type": "text",
+      "id": "feat_card4_tag",
+      "label": "Card 4 Pill Tag",
+      "default": "✦ Gift Sets"
+    },
+    {
+      "type": "text",
+      "id": "feat_card4_title",
+      "label": "Card 4 Title",
+      "default": "Jewellery Sets"
+    },
+    {
+      "type": "text",
+      "id": "feat_card4_link_text",
+      "label": "Card 4 Link Label",
+      "default": "Explore Sets →"
+    },
+    {
+      "type": "url",
+      "id": "feat_card4_url",
+      "label": "Card 4 Custom URL (Optional)"
+    },
+    {
+      "type": "header",
+      "content": "4. Curated Festive Keepsakes"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_keepsakes",
+      "label": "Show Keepsakes Section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "keepsake_eyebrow",
+      "label": "Keepsakes Eyebrow",
+      "default": "✦ CURATED FESTIVE KEEPSAKES"
+    },
+    {
+      "type": "textarea",
+      "id": "keepsake_title",
+      "label": "Keepsakes Headline",
+      "default": "Thoughtful. Timeless.<br>Truly Yours."
+    },
+    {
+      "type": "textarea",
+      "id": "keepsake_sub",
+      "label": "Keepsakes Subtitle",
+      "default": "Our Christmas edit brings together heartfelt pieces, elegant designs, and meaningful gifts — because the best moments deserve to be remembered."
+    },
+    {
+      "type": "text",
+      "id": "keepsake_btn_text",
+      "label": "Keepsakes Button Text",
+      "default": "SHOP FESTIVE EDIT →"
+    },
+    {
+      "type": "url",
+      "id": "keepsake_btn_url",
+      "label": "Keepsakes Button Link"
+    },
+    {
+      "type": "text",
+      "id": "keepsake_tab1_label",
+      "label": "Tab 1 Label (All)",
+      "default": "✦ All Curations"
+    },
+    {
+      "type": "text",
+      "id": "keepsake_tab2_label",
+      "label": "Tab 2 Label",
+      "default": "You Are Loved"
+    },
+    {
+      "type": "text",
+      "id": "keepsake_tab3_label",
+      "label": "Tab 3 Label",
+      "default": "Venus Pearl"
+    },
+    {
+      "type": "text",
+      "id": "keepsake_tab4_label",
+      "label": "Tab 4 Label",
+      "default": "The Sovereign"
+    },
+    {
+      "type": "text",
+      "id": "keepsake_tab5_label",
+      "label": "Tab 5 Label",
+      "default": "Jewellery Sets"
+    },
+    {
+      "type": "text",
+      "id": "keepsake_tab6_label",
+      "label": "Tab 6 Label",
+      "default": "Horatio's Garden"
+    },
+    {
+      "type": "header",
+      "content": "5. 'You Are Loved' Collection Showcase"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_yal",
+      "label": "Show 'You Are Loved' Showcase",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "yal_eyebrow",
+      "label": "Eyebrow Text",
+      "default": "✦ A SYMBOL OF UNCONDITIONAL DEVOTION • 18K GOLD VERMEIL & STERLING SILVER ✦"
+    },
+    {
+      "type": "text",
+      "id": "yal_title",
+      "label": "Section Title",
+      "default": "The \"You Are Loved\" Collection"
+    },
+    {
+      "type": "text",
+      "id": "yal_handnote",
+      "label": "Cursive Quote",
+      "default": "“A talisman to keep close to your heart, always”"
+    },
+    {
+      "type": "textarea",
+      "id": "yal_sub",
+      "label": "Description Narrative",
+      "default": "Crafted to be an intimate daily embrace of love and reassurance. Hand-engraved with \"You Are Loved\" and paired with natural iridescent Moonstone and protective Labradorite."
+    },
+    {
+      "type": "collection",
+      "id": "yal_collection",
+      "label": "Select Collection",
+      "info": "Defaults to 'you-are-loved'"
+    },
+    {
+      "type": "range",
+      "id": "yal_product_limit",
+      "min": 4,
+      "max": 20,
+      "step": 2,
+      "label": "Max Products to Display",
+      "default": 8
+    },
+    {
+      "type": "text",
+      "id": "yal_card_badge",
+      "label": "Card Pill Badge",
+      "default": "✦ Talisman"
+    },
+    {
+      "type": "text",
+      "id": "yal_card_spec",
+      "label": "Card Spec Subtitle",
+      "default": "18k Vermeil & Sterling Silver"
+    },
+    {
+      "type": "text",
+      "id": "yal_card_btn",
+      "label": "Card Button Label",
+      "default": "Explore Talisman →"
+    },
+    {
+      "type": "text",
+      "id": "yal_footer_btn_text",
+      "label": "Bottom Full Collection CTA Button",
+      "default": "DISCOVER THE FULL \"YOU ARE LOVED\" COLLECTION →"
+    },
+    {
+      "type": "url",
+      "id": "yal_footer_btn_url",
+      "label": "Bottom CTA Link"
+    },
+    {
+      "type": "header",
+      "content": "6. 'Venus Pearl' Collection Showcase"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_venus",
+      "label": "Show 'Venus Pearl' Showcase",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "venus_eyebrow",
+      "label": "Eyebrow Text",
+      "default": "✦ NATURAL KESHI & BIWA PEARLS • SOLID GOLD ATELIER ✦"
+    },
+    {
+      "type": "text",
+      "id": "venus_title",
+      "label": "Section Title",
+      "default": "The Venus Pearl Collection"
+    },
+    {
+      "type": "text",
+      "id": "venus_handnote",
+      "label": "Cursive Quote",
+      "default": "“Born of sea wonder, crowned with emeralds & sapphires”"
+    },
+    {
+      "type": "textarea",
+      "id": "venus_sub",
+      "label": "Description Narrative",
+      "default": "Inspired by the Roman goddess of love and ocean grace. Organic baroque and Keshi pearls hand-set with genuine Colombian emeralds, deep sapphires, rubies, and diamonds in recycled solid gold."
+    },
+    {
+      "type": "collection",
+      "id": "venus_collection",
+      "label": "Select Collection",
+      "info": "Defaults to 'venus-pearl-collection'"
+    },
+    {
+      "type": "range",
+      "id": "venus_product_limit",
+      "min": 4,
+      "max": 20,
+      "step": 2,
+      "label": "Max Products to Display",
+      "default": 8
+    },
+    {
+      "type": "text",
+      "id": "venus_card_badge",
+      "label": "Card Pill Badge",
+      "default": "✦ Solid Gold Pearl"
+    },
+    {
+      "type": "text",
+      "id": "venus_card_spec",
+      "label": "Card Spec Subtitle",
+      "default": "Solid 9k/14k Gold & Gemstones"
+    },
+    {
+      "type": "text",
+      "id": "venus_card_btn",
+      "label": "Card Button Label",
+      "default": "Discover Venus →"
+    },
+    {
+      "type": "text",
+      "id": "venus_footer_btn_text",
+      "label": "Bottom Full Collection CTA Button",
+      "default": "SHOP THE VENUS PEARL COLLECTION →"
+    },
+    {
+      "type": "url",
+      "id": "venus_footer_btn_url",
+      "label": "Bottom CTA Link"
+    },
+    {
+      "type": "header",
+      "content": "7. 'The Sovereign' Collection Showcase"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sovereign",
+      "label": "Show 'The Sovereign' Showcase",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "sov_eyebrow",
+      "label": "Eyebrow Text",
+      "default": "✦ THE POWER OF SELF • SCULPTED PRECIOUS METALS ✦"
+    },
+    {
+      "type": "text",
+      "id": "sov_title",
+      "label": "Section Title",
+      "default": "The Sovereign Collection"
+    },
+    {
+      "type": "text",
+      "id": "sov_handnote",
+      "label": "Cursive Quote",
+      "default": "“Sculpted to honor your inner strength & sovereignty”"
+    },
+    {
+      "type": "textarea",
+      "id": "sov_sub",
+      "label": "Description Narrative",
+      "default": "A declaration of individuality and self-trust. Architectural coin medallions, the iconic Hive hoops, and tactile core bands designed for fearless everyday radiance."
+    },
+    {
+      "type": "collection",
+      "id": "sov_collection",
+      "label": "Select Collection",
+      "info": "Defaults to 'sovereign-the-power-of-self'"
+    },
+    {
+      "type": "range",
+      "id": "sov_product_limit",
+      "min": 4,
+      "max": 20,
+      "step": 2,
+      "label": "Max Products to Display",
+      "default": 8
+    },
+    {
+      "type": "text",
+      "id": "sov_card_badge",
+      "label": "Card Pill Badge",
+      "default": "✦ Sovereign Power"
+    },
+    {
+      "type": "text",
+      "id": "sov_card_spec",
+      "label": "Card Spec Subtitle",
+      "default": "Sculpted Hoops & Precious Metals"
+    },
+    {
+      "type": "text",
+      "id": "sov_card_btn",
+      "label": "Card Button Label",
+      "default": "Explore Design →"
+    },
+    {
+      "type": "text",
+      "id": "sov_footer_btn_text",
+      "label": "Bottom Full Collection CTA Button",
+      "default": "EXPLORE THE SOVEREIGN COLLECTION →"
+    },
+    {
+      "type": "url",
+      "id": "sov_footer_btn_url",
+      "label": "Bottom CTA Link"
+    },
+    {
+      "type": "header",
+      "content": "8. Festive Jewellery Sets Showcase"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sets",
+      "label": "Show Jewellery Sets Showcase",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "sets_eyebrow",
+      "label": "Eyebrow Text",
+      "default": "✦ READY TO GIFT • COMPLIMENTARY LUXURY PACKAGING ✦"
+    },
+    {
+      "type": "text",
+      "id": "sets_title",
+      "label": "Section Title",
+      "default": "Festive Jewellery Sets"
+    },
+    {
+      "type": "text",
+      "id": "sets_handnote",
+      "label": "Cursive Quote",
+      "default": "“The magic of a matched pairing, wrapped for Christmas morning”"
+    },
+    {
+      "type": "textarea",
+      "id": "sets_sub",
+      "label": "Description Narrative",
+      "default": "Effortless festive gifting made unforgettable. Each set pairs genuine natural birthstone studs with signature charm necklaces, pre-packaged inside our emerald presentation box with a personalized card."
+    },
+    {
+      "type": "collection",
+      "id": "sets_collection",
+      "label": "Select Collection",
+      "info": "Defaults to 'jewellery-sets'"
+    },
+    {
+      "type": "range",
+      "id": "sets_product_limit",
+      "min": 4,
+      "max": 20,
+      "step": 2,
+      "label": "Max Products to Display",
+      "default": 8
+    },
+    {
+      "type": "text",
+      "id": "sets_card_badge",
+      "label": "Card Pill Badge",
+      "default": "🎁 Luxury Box Included"
+    },
+    {
+      "type": "text",
+      "id": "sets_card_spec",
+      "label": "Card Spec Subtitle",
+      "default": "Studs & Pendant Set • Extra Value"
+    },
+    {
+      "type": "text",
+      "id": "sets_card_btn",
+      "label": "Card Button Label",
+      "default": "View Jewellery Set →"
+    },
+    {
+      "type": "text",
+      "id": "sets_footer_btn_text",
+      "label": "Bottom Full Collection CTA Button",
+      "default": "EXPLORE ALL JEWELLERY SETS →"
+    },
+    {
+      "type": "url",
+      "id": "sets_footer_btn_url",
+      "label": "Bottom CTA Link"
+    },
+    {
+      "type": "header",
+      "content": "8B. Horatio's Garden Showcase"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_horatio",
+      "label": "Show 'Horatio's Garden' Showcase",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "horatio_eyebrow",
+      "label": "Eyebrow Text",
+      "default": "✦ CHARITY IMPACT PARTNERSHIP • 25% DONATED TO HORATIO'S GARDEN CHARITY ✦"
+    },
+    {
+      "type": "text",
+      "id": "horatio_title",
+      "label": "Section Title",
+      "default": "The Horatio's Garden Collection"
+    },
+    {
+      "type": "text",
+      "id": "horatio_handnote",
+      "label": "Cursive Quote",
+      "default": "“Jewellery that gives back — healing through the quiet beauty of nature”"
+    },
+    {
+      "type": "textarea",
+      "id": "horatio_sub",
+      "label": "Description Narrative",
+      "default": "Jewellery with purposeful meaning. Handcrafted botanical forms, acorn talismans, and organic pearls inspired by nature's quiet healing power. For every piece purchased, 25% of net proceeds are donated directly to Horatio’s Garden Charity — helping build restorative gardens in NHS spinal injury centres."
+    },
+    {
+      "type": "collection",
+      "id": "horatio_collection",
+      "label": "Select Collection",
+      "info": "Defaults to 'horatios-garden-collection'"
+    },
+    {
+      "type": "range",
+      "id": "horatio_product_limit",
+      "min": 4,
+      "max": 20,
+      "step": 2,
+      "label": "Max Products to Display",
+      "default": 8
+    },
+    {
+      "type": "text",
+      "id": "horatio_card_btn",
+      "label": "Card Button Label",
+      "default": "Support The Cause →"
+    },
+    {
+      "type": "text",
+      "id": "horatio_footer_btn_text",
+      "label": "Bottom Full Collection CTA Button",
+      "default": "EXPLORE THE HORATIO'S GARDEN COLLECTION →"
+    },
+    {
+      "type": "url",
+      "id": "horatio_footer_btn_url",
+      "label": "Bottom CTA Link"
+    },
+    {
+      "type": "header",
+      "content": "9. Packaging & Perks ('Gifts That Say More')"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_packaging",
+      "label": "Show Packaging & Perks Section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "saymore_eyebrow",
+      "label": "Packaging Eyebrow",
+      "default": "THIS CHRISTMAS"
+    },
+    {
+      "type": "textarea",
+      "id": "saymore_title",
+      "label": "Packaging Headline (HTML allowed)",
+      "default": "Gifts That<br><em>Say More</em>"
+    },
+    {
+      "type": "text",
+      "id": "saymore_sub",
+      "label": "Packaging Subtitle",
+      "default": "Luxury. Emotion. Forever."
+    },
+    {
+      "type": "text",
+      "id": "saymore_btn_text",
+      "label": "Button Label",
+      "default": "SHOP GIFT SETS →"
+    },
+    {
+      "type": "url",
+      "id": "saymore_btn_url",
+      "label": "Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "saymore_img",
+      "label": "Packaging Showcase Photo",
+      "info": "Leave blank for signature emerald gift box."
+    },
+    {
+      "type": "text",
+      "id": "perk1_title",
+      "label": "Perk 1 Title",
+      "default": "Personalised Engraving"
+    },
+    {
+      "type": "text",
+      "id": "perk1_sub",
+      "label": "Perk 1 Subtitle",
+      "default": "Make it unique"
+    },
+    {
+      "type": "text",
+      "id": "perk2_title",
+      "label": "Perk 2 Title",
+      "default": "Festive Gift Sets"
+    },
+    {
+      "type": "text",
+      "id": "perk2_sub",
+      "label": "Perk 2 Subtitle",
+      "default": "Curated with love"
+    },
+    {
+      "type": "text",
+      "id": "perk3_title",
+      "label": "Perk 3 Title",
+      "default": "Worldwide Delivery"
+    },
+    {
+      "type": "text",
+      "id": "perk3_sub",
+      "label": "Perk 3 Subtitle",
+      "default": "Express & insured"
+    },
+    {
+      "type": "header",
+      "content": "10. Reviews & Social Proof"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_reviews",
+      "label": "Show Reviews Section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "reviews_eyebrow",
+      "label": "Reviews Eyebrow",
+      "default": "— VERIFIED CUSTOMER REVIEWS • 4.9 ★★★★★ —"
+    },
+    {
+      "type": "text",
+      "id": "reviews_title",
+      "label": "Reviews Main Headline",
+      "default": "Over 8,000+ Cherished Gifts Delivered"
+    },
+    {
+      "type": "textarea",
+      "id": "reviews_sub",
+      "label": "Reviews Subtitle Description",
+      "default": "Rated 4.9★ across 500+ verified Judge.me reviews — real stories from our London boutique community."
+    },
+    {
+      "type": "text",
+      "id": "stat1_val",
+      "label": "Stat 1 Value",
+      "default": "4.9/5"
+    },
+    {
+      "type": "text",
+      "id": "stat1_lbl",
+      "label": "Stat 1 Label",
+      "default": "AVERAGE RATING"
+    },
+    {
+      "type": "text",
+      "id": "stat1_sub",
+      "label": "Stat 1 Subtitle",
+      "default": "From 500+ verified reviews"
+    },
+    {
+      "type": "text",
+      "id": "stat2_val",
+      "label": "Stat 2 Value",
+      "default": "8,000+"
+    },
+    {
+      "type": "text",
+      "id": "stat2_lbl",
+      "label": "Stat 2 Label",
+      "default": "HAPPY CUSTOMERS"
+    },
+    {
+      "type": "text",
+      "id": "stat2_sub",
+      "label": "Stat 2 Subtitle",
+      "default": "Across 40+ countries"
+    },
+    {
+      "type": "text",
+      "id": "stat3_val",
+      "label": "Stat 3 Value",
+      "default": "100%"
+    },
+    {
+      "type": "text",
+      "id": "stat3_lbl",
+      "label": "Stat 3 Label",
+      "default": "BUYER RECOMMEND"
+    },
+    {
+      "type": "text",
+      "id": "stat3_sub",
+      "label": "Stat 3 Subtitle",
+      "default": "Certified UK craftsmanship"
+    },
+    {
+      "type": "text",
+      "id": "stat4_val",
+      "label": "Stat 4 Value",
+      "default": "Since 2012"
+    },
+    {
+      "type": "text",
+      "id": "stat4_lbl",
+      "label": "Stat 4 Label",
+      "default": "LONDON ATELIER"
+    },
+    {
+      "type": "text",
+      "id": "stat4_sub",
+      "label": "Stat 4 Subtitle",
+      "default": "1-Year guarantee on all pieces"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo1_img",
+      "label": "Customer Photo 1"
+    },
+    {
+      "type": "text",
+      "id": "photo1_tag",
+      "label": "Photo 1 Tag Pill",
+      "default": "✓ Customer Moment"
+    },
+    {
+      "type": "textarea",
+      "id": "rev1_quote",
+      "label": "Review 1 Quote",
+      "default": "“Absolutely stunning ring quality and craftsmanship is top-notch! The sparkle is unbelievable and it arrived beautifully packaged in the signature velvet box. My partner was speechless!”"
+    },
+    {
+      "type": "text",
+      "id": "rev1_author",
+      "label": "Review 1 Author",
+      "default": "— Sarah L., London"
+    },
+    {
+      "type": "text",
+      "id": "rev1_prod_text",
+      "label": "Review 1 Purchased Item Text",
+      "default": "Purchased: Twisted Eternity Halo Ring"
+    },
+    {
+      "type": "url",
+      "id": "rev1_prod_url",
+      "label": "Review 1 Product Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo2_img",
+      "label": "Customer Photo 2"
+    },
+    {
+      "type": "text",
+      "id": "photo2_tag",
+      "label": "Photo 2 Tag Pill",
+      "default": "✓ Signature Packaging"
+    },
+    {
+      "type": "textarea",
+      "id": "rev2_quote",
+      "label": "Review 2 Quote",
+      "default": "“Order arrived within 24 hours in London. Beautiful eco-conscious luxury gift box packaging with a handwritten card. Truly the most special Christmas gift I have ever given.”"
+    },
+    {
+      "type": "text",
+      "id": "rev2_author",
+      "label": "Review 2 Author",
+      "default": "— Eleanor K., London"
+    },
+    {
+      "type": "text",
+      "id": "rev2_prod_text",
+      "label": "Review 2 Purchased Item Text",
+      "default": "Store Experience: Express UK Delivery & Packaging"
+    },
+    {
+      "type": "url",
+      "id": "rev2_prod_url",
+      "label": "Review 2 Product Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo3_img",
+      "label": "Customer Photo 3"
+    },
+    {
+      "type": "text",
+      "id": "photo3_tag",
+      "label": "Photo 3 Tag Pill",
+      "default": "✓ Customer Style"
+    },
+    {
+      "type": "textarea",
+      "id": "rev3_quote",
+      "label": "Review 3 Quote",
+      "default": "“The London blue topaz and gold pendant is even more radiant in person. Worn daily for months and still looks brand new. Outstanding value for authentic British precious metals.”"
+    },
+    {
+      "type": "text",
+      "id": "rev3_author",
+      "label": "Review 3 Author",
+      "default": "— Olivia W., Edinburgh"
+    },
+    {
+      "type": "text",
+      "id": "rev3_prod_text",
+      "label": "Review 3 Purchased Item Text",
+      "default": "Purchased: London Blue Topaz & Gold Vermeil"
+    },
+    {
+      "type": "url",
+      "id": "rev3_prod_url",
+      "label": "Review 3 Product Link"
+    },
+    {
+      "type": "text",
+      "id": "share_title",
+      "label": "Share Card Script Title",
+      "default": "Share the Joy"
+    },
+    {
+      "type": "text",
+      "id": "share_sub",
+      "label": "Share Card Subtitle",
+      "default": "Tag us in your festive unboxing moments to be featured"
+    },
+    {
+      "type": "text",
+      "id": "share_tag",
+      "label": "Share Card Hashtag",
+      "default": "#TJSLondon"
+    },
+    {
+      "type": "text",
+      "id": "share_btn_text",
+      "label": "Share Card Button Label",
+      "default": "READ ALL 500+ REVIEWS →"
+    },
+    {
+      "type": "url",
+      "id": "share_btn_url",
+      "label": "Share Card Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Christmas Exact Showcase"
+    }
+  ]
+}
+{% endschema %}

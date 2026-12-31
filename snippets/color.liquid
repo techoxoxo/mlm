@@ -1,0 +1,35 @@
+{% if product.metafields.custom.color != blank %}
+<style>
+   .productotheroptions {
+    margin-bottom: 20px;
+}
+  .new_otherproductscolors{
+    display:flex;
+    flex-wrap: wrap;
+    row-gap: 5px;
+  }
+  .new_otherproductscolors img {
+    width: 25px;
+    height: 25px;
+}
+  .new_otherproductscolors a{
+    line-height: 0;
+  }
+  @media screen and (max-width: 768px) {
+      /* .new_otherproductscolors{
+        justify-content: center;
+      } */
+  }
+</style>
+
+<div class="productotheroptions">
+  <label class="variant__label"><span class="ProductForm__Label--inner">Color</span></label>
+  <div class="new_otherproductscolors">
+    {% for data in product.metafields.custom.color.value %}
+    <a href="{{ data.url }}" style=";margin-right: 10px; {% if product.handle == data.handle %}border-bottom: 2px solid; {% endif %}">
+    <img src="{{ data.metafields.custom.color_image |  img_url: '25px' }}">
+    </a>
+      {% endfor %}
+  </div>
+</div>
+{% endif %}

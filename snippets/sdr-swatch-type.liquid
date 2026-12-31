@@ -1,0 +1,126 @@
+{% comment "SDAD added followign code for showing Title with Color" %}{% endcomment %}
+{% assign p_title = product.title %}
+
+{% if product.gift_card? or product.handle contains 'gift-card' %}
+  {% assign p_title = "The Jewellery Store London E-Gift Card" %}
+  <script>
+    var ttl = "The Jewellery Store London E-Gift Card";
+    document.addEventListener('variant:changed', function(event) {
+      var v = document.getElementById("vrnt_title");
+      if (v) v.innerHTML = ttl;
+    });
+  </script>
+{% elsif product.has_only_default_variant %}
+
+{% else %}
+ {%- if product.selected_or_first_available_variant != nil -%}
+
+{% if product.selected_or_first_available_variant.title contains "/" %}
+  {% assign arr_variant = product.selected_or_first_available_variant.title | split:"/" %}
+  {% assign p_title =""  %}
+  {% assign p_title = product.title | append: "-"  %}
+  {% assign p_title = p_title |append: arr_variant.first %}
+{% else %}
+  {% assign p_title = product.title | append: "-"  %}
+  {% if product.title contains product.selected_or_first_available_variant.title %}
+    
+  {% else %}
+  {% assign p_title = p_title |replace: product.selected_or_first_available_variant.title %}
+    {% endif %}
+{% endif %}
+
+ <script>
+   
+   var ttl = "{{product.title}}";
+   document.addEventListener('variant:changed', function(event) {
+   let variant = event.detail.variant; // Gives you access to the whole variant details
+   //alert(variant.title);
+   let form = event.target; //alert(variant.title);
+   var t = variant.title.toString();
+   var v = document.getElementById("vrnt_title"); 
+   var v_title = ttl;
+   if (t.indexOf('\/')>-1){
+      v_title = v_title +"-"+ t.substring(0,t.indexOf("\/"));
+   }
+   else{
+     v_title = v_title +"-"+ t;
+   }
+   v.innerHTML = v_title; 
+ });
+ </script>
+{% endif %}   
+{% endif %}
+<span class="product-form__option-info" id="vrnt_title">{{ p_title }}</span>
+
+{%- comment -%}
+{%- assign color_label_list = 'general.label.color' | t | replace: ', ', ',' | downcase | split: ',' -%}
+{%- assign color_white_label = 'general.label.white' | t | downcase -%}
+{%- assign size_label_list = 'general.label.size' | t | replace: ', ', ',' | downcase | split: ',' -%}
+
+{% assign found = false %}
+
+ 
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+ 
+      {%- when 'variant_picker' -%}
+        {%- unless product.has_only_default_variant -%}
+         
+
+          <variant-picker data-block-type="variant-picker" data-block-id="{{ section.id }}" handle="{{ product.handle }}" section-id="{{ section.id }}" form-id="{{ product_form_id }}" {% if update_url %}update-url{% endif %} {% if block.settings.hide_sold_out_variants %}hide-sold-out-variants{% endif %} class="product-form__variants" {{ block.shopify_attributes }}>
+                     </variant-picker> 
+            The variant data is outputted as a JSON, which allows the theme to emit an event with the data when the variant changes. This must not be removed.
+
+            <script data-variant type="application/json">
+              {{- product.selected_or_first_available_variant | json -}}
+            </script>
+
+            {%- for option in product.options_with_values -%}
+              {%- assign option_downcase = option.name | downcase -%}
+             
+
+              {%- assign selector_type = block.settings.selector_mode -%}
+              {%- assign variant_image_options = block.settings.variant_image_options | replace: ', ', ',' | downcase | split: ',' -%}
+
+              {%- assign swatch_count = option.values | map: 'swatch' | compact | size -%}
+
+              {%- if swatch_count > 0 and block.settings.color_mode == 'swatch' %}
+                {%- assign selector_type = 'swatch' -%}
+              {%- endif -%}
+
+              {% if swatch_count == 0 and color_label_list contains option_downcase and block.settings.color_mode != 'none' %}
+                {%- assign selector_type = 'swatch' -%}
+              {%- endif -%}
+
+              {%- if variant_image_options contains option_downcase -%}
+                {%- assign selector_type = 'variant_image' -%}
+              {%- endif -%}
+
+              <div class="product-form__option-selector" data-selector-type="{{ selector_type | replace: '_', '-' | escape }}">
+              
+
+                {%- case selector_type -%}
+                  
+
+                  {%- when 'swatch' -%}
+                    <div class="color-swatch-list">
+                      {%- assign color_swatch_config = settings.color_swatch_config | newline_to_br | split: '<br />' -%}
+
+                      {%- for value in option.values -%}
+                        {%- assign color_value_downcase = value | downcase -%}
+ 
+                      <div class="product-form__option-info">
+                  <span class="product-form__option-name" data-block-type="meta" ></span><span class="product-form__option-value"></span></div>
+                        
+                      {%- endfor -%}
+                    </div>                 
+                {%- endcase -%}
+              </div>
+            {%- endfor -%}
+
+        {%- endunless -%}
+
+    {%- endcase -%}
+  {%- endfor -%}
+ {%- endcomment -%}
+ 

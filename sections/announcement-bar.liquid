@@ -1,0 +1,230 @@
+<style>
+  :root {
+    --enable-sticky-announcement-bar: {% if section.settings.announcement_bar_position == 'non_sticky' or section.settings.announcement_bar_position == 'sticky_desktop' %}0{% else %}1{% endif %};
+  }
+
+  #shopify-section-{{ section.id }} {
+    --heading-color: {{ section.settings.text_color.red }}, {{ section.settings.text_color.green }}, {{ section.settings.text_color.blue }};
+    --text-color: {{ section.settings.text_color.red }}, {{ section.settings.text_color.green }}, {{ section.settings.text_color.blue }};
+    --primary-button-background: {{ section.settings.button_background.red }}, {{ section.settings.button_background.green }}, {{ section.settings.button_background.blue }};
+    --primary-button-text-color: {{ section.settings.button_text_color.red }}, {{ section.settings.button_text_color.green }}, {{ section.settings.button_text_color.blue }};
+    --section-background: {{ section.settings.background.red }}, {{ section.settings.background.green }}, {{ section.settings.background.blue }};
+
+    {%- if section.settings.announcement_bar_position == 'sticky' or section.settings.announcement_bar_position == 'sticky_mobile' -%}
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      z-index: 5; /* Make sure it goes over header */
+    {%- else -%}
+      position: relative;
+    {%- endif -%}
+  }
+
+  @media screen and (min-width: 741px) {
+    :root {
+      --enable-sticky-announcement-bar: {% if section.settings.announcement_bar_position == 'non_sticky' or section.settings.announcement_bar_position == 'sticky_mobile' %}0{% else %}1{% endif %};
+    }
+
+    #shopify-section-{{ section.id }} {
+      {%- if section.settings.announcement_bar_position == 'sticky' or section.settings.announcement_bar_position == 'sticky_desktop' -%}
+        position: -webkit-sticky;
+        position: sticky;
+        top: 0;
+        z-index: 5; /* Make sure it goes over header */
+      {%- else -%}
+        position: relative;
+        z-index: unset;
+      {%- endif -%}
+    }
+  }
+
+  /* Marquee CSS Start */
+  .marquee-wrapper {
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    width: 100%;
+    padding: 7px 0; /* Decreased height */
+    display: flex;
+    align-items: center;
+  }
+
+  .marquee-content {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee {{ section.settings.cycle_speed | default: 25 }}s linear infinite; /* Smooth, not fast */
+    font-size: 13px; /* Slightly smaller for sleekness */
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .marquee-wrapper:hover .marquee-content {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .marquee-item {
+    display: inline-block;
+    padding: 0 50px;
+  }
+
+  .marquee-separator {
+    display: inline-block;
+    opacity: 0.6;
+    font-weight: 400;
+  }
+  /* Marquee CSS End */
+</style>
+
+<section>
+  <div class="announcement-bar">
+    {%- assign has_valid_blocks = false -%}
+    {%- for block in section.blocks -%}
+      {%- if block.settings.text != blank -%}
+        {%- assign has_valid_blocks = true -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    <div class="marquee-wrapper">
+      <div class="marquee-content">
+        {%- if has_valid_blocks -%}
+          {%- for i in (1..2) -%}
+            {%- for block in section.blocks -%}
+              {%- if block.settings.text != blank -%}
+                <span class="marquee-item" {{ block.shopify_attributes }}>
+                  {%- if block.settings.button_link != blank -%}
+                    <a href="{{ block.settings.button_link }}" style="color: inherit; text-decoration: none;">{{ block.settings.text }}</a>
+                  {%- else -%}
+                    {{ block.settings.text }}
+                  {%- endif -%}
+                </span>
+                <span class="marquee-separator">|</span>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..2) -%}
+            <span class="marquee-item"><strong>10%</strong> Discount on Newsletter Sign-up</span>
+            <span class="marquee-separator">|</span>
+            <span class="marquee-item"><strong>FREE</strong> Shipping on Orders over £75</span>
+            <span class="marquee-separator">|</span>
+            <span class="marquee-item">Buy now, pay over time with Klarna</span>
+            <span class="marquee-separator">|</span>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.documentElement.style.setProperty('--announcement-bar-height', document.getElementById('shopify-section-{{ section.id }}').clientHeight + 'px');
+</script>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "class": "shopify-section--announcement-bar",
+  "max_blocks": 10,
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Announcement Text",
+          "default": "<strong>FREE</strong> Shipping on Orders over £75",
+          "info": "HTML tags like <strong>Bold Text</strong> are supported."
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Link (Optional)"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "id": "announcement_bar_position",
+      "label": "Position",
+      "options": [
+        {
+          "value": "non_sticky",
+          "label": "Non sticky"
+        },
+        {
+          "value": "sticky_desktop",
+          "label": "Sticky on desktop only"
+        },
+        {
+          "value": "sticky_mobile",
+          "label": "Sticky on mobile only"
+        },
+        {
+          "value": "sticky",
+          "label": "Sticky everywhere"
+        }
+      ],
+      "default": "non_sticky"
+    },
+    {
+      "type": "range",
+      "id": "cycle_speed",
+      "min": 10,
+      "max": 60,
+      "step": 1,
+      "unit": "sec",
+      "label": "Marquee scroll duration",
+      "default": 25,
+      "info": "Controls scrolling speed (default: 25s)."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#b8a379"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "message",
+        "settings": {
+          "text": "<strong>10%</strong> Discount on Newsletter Sign-up"
+        }
+      },
+      {
+        "type": "message",
+        "settings": {
+          "text": "<strong>FREE</strong> Shipping on Orders over £75"
+        }
+      },
+      {
+        "type": "message",
+        "settings": {
+          "text": "Buy now, pay over time with Klarna"
+        }
+      }
+    ]
+  }
+}
+{% endschema %}

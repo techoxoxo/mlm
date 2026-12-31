@@ -1,0 +1,313 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "show_title": false,
+        "page_width": "medium"
+      }
+    },
+    "image_with_text_overlay_EydGga": {
+      "type": "image-with-text-overlay",
+      "settings": {
+        "reveal_on_scroll": true,
+        "section_height": "large",
+        "image": "shopify://shop_images/the-jewellery-store-london-about-process-1.jpg",
+        "subheading": "A NOTE FROM NIDHI",
+        "title": "Designed in London. Inspired by the World.",
+        "content": "<p>We create conscious luxury for the dynamic woman: refined, resilient, and crafted to last.</p>",
+        "button_text": "",
+        "button_link": "",
+        "link_style": "link",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "middle_center",
+        "text_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "overlay_color": "#000000",
+        "overlay_opacity": 40
+      }
+    },
+    "rich_text_x8WHKa": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "ABOUT THE JEWELLERY STORE LONDON",
+        "title": "Conscious luxury, made personal",
+        "content": "<p><strong>Founder-led and family rooted, The Jewellery Store London is built on sustainability, storytelling, and jewellery designed in London to be lived in every day.</strong></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "promotion_blocks_9Dztde": {
+      "type": "promotion-blocks",
+      "blocks": {
+        "image_fWmUKm": {
+          "type": "image",
+          "settings": {
+            "highlight": false,
+            "subheading": "Subheading",
+            "title": "Image with text",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "middle_center",
+            "background": "#f7f8fd",
+            "text_color": "#1e316a",
+            "button_background": "#ffffff",
+            "button_text_color": "#1e316a"
+          }
+        },
+        "quote_tfj34g": {
+          "type": "quote",
+          "settings": {
+            "highlight": false,
+            "subheading": "Subheading",
+            "content": "Use this text to share information about your brand with your customers.",
+            "author": "John S.",
+            "background": "#f7f8fd",
+            "text_color": "#1e316a"
+          }
+        },
+        "image_mbFAWY": {
+          "type": "image",
+          "settings": {
+            "highlight": false,
+            "subheading": "Subheading",
+            "title": "Image with text",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "middle_center",
+            "background": "#f7f8fd",
+            "text_color": "#1e316a",
+            "button_background": "#ffffff",
+            "button_text_color": "#1e316a"
+          }
+        }
+      },
+      "block_order": [
+        "image_fWmUKm",
+        "quote_tfj34g",
+        "image_mbFAWY"
+      ],
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "section_size": "medium",
+        "stack_on_mobile": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "multi_column_wVEraL": {
+      "type": "multi-column",
+      "blocks": {
+        "item_gKrLnz": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "<p>For as long as I can remember, my life has been shaped by travel and by the quiet power of a beautifully crafted piece of jewellery.</p><p>That perspective is what led us to create pieces that feel elegant, resilient, and ready for the pace of modern life.</p><p>We choose conscious sourcing, small-batch production, and craftsmanship designed to last.</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "left",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_z3ERm7": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "<p>We do not create jewellery to be tucked away in a box. We create conscious, slow luxury meant to be lived in, travelled in, and eventually passed down.</p><p>As a family-led, female-founded company, our values are our family code. That is why every detail is guided by sustainability, quality, and story telling.</p><p>Learn more about caring for your piece in our <a href=\"https://thejewellerystorelondon.co.uk/jewellery-care-guide/\">Product Care Guide</a>.</p>",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "left",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "item_gKrLnz",
+        "item_z3ERm7"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "stack_items": true,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "large",
+        "spacing": "normal",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "timeline_EdaDQ8": {
+      "type": "timeline",
+      "blocks": {
+        "item_tQz4LY": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/the-jewellery-store-london-about-process-1.jpg",
+            "label": "01",
+            "title": "Ethically Sourced",
+            "content": "<p>Conscious materials and respectful sourcing sit at the heart of every piece we make.</p>",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "item_UFAdz4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/tjs-london-jaipur-workshop-3.jpg",
+            "label": "02",
+            "title": "Designed in London",
+            "content": "<p>Every design is shaped with a London sensibility: refined, modern, and quietly luxurious.</p>",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "item_mcLzgy": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Timeless_Design_58dd56a8-2fcd-4c8a-9f11-878197a247f5.jpg",
+            "label": "03",
+            "title": "Crafted to Last",
+            "content": "<p>Slow luxury pieces made to be lived in, travelled in, and passed down with meaning.</p>",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_tQz4LY",
+        "item_UFAdz4",
+        "item_mcLzgy"
+      ],
+      "settings": {
+        "subheading": "PHILOSOPHY & VALUES",
+        "title": "Reasons to Love TJS",
+        "text_position": "bottom",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "item_background": "#b8a379",
+        "item_text_color": "#ffffff"
+      }
+    },
+    "testimonials_AgbYXW": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_BWdAem": {
+          "type": "testimonial",
+          "settings": {
+            "content": "I ordered the 14 inch chain. It sits like a choker on me but a tiny bit looser.  I have attached a pedant to it and it hangs perfectly. I\u2019ve worn it constantly since I got it and it\u2019s stood up to daily life including showers!",
+            "author": "- Tanya"
+          }
+        },
+        "testimonial_jmVqKB": {
+          "type": "testimonial",
+          "settings": {
+            "content": "Fantastic service - super helpful and efficient! Absolutely gorgeous product - my daughter loves it. A very special gift .",
+            "author": "- Joy"
+          }
+        },
+        "testimonial_RVgz8n": {
+          "type": "testimonial",
+          "settings": {
+            "content": "Beautiful simple but elegant design and the colour was perfect. I was looking for a specific shade which is always a risk when buying online but they were very true to the picture on the website. Perfect!",
+            "author": "- Jackiw"
+          }
+        },
+        "testimonial_3tUXrK": {
+          "type": "testimonial",
+          "settings": {
+            "content": "I was very pleased with the ring for my daughter\u2019s birthday which was on the 26th of January. She loved it and goes so well with her necklace, the Tiger\u2019s Eye Acorn Pendant that she received last year.",
+            "author": "- Jane Ryan"
+          }
+        },
+        "testimonial_QPPKMC": {
+          "type": "testimonial",
+          "settings": {
+            "content": "Bought as a gift and I am delighted with it. It is absolutely stunning and far exceeded my expectations. I can\u2019t wait to give it to the person!!",
+            "author": "- Lyndsey Craig"
+          }
+        },
+        "testimonial_RbhPyV": {
+          "type": "testimonial",
+          "settings": {
+            "content": "Arrived when it said it would great chain bought as a replacement for a pendant that finds no problem definitely buy again ....",
+            "author": "- Patsy kerr"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_BWdAem",
+        "testimonial_jmVqKB",
+        "testimonial_RVgz8n",
+        "testimonial_3tUXrK",
+        "testimonial_QPPKMC",
+        "testimonial_RbhPyV"
+      ],
+      "custom_css": [
+        ".blockquote {font-family: Poppins, sans-serif; font-size: 25px; line-height: 30px;}",
+        ".testimonial__author {font-weight: bold;}"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "subheading": "CUSTOMER REVIEWS",
+        "title": "What Our Customers Say",
+        "background": "#f4f0e9",
+        "text_color": "#242424"
+      }
+    },
+    "about_editorial_collage": {
+      "type": "about-editorial-collage",
+      "settings": {
+        "bg_color": "#ffffff",
+        "text_color": "#111111",
+        "heading": "Crafted with Care. Designed for Everyday Life!",
+        "notepad_text": "A family-led House. Conscious luxury. Made to outlast the moment.",
+        "description_left": "<p>For as long as I can remember, travel has shaped the way I see beauty. Every destination, every culture, and every artisan I met taught me that jewellery can carry far more than craftsmanship; it can carry memories.</p>",
+        "description_right": "<p>That belief became the foundation of The Jewellery Store London. Together with my family, we create conscious jewellery designed to move through every chapter of your life.</p>",
+        "button_label": "Discover Our Story",
+        "signature_text": "Nidhi"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_overlay_EydGga",
+    "rich_text_x8WHKa",
+    "promotion_blocks_9Dztde",
+    "multi_column_wVEraL",
+    "timeline_EdaDQ8",
+    "about_editorial_collage",
+    "testimonials_AgbYXW"
+  ]
+}

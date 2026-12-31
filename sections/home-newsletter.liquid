@@ -1,0 +1,196 @@
+<section class="luxury-newsletter" data-section-id="{{ section.id }}">
+  <div class="luxury-newsletter__container">
+    <div class="luxury-newsletter__box">
+      <h2 class="luxury-newsletter__title">{{ section.settings.title }}</h2>
+      <p class="luxury-newsletter__subtitle">{{ section.settings.subtitle }}</p>
+      
+      {% form 'customer', class: 'luxury-newsletter__form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="luxury-newsletter__input-group">
+          <input type="email"
+            name="contact[email]"
+            id="Email-{{ section.id }}"
+            class="luxury-newsletter__input"
+            value="{% if customer %}{{ customer.email }}{% endif %}"
+            placeholder="Enter Your Email"
+            autocorrect="off"
+            autocapitalize="off"
+            required>
+        </div>
+        <button type="submit" class="luxury-newsletter__submit" name="commit">
+          <span class="luxury-newsletter__submit-icon">⟶</span>
+          <span class="luxury-newsletter__submit-text">SUBSCRIBE</span>
+        </button>
+        {% if form.posted_successfully? %}
+          <p class="luxury-newsletter__success">Thank you for subscribing!</p>
+        {% endif %}
+      {% endform %}
+      
+      <p class="luxury-newsletter__footer-text">{{ section.settings.footer_text }}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .luxury-newsletter {
+    background-color: #faf9f6; 
+    padding: 100px 20px;
+  }
+  .luxury-newsletter__container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .luxury-newsletter__box {
+    background-color: #2d2d2d;
+    border-radius: 24px;
+    padding: 100px 40px;
+    text-align: center;
+    color: #ffffff;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.15);
+  }
+  .luxury-newsletter__title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.8rem;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    font-weight: 400;
+  }
+  .luxury-newsletter__title em {
+    font-style: italic;
+  }
+  .luxury-newsletter__subtitle {
+    font-size: 1.05rem;
+    color: #a0a0a0;
+    max-width: 550px;
+    margin: 0 auto 50px;
+    line-height: 1.6;
+  }
+  .luxury-newsletter__form {
+    max-width: 450px;
+    margin: 0 auto;
+  }
+  .luxury-newsletter__input-group {
+    margin-bottom: 40px;
+  }
+  .luxury-newsletter__input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #555;
+    color: #fff;
+    padding: 15px 0;
+    font-size: 1.1rem;
+    text-align: center;
+    transition: border-color 0.3s ease;
+  }
+  .luxury-newsletter__input:focus {
+    outline: none;
+    border-bottom-color: #b8a379;
+  }
+  .luxury-newsletter__input::placeholder {
+    color: #666;
+  }
+  .luxury-newsletter__submit {
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 auto;
+    transition: opacity 0.3s ease;
+  }
+  .luxury-newsletter__submit:hover {
+    opacity: 0.7;
+  }
+  .luxury-newsletter__submit-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    background: #555;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    transition: background 0.3s ease;
+  }
+  .luxury-newsletter__submit:hover .luxury-newsletter__submit-icon {
+    background: #666;
+  }
+  .luxury-newsletter__submit-text {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #a0a0a0;
+  }
+  .luxury-newsletter__footer-text {
+    margin-top: 80px;
+    font-size: 0.8rem;
+    color: #666;
+    border-top: 1px solid #444;
+    padding-top: 40px;
+  }
+  .luxury-newsletter__success {
+    margin-top: 20px;
+    color: #b8a379;
+  }
+
+  @media (max-width: 768px) {
+    .luxury-newsletter__box {
+      padding: 60px 20px;
+    }
+    .luxury-newsletter__title {
+      font-size: 2.8rem;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof gsap !== 'undefined') {
+      gsap.from('.luxury-newsletter__box', {
+        scrollTrigger: {
+          trigger: '.luxury-newsletter',
+          start: "top 80%",
+        },
+        y: 50,
+        opacity: 0,
+        duration: 1.2,
+        ease: "power3.out"
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Luxury Newsletter",
+  "settings": [
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Heading",
+      "default": "Let The <em>house</em><br>remember You"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Be quietly invited to capsule previews, sacred unveilings, and private offerings. Your name becomes part of the registry. The House remembers."
+    },
+    {
+      "type": "text",
+      "id": "footer_text",
+      "label": "Footer Text",
+      "default": "No Spam, only quality articles to help you be more radiant. You can opt out anytime."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Newsletter"
+    }
+  ]
+}
+{% endschema %}

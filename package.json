@@ -14,6 +14,8 @@
     "db:studio": "drizzle-kit studio",
     "sim": "tsx scripts/simulate.ts",
     "stress": "tsx scripts/stress.ts",
+    "test:plan": "tsx --test --test-concurrency=1 --test-force-exit src/lib/newPlan/*.test.ts",
+    "test:deep": "tsx scripts/np-deep-test.ts",
     "test:1000": "tsx scripts/test-1000.ts",
     "demo:users": "tsx scripts/demo-users.ts"
   },

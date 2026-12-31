@@ -1,0 +1,181 @@
+<section class="luxury-charity" data-section-id="{{ section.id }}">
+  <div class="luxury-charity__container">
+    <div class="luxury-charity__image-wrapper">
+      {% if section.settings.image %}
+        <img src="{{ section.settings.image | image_url: width: 1000 }}" alt="{{ section.settings.title | default: 'Charity' | escape }} - The Jewellery Store London Collaboration" class="luxury-charity__img" loading="lazy">
+      {% else %}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'luxury-charity__img' }}
+      {% endif %}
+    </div>
+    <div class="luxury-charity__content">
+      <p class="luxury-charity__subheading">{{ section.settings.subheading }}</p>
+      <h2 class="luxury-charity__heading">{{ section.settings.title }}</h2>
+      <div class="luxury-charity__text">{{ section.settings.content }}</div>
+      {% if section.settings.button_text != blank %}
+        <a href="{{ section.settings.button_url }}" class="luxury-charity__button">{{ section.settings.button_text }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .luxury-charity {
+    background-color: #faf9f6;
+    padding: 100px 0;
+    overflow: hidden;
+  }
+  .luxury-charity__container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    padding: 0 40px;
+  }
+  .luxury-charity__image-wrapper {
+    flex: 0 0 50%;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+  }
+  .luxury-charity__img {
+    width: 100%;
+    height: 700px;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.1);
+    transition: transform 1.5s ease;
+  }
+  .luxury-charity.is-visible .luxury-charity__img {
+    transform: scale(1);
+  }
+  .luxury-charity__content {
+    flex: 0 0 40%;
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  .luxury-charity.is-visible .luxury-charity__content {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 1s ease 0.3s, transform 1s ease 0.3s;
+  }
+  .luxury-charity__subheading {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  .luxury-charity__heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: #1a1a1a;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    font-weight: 400;
+  }
+  .luxury-charity__heading em {
+    font-style: italic;
+  }
+  .luxury-charity__text {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+  .luxury-charity__button {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: #1a1a1a;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+  }
+  .luxury-charity__button:hover {
+    background-color: #333;
+  }
+
+  @media (max-width: 990px) {
+    .luxury-charity__container {
+      flex-direction: column;
+      gap: 40px;
+    }
+    .luxury-charity__image-wrapper,
+    .luxury-charity__content {
+      flex: 0 0 100%;
+      width: 100%;
+    }
+    .luxury-charity__img {
+      height: 500px;
+    }
+    .luxury-charity__heading {
+      font-size: 2.8rem;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof gsap !== 'undefined') {
+      ScrollTrigger.create({
+        trigger: ".luxury-charity",
+        start: "top 75%",
+        onEnter: () => {
+          document.querySelector('.luxury-charity').classList.add('is-visible');
+        }
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Luxury Charity",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Charity Image"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Giving Back"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Heading",
+      "default": "Shop the <br><em>Horatio's Garden</em><br> Collection"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content",
+      "default": "<p>Meaningful jewellery that makes a difference! For every piece of jewellery bought from this collection, we will donate 25% of it’s value to the Horatio's Garden Charity, to help them on their mission to heal people affected by spinal injury.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "View Collection"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Charity"
+    }
+  ]
+}
+{% endschema %}

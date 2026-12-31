@@ -1,0 +1,503 @@
+{{ 'gifting.css' | asset_url | stylesheet_tag }}
+
+<section class="spao-collage-section" style="background-color: {{ section.settings.bg_color | default: '#F9F6F0' }}; color: {{ section.settings.text_color | default: '#111111' }}; padding: 80px 0 100px 0;">
+  <div class="spao-collage-container">
+    
+    <!-- Left Column -->
+    <div class="spao-col spao-col-left">
+      <div class="spao-img-vertical-wrapper">
+        {%- if section.settings.left_vertical_label != blank -%}
+          <span class="spao-vertical-label spao-label-left" style="color: {{ section.settings.text_color | default: '#111111' }}; opacity: 0.7;">{{ section.settings.left_vertical_label }}</span>
+        {%- endif -%}
+        {%- if section.settings.left_image != blank -%}
+          <img src="{{ section.settings.left_image | img_url: '600x800' }}" alt="Editorial Look Look" class="spao-collage-img">
+        {%- else -%}
+          <img src="{{ 'gifts_editorial_model_1.png' | asset_url }}" alt="Editorial Look Look" class="spao-collage-img">
+        {%- endif -%}
+      </div>
+      {%- if section.settings.left_title != blank -%}
+        <div class="spao-left-title-wrapper">
+          <h2 class="spao-serif-title" style="color: {{ section.settings.text_color | default: '#111111' }};">{{ section.settings.left_title }}</h2>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Center Column -->
+    <div class="spao-col spao-col-center">
+      <div class="spao-center-image-wrapper">
+        {%- if section.settings.center_num != blank -%}
+          <div class="spao-giant-outline-num" style="-webkit-text-stroke-color: {{ section.settings.text_color | default: '#111111' }};">{{ section.settings.center_num }}</div>
+        {%- endif -%}
+        {%- if section.settings.center_image != blank -%}
+          <img src="{{ section.settings.center_image | img_url: '600x700' }}" alt="Editorial Look Center" class="spao-collage-img">
+        {%- else -%}
+          <img src="{{ 'gifts_editorial_model_2.png' | asset_url }}" alt="Editorial Look Center" class="spao-collage-img">
+        {%- endif -%}
+      </div>
+      <div class="spao-center-text-wrapper">
+        {%- if section.settings.center_tip_title != blank -%}
+          <h3 class="spao-sub-serif-title" style="color: {{ section.settings.text_color | default: '#111111' }}; border-bottom-color: {{ section.settings.text_color | default: '#111111' }};">{{ section.settings.center_tip_title }}</h3>
+        {%- endif -%}
+        {%- if section.settings.center_tip_desc != blank -%}
+          <p class="spao-tip-desc" style="color: {{ section.settings.text_color | default: '#111111' }}; opacity: 0.85;">{{ section.settings.center_tip_desc }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="spao-col spao-col-right">
+      <div class="spao-right-top-wrapper">
+        {%- if section.settings.right_script_label != blank -%}
+          <span class="spao-script-vertical">{{ section.settings.right_script_label }}</span>
+        {%- endif -%}
+        {%- if section.settings.right_top_image != blank -%}
+          <img src="{{ section.settings.right_top_image | img_url: '500x500' }}" alt="Look Top Right" class="spao-collage-img">
+        {%- else -%}
+          <img src="{{ 'gifts_editorial_product_1.png' | asset_url }}" alt="Look Top Right" class="spao-collage-img">
+        {%- endif -%}
+      </div>
+
+      <div class="spao-right-middle-wrapper">
+        {%- if section.settings.right_vertical_label != blank -%}
+          <span class="spao-vertical-label spao-label-right">{{ section.settings.right_vertical_label }}</span>
+        {%- endif -%}
+        {%- if section.settings.right_mid_image != blank -%}
+          <img src="{{ section.settings.right_mid_image | img_url: '600x800' }}" alt="Look Middle Right" class="spao-collage-img">
+        {%- else -%}
+          <img src="{{ 'gifts_editorial_product_2.png' | asset_url }}" alt="Look Middle Right" class="spao-collage-img">
+        {%- endif -%}
+      </div>
+
+      <div class="spao-right-product-card">
+        {%- if section.settings.product_image != blank -%}
+          <img src="{{ section.settings.product_image | img_url: '400x500' }}" alt="Product Cutout" class="spao-product-cutout">
+        {%- else -%}
+          <img src="{{ 'gifts_editorial_product_1.png' | asset_url }}" alt="Product Cutout" class="spao-product-cutout">
+        {%- endif -%}
+        <div class="spao-prod-info">
+          {%- if section.settings.product_title != blank -%}
+            <span class="spao-prod-title">{{ section.settings.product_title }}</span>
+          {%- endif -%}
+          {%- if section.settings.product_code != blank -%}
+            <span class="spao-prod-code">{{ section.settings.product_code }}</span>
+          {%- endif -%}
+          {%- if section.settings.product_btn_text != blank -%}
+            <a href="{{ section.settings.product_link | default: '#' }}" class="spao-prod-btn">{{ section.settings.product_btn_text }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  {%- if section.settings.collection != blank -%}
+    {%- if section.settings.collection.handle != blank -%}
+      {%- assign collage_collection = section.settings.collection -%}
+    {%- else -%}
+      {%- assign collage_collection = collections[section.settings.collection] -%}
+    {%- endif -%}
+    {%- if collage_collection.products.size > 0 -%}
+      {%- assign col1_products = collage_collection.products -%}
+      
+      {%- assign col2_products = blank -%}
+      {%- if section.settings.collection_2 != blank -%}
+        {%- if section.settings.collection_2.handle != blank -%}
+          {%- assign col2_products = section.settings.collection_2.products -%}
+        {%- else -%}
+          {%- assign col2_products = collections[section.settings.collection_2].products -%}
+        {%- endif -%}
+      {%- endif -%}
+      
+      {%- assign col3_products = blank -%}
+      {%- if section.settings.collection_3 != blank -%}
+        {%- if section.settings.collection_3.handle != blank -%}
+          {%- assign col3_products = section.settings.collection_3.products -%}
+        {%- else -%}
+          {%- assign col3_products = collections[section.settings.collection_3].products -%}
+        {%- endif -%}
+      {%- endif -%}
+
+      <div class="spao-products-carousel-wrap">
+        <div class="gifts-carousel-relative-container">
+          <button class="carousel-nav-btn prev-btn" aria-label="Previous">{%- render 'icon' with 'nav-arrow-left' -%}</button>
+          <div class="spao-products-inner hide-scrollbar">
+            {%- assign renders_count = 0 -%}
+            {%- assign limit_max = 9 -%}
+            {%- for i in (0..12) -%}
+              {%- if renders_count >= limit_max -%}{%- break -%}{%- endif -%}
+
+              {%- if col1_products[i] != blank -%}
+                {%- assign product = col1_products[i] -%}
+                <a href="{{ product.url }}" class="gifts-inline-product-card spao-style">
+                  <div class="gifts-inline-img-wrap">
+                    <img src="{{ product.featured_image | image_url: width: 350, height: 350, crop: 'center' }}" alt="{{ product.title | escape }}" loading="lazy">
+                  </div>
+                  <div class="gifts-inline-info" style="text-align: center;">
+                    <h4 class="gifts-inline-product-title">{{ product.title | truncate: 35 }}</h4>
+                    <span class="gifts-inline-product-price">{{ product.price | money }}</span>
+                  </div>
+                </a>
+                {%- assign renders_count = renders_count | plus: 1 -%}
+              {%- endif -%}
+
+              {%- if col2_products != blank and col2_products[i] != blank and renders_count < limit_max -%}
+                {%- assign product = col2_products[i] -%}
+                <a href="{{ product.url }}" class="gifts-inline-product-card spao-style">
+                  <div class="gifts-inline-img-wrap">
+                    <img src="{{ product.featured_image | image_url: width: 350, height: 350, crop: 'center' }}" alt="{{ product.title | escape }}" loading="lazy">
+                  </div>
+                  <div class="gifts-inline-info" style="text-align: center;">
+                    <h4 class="gifts-inline-product-title">{{ product.title | truncate: 35 }}</h4>
+                    <span class="gifts-inline-product-price">{{ product.price | money }}</span>
+                  </div>
+                </a>
+                {%- assign renders_count = renders_count | plus: 1 -%}
+              {%- endif -%}
+
+              {%- if col3_products != blank and col3_products[i] != blank and renders_count < limit_max -%}
+                {%- assign product = col3_products[i] -%}
+                <a href="{{ product.url }}" class="gifts-inline-product-card spao-style">
+                  <div class="gifts-inline-img-wrap">
+                    <img src="{{ product.featured_image | image_url: width: 350, height: 350, crop: 'center' }}" alt="{{ product.title | escape }}" loading="lazy">
+                  </div>
+                  <div class="gifts-inline-info" style="text-align: center;">
+                    <h4 class="gifts-inline-product-title">{{ product.title | truncate: 35 }}</h4>
+                    <span class="gifts-inline-product-price">{{ product.price | money }}</span>
+                  </div>
+                </a>
+                {%- assign renders_count = renders_count | plus: 1 -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          <button class="carousel-nav-btn next-btn" aria-label="Next">{%- render 'icon' with 'nav-arrow-right' -%}</button>
+        </div>
+        <div style="text-align: center; margin-top: 35px;">
+          <a href="{{ section.settings.bottom_cta_url | default: collage_collection.url }}" class="spao-collage-cta-btn">
+            {{ section.settings.bottom_cta_text | default: "Shop The Collection →" }}
+          </a>
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+  <script>
+    (function() {
+      const initScroller = () => {
+        const container = document.querySelector('#shopify-section-{{ section.id }} .gifts-carousel-relative-container');
+        if (!container) return;
+        const scroller = container.querySelector('.spao-products-inner');
+        if (!scroller) return;
+
+        let active = true;
+        let scrollAccumulator = scroller.scrollLeft;
+        let resumeTimeout = null;
+        
+        function scrollMarquee() {
+          if (active && scroller.scrollWidth > scroller.clientWidth) {
+            scrollAccumulator += 0.5;
+            scroller.scrollLeft = Math.floor(scrollAccumulator);
+            if (scroller.scrollLeft >= (scroller.scrollWidth - scroller.clientWidth - 4)) {
+              scrollAccumulator = 0;
+              scroller.scrollLeft = 0;
+            }
+          }
+          requestAnimationFrame(scrollMarquee);
+        }
+        requestAnimationFrame(scrollMarquee);
+        
+        // Hide arrows if no overflow after layout stabilizes
+        setTimeout(() => {
+          if (scroller.scrollWidth <= scroller.clientWidth) {
+            container.querySelectorAll('.carousel-nav-btn').forEach(btn => {
+              btn.style.setProperty('display', 'none', 'important');
+            });
+          }
+        }, 600);
+
+        scroller.addEventListener('mouseenter', () => active = false);
+        scroller.addEventListener('mouseleave', () => { active = true; scrollAccumulator = scroller.scrollLeft; });
+        scroller.addEventListener('touchstart', () => active = false, {passive: true});
+        scroller.addEventListener('touchend', () => { active = true; scrollAccumulator = scroller.scrollLeft; }, {passive: true});
+        scroller.addEventListener('scroll', () => {
+          if (!active) {
+            scrollAccumulator = scroller.scrollLeft;
+          }
+        }, {passive: true});
+
+        const prevBtn = container.querySelector('.prev-btn');
+        const nextBtn = container.querySelector('.next-btn');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            active = false;
+            clearTimeout(resumeTimeout);
+            scroller.scrollBy({ left: -264, behavior: 'smooth' });
+            resumeTimeout = setTimeout(() => { scrollAccumulator = scroller.scrollLeft; active = true; }, 2500);
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            active = false;
+            clearTimeout(resumeTimeout);
+            scroller.scrollBy({ left: 264, behavior: 'smooth' });
+            resumeTimeout = setTimeout(() => { scrollAccumulator = scroller.scrollLeft; active = true; }, 2500);
+          });
+        }
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initScroller);
+      } else {
+        initScroller();
+      }
+    })();
+  </script>
+</section>
+
+<style>
+  .gifts-carousel-relative-container {
+    position: relative !important;
+    width: 100% !important;
+  }
+  .carousel-nav-btn {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(0,0,0,0.06) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    z-index: 100 !important;
+    transition: all 0.3s ease !important;
+    color: #2c2927 !important;
+    padding: 0 !important;
+  }
+  .carousel-nav-btn:hover {
+    background: #ac927e !important;
+    color: #ffffff !important;
+  }
+  .prev-btn {
+    left: -22px !important;
+  }
+  .next-btn {
+    right: -22px !important;
+  }
+  .carousel-nav-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  @media screen and (max-width: 991px) {
+    .carousel-nav-btn {
+      display: none !important;
+    }
+  }
+  .spao-collage-cta-btn {
+    background: linear-gradient(90deg, #c5a880 0%, #b39265 100%) !important;
+    color: #ffffff !important;
+    padding: 14px 36px !important;
+    text-transform: uppercase !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: 1.5px !important;
+    border-radius: 6px !important;
+    box-shadow: 0 6px 20px rgba(179, 146, 101, 0.2) !important;
+    transition: all 0.3s ease !important;
+    display: inline-block !important;
+    text-decoration: none !important;
+    text-align: center !important;
+  }
+  .spao-collage-cta-btn:hover {
+    filter: brightness(0.95) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(179, 146, 101, 0.3) !important;
+  }
+  .spao-products-carousel-wrap {
+    max-width: 1400px;
+    margin: 60px auto 0 auto;
+    padding: 0 40px;
+    overflow: visible;
+    position: relative;
+    z-index: 2;
+  }
+  .spao-products-inner {
+    display: flex !important;
+    gap: 24px !important;
+    overflow-x: auto !important;
+    padding: 10px 4px !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  @media screen and (max-width: 991px) {
+    .spao-products-inner {
+      justify-content: flex-start !important;
+    }
+  }
+  .gifts-inline-product-card.spao-style {
+    flex: 0 0 240px !important;
+    scroll-snap-align: start !important;
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    padding: 14px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03) !important;
+    text-decoration: none !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .gifts-inline-product-card.spao-style:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08) !important;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "SPAO Editorial Collage",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#F9F6F0"
+    },
+    {
+      "type": "header",
+      "content": "Left Column"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left Image"
+    },
+    {
+      "type": "text",
+      "id": "left_vertical_label",
+      "label": "Left Vertical Label",
+      "default": "SPAO FOR WOMEN"
+    },
+    {
+      "type": "text",
+      "id": "left_title",
+      "label": "Left Title",
+      "default": "SPAO OUTER WEEK"
+    },
+    {
+      "type": "header",
+      "content": "Center Column"
+    },
+    {
+      "type": "image_picker",
+      "id": "center_image",
+      "label": "Center Image"
+    },
+    {
+      "type": "text",
+      "id": "center_num",
+      "label": "Outlined Number",
+      "default": "01"
+    },
+    {
+      "type": "text",
+      "id": "center_tip_title",
+      "label": "Tip Title",
+      "default": "Styling Tip."
+    },
+    {
+      "type": "textarea",
+      "id": "center_tip_desc",
+      "label": "Tip Description",
+      "default": "Premium loose-fit classic daily jacket. Can be styled across casual, feminine, and modern moods."
+    },
+    {
+      "type": "header",
+      "content": "Right Column"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_top_image",
+      "label": "Right Top Image"
+    },
+    {
+      "type": "text",
+      "id": "right_script_label",
+      "label": "Right Script Label (Vertical)",
+      "default": "for women look"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_mid_image",
+      "label": "Right Middle Image"
+    },
+    {
+      "type": "text",
+      "id": "right_vertical_label",
+      "label": "Right Vertical Label",
+      "default": "20 F/W NEW COLLECTION"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Cutout Product Image"
+    },
+    {
+      "type": "text",
+      "id": "product_title",
+      "label": "Product Title",
+      "default": "OUTER"
+    },
+    {
+      "type": "text",
+      "id": "product_code",
+      "label": "Product Code/Detail",
+      "default": "SPJKA49W01"
+    },
+    {
+      "type": "text",
+      "id": "product_btn_text",
+      "label": "Product Button Text",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "product_link",
+      "label": "Product Link"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection for Carousel"
+    },
+    {
+      "type": "collection",
+      "id": "collection_2",
+      "label": "Second Collection (for Shuffle/Mixup)"
+    },
+    {
+      "type": "collection",
+      "id": "collection_3",
+      "label": "Third Collection (for Shuffle/Mixup)"
+    },
+    {
+      "type": "text",
+      "id": "bottom_cta_text",
+      "label": "Bottom CTA Button Text",
+      "default": "Shop The Collection →"
+    },
+    {
+      "type": "url",
+      "id": "bottom_cta_url",
+      "label": "Bottom CTA Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SPAO Editorial Collage",
+      "category": "Gifting"
+    }
+  ]
+}
+{% endschema %}

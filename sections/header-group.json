@@ -1,0 +1,398 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "holiday-notice": {
+      "type": "holiday-notice-bar",
+      "settings": {
+        "enable_banner": true,
+        "highlight_prefix": "Happy Holidays!",
+        "message_body": "We’re taking a short break. Orders placed will ship out on",
+        "highlight_date": "January 4, 2027.",
+        "link_label": "",
+        "link_url": "",
+        "show_sparkles": true,
+        "show_close_btn": true,
+        "bg_color": "#231f1c",
+        "text_color": "#faf6f0",
+        "accent_color": "#e4c594",
+        "border_color": "#c5a880",
+        "padding_y": 10
+      }
+    },
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "message_1": {
+          "type": "message",
+          "settings": {
+            "text": "<strong>10%</strong> Discount on Newsletter Sign-up",
+            "button_link": ""
+          }
+        },
+        "message_2": {
+          "type": "message",
+          "settings": {
+            "text": "FREE Shipping on UK Orders over £75",
+            "button_link": ""
+          }
+        },
+        "message_3": {
+          "type": "message",
+          "settings": {
+            "text": "Buy now, pay over time with Klarna",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "message_1",
+        "message_2",
+        "message_3"
+      ],
+      "custom_css": [],
+      "settings": {
+        "announcement_bar_position": "non_sticky",
+        "cycle_speed": 25,
+        "background": "#b8a379",
+        "text_color": "#ffffff"
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "mega_menu_Bddpr6": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Gifts",
+            "images_position": "right",
+            "image_1": "shopify://shop_images/ChatGPT_Image_Jul_16_2026_08_03_49_PM.png",
+            "image_1_heading": "",
+            "image_1_text": "",
+            "image_1_link": "",
+            "image_2_heading": "",
+            "image_2_text": "",
+            "image_2_link": "",
+            "image_3_heading": "",
+            "image_3_text": "",
+            "image_3_link": "",
+            "image_4_heading": "",
+            "image_4_text": "",
+            "image_4_link": "",
+            "image_5_heading": "",
+            "image_5_text": "",
+            "image_5_link": "",
+            "image_6_heading": "",
+            "image_6_text": "",
+            "image_6_link": ""
+          }
+        },
+        "mega_menu_EJ7xt3": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Collabs",
+            "images_position": "left",
+            "image_1": "shopify://shop_images/DSC_0642.jpg",
+            "image_1_heading": "",
+            "image_1_text": "",
+            "image_1_link": "shopify://pages/mirza-mirzet-collab",
+            "image_2_heading": "",
+            "image_2_text": "",
+            "image_2_link": "",
+            "image_3_heading": "",
+            "image_3_text": "",
+            "image_3_link": "",
+            "image_4_heading": "",
+            "image_4_text": "",
+            "image_4_link": "",
+            "image_5_heading": "",
+            "image_5_text": "",
+            "image_5_link": "",
+            "image_6_heading": "",
+            "image_6_text": "",
+            "image_6_link": ""
+          }
+        },
+        "mega_menu_YGhbc7": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "New In",
+            "images_position": "right",
+            "image_1": "shopify://shop_images/gold-alphabet-necklace_9c4edb3b-f0c4-404f-99a7-a6a8658db382.jpg",
+            "image_1_heading": "",
+            "image_1_text": "",
+            "image_1_link": "",
+            "image_2_heading": "",
+            "image_2_text": "Venus Collection",
+            "image_2_link": "shopify://collections/venus-collection",
+            "image_3_heading": "",
+            "image_3_text": "Chakra Jewellery",
+            "image_3_link": "shopify://collections/chakra-jewellery",
+            "image_4_heading": "",
+            "image_4_text": "Gifts",
+            "image_4_link": "shopify://collections/gifts",
+            "image_5_heading": "",
+            "image_5_text": "Gifts",
+            "image_5_link": "shopify://collections/gifts",
+            "image_6_heading": "",
+            "image_6_text": "",
+            "image_6_link": ""
+          }
+        },
+        "mega_menu_LYgCLR": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Earrings",
+            "images_position": "right",
+            "image_1": "shopify://shop_images/G22_copy.png",
+            "image_1_heading": "",
+            "image_1_text": "",
+            "image_1_link": "",
+            "image_2_heading": "",
+            "image_2_text": "Stud Earrings",
+            "image_2_link": "shopify://collections/stud-earrings",
+            "image_3_heading": "",
+            "image_3_text": "Dangle Earrings",
+            "image_3_link": "shopify://collections/dangle-earrings",
+            "image_4_heading": "",
+            "image_4_text": "",
+            "image_4_link": "",
+            "image_5_heading": "",
+            "image_5_text": "",
+            "image_5_link": "",
+            "image_6_heading": "",
+            "image_6_text": "",
+            "image_6_link": ""
+          }
+        },
+        "mega_menu_yHCQPR": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "",
+            "images_position": "right",
+            "image_1_heading": "",
+            "image_1_text": "",
+            "image_1_link": "",
+            "image_2_heading": "",
+            "image_2_text": "",
+            "image_2_link": "",
+            "image_3_heading": "",
+            "image_3_text": "",
+            "image_3_link": "",
+            "image_4_heading": "",
+            "image_4_text": "",
+            "image_4_link": "",
+            "image_5_heading": "",
+            "image_5_text": "",
+            "image_5_link": "",
+            "image_6_heading": "",
+            "image_6_text": "",
+            "image_6_link": ""
+          }
+        },
+        "mega_menu_GYxybq": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Rings",
+            "images_position": "right",
+            "image_1": "shopify://shop_images/new-rings-model_d3877797-6e9a-4c72-961f-a8d8af5fb31a.jpg",
+            "image_1_heading": "",
+            "image_1_text": "",
+            "image_1_link": "",
+            "image_2_heading": "",
+            "image_2_text": "Birthstone Rings",
+            "image_2_link": "shopify://collections/birthstone-rings",
+            "image_3_heading": "",
+            "image_3_text": "Gold Vermeil Rings",
+            "image_3_link": "shopify://collections/gold-vermeil-rings",
+            "image_4_heading": "",
+            "image_4_text": "Silver Rings",
+            "image_4_link": "shopify://collections/silver-rings",
+            "image_5_heading": "",
+            "image_5_text": "",
+            "image_5_link": "",
+            "image_6_heading": "",
+            "image_6_text": "",
+            "image_6_link": ""
+          }
+        },
+        "mega_menu_b9tdK3": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Necklaces",
+            "images_position": "right",
+            "image_1": "shopify://shop_images/Photo-015_8ecf1e77-f253-4bc7-93c1-fbd243934ba5.jpg",
+            "image_1_heading": "",
+            "image_1_text": "",
+            "image_1_link": "shopify://collections/charm-necklaces",
+            "image_2_heading": "",
+            "image_2_text": "Chain Necklaces",
+            "image_2_link": "shopify://collections/chain-necklaces",
+            "image_3_heading": "",
+            "image_3_text": "Pendant Necklaces",
+            "image_3_link": "shopify://collections/pendant-necklaces",
+            "image_4_heading": "",
+            "image_4_text": "",
+            "image_4_link": "",
+            "image_5_heading": "",
+            "image_5_text": "",
+            "image_5_link": "",
+            "image_6_heading": "",
+            "image_6_text": "",
+            "image_6_link": ""
+          }
+        },
+        "mega_menu_PkTqFy": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Bracelets",
+            "images_position": "right",
+            "image_1": "shopify://shop_images/WhatsApp_Image_2026-07-17_at_19.07.05.jpg",
+            "image_1_heading": "",
+            "image_1_text": "",
+            "image_1_link": "shopify://collections/bracelets",
+            "image_2_heading": "",
+            "image_2_text": "Bangles",
+            "image_2_link": "shopify://collections/bangles",
+            "image_3_heading": "",
+            "image_3_text": "Anklets",
+            "image_3_link": "shopify://collections/anklets",
+            "image_4_heading": "",
+            "image_4_text": "",
+            "image_4_link": "",
+            "image_5_heading": "",
+            "image_5_text": "",
+            "image_5_link": "",
+            "image_6_heading": "",
+            "image_6_text": "",
+            "image_6_link": ""
+          }
+        },
+        "mega_menu_iUFTjV": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Jewellery Sets",
+            "images_position": "right",
+            "image_1": "shopify://shop_images/0018-1.jpg",
+            "image_1_heading": "",
+            "image_1_text": "",
+            "image_1_link": "shopify://collections/gemstone-sets",
+            "image_2_heading": "",
+            "image_2_text": "Charms Sets",
+            "image_2_link": "shopify://collections/charms-sets",
+            "image_3_heading": "",
+            "image_3_text": "Birthstone Sets",
+            "image_3_link": "shopify://collections/birthstone-sets",
+            "image_4_heading": "",
+            "image_4_text": "Pearl Sets",
+            "image_4_link": "shopify://collections/pearl-sets",
+            "image_5_heading": "",
+            "image_5_text": "",
+            "image_5_link": "",
+            "image_6_heading": "",
+            "image_6_text": "",
+            "image_6_link": ""
+          }
+        },
+        "mega_menu_Collections": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Collections",
+            "images_position": "right",
+            "image_1": "shopify://shop_images/tjs-logo.png",
+            "image_1_heading": "",
+            "image_1_text": "",
+            "image_1_link": "",
+            "image_2_heading": "",
+            "image_2_text": "",
+            "image_2_link": "",
+            "image_3_heading": "",
+            "image_3_text": "",
+            "image_3_link": "",
+            "image_4_heading": "",
+            "image_4_text": "",
+            "image_4_link": "",
+            "image_5_heading": "",
+            "image_5_text": "",
+            "image_5_link": "",
+            "image_6_heading": "",
+            "image_6_text": "",
+            "image_6_link": ""
+          }
+        },
+        "mega_menu_WtJJcG": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "DIY",
+            "images_position": "right",
+            "image_1": "shopify://shop_images/silver-jewellery-findings.jpg",
+            "image_1_heading": "",
+            "image_1_text": "",
+            "image_1_link": "shopify://collections/pendant-bails",
+            "image_2_heading": "",
+            "image_2_text": "Gemstone Connectors",
+            "image_2_link": "shopify://collections/gemstone-connectors",
+            "image_3_heading": "",
+            "image_3_text": "Beads/Balls",
+            "image_3_link": "shopify://collections/beads-balls",
+            "image_4_heading": "",
+            "image_4_text": "Earring Findings",
+            "image_4_link": "shopify://collections/earring-findings",
+            "image_5_heading": "",
+            "image_5_text": "Clasps/Connectors",
+            "image_5_link": "shopify://collections/clasps-connectors",
+            "image_6_heading": "",
+            "image_6_text": "",
+            "image_6_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "mega_menu_Bddpr6",
+        "mega_menu_EJ7xt3",
+        "mega_menu_YGhbc7",
+        "mega_menu_LYgCLR",
+        "mega_menu_yHCQPR",
+        "mega_menu_GYxybq",
+        "mega_menu_b9tdK3",
+        "mega_menu_PkTqFy",
+        "mega_menu_iUFTjV",
+        "mega_menu_Collections",
+        "mega_menu_WtJJcG"
+      ],
+      "custom_css": [],
+      "settings": {
+        "mobile_announcement_text": "Free UK shipping over £75",
+        "enable_sticky_header": true,
+        "logo": "shopify://shop_images/the-jewellery-store-london-main-logo-removebg-preview.png",
+        "logo_max_width": 180,
+        "mobile_logo_max_width": 140,
+        "navigation_menu": "main-menu-pixarrow",
+        "sidebar_navigation_menu": "main-menu-pixarrow",
+        "header_layout": "logo_left_navigation_inline",
+        "show_icons": true,
+        "reduce_desktop_padding": true,
+        "show_locale_selector": true,
+        "show_country_selector": false,
+        "enable_transparent_header": false,
+        "transparent_header_text_color": "#ffffff",
+        "transparent_logo": "shopify://shop_images/the-jewellery-store-london-main-logo-removebg-preview.png",
+        "search_menu": "main-menu"
+      }
+    }
+  },
+  "order": [
+    "holiday-notice",
+    "announcement-bar",
+    "header"
+  ]
+}

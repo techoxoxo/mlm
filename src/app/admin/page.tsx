@@ -3,6 +3,7 @@ import { Users, UserCheck, Layers, Coins, LogOut, Trophy, Activity, BarChart2, Z
 import { db, schema } from "@/db";
 import { SimulatePanel } from "@/components/SimulatePanel";
 import { ResetSystemButton } from "@/components/ResetSystemButton";
+import { RoiToggleButton } from "@/components/RoiToggleButton";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +18,8 @@ const TIER_COLORS = [
 ];
 
 export default async function AdminOverview() {
+  const [roiRow] = await db.select({ enabled: schema.roiSettings.enabled }).from(schema.roiSettings).limit(1);
+  const roiEnabled = roiRow?.enabled ?? false;
   const [[userAgg], [txAgg], bySlab, activeBySlab, autopoolProgress] = await Promise.all([
     db
       .select({
@@ -131,6 +134,17 @@ export default async function AdminOverview() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+      {/* ROI plan on/off: also decides whether the daily ROI payout runs */}
+      <div className="card" style={{ padding: 18, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
+        <div>
+          <h3 style={{ fontSize: 15, margin: "0 0 3px" }}>ROI plan: investing and daily payout</h3>
+          <p style={{ color: "var(--muted)", fontSize: 12.5, margin: 0, maxWidth: 520 }}>
+            Turning it off closes new investing and stops the daily ROI payout to existing investors. Turn it on to resume.
+          </p>
+        </div>
+        <RoiToggleButton enabled={roiEnabled} />
+      </div>
+
       {/* admin header */}
       <div
         style={{

@@ -1,0 +1,317 @@
+{%- comment -%}
+  Combined product listing: merges products from several hand-picked collections
+  into a single grid, so visitors see one "shop all" style page instead of being
+  sent to the entire catalog or to separate per-collection carousels.
+
+  NOTE: this intentionally avoids the `concat` and `uniq` filters — on this store's
+  Liquid renderer they silently returned an empty array when combining Product
+  objects (confirmed via step-by-step tracing), instead of raising an error.
+  Products are merged with plain nested for-loops and deduplicated by product id
+  using a comma-delimited string + `contains`, which only relies on basic Liquid
+  features (for, if/unless, append, contains, plus).
+
+  Products are interleaved round-robin across the selected collections (one from
+  each collection in turn) rather than rendered as consecutive per-collection
+  blocks, so the grid doesn't read as "all of collection A, then all of B, ...".
+{%- endcomment -%}
+
+{%- comment -%}
+  General-purpose version of the Christmas page's combined grid (sections/christmas-gifts-grid.liquid).
+  No hardcoded fallback here — always configure "Collections to combine" in this section's settings.
+{%- endcomment -%}
+{%- assign fallback_handles = "" | split: "" -%}
+{%- assign use_picker = false -%}
+{%- if section.settings.collection_list.size > 0 -%}
+  {%- assign use_picker = true -%}
+{%- endif -%}
+
+{%- comment -%} Collection.products is capped at 50 items without {% paginate %}, so that's the max slot index we need to probe per collection for the round-robin. {%- endcomment -%}
+{%- assign max_slot_index = 49 -%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --section-products-per-row: {{ section.settings.mobile_products_per_row | times: 1 }};
+    padding: 35px 0 60px 0;
+    {%- if section.settings.bg_color != blank and section.settings.bg_color != 'rgba(0,0,0,0)' -%}
+      background-color: {{ section.settings.bg_color }};
+    {%- else -%}
+      background-color: #E6DFD8;
+    {%- endif -%}
+  }
+
+  #shopify-section-{{ section.id }} .collection-container-full {
+    max-width: 100% !important;
+    padding-inline: var(--tiffany-page-padding, 40px) !important;
+  }
+
+  #shopify-section-{{ section.id }} .product-list {
+    background-color: transparent !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  @media screen and (max-width: 740px) {
+    #shopify-section-{{ section.id }} {
+      --section-products-per-row: {{ section.settings.mobile_products_per_row | times: 1 }};
+      padding: 25px 0 45px 0;
+    }
+    #shopify-section-{{ section.id }} .collection-container-full {
+      padding-inline: 15px !important;
+    }
+    #shopify-section-{{ section.id }} .product-list__inner {
+      grid-template-columns: repeat(var(--section-products-per-row), minmax(0, 1fr)) !important;
+    }
+  }
+
+  @media screen and (min-width: 741px) {
+    #shopify-section-{{ section.id }} {
+      --section-products-per-row: {{ section.settings.desktop_products_per_row }};
+    }
+    #shopify-section-{{ section.id }} .product-list__inner {
+      grid-template-columns: repeat(var(--section-products-per-row), minmax(0, 1fr)) !important;
+    }
+  }
+
+  #shopify-section-{{ section.id }} .christmas-grid__header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 30px auto;
+  }
+  #shopify-section-{{ section.id }} .christmas-grid__title {
+    font-family: var(--heading-font-family, 'Playfair Display', serif);
+    font-size: clamp(22px, 3.2vw, 32px);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 400;
+    color: #111111;
+    margin: 0 0 8px 0;
+  }
+  #shopify-section-{{ section.id }} .christmas-grid__subtitle {
+    font-family: var(--text-font-family, Poppins, sans-serif);
+    font-size: 13px;
+    color: #55473c;
+    margin: 0;
+  }
+  #shopify-section-{{ section.id }} .christmas-grid__item--hidden {
+    display: none;
+  }
+  #shopify-section-{{ section.id }} .pagination {
+    margin-top: 36px;
+    background: transparent !important;
+  }
+</style>
+
+<section id="{{ section.settings.anchor_id | default: 'xmas-combined-grid' }}" class="anchor" style="padding: 0; margin: 0;">
+  <div class="container collection-container-full">
+
+    {%- if section.settings.title != blank or section.settings.subtitle != blank -%}
+      <div class="christmas-grid__header">
+        {%- if section.settings.title != blank -%}
+          <h2 class="christmas-grid__title">{{ section.settings.title | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subtitle != blank -%}
+          <p class="christmas-grid__subtitle">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- assign initial_batch_size = section.settings.products_per_page -%}
+    {%- assign seen_ids = "," -%}
+    {%- assign total_rendered = 0 -%}
+
+    <product-list class="product-facet__product-list product-list">
+      <div class="product-list__inner">
+        {%- assign desktop_number_of_products_minus_one = section.settings.desktop_products_per_row | minus: 1 -%}
+        {%- assign gap_width = 24.0 | divided_by: section.settings.desktop_products_per_row | times: desktop_number_of_products_minus_one -%}
+        {%- capture sizes_attribute -%}(max-width: 740px) calc({{ 100.0 | divided_by: section.settings.mobile_products_per_row | ceil }}vw - 24px), calc((min(100vw - 80px, 1520px)) / {{ section.settings.desktop_products_per_row }} - {{ gap_width | ceil }}px){%- endcapture -%}
+
+        {%- if use_picker -%}
+          {%- for slot in (0..max_slot_index) -%}
+            {%- for picked_collection in section.settings.collection_list -%}
+              {%- if picked_collection -%}
+                {%- assign product = picked_collection.products[slot] -%}
+                {%- if product -%}
+                  {%- assign id_token = product.id | prepend: "," | append: "," -%}
+                  {%- unless seen_ids contains id_token -%}
+                    {%- assign seen_ids = seen_ids | append: id_token -%}
+                    {%- assign total_rendered = total_rendered | plus: 1 -%}
+                    {%- assign item_page = total_rendered | minus: 1 | divided_by: initial_batch_size | plus: 1 -%}
+                    <div class="christmas-grid__item{% if item_page > 1 %} christmas-grid__item--hidden{% endif %}" data-page="{{ item_page }}">
+                      {%- render 'product-item', product: product, sizes_attribute: sizes_attribute, reveal: false -%}
+                    </div>
+                  {%- endunless -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for slot in (0..max_slot_index) -%}
+            {%- for handle in fallback_handles -%}
+              {%- assign loop_collection = collections[handle] -%}
+              {%- if loop_collection -%}
+                {%- assign product = loop_collection.products[slot] -%}
+                {%- if product -%}
+                  {%- assign id_token = product.id | prepend: "," | append: "," -%}
+                  {%- unless seen_ids contains id_token -%}
+                    {%- assign seen_ids = seen_ids | append: id_token -%}
+                    {%- assign total_rendered = total_rendered | plus: 1 -%}
+                    {%- assign item_page = total_rendered | minus: 1 | divided_by: initial_batch_size | plus: 1 -%}
+                    <div class="christmas-grid__item{% if item_page > 1 %} christmas-grid__item--hidden{% endif %}" data-page="{{ item_page }}">
+                      {%- render 'product-item', product: product, sizes_attribute: sizes_attribute, reveal: false -%}
+                    </div>
+                  {%- endunless -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </product-list>
+
+    {%- if total_rendered > 0 -%}
+      {%- assign total_pages = total_rendered | minus: 1 | divided_by: initial_batch_size | plus: 1 -%}
+    {%- else -%}
+      {%- assign total_pages = 0 -%}
+    {%- endif -%}
+
+    {%- if total_pages > 1 -%}
+      <page-pagination class="pagination" data-christmas-grid-pagination data-total-pages="{{ total_pages }}">
+        <nav class="pagination__nav">
+          <a class="pagination__nav-item" rel="prev" aria-label="{{ 'general.pagination.previous_page' | t }}" data-grid-page="1" data-grid-prev>
+            {%- render 'icon' with 'nav-arrow-left', direction_aware: true -%}
+          </a>
+
+          {%- for i in (1..total_pages) -%}
+            <a href="#" data-grid-page="{{ i }}" class="pagination__nav-item heading heading--small"{% if i == 1 %} aria-current="page"{% endif %} aria-label="{{ 'general.pagination.go_to_page' | t: page: i }}">{{ i }}</a>
+          {%- endfor -%}
+
+          <a class="pagination__nav-item" rel="next" aria-label="{{ 'general.pagination.next_page' | t }}" data-grid-page="2" data-grid-next>
+            {%- render 'icon' with 'nav-arrow-right', direction_aware: true -%}
+          </a>
+        </nav>
+      </page-pagination>
+    {%- endif -%}
+
+    {%- if total_rendered == 0 -%}
+      <p class="text-center">{{ 'collection.general.no_results_label' | t }}</p>
+    {%- endif -%}
+
+  </div>
+</section>
+
+<script>
+  (function() {
+    var root = document.getElementById('shopify-section-{{ section.id }}');
+    if (!root) return;
+    var pager = root.querySelector('[data-christmas-grid-pagination]');
+    if (!pager) return;
+    var totalPages = parseInt(pager.getAttribute('data-total-pages'), 10) || 1;
+    var items = root.querySelectorAll('.christmas-grid__item');
+    var pageLinks = pager.querySelectorAll('[data-grid-page]');
+    var prevLink = pager.querySelector('[data-grid-prev]');
+    var nextLink = pager.querySelector('[data-grid-next]');
+
+    function showPage(page) {
+      page = Math.max(1, Math.min(totalPages, page));
+      items.forEach(function(item) {
+        var itemPage = parseInt(item.getAttribute('data-page'), 10);
+        item.classList.toggle('christmas-grid__item--hidden', itemPage !== page);
+      });
+      pageLinks.forEach(function(link) {
+        if (link === prevLink || link === nextLink) return;
+        var linkPage = parseInt(link.getAttribute('data-grid-page'), 10);
+        if (linkPage === page) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+      if (prevLink) prevLink.setAttribute('data-grid-page', Math.max(1, page - 1));
+      if (nextLink) nextLink.setAttribute('data-grid-page', Math.min(totalPages, page + 1));
+      pager.setAttribute('data-current-page', page);
+      pager.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    pageLinks.forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        showPage(parseInt(link.getAttribute('data-grid-page'), 10));
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Combined Collection Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID (for linking from a button elsewhere on the page)",
+      "default": "xmas-combined-grid"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Shop All Christmas Gifts"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "collection_list",
+      "id": "collection_list",
+      "label": "Collections to combine",
+      "info": "Products from all selected collections are merged into one grid, interleaved across collections, with duplicates removed."
+    },
+    {
+      "type": "header",
+      "content": "Grid"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "mobile_products_per_row",
+      "label": "Products per row on mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "desktop_products_per_row",
+      "label": "Products per row on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#E6DFD8"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Combined Collection Grid"
+    }
+  ]
+}
+{% endschema %}

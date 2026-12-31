@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_K48VHf": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>Some designs are beautiful because they carry a sense of continuity. Our Eternity Band Rings collection explores enduring circular silhouettes created to represent connection, celebration and moments worth holding onto. Elegant in their simplicity, these rings bring meaning without asking for attention.</p><p>Discover refined eternity-inspired bands alongside designs accented with gemstones and considered detailing. Whether chosen to mark a milestone, complement an existing ring or simply become part of your everyday collection, each silhouette offers an effortless expression of lasting style.</p><p>An eternity band can be worn in many ways. Keep it beautifully understated on its own, pair it with other rings for a layered look or use it to add a subtle sense of occasion to your jewellery wardrobe. Its enduring form allows it to move easily between meaningful moments and everyday wear.</p><p>Explore the collection to find a band that reflects your style and the significance you want it to hold. Beautifully considered and designed for longevity, these are rings made to remain relevant through changing seasons and chapters.</p><p>Wear something that speaks of continuity.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_K48VHf"
+  ]
+}

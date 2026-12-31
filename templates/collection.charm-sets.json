@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_6Gzd44": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>Little Details. Deeper Meaning.</p><p>Charms have a beautiful way of turning jewellery into something personal. Our Charm Sets collection brings together coordinated pieces that give you more than a finished look - they give you a way to wear the things, people, and moments that mean something to you.</p><p>Discover thoughtfully paired charm jewellery designed to be worn together or enjoyed individually. From delicate combinations with understated character to more expressive arrangements, these sets offer an effortless way to introduce personality into your jewellery wardrobe.</p><p>A charm can hold a memory, represent a milestone, or simply reflect something you love. That makes charm sets especially meaningful when chosen as a gift, whether you are celebrating a birthday, marking an important moment, or giving someone a reminder of what makes them special.</p><p>Wear the complete set when you want a coordinated look, separate the pieces to create different combinations, or build upon your collection over time. Crafted with considered materials and careful attention to detail, these designs are made to evolve with the stories they represent.</p><p>Wear what matters. Carry what means something.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_6Gzd44"
+  ]
+}

@@ -1,0 +1,423 @@
+  {%- if help_page != blank -%}
+    <drawer-content id="product-{{ section.id }}-help-drawer" class="drawer drawer--large hidden-phone">
+      <span class="drawer__overlay"></span>
+      <header class="drawer__header">
+        <p class="drawer__title heading h6">{{ help_page.title }}</p>
+        <button type="button" class="drawer__close-button tap-area" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
+          {%- render 'icon' with 'close' -%}
+        </button>
+      </header>
+      <div class="drawer__content drawer__content--padded-start">
+        <div class="rte">{{- help_page.content -}}</div>
+      </div>
+    </drawer-content>
+
+    <popover-content hidden id="product-{{ section.id }}-help-popover" class="popover hidden-lap-and-up">
+      <span class="popover__overlay"></span>
+      <header class="popover__header">
+        <p class="popover__title heading h6">{{ help_page.title }}</p>
+        <button type="button" class="popover__close-button tap-area tap-area--large" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
+          {%- render 'icon' with 'close' -%}
+        </button>
+      </header>
+      <div class="popover__content">
+        <div class="rte">{{- help_page.content -}}</div>
+      </div>
+    </popover-content>
+  {%- endif -%}
+
+  <!-- Additional Info Drawer (Desktop) -->
+  <drawer-content id="product-{{ section.id }}-additional-info-drawer" class="drawer drawer--large hidden-phone">
+    <span class="drawer__overlay"></span>
+    <header class="drawer__header">
+      <p class="drawer__title heading h6">Additional Information</p>
+      <button type="button" class="drawer__close-button tap-area" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
+        {%- render 'icon' with 'close' -%}
+      </button>
+    </header>
+    <div class="drawer__content drawer__content--padded-start">
+      <div class="rte">{% render "additional-information" %}</div>
+    </div>
+  </drawer-content>
+
+  <!-- Additional Info Popover (Mobile) -->
+  <popover-content hidden id="product-{{ section.id }}-additional-info-popover" class="popover hidden-lap-and-up">
+    <span class="popover__overlay"></span>
+    <header class="popover__header">
+      <p class="popover__title heading h6">Additional Information</p>
+      <button type="button" class="popover__close-button tap-area tap-area--large" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
+        {%- render 'icon' with 'close' -%}
+      </button>
+    </header>
+    <div class="popover__content">
+      <div class="rte">{% render "additional-information" %}</div>
+    </div>
+  </popover-content>
+
+  <!-- Shipping & Delivery Drawer (Desktop) -->
+  <drawer-content id="product-{{ section.id }}-shipping-drawer" class="drawer drawer--large hidden-phone">
+    <span class="drawer__overlay"></span>
+    <header class="drawer__header">
+      <p class="drawer__title heading h6">Shipping & Delivery</p>
+      <button type="button" class="drawer__close-button tap-area" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
+        {%- render 'icon' with 'close' -%}
+      </button>
+    </header>
+    <div class="drawer__content drawer__content--padded-start">
+      <div class="rte">
+        <p>We try to ship the goods the same day if ordered before 12 pm.</p>
+        <p><strong>UK Customers</strong></p>
+        <ul>
+          <li>Orders over or equal to £75 have free delivery using <strong>Royal Mail Tracked 48</strong>.</li>
+          <li>There is a shipping fee of £3.95 for UK orders under £75. We use <strong>Royal Mail Tracked 48</strong>.</li>
+          <li>You have the options to get <strong>Royal Mail Tracked 24</strong>, for £5.25 or <strong>Next Day Express delivery</strong> in UK for a £9.95 charge.</li>
+        </ul>
+        <p><strong>US, Canada and Australia</strong><br>We charge £25, using International Courier Service and can take up to 5–10 working days (excluding weekends & bank holidays).</p>
+      </div>
+    </div>
+  </drawer-content>
+
+  <!-- Shipping & Delivery Popover (Mobile) -->
+  <popover-content hidden id="product-{{ section.id }}-shipping-popover" class="popover hidden-lap-and-up">
+    <span class="popover__overlay"></span>
+    <header class="popover__header">
+      <p class="popover__title heading h6">Shipping & Delivery</p>
+      <button type="button" class="popover__close-button tap-area tap-area--large" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
+        {%- render 'icon' with 'close' -%}
+      </button>
+    </header>
+    <div class="popover__content">
+      <div class="rte">
+        <p>We try to ship the goods the same day if ordered before 12 pm.</p>
+        <p><strong>UK Customers</strong></p>
+        <ul>
+          <li>Orders over or equal to £75 have free delivery using <strong>Royal Mail Tracked 48</strong>.</li>
+          <li>There is a shipping fee of £3.95 for UK orders under £75. We use <strong>Royal Mail Tracked 48</strong>.</li>
+          <li>You have the options to get <strong>Royal Mail Tracked 24</strong>, for £5.25 or <strong>Next Day Express delivery</strong> in UK for a £9.95 charge.</li>
+        </ul>
+        <p><strong>US, Canada and Australia</strong><br>We charge £25, using International Courier Service and can take up to 5–10 working days (excluding weekends & bank holidays).</p>
+      </div>
+    </div>
+  </popover-content>
+
+  <!-- Product Description Drawer (Desktop) -->
+  <drawer-content id="product-{{ section.id }}-description-drawer" class="drawer drawer--large hidden-phone">
+    <span class="drawer__overlay"></span>
+    <header class="drawer__header">
+      <p class="drawer__title heading h6">Product Description</p>
+      <button type="button" class="drawer__close-button tap-area" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
+        {%- render 'icon' with 'close' -%}
+      </button>
+    </header>
+    <div class="drawer__content drawer__content--padded-start">
+      <div class="rte">
+        {%- if product.gift_card? or product.handle contains 'gift-card' or template.suffix == 'gift-card' -%}
+          <p><strong>The Jewellery Store London E-Gift Card</strong></p>
+          <p>Looking for the perfect gift but not sure which piece to choose? Give them the freedom of choice with a The Jewellery Store London E-Gift Card. Select your preferred amount and let your loved one explore our handcrafted jewellery collections.</p>
+          <p>Delivered instantly via email with step-by-step instructions for easy checkout redemption—making it an effortless, thoughtful gift for any occasion. Every digital gift card code remains active for 12 months from the date of purchase.</p>
+        {%- else -%}
+          {{ product.description }}
+        {%- endif -%}
+      </div>
+    </div>
+  </drawer-content>
+
+  <!-- Product Description Popover (Mobile) -->
+  <popover-content hidden id="product-{{ section.id }}-description-popover" class="popover hidden-lap-and-up">
+    <span class="popover__overlay"></span>
+    <header class="popover__header">
+      <p class="popover__title heading h6">Product Description</p>
+      <button type="button" class="popover__close-button tap-area tap-area--large" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
+        {%- render 'icon' with 'close' -%}
+      </button>
+    </header>
+    <div class="popover__content">
+      <div class="rte">
+        {%- if product.gift_card? or product.handle contains 'gift-card' or template.suffix == 'gift-card' -%}
+          <p><strong>The Jewellery Store London E-Gift Card</strong></p>
+          <p>Looking for the perfect gift but not sure which piece to choose? Give them the freedom of choice with a The Jewellery Store London E-Gift Card. Select your preferred amount and let your loved one explore our handcrafted jewellery collections.</p>
+          <p>Delivered instantly via email with step-by-step instructions for easy checkout redemption—making it an effortless, thoughtful gift for any occasion. Every digital gift card code remains active for 12 months from the date of purchase.</p>
+        {%- else -%}
+          {{ product.description }}
+        {%- endif -%}
+      </div>
+    </div>
+  </popover-content>
+
+  <!-- Sustainability Drawer (Desktop) -->
+  <drawer-content id="product-{{ section.id }}-sustainability-drawer" class="drawer drawer--large hidden-phone">
+    <span class="drawer__overlay"></span>
+    <header class="drawer__header">
+      <p class="drawer__title heading h6">Sustainability</p>
+      <button type="button" class="drawer__close-button tap-area" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
+        {%- render 'icon' with 'close' -%}
+      </button>
+    </header>
+    <div class="drawer__content drawer__content--padded-start">
+      <div class="rte">
+        <ul class="sustainability-list">
+          <li>
+            <h5><i class="far fa-gem"></i> Responsible Jewellery Sourcing</h5>
+            <p>Our jewellery is designed here in UK and is handcrafted by local artisans in a small Jaipur workshop. The materials that we use are also locally sourced from our trusted suppliers. All our gemstones come from sustainable and ethical sources and we use recycled sterling silver.</p>
+          </li>
+          <li>
+            <h5><i class="fa-regular fa-circle-check"></i> Slow Fashion</h5>
+            <p>We believe that jewellery should bring joy and should be made to last and that's why we opt for producing in small batches, handcrafting each piece with attention to detail using traditional polishing techniques.</p>
+          </li>
+          <li>
+            <h5><i class="fa-regular fa-handshake"></i> Ethical Labour Practices</h5>
+            <p>We are proud to work with local artisans who are treated with respect and dignity, in safe working conditions, and with fair wages. Find out <a href="{{ pages['sustainability'].url }}" target="_blank" rel="noopener">more</a></p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </drawer-content>
+
+  <!-- Sustainability Popover (Mobile) -->
+  <popover-content hidden id="product-{{ section.id }}-sustainability-popover" class="popover hidden-lap-and-up">
+    <span class="popover__overlay"></span>
+    <header class="popover__header">
+      <p class="popover__title heading h6">Sustainability</p>
+      <button type="button" class="popover__close-button tap-area tap-area--large" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
+        {%- render 'icon' with 'close' -%}
+      </button>
+    </header>
+    <div class="popover__content">
+      <div class="rte">
+        <ul class="sustainability-list">
+          <li>
+            <h6><i class="far fa-gem"></i> Responsible Jewellery Sourcing</h6>
+            <p>Our jewellery is designed here in UK and is handcrafted by local artisans in a small Jaipur workshop. The materials that we use are also locally sourced from our trusted suppliers. All our gemstones come from sustainable and ethical sources and we use recycled sterling silver.</p>
+          </li>
+          <li>
+            <h6><i class="fa-regular fa-circle-check"></i> Slow Fashion</h6>
+            <p>We believe that jewellery should bring joy and should be made to last and that's why we opt for producing in small batches, handcrafting each piece with attention to detail using traditional polishing techniques.</p>
+          </li>
+          <li>
+            <h6><i class="fa-regular fa-handshake"></i> Ethical Labour Practices</h6>
+            <p>We are proud to work with local artisans who are treated with respect and dignity, in safe working conditions, and with fair wages. Find out <a href="{{ pages['sustainability'].url }}" target="_blank" rel="noopener">more</a></p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </popover-content>
+
+  <!-- Jewellery Care Drawer (Desktop) -->
+  <drawer-content id="product-{{ section.id }}-care-drawer" class="drawer drawer--large hidden-phone">
+    <span class="drawer__overlay"></span>
+    <header class="drawer__header">
+      <p class="drawer__title heading h6">Jewellery Care</p>
+      <button type="button" class="drawer__close-button tap-area" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
+        {%- render 'icon' with 'close' -%}
+      </button>
+    </header>
+    <div class="drawer__content drawer__content--padded-start">
+      <div class="rte">
+        <p>This piece should be stored in a cool, dry place and cleaned carefully with a soft non-abrasive cloth to maintain shine.</p>
+        <p>Read our <a href="{{ pages['jewellery-care-guide'].url }}" target="_blank" rel="noopener">jewellery care guide</a> to find out how best to care for your jewellery.</p>
+      </div>
+    </div>
+  </drawer-content>
+
+  <!-- Jewellery Care Popover (Mobile) -->
+  <popover-content hidden id="product-{{ section.id }}-care-popover" class="popover hidden-lap-and-up">
+    <span class="popover__overlay"></span>
+    <header class="popover__header">
+      <p class="popover__title heading h6">Jewellery Care</p>
+      <button type="button" class="popover__close-button tap-area tap-area--large" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
+        {%- render 'icon' with 'close' -%}
+      </button>
+    </header>
+    <div class="popover__content">
+      <div class="rte">
+        <p>This piece should be stored in a cool, dry place and cleaned carefully with a soft non-abrasive cloth to maintain shine.</p>
+        <p>Read our <a href="{{ pages['jewellery-care-guide'].url }}" target="_blank" rel="noopener">jewellery care guide</a> to find out how best to care for your jewellery.</p>
+      </div>
+    </div>
+  </popover-content>
+
+<!-- CUSTOMERS DRAWER (Desktop) -->
+  <drawer-content id="product-{{ section.id }}-customers-drawer" class="drawer drawer--large hidden-phone drawer--centered-modal">
+    <span class="drawer__overlay"></span>
+    <div class="drawer__content drawer__content--padded-start" style="flex-grow: 0 !important; flex: 0 1 auto !important; height: auto !important;">
+      <div style="display:flex; align-items:center; border-bottom:2px solid #e0d9ce; margin-bottom:24px;">
+        <button onclick="tsjlSwitchTab(this, 'customers')" class="tsjl-tab-btn"
+          style="flex:1; padding:12px 8px; font-weight:700; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; border:none; border-bottom:3px solid #B99D6C; margin-bottom:-2px; background:none; cursor:pointer; color:#1a1a1a;">
+          8000+ Happy Customers
+        </button>
+        <button onclick="tsjlSwitchTab(this, 'warranty')" class="tsjl-tab-btn"
+          style="flex:1; padding:12px 8px; font-weight:700; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; border:none; border-bottom:3px solid transparent; margin-bottom:-2px; background:none; cursor:pointer; color:#888;">
+          1-Year Warranty
+        </button>
+        <button type="button" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}"
+          style="flex-shrink:0; padding:12px 8px; margin-bottom:-2px; background:none; border:none; border-bottom:3px solid transparent; cursor:pointer; line-height:1;">
+          {%- render 'icon' with 'close' -%}
+        </button>
+      </div>
+      <div class="rte tsjl-tab-content" data-tab="customers">
+        <p>At The Jewellery Store London, we believe jewellery is a language of love. Thousands of our customers have used our semiprecious stones to celebrate friendships, mark new beginnings, and bridge distances between loved ones.</p>
+        <p>Don't just take our word for it—see how our community celebrates:</p>
+        <p><a href="{{ pages['happy-customers'].url | default: '/pages/happy-customers' }}" target="_blank" rel="noopener">Read our reviews →</a></p>
+      </div>
+      <div class="rte tsjl-tab-content" data-tab="warranty" style="display:none;">
+        <h6>Our Promise to You</h6>
+        <p>We take immense pride in the quality of our gemstones and the stories they represent. Because we want your jewelry to be a lasting part of your most cherished moments, we stand firmly behind our craftsmanship.</p>
+        <h6>Our 1-Year Warranty</h6>
+        <p>If your piece is affected by a manufacturing fault within one year of your purchase date, we will happily replace it for you. We want your jewelry to stay as beautiful as the memories it holds.</p>
+        <h6>A few notes on keeping your pieces perfect</h6>
+        <p>This warranty covers defects in workmanship. It does not cover:</p>
+        <ul>
+          <li>Lost items</li>
+          <li>Natural wear (such as light tarnishing or surface scratches)</li>
+          <li>Accidental damage (like a snapped chain or bent band)</li>
+          <li>Improper storage</li>
+          <li>Modifications made by third parties</li>
+        </ul>
+      </div>
+    </div>
+  </drawer-content>
+
+  <!-- WARRANTY DRAWER (Desktop) -->
+  <drawer-content id="product-{{ section.id }}-warranty-drawer" class="drawer drawer--large hidden-phone drawer--centered-modal">
+    <span class="drawer__overlay"></span>
+    <div class="drawer__content drawer__content--padded-start" style="flex-grow: 0 !important; flex: 0 1 auto !important; height: auto !important;">
+      <div style="display:flex; align-items:center; border-bottom:2px solid #e0d9ce; margin-bottom:24px;">
+        <button onclick="tsjlSwitchTab(this, 'customers')" class="tsjl-tab-btn"
+          style="flex:1; padding:12px 8px; font-weight:700; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; border:none; border-bottom:3px solid transparent; margin-bottom:-2px; background:none; cursor:pointer; color:#888;">
+          8000+ Happy Customers
+        </button>
+        <button onclick="tsjlSwitchTab(this, 'warranty')" class="tsjl-tab-btn"
+          style="flex:1; padding:12px 8px; font-weight:700; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; border:none; border-bottom:3px solid #B99D6C; margin-bottom:-2px; background:none; cursor:pointer; color:#1a1a1a;">
+          1-Year Warranty
+        </button>
+        <button type="button" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}"
+          style="flex-shrink:0; padding:12px 8px; margin-bottom:-2px; background:none; border:none; border-bottom:3px solid transparent; cursor:pointer; line-height:1;">
+          {%- render 'icon' with 'close' -%}
+        </button>
+      </div>
+      <div class="rte tsjl-tab-content" data-tab="customers" style="display:none;">
+        <p>At The Jewellery Store London, we believe jewellery is a language of love. Thousands of our customers have used our semiprecious stones to celebrate friendships, mark new beginnings, and bridge distances between loved ones.</p>
+        <p><a href="{{ pages['happy-customers'].url | default: '/pages/happy-customers' }}" target="_blank" rel="noopener">Read our reviews →</a></p>
+      </div>
+      <div class="rte tsjl-tab-content" data-tab="warranty">
+        <h6>Our Promise to You</h6>
+        <p>We take immense pride in the quality of our gemstones and the stories they represent. Because we want your jewelry to be a lasting part of your most cherished moments, we stand firmly behind our craftsmanship.</p>
+        <h6>Our 1-Year Warranty</h6>
+        <p>If your piece is affected by a manufacturing fault within one year of your purchase date, we will happily replace it for you. We want your jewelry to stay as beautiful as the memories it holds.</p>
+        <h6>A few notes on keeping your pieces perfect</h6>
+        <p>This warranty covers defects in workmanship. It does not cover:</p>
+        <ul>
+          <li>Lost items</li>
+          <li>Natural wear (such as light tarnishing or surface scratches)</li>
+          <li>Accidental damage (like a snapped chain or bent band)</li>
+          <li>Improper storage</li>
+          <li>Modifications made by third parties</li>
+        </ul>
+      </div>
+    </div>
+  </drawer-content>
+
+  <!-- CUSTOMERS POPOVER (Mobile) -->
+  <popover-content hidden id="product-{{ section.id }}-customers-popover" class="popover hidden-lap-and-up" style="height: auto !important;">
+    <span class="popover__overlay"></span>
+    <div class="popover__content" style="flex-grow: 0 !important; flex: 0 1 auto !important; height: auto !important;">
+      <div style="display:flex; align-items:center; border-bottom:2px solid #e0d9ce; margin-bottom:20px;">
+        <button onclick="tsjlSwitchTab(this, 'customers')" class="tsjl-tab-btn"
+          style="flex:1; padding:10px 6px; font-weight:700; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:none; border-bottom:3px solid #B99D6C; margin-bottom:-2px; background:none; cursor:pointer; color:#1a1a1a;">
+          8000+ Customers
+        </button>
+        <button onclick="tsjlSwitchTab(this, 'warranty')" class="tsjl-tab-btn"
+          style="flex:1; padding:10px 6px; font-weight:700; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:none; border-bottom:3px solid transparent; margin-bottom:-2px; background:none; cursor:pointer; color:#888;">
+          1-Year Warranty
+        </button>
+        <button type="button" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}"
+          style="flex-shrink:0; padding:10px 6px; margin-bottom:-2px; background:none; border:none; border-bottom:3px solid transparent; cursor:pointer; line-height:1;">
+          {%- render 'icon' with 'close' -%}
+        </button>
+      </div>
+      <div class="rte tsjl-tab-content" data-tab="customers">
+        <p>At The Jewellery Store London, we believe jewellery is a language of love. Thousands of our customers have used our semiprecious stones to celebrate friendships, mark new beginnings, and bridge distances between loved ones.</p>
+        <p>Don't just take our word for it—see how our community celebrates:</p>
+        <p><a href="{{ pages['happy-customers'].url | default: '/pages/happy-customers' }}" target="_blank" rel="noopener">Read our reviews →</a></p>
+      </div>
+      <div class="rte tsjl-tab-content" data-tab="warranty" style="display:none;">
+        <h6>Our Promise to You</h6>
+        <p>We take immense pride in the quality of our gemstones and the stories they represent.</p>
+        <h6>Our 1-Year Warranty</h6>
+        <p>If your piece is affected by a manufacturing fault within one year of your purchase date, we will happily replace it for you.</p>
+        <h6>Not covered</h6>
+        <ul>
+          <li>Lost items</li>
+          <li>Natural wear (tarnishing or surface scratches)</li>
+          <li>Accidental damage (snapped chain or bent band)</li>
+          <li>Improper storage</li>
+          <li>Third-party modifications</li>
+        </ul>
+      </div>
+    </div>
+  </popover-content>
+
+  <!-- WARRANTY POPOVER (Mobile) -->
+  <popover-content hidden id="product-{{ section.id }}-warranty-popover" class="popover hidden-lap-and-up" style="height: auto !important;">
+    <span class="popover__overlay"></span>
+    <div class="popover__content" style="flex-grow: 0 !important; flex: 0 1 auto !important; height: auto !important;">
+      <div style="display:flex; align-items:center; border-bottom:2px solid #e0d9ce; margin-bottom:20px;">
+        <button onclick="tsjlSwitchTab(this, 'customers')" class="tsjl-tab-btn"
+          style="flex:1; padding:10px 6px; font-weight:700; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:none; border-bottom:3px solid transparent; margin-bottom:-2px; background:none; cursor:pointer; color:#888;">
+          8000+ Customers
+        </button>
+        <button onclick="tsjlSwitchTab(this, 'warranty')" class="tsjl-tab-btn"
+          style="flex:1; padding:10px 6px; font-weight:700; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; border:none; border-bottom:3px solid #B99D6C; margin-bottom:-2px; background:none; cursor:pointer; color:#1a1a1a;">
+          1-Year Warranty
+        </button>
+        <button type="button" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}"
+          style="flex-shrink:0; padding:10px 6px; margin-bottom:-2px; background:none; border:none; border-bottom:3px solid transparent; cursor:pointer; line-height:1;">
+          {%- render 'icon' with 'close' -%}
+        </button>
+      </div>
+      <div class="rte tsjl-tab-content" data-tab="customers" style="display:none;">
+        <p>At The Jewellery Store London, we believe jewellery is a language of love. Thousands of our customers have used our semiprecious stones to celebrate friendships, mark new beginnings, and bridge distances between loved ones.</p>
+        <p><a href="{{ pages['happy-customers'].url | default: '/pages/happy-customers' }}" target="_blank" rel="noopener">Read our reviews →</a></p>
+      </div>
+      <div class="rte tsjl-tab-content" data-tab="warranty">
+        <h6>Our Promise to You</h6>
+        <p>We take immense pride in the quality of our gemstones and the stories they represent.</p>
+        <h6>Our 1-Year Warranty</h6>
+        <p>If your piece is affected by a manufacturing fault within one year of your purchase date, we will happily replace it for you.</p>
+        <h6>Not covered</h6>
+        <ul>
+          <li>Lost items</li>
+          <li>Natural wear (tarnishing or surface scratches)</li>
+          <li>Accidental damage (snapped chain or bent band)</li>
+          <li>Improper storage</li>
+          <li>Third-party modifications</li>
+        </ul>
+      </div>
+    </div>
+  </popover-content>
+
+  <script>
+    function tsjlSwitchTab(btnElement, tabName) {
+      var container = btnElement.closest('.drawer__content') || btnElement.closest('.popover__content');
+      if (!container) return;
+
+      // Update content visibility
+      var contents = container.querySelectorAll('.tsjl-tab-content');
+      for (var i = 0; i < contents.length; i++) {
+        if (contents[i].getAttribute('data-tab') === tabName) {
+          contents[i].style.display = 'block';
+        } else {
+          contents[i].style.display = 'none';
+        }
+      }
+
+      // Update button active state
+      var buttons = container.querySelectorAll('.tsjl-tab-btn');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].style.borderBottomColor = 'transparent';
+        buttons[i].style.color = '#888';
+      }
+      btnElement.style.borderBottomColor = '#B99D6C';
+      btnElement.style.color = '#1a1a1a';
+    }
+  </script>

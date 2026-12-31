@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_J4B67w": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<h3>The Beauty of Keeping It Simple</h3><p>Silver has a quiet confidence of its own. Clean, versatile, and effortlessly contemporary, it can sit beautifully alongside almost anything in your jewellery wardrobe. Our Silver Bracelets collection celebrates that simplicity through pieces designed to be worn often and styled your way.</p><p>Explore refined silver bracelets and bangles across understated and more distinctive silhouettes. Choose a delicate design for everyday wear, discover a piece with stronger presence, or layer several bracelets together to create a look that feels more individual.</p><p>The appeal of silver lies in its ability to adapt. It can feel minimal with a simple outfit, add contrast when paired with other metals, or become part of a carefully built stack. Wear it alone, mix textures, or combine different proportions - the possibilities are yours to shape.</p><p>Crafted with attention to detail and designed with lasting wear in mind, our silver bracelets bring together considered style and everyday ease. Whether you are choosing a personal staple or searching for a thoughtful gift, discover a piece that proves understated jewellery can still leave a lasting impression.</p><p>Keep it effortless. Keep it silver. Keep it yours.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_J4B67w"
+  ]
+}

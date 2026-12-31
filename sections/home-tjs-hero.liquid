@@ -1,0 +1,692 @@
+<style>
+  .tjs-hero {
+    position: relative;
+    width: 100%;
+  }
+  
+  .tjs-hero__wrapper {
+    position: relative;
+  }
+  
+  .tjs-hero__slide {
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+    height: 56.25vw;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    box-sizing: border-box;
+    background-color: #e6dfd8; /* Default fallback */
+    z-index: 1;
+    /* Add a subtle shadow so sliding over feels layered */
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+    padding-top: 85px;
+  }
+
+  .tjs-hero__slide:not(.tjs-hero__slide--full) {
+    min-height: 0;
+    height: auto;
+    padding-top: 72px;
+    padding-bottom: 16px;
+  }
+  
+  .tjs-hero__container {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 20px;
+    align-items: center;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  .tjs-hero__left,
+  .tjs-hero__right {
+    height: 60vh;
+    overflow: hidden;
+  }
+  
+  .tjs-hero__center {
+    position: relative;
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    overflow: hidden;
+  }
+  
+  .tjs-hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  
+  .tjs-hero__content-wrap {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    z-index: 10;
+    width: 92%;
+    max-width: 680px;
+    text-align: center;
+    pointer-events: none; /* Let clicks pass through the wrapper */
+    margin-top: 35px;
+  }
+
+  .tjs-hero__eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 3.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 7px 22px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    pointer-events: auto;
+    display: inline-block;
+  }
+
+  .tjs-hero__title {
+    font-family: 'Italiana', 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.4rem, 4.2vw, 4.2rem);
+    color: #ffffff;
+    text-align: center;
+    line-height: 1.1;
+    white-space: normal;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.5);
+    margin: 0;
+    max-width: 640px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  .tjs-hero__subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(1rem, 1.25vw, 1.2rem);
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.96);
+    text-align: center;
+    line-height: 1.5;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+    margin: 0;
+    max-width: 520px;
+  }
+  
+  .tjs-hero__shop-now {
+    pointer-events: auto; /* Enable clicks on the button */
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    background-color: #ffffff;
+    padding: 15px 42px;
+    border-radius: 40px;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    margin-top: 135px;
+    display: inline-block;
+  }
+  
+  .tjs-hero__shop-now:hover {
+    background-color: #8a715a;
+    color: #ffffff;
+    border-color: #8a715a;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  }
+  
+  .tjs-hero__full-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+  
+  .tjs-hero__full-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+  
+  @keyframes revealBackgroundVideo {
+    0% { opacity: 0; }
+    90% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  .tjs-hero__full-video {
+    width: 120vw !important;
+    height: 67.5vw !important;
+    min-height: 120vh !important;
+    min-width: 213.33vh !important;
+    object-fit: cover;
+    object-position: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) !important;
+    pointer-events: none !important;
+    opacity: 0;
+    animation: revealBackgroundVideo 2.5s forwards ease-in;
+  }
+
+  /* Desktop/Mobile Media Container Styles */
+  .tjs-hero__desktop-media {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  
+  .tjs-hero__mobile-media {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  
+  .tjs-hero__video-shield {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background: transparent;
+    pointer-events: auto;
+  }
+  
+  @media screen and (max-width: 900px) {
+    .tjs-hero__container {
+      grid-template-columns: 1fr;
+      padding: 0;
+    }
+    .tjs-hero__slide,
+    .tjs-hero__slide:not(.tjs-hero__slide--full) {
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+    .tjs-hero__left, .tjs-hero__right {
+      display: none;
+    }
+    .tjs-hero__center {
+      height: 100vh;
+      width: 100%;
+      border-radius: 0;
+    }
+    .tjs-hero__content-wrap {
+      width: 90%;
+      max-width: 480px;
+      gap: 14px;
+    }
+    .tjs-hero__eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 2.5px;
+      padding: 6px 16px;
+    }
+    .tjs-hero__title {
+      font-size: clamp(2rem, 7.5vw, 2.9rem);
+      line-height: 1.14;
+      padding: 0 5px;
+      max-width: 100%;
+    }
+    .tjs-hero__subtitle {
+      font-size: 0.95rem;
+      line-height: 1.45;
+      padding: 0 10px;
+    }
+    .tjs-hero__shop-now {
+      font-size: 0.85rem;
+      padding: 13px 34px;
+      letter-spacing: 1.8px;
+      margin-top: 60px;
+    }
+
+    /* Mobile overrides to prevent aggressive cropping of landscape videos */
+    .tjs-hero__slide--full:not(.tjs-hero__slide--has-mobile) {
+      position: relative !important;
+      min-height: auto !important;
+      height: auto !important;
+      padding-top: 0 !important;
+    }
+    .tjs-hero__slide--full:not(.tjs-hero__slide--has-mobile) .tjs-hero__full-wrap {
+      position: relative !important;
+      height: auto !important;
+      width: 100% !important;
+    }
+    .tjs-hero__slide--full:not(.tjs-hero__slide--has-mobile) .tjs-hero__desktop-media {
+      position: relative !important;
+      height: auto !important;
+      width: 100% !important;
+      display: block !important;
+    }
+    .tjs-hero__slide--full:not(.tjs-hero__slide--has-mobile) video.tjs-hero__full-video {
+      position: relative !important;
+      top: 0 !important;
+      left: 0 !important;
+      transform: none !important;
+      width: 100% !important;
+      height: auto !important;
+      min-width: 0 !important;
+      min-height: 0 !important;
+      display: block !important;
+      object-fit: contain !important;
+    }
+    .tjs-hero__slide--full:not(.tjs-hero__slide--has-mobile) iframe.tjs-hero__full-video {
+      position: relative !important;
+      top: 0 !important;
+      left: 0 !important;
+      transform: none !important;
+      width: 100vw !important;
+      height: 56.25vw !important;
+      min-width: 0 !important;
+      min-height: 0 !important;
+      display: block !important;
+    }
+    .tjs-hero__slide--full:not(.tjs-hero__slide--has-mobile) .tjs-hero__content-wrap {
+      position: absolute !important;
+      top: 50% !important;
+      left: 50% !important;
+      transform: translate(-50%, -50%) !important;
+      width: auto !important;
+      max-width: 90% !important;
+      text-align: center !important;
+      margin: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      z-index: 10 !important;
+    }
+
+    /* When mobile media is present (portrait content) use cover to fill the container */
+    .tjs-hero__slide--has-mobile video.tjs-hero__full-video {
+      width: 100% !important;
+      height: 100% !important;
+      min-width: 100% !important;
+      min-height: 100% !important;
+      object-fit: cover !important;
+      object-position: center !important;
+      top: 0 !important;
+      left: 0 !important;
+      transform: none !important;
+    }
+    .tjs-hero__slide--has-mobile iframe.tjs-hero__full-video {
+      width: 100vw !important;
+      height: 56.25vw !important;
+      min-height: 100vh !important;
+      min-width: 177.78vh !important;
+      top: 50% !important;
+      left: 50% !important;
+      transform: translate(-50%, -50%) !important;
+    }
+
+    .tjs-hero__desktop-media.has-mobile-media {
+      display: none !important;
+    }
+    .tjs-hero__mobile-media.show-on-mobile {
+      display: block !important;
+    }
+  }
+</style>
+
+{%- for block in section.blocks -%}
+  {%- if forloop.first -%}
+    {%- if block.settings.layout == 'full_image' and block.settings.image_center != blank -%}
+      <link rel="preload" as="image" href="{{ block.settings.image_center | image_url: width: 800 }}" imagesrcset="{{ block.settings.image_center | image_url: width: 400 }} 400w, {{ block.settings.image_center | image_url: width: 750 }} 750w, {{ block.settings.image_center | image_url: width: 1200 }} 1200w" imagesizes="100vw" fetchpriority="high">
+    {%- elsif block.settings.image_center != blank -%}
+      <link rel="preload" as="image" href="{{ block.settings.image_center | image_url: width: 800 }}" imagesrcset="{{ block.settings.image_center | image_url: width: 400 }} 400w, {{ block.settings.image_center | image_url: width: 600 }} 600w, {{ block.settings.image_center | image_url: width: 800 }} 800w, {{ block.settings.image_center | image_url: width: 1000 }} 1000w, {{ block.settings.image_center | image_url: width: 1400 }} 1400w" imagesizes="(max-width: 900px) 100vw, 40vw" fetchpriority="high">
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<section class="tjs-hero" data-section-id="{{ section.id }}">
+  <div class="tjs-hero__wrapper">
+    {% for block in section.blocks %}
+      {%- liquid
+        assign has_mobile_video = false
+        if block.settings.video_mobile != blank or block.settings.video_url_mobile != blank
+          assign has_mobile_video = true
+        endif
+        
+        assign has_mobile_image = false
+        if block.settings.image_mobile != blank
+          assign has_mobile_image = true
+        endif
+        
+        assign has_mobile_media = false
+        if has_mobile_video or has_mobile_image
+          assign has_mobile_media = true
+        endif
+        
+        assign is_full_image = false
+        if block.settings.layout == 'full_image'
+          assign is_full_image = true
+        endif
+      -%}
+      <div class="tjs-hero__slide{% if is_full_image %} tjs-hero__slide--full{% endif %}{% if has_mobile_media %} tjs-hero__slide--has-mobile{% endif %}" style="background-color: {{ block.settings.bg_color }};" {{ block.shopify_attributes }}>
+        
+        {% if block.settings.layout == 'full_image' %}
+          <div class="tjs-hero__full-wrap">
+            {%- liquid
+              assign has_mobile_video = false
+              if block.settings.video_mobile != blank or block.settings.video_url_mobile != blank
+                assign has_mobile_video = true
+              endif
+              
+              assign has_mobile_image = false
+              if block.settings.image_mobile != blank
+                assign has_mobile_image = true
+              endif
+              
+              assign has_mobile_media = false
+              if has_mobile_video or has_mobile_image
+                assign has_mobile_media = true
+              endif
+            -%}
+            
+            {% comment %} Desktop Media {% endcomment %}
+            <div class="tjs-hero__desktop-media{% if has_mobile_media %} has-mobile-media{% endif %}">
+              {% if block.settings.video %}
+                {{ block.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, class: 'tjs-hero__full-video' }}
+              {% elsif block.settings.video_url %}
+                {% if block.settings.video_url.type == 'youtube' %}
+                  <iframe src="https://www.youtube.com/embed/{{ block.settings.video_url.id }}?autoplay=1&mute=1&playsinline=1&loop=1&playlist={{ block.settings.video_url.id }}&controls=0&showinfo=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1" class="tjs-hero__full-video" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                {% elsif block.settings.video_url.type == 'vimeo' %}
+                  <iframe src="https://player.vimeo.com/video/{{ block.settings.video_url.id }}?autoplay=1&loop=1&muted=1&background=1" class="tjs-hero__full-video" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                {% endif %}
+              {% elsif block.settings.image_center %}
+                <img src="{{ block.settings.image_center | image_url: width: 1800 }}" 
+                     srcset="{{ block.settings.image_center | image_url: width: 750 }} 750w, {{ block.settings.image_center | image_url: width: 1200 }} 1200w, {{ block.settings.image_center | image_url: width: 1800 }} 1800w, {{ block.settings.image_center | image_url: width: 2400 }} 2400w"
+                     sizes="100vw"
+                     alt="{{ block.settings.image_center.alt | escape }}" 
+                     class="tjs-hero__full-img" 
+                     loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                     {% if forloop.first %}fetchpriority="high"{% endif %}
+                     decoding="async">
+              {% else %}
+                {{ 'lifestyle-2' | placeholder_svg_tag: 'tjs-hero__full-img' }}
+              {% endif %}
+            </div>
+
+            {% comment %} Mobile Media {% endcomment %}
+            {% if has_mobile_media %}
+              <div class="tjs-hero__mobile-media show-on-mobile">
+                {% if block.settings.video_mobile %}
+                  {{ block.settings.video_mobile | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, class: 'tjs-hero__full-video' }}
+                {% elsif block.settings.video_url_mobile %}
+                  {% if block.settings.video_url_mobile.type == 'youtube' %}
+                    <iframe src="https://www.youtube.com/embed/{{ block.settings.video_url_mobile.id }}?autoplay=1&mute=1&playsinline=1&loop=1&playlist={{ block.settings.video_url_mobile.id }}&controls=0&showinfo=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1" class="tjs-hero__full-video" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                  {% elsif block.settings.video_url_mobile.type == 'vimeo' %}
+                    <iframe src="https://player.vimeo.com/video/{{ block.settings.video_url_mobile.id }}?autoplay=1&loop=1&muted=1&background=1" class="tjs-hero__full-video" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                  {% endif %}
+                {% elsif block.settings.image_mobile %}
+                  <img src="{{ block.settings.image_mobile | image_url: width: 800 }}" 
+                       srcset="{{ block.settings.image_mobile | image_url: width: 400 }} 400w, {{ block.settings.image_mobile | image_url: width: 600 }} 600w, {{ block.settings.image_mobile | image_url: width: 800 }} 800w, {{ block.settings.image_mobile | image_url: width: 1000 }} 1000w"
+                       sizes="100vw"
+                       alt="{{ block.settings.image_mobile.alt | escape }}" 
+                       class="tjs-hero__full-img" 
+                       loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                       {% if forloop.first %}fetchpriority="high" decoding="async"{% else %}loading="lazy" decoding="async"{% endif %}>
+                {% endif %}
+              </div>
+            {% endif %}
+            
+            <div class="tjs-hero__video-shield"></div>
+            
+            <div class="tjs-hero__content-wrap">
+              {% if block.settings.eyebrow != blank %}
+                <span class="tjs-hero__eyebrow">{{ block.settings.eyebrow }}</span>
+              {% endif %}
+              <h2 class="tjs-hero__title">{{ block.settings.title }}</h2>
+              {% if block.settings.subtitle != blank %}
+                <p class="tjs-hero__subtitle">{{ block.settings.subtitle }}</p>
+              {% endif %}
+              {% if block.settings.button_text != blank %}
+                <a href="{{ block.settings.button_link | default: '#' }}" class="tjs-hero__shop-now">
+                  {{ block.settings.button_text }}
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        {% else %}
+          <div class="tjs-hero__container">
+            <div class="tjs-hero__left">
+              {% if block.settings.image_left %}
+                <img src="{{ block.settings.image_left | image_url: width: 800 }}" 
+                     srcset="{{ block.settings.image_left | image_url: width: 400 }} 400w, {{ block.settings.image_left | image_url: width: 600 }} 600w, {{ block.settings.image_left | image_url: width: 800 }} 800w"
+                     sizes="(max-width: 900px) 0px, 30vw"
+                     alt="{{ block.settings.image_left.alt | escape }}" 
+                     class="tjs-hero__img" 
+                     loading="lazy" 
+                     decoding="async">
+              {% else %}
+                {{ 'image' | placeholder_svg_tag: 'tjs-hero__img' }}
+              {% endif %}
+            </div>
+            
+            <div class="tjs-hero__center">
+              {% if block.settings.image_center %}
+                <img src="{{ block.settings.image_center | image_url: width: 800 }}" 
+                     srcset="{{ block.settings.image_center | image_url: width: 400 }} 400w, {{ block.settings.image_center | image_url: width: 600 }} 600w, {{ block.settings.image_center | image_url: width: 800 }} 800w, {{ block.settings.image_center | image_url: width: 1000 }} 1000w, {{ block.settings.image_center | image_url: width: 1400 }} 1400w"
+                     sizes="(max-width: 900px) 100vw, 40vw"
+                     alt="{{ block.settings.image_center.alt | escape }}" 
+                     class="tjs-hero__img" 
+                     loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                     {% if forloop.first %}fetchpriority="high"{% endif %}
+                     decoding="async">
+              {% else %}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'tjs-hero__img' }}
+              {% endif %}
+              
+              <div class="tjs-hero__content-wrap">
+                {% if block.settings.eyebrow != blank %}
+                  <span class="tjs-hero__eyebrow">{{ block.settings.eyebrow }}</span>
+                {% endif %}
+                <h2 class="tjs-hero__title">{{ block.settings.title }}</h2>
+                {% if block.settings.subtitle != blank %}
+                  <p class="tjs-hero__subtitle">{{ block.settings.subtitle }}</p>
+                {% endif %}
+                {% if block.settings.button_text != blank %}
+                  <a href="{{ block.settings.button_link | default: '#' }}" class="tjs-hero__shop-now">
+                    {{ block.settings.button_text }}
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+            
+            <div class="tjs-hero__right">
+              {% if block.settings.image_right %}
+                <img src="{{ block.settings.image_right | image_url: width: 800 }}" 
+                     srcset="{{ block.settings.image_right | image_url: width: 400 }} 400w, {{ block.settings.image_right | image_url: width: 600 }} 600w, {{ block.settings.image_right | image_url: width: 800 }} 800w"
+                     sizes="(max-width: 900px) 0px, 30vw"
+                     alt="{{ block.settings.image_right.alt | escape }}" 
+                     class="tjs-hero__img" 
+                     loading="lazy" 
+                     decoding="async">
+              {% else %}
+                {{ 'image' | placeholder_svg_tag: 'tjs-hero__img' }}
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      const section = document.querySelector('#shopify-section-{{ section.id }}');
+      if (!section) return;
+      
+      const slides = section.querySelectorAll('.tjs-hero__slide');
+      slides.forEach(slide => {
+        const content = slide.querySelector('.tjs-hero__content-wrap');
+        if (content) {
+          gsap.from(content, {
+            scrollTrigger: {
+              trigger: slide,
+              start: "top 75%",
+              toggleActions: "play none none reverse"
+            },
+            y: 40,
+            opacity: 0,
+            duration: 1,
+            ease: "power2.out"
+          });
+        }
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "TJS Stacking Hero",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "select",
+          "id": "layout",
+          "label": "Slide Layout",
+          "options": [
+            { "value": "three_images", "label": "Three Images" },
+            { "value": "full_image", "label": "Single Full Image" }
+          ],
+          "default": "three_images"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background Color",
+          "default": "#e6dfd8"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_left",
+          "label": "Left Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_center",
+          "label": "Center Image (Main)"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Background Video (Shopify-hosted)",
+          "info": "Used only for 'Single Full Image' layout. Replaces background image."
+        },
+        {
+          "type": "video_url",
+          "id": "video_url",
+          "label": "YouTube/Vimeo URL (Fallback)",
+          "accept": ["youtube", "vimeo"],
+          "info": "Used only for 'Single Full Image' layout if no Shopify video is provided."
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Mobile Image (Optional)",
+          "info": "Used for mobile screens. If left blank, Center Image (Main) is used."
+        },
+        {
+          "type": "video",
+          "id": "video_mobile",
+          "label": "Mobile Video (Shopify-hosted) (Optional)",
+          "info": "Used for mobile screens. Replaces Mobile Image."
+        },
+        {
+          "type": "video_url",
+          "id": "video_url_mobile",
+          "label": "Mobile YouTube/Vimeo URL (Fallback) (Optional)",
+          "accept": ["youtube", "vimeo"],
+          "info": "Used only if no Mobile Video is provided."
+        },
+        {
+          "type": "image_picker",
+          "id": "image_right",
+          "label": "Right Image"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow / Badge Text",
+          "default": "NEW COLLECTION LIVE"
+        },
+        {
+          "type": "html",
+          "id": "title",
+          "label": "Heading",
+          "default": "Jewellery for a Life Beautifully Lived!"
+        },
+        {
+          "type": "textarea",
+          "id": "subtitle",
+          "label": "Subtitle Text",
+          "default": "Effortless Everyday Style Ethically Crafted to Become Part of Your Story."
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "SHOP NOW"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "TJS Stacking Hero",
+      "category": "Image",
+      "blocks": [
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

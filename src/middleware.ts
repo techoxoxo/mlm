@@ -13,7 +13,7 @@ export async function middleware(req: NextRequest) {
   // already signed in → keep them out of the auth pages
   if (isAuthPage && session) {
     const url = req.nextUrl.clone();
-    url.pathname = session.role === "admin" ? "/admin" : "/dashboard";
+    url.pathname = session.role === "admin" ? "/admin/np" : "/dashboard";
     url.search = "";
     return NextResponse.redirect(url);
   }

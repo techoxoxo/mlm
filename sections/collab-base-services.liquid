@@ -1,0 +1,235 @@
+{% style %}
+  .cb-services-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+  }
+  .cb-services-{{ section.id }} .cb-services-title {
+    color: {{ section.settings.title_color }};
+  }
+{% endstyle %}
+
+<div class="cb-section cb-services cb-services-{{ section.id }}">
+  {% if section.settings.decor_stars_bottom != blank %}
+    <img src="{{ section.settings.decor_stars_bottom | img_url: 'master' }}" class="cb-decor-stars-2" alt="">
+  {% else %}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 170" class="cb-decor-stars-2">
+      <!-- Scattered dot cluster (brown circles, varying sizes) -->
+      <g fill="#8b6046" stroke="none">
+        <!-- Upper cluster -->
+        <circle cx="55" cy="30" r="5.5"/>
+        <circle cx="72" cy="22" r="3.5"/>
+        <circle cx="82" cy="33" r="2.5"/>
+        <circle cx="65" cy="42" r="4"/>
+        <circle cx="44" cy="40" r="3"/>
+        <circle cx="90" cy="20" r="2"/>
+        <circle cx="50" cy="18" r="2.5"/>
+        <circle cx="75" cy="48" r="3"/>
+        <circle cx="35" cy="28" r="2"/>
+        <circle cx="97" cy="40" r="2"/>
+        <!-- Lower cluster -->
+        <circle cx="40" cy="60" r="3.5"/>
+        <circle cx="58" cy="55" r="2.5"/>
+        <circle cx="70" cy="65" r="2"/>
+        <circle cx="30" cy="50" r="2"/>
+        <circle cx="85" cy="58" r="1.5"/>
+      </g>
+      <!-- 4-point sparkle stars below -->
+      <g fill="#604738" stroke="none">
+        <!-- Large sparkle -->
+        <path d="M50 95 Q50 108 63 112 Q50 116 50 129 Q50 116 37 112 Q50 108 50 95 Z"/>
+        <!-- Small sparkle offset -->
+        <path d="M80 118 Q80 126 88 129 Q80 132 80 140 Q80 132 72 129 Q80 126 80 118 Z"/>
+      </g>
+    </svg>
+  {% endif %}
+  
+  <div class="cb-services-title">{{ section.settings.title_text }}</div>
+  
+  <div class="cb-services-carousel">
+    <div class="cb-services-carousel-track">
+      {% assign colors = section.settings.color_1 | append: ',' | append: section.settings.color_2 | append: ',' | append: section.settings.color_3 | split: ',' %}
+      
+      {% comment %} Gather collections to mix {% endcomment %}
+      {% assign collections_to_mix = "" %}
+      {% for block in section.blocks %}
+        {% if block.settings.collection != blank %}
+          {% assign collections_to_mix = collections_to_mix | append: block.settings.collection | append: "," %}
+        {% endif %}
+      {% endfor %}
+      
+      {% comment %} Fallback to section-level collection if no blocks are defined {% endcomment %}
+      {% if collections_to_mix == "" and section.settings.collection != blank %}
+        {% assign collections_to_mix = section.settings.collection | append: "," %}
+      {% endif %}
+      
+      {% assign collection_handles = collections_to_mix | split: "," %}
+      {% assign max_products = section.settings.products_to_show %}
+      
+      {% comment %} Capture mixed products HTML {% endcomment %}
+      {% capture mixed_products_html %}
+        {% assign rendered_count = 0 %}
+        {% assign found_any = false %}
+        {% comment %} Loop up to max_products to fetch products round-robin {% endcomment %}
+        {% for i in (0..max_products) %}
+          {% if rendered_count >= max_products %}
+            {% break %}
+          {% endif %}
+          {% for handle in collection_handles %}
+            {% if rendered_count >= max_products %}
+              {% break %}
+            {% endif %}
+            {% assign coll = collections[handle] %}
+            {% if coll != blank and coll.products_count > 0 and coll.products.size > i %}
+              {% assign product = coll.products[i] %}
+              {% assign color_index = rendered_count | modulo: 3 %}
+              <a href="{{ product.url }}" class="cb-service-card" style="--frame-color: {{ colors[color_index] }};">
+                <div class="cb-service-title-banner" style="color: {{ section.settings.card_title_color }}; background-color: {{ section.settings.banner_bg_color }};">
+                  {{ product.title }}
+                </div>
+                <div class="cb-service-img-wrapper">
+                  {% if product.featured_image != blank %}
+                    <img src="{{ product.featured_image | img_url: 'master' }}" alt="{{ product.title | escape }}">
+                  {% else %}
+                    {{ 'product-1' | placeholder_svg_tag: 'cb-placeholder' }}
+                  {% endif %}
+                </div>
+              </a>
+              {% assign rendered_count = rendered_count | plus: 1 %}
+              {% assign found_any = true %}
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      {% endcapture %}
+      
+      <!-- Primary List -->
+      <div class="cb-services-carousel-list">
+        {% if found_any %}
+          {{ mixed_products_html }}
+        {% else %}
+          {% for i in (1..3) %}
+            {% assign color_index = forloop.index0 | modulo: 3 %}
+            <div class="cb-service-card" style="--frame-color: {{ colors[color_index] }};">
+              <div class="cb-service-title-banner" style="color: {{ section.settings.card_title_color }}; background-color: {{ section.settings.banner_bg_color }};">
+                Example Product {{ i }}
+              </div>
+              <div class="cb-service-img-wrapper">
+                {{ 'product-' | append: i | placeholder_svg_tag: 'cb-placeholder' }}
+              </div>
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+
+      <!-- Duplicate List for Infinite Scrolling -->
+      <div class="cb-services-carousel-list" aria-hidden="true">
+        {% if found_any %}
+          {{ mixed_products_html }}
+        {% else %}
+          {% for i in (1..3) %}
+            {% assign color_index = forloop.index0 | modulo: 3 %}
+            <div class="cb-service-card" style="--frame-color: {{ colors[color_index] }};">
+              <div class="cb-service-title-banner" style="color: {{ section.settings.card_title_color }}; background-color: {{ section.settings.banner_bg_color }};">
+                Example Product {{ i }}
+              </div>
+              <div class="cb-service-img-wrapper">
+                {{ 'product-' | append: i | placeholder_svg_tag: 'cb-placeholder' }}
+              </div>
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collab Base Carousel",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#fbf9f8"
+    },
+    {
+      "type": "text",
+      "id": "title_text",
+      "label": "Section Title",
+      "default": "choose your wave"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Section Title Color",
+      "default": "#604738"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection (Fallback)"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Maximum products to show",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "color",
+      "id": "banner_bg_color",
+      "label": "Banner Background Color",
+      "default": "#e5dcd1"
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Card Title Color",
+      "default": "#3a322e"
+    },
+    {
+      "type": "color",
+      "id": "color_1",
+      "label": "Frame Color 1",
+      "default": "#dccdbb"
+    },
+    {
+      "type": "color",
+      "id": "color_2",
+      "label": "Frame Color 2",
+      "default": "#a3745a"
+    },
+    {
+      "type": "color",
+      "id": "color_3",
+      "label": "Frame Color 3",
+      "default": "#46332a"
+    },
+    {
+      "type": "image_picker",
+      "id": "decor_stars_bottom",
+      "label": "Stars Decoration (Bottom Left)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_block",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Select Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collab Base Carousel"
+    }
+  ]
+}
+{% endschema %}

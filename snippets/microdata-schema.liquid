@@ -1,0 +1,394 @@
+{%- comment -%}
+This snippet structures micro-data using JSON-LD specifications for search engines and AI agents.
+It provides rich context for Products, Collections, Articles, Blogs, Custom Pages, and Organization.
+{%- endcomment -%}
+
+{%- assign shop_url = shop.url -%}
+{%- if shop.secure_url -%}
+  {%- assign shop_url = shop.secure_url -%}
+{%- endif -%}
+
+{%- comment -%} ORGANIZATION & WEBSITE SCHEMA (Rendered on Homepage) {%- endcomment -%}
+{%- if request.page_type == 'index' -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": {{ shop.name | json }},
+    "url": {{ shop_url | json }},
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "{{ shop_url }}/search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    "url": {{ shop_url | json }},
+    {%- if shop.brand.logo -%}
+      "logo": {{ shop.brand.logo | image_url: width: 240 | prepend: "https:" | json }},
+    {%- endif -%}
+    {%- if shop.brand.short_description -%}
+      "description": {{ shop.brand.short_description | json }},
+    {%- else -%}
+      "description": "The Jewellery Store London offers a curated selection of sustainable, ethically sourced fine jewellery, including sterling silver, gold vermeil, gemstone, and birthstone pieces. We partner with Horatio's Garden Charity, donating 25% of the proceeds from our Horatio's Garden Collection to support healing gardens in spinal injury centres across the UK.",
+    {%- endif -%}
+    {%- if shop.brand.slogan -%}
+      "slogan": {{ shop.brand.slogan | json }},
+    {%- else -%}
+      "slogan": "Sustainable and Slow Fashion Jewellery Brand",
+    {%- endif -%}
+    {%- if shop.brand.metafields.social_links.size > 0 -%}
+      "sameAs": [
+        {%- for social_link in shop.brand.metafields.social_links -%}
+          {{- social_link.last.value | json -}}{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ],
+    {%- endif -%}
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "United Kingdom"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Worldwide"
+      }
+    ],
+    "knowsAbout": [
+      "Jewelry",
+      "Fine Jewelry",
+      "Sterling Silver Jewelry",
+      "Gold Vermeil Jewelry",
+      "Gemstone Jewelry",
+      "Birthstone Guide",
+      "Gifts under £75",
+      "Sustainable Fashion",
+      "Charity Partnership Jewelry",
+      "Horatio's Garden Collection",
+      "Ethical Jewelry"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "GB"
+    },
+    "priceRange": "££",
+    "funder": {
+      "@type": "Organization",
+      "name": "Horatio's Garden Charity",
+      "url": "https://www.horatiosgarden.org.uk/"
+    }
+  }
+  </script>
+{%- endif -%}
+
+{%- comment -%} BREADCRUMB LIST SCHEMA {%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": {{ 'general.breadcrumb.home' | t | json }},
+      "item": {{ shop_url | json }}
+    }
+    {%- if request.page_type == 'product' -%}
+      {%- if collection -%}
+        ,{
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ collection.title | json }},
+          "item": {{ shop_url | append: collection.url | json }}
+        }, {
+          "@type": "ListItem",
+          "position": 3,
+          "name": {{ product.title | json }},
+          "item": {{ shop_url | append: product.url | json }}
+        }
+      {%- else -%}
+        ,{
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ product.title | json }},
+          "item": {{ shop_url | append: product.url | json }}
+        }
+      {%- endif -%}
+    {%- elsif request.page_type == 'collection' -%}
+      ,{
+        "@type": "ListItem",
+        "position": 2,
+        "name": {{ collection.title | json }},
+        "item": {{ shop_url | append: collection.url | json }}
+      }
+    {%- elsif request.page_type == 'blog' -%}
+      ,{
+        "@type": "ListItem",
+        "position": 2,
+        "name": {{ blog.title | json }},
+        "item": {{ shop_url | append: blog.url | json }}
+      }
+    {%- elsif request.page_type == 'article' -%}
+      ,{
+        "@type": "ListItem",
+        "position": 2,
+        "name": {{ blog.title | json }},
+        "item": {{ shop_url | append: blog.url | json }}
+      }, {
+        "@type": "ListItem",
+        "position": 3,
+        "name": {{ article.title | json }},
+        "item": {{ shop_url | append: article.url | json }}
+      }
+    {%- elsif request.page_type == 'page' -%}
+      ,{
+        "@type": "ListItem",
+        "position": 2,
+        "name": {{ page.title | json }},
+        "item": {{ shop_url | append: page.url | json }}
+      }
+    {%- endif -%}
+  ]
+}
+</script>
+
+{%- comment -%} PRODUCT SCHEMA {%- endcomment -%}
+{%- if request.page_type == 'product' -%}
+  {%- assign current_variant = product.selected_or_first_available_variant -%}
+  {%- assign materials = "" -%}
+  {%- for tag in product.tags -%}
+    {%- assign tag_lower = tag | downcase -%}
+    {%- if tag_lower contains 'silver' or tag_lower contains 'gold' or tag_lower contains 'vermeil' or tag_lower contains 'gemstone' or tag_lower contains 'pearl' or tag_lower contains 'turquoise' or tag_lower contains 'amethyst' or tag_lower contains 'emerald' or tag_lower contains 'ruby' or tag_lower contains 'sapphire' or tag_lower contains 'moonstone' or tag_lower contains 'quartz' -%}
+      {%- assign materials = materials | append: tag | append: "," -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if materials == "" -%}
+    {%- assign materials = "Sterling Silver,Gold Vermeil" -%}
+  {%- endif -%}
+  {%- assign materials_array = materials | split: "," -%}
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": {{ shop_url | append: product.url | json }},
+    "name": {{ product.title | json }},
+    "image": [
+      {%- for image in product.images limit: 5 -%}
+        {{ image | image_url: width: 1200 | prepend: "https:" | json }}{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ],
+    "description": {{ product.description | strip_html | json }},
+    "sku": {{ current_variant.sku | default: product.id | json }},
+    "mpn": {{ current_variant.barcode | default: current_variant.sku | default: product.id | json }},
+    "brand": {
+      "@type": "Brand",
+      "name": {{ shop.name | json }}
+    },
+    "material": [
+      {%- for mat in materials_array -%}
+        {{ mat | strip | json }}{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ],
+    "countryOfOrigin": {
+      "@type": "Country",
+      "name": "United Kingdom"
+    },
+    {%- if product.metafields.reviews.rating.value != blank -%}
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "{{ product.metafields.reviews.rating.value.rating }}",
+      "reviewCount": "{{ product.metafields.reviews.rating_count.value }}",
+      "bestRating": "{{ product.metafields.reviews.rating.value.scale_max | default: 5 }}",
+      "worstRating": "{{ product.metafields.reviews.rating.value.scale_min | default: 1 }}"
+    },
+    {%- endif -%}
+    "offers": [
+      {%- for variant in product.variants -%}
+      {
+        "@type": "Offer",
+        "name": {{ variant.title | json }},
+        "sku": {{ variant.sku | json }},
+        "price": {{ variant.price | divided_by: 100.0 }},
+        "priceCurrency": "{{ cart.currency.iso_code }}",
+        "priceValidUntil": "{{ 'now' | date: '%Y-12-31' }}",
+        "validFrom": "{{ 'now' | date: '%Y-01-01' }}",
+        "availability": "{% if variant.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+        "url": {{ shop_url | append: variant.url | json }},
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": {
+          "@type": "Organization",
+          "name": {{ shop.name | json }}
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "GB",
+          "returnPolicyCategory": "MerchantReturnFiniteReturnPeriod",
+          "merchantReturnDays": 30,
+          "returnMethod": "ReturnByMail",
+          "returnFees": "ReturnFeesCustomerPaying",
+          "url": {{ shop_url | append: "/pages/return" | json }}
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": 0,
+            "currency": "{{ cart.currency.iso_code }}"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "GB"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 2,
+              "unitCode": "d"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 3,
+              "unitCode": "d"
+            }
+          }
+        }
+      }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]
+  }
+  </script>
+{%- endif -%}
+
+{%- comment -%} COLLECTION PAGE & ITEMLIST SCHEMA {%- endcomment -%}
+{%- if request.page_type == 'collection' -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": {{ shop_url | append: collection.url | json }},
+    "name": {{ collection.title | json }},
+    "url": {{ shop_url | append: collection.url | json }},
+    "description": {{ collection.description | strip_html | json }},
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": {{ collection.products.size }},
+      "itemListElement": [
+        {%- for product in collection.products limit: 30 -%}
+        {
+          "@type": "ListItem",
+          "position": {{ forloop.index }},
+          "url": {{ shop_url | append: product.url | json }},
+          "name": {{ product.title | json }},
+          "image": {{ product.featured_image | image_url: width: 600 | prepend: "https:" | json }},
+          "offers": {
+            "@type": "Offer",
+            "price": {{ product.price | divided_by: 100.0 }},
+            "priceCurrency": "{{ cart.currency.iso_code }}",
+            "availability": "{% if product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}"
+          }
+        }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+  }
+  </script>
+{%- endif -%}
+
+{%- comment -%} BLOG PAGE & LIST SCHEMA {%- endcomment -%}
+{%- if request.page_type == 'blog' -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": {{ shop_url | append: blog.url | json }},
+    "name": {{ blog.title | json }},
+    "url": {{ shop_url | append: blog.url | json }},
+    "publisher": {
+      "@type": "Organization",
+      "name": {{ shop.name | json }}
+    },
+    "blogPost": [
+      {%- for article in blog.articles limit: 20 -%}
+      {
+        "@type": "BlogPosting",
+        "headline": {{ article.title | json }},
+        "url": {{ shop_url | append: article.url | json }},
+        "datePublished": "{{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' }}",
+        "image": {{ article.image | image_url: width: 600 | prepend: "https:" | json }},
+        "description": {{ article.excerpt_or_content | strip_html | truncatewords: 80 | json }}
+      }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]
+  }
+  </script>
+{%- endif -%}
+
+{%- comment -%} ARTICLE PAGE (BLOGPOSTING) SCHEMA {%- endcomment -%}
+{%- if request.page_type == 'article' -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": {{ shop_url | append: article.url | json }},
+    "headline": {{ article.title | json }},
+    "datePublished": "{{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' }}",
+    "dateModified": "{{ article.updated_at | default: article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' }}",
+    "author": {
+      "@type": "Person",
+      "name": {{ article.author | default: shop.name | json }}
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": {{ shop.name | json }},
+      "logo": {
+        "@type": "ImageObject",
+        "url": {{ shop.brand.logo | image_url: width: 240 | prepend: "https:" | json }}
+      }
+    },
+    "description": {{ article.excerpt_or_content | strip_html | truncatewords: 120 | json }},
+    "image": {{ article.image | image_url: width: 1200 | prepend: "https:" | json }},
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": {{ shop_url | append: article.url | json }}
+    }
+  }
+  </script>
+{%- endif -%}
+
+{%- comment -%} GENERAL PAGE SCHEMA (About, Contact, FAQ, etc) {%- endcomment -%}
+{%- if request.page_type == 'page' -%}
+  {%- assign page_type = "WebPage" -%}
+  {%- assign page_handle = page.handle | downcase -%}
+  {%- if page_handle contains "about" -%}
+    {%- assign page_type = "AboutPage" -%}
+  {%- elsif page_handle contains "contact" -%}
+    {%- assign page_type = "ContactPage" -%}
+  {%- elsif page_handle contains "faq" or page_handle contains "frequently-asked" -%}
+    {%- assign page_type = "FAQPage" -%}
+  {%- endif -%}
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": {{ page_type | json }},
+    "@id": {{ shop_url | append: page.url | json }},
+    "name": {{ page.title | json }},
+    "url": {{ shop_url | append: page.url | json }},
+    "description": {{ page.content | strip_html | truncatewords: 150 | json }},
+    "publisher": {
+      "@type": "Organization",
+      "name": {{ shop.name | json }}
+    }
+  }
+  </script>
+{%- endif -%}

@@ -1,0 +1,670 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": true,
+        "page_width": "medium"
+      }
+    },
+    "image_with_text_MyFNTr": {
+      "type": "image-with-text",
+      "blocks": {
+        "item_gfJwhT": {
+          "type": "item",
+          "settings": {
+            "tab_label": "Item",
+            "subheading": "VENUS COLLECTION",
+            "title": "Fresh Water Pearls in Gold & Silver",
+            "content": "<p>By incorporating the values of feminism into this collection, each piece serves as a reminder that women have the power to define their own beauty and worth.</p>",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_gfJwhT"
+      ],
+      "disabled": true,
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "background_overlap": "image",
+        "image_position": "right",
+        "text_alignment": "center",
+        "cycle_speed": 8,
+        "accent_background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "image_with_product_nBbBny": {
+      "type": "image-with-product",
+      "name": "image-with-product",
+      "settings": {
+        "image": "shopify://shop_images/baroque-white-earring-silver-model_be8f9ea2-385b-41e8-ac5a-6a8a51f31383.jpg",
+        "sm_heading": "VENUS COLLECTION",
+        "heading": "Fresh Water Pearls in Gold & Silver",
+        "subheading": "By incorporating the values of feminism into this collection, each piece serves as a reminder that women have the power to define their own beauty and worth.",
+        "collection": "venus-pearl-collection",
+        "desktopimg": "row",
+        "mobileimg": "column"
+      }
+    },
+    "image_with_product_U98cr8": {
+      "type": "image-with-product",
+      "name": "image-with-product",
+      "settings": {
+        "image": "shopify://shop_images/034_Model_120dcecc-4443-429c-a39f-a02b839c0a39.jpg",
+        "sm_heading": "HORATIO'S GARDEN",
+        "heading": "Meaningful Gifts That Give Back",
+        "subheading": "Gift her unique jewellery that makes a difference. For every piece of jewellery bought from this collection, we will donate 25% of it’s net value to the Horatio’s Garden Charity, to help them on their mission to heal people affected by spinal injury.",
+        "collection": "horatios-garden-collection",
+        "desktopimg": "row-reverse",
+        "mobileimg": "column"
+      }
+    },
+    "custom_image_with_text_ybBEtH": {
+      "type": "custom-image-with-text",
+      "blocks": {
+        "item_hNigX6": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/citrine-2.png",
+            "title": "November",
+            "content": "<p>Those born in November are represented by the soothing, light orange Citrine gemstone.</p>",
+            "link_url": "shopify://collections/november-citrine",
+            "desktopimg": "column-reverse"
+          }
+        },
+        "item_fB8KCx": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/turqoise-1.png",
+            "title": "December",
+            "content": "<p>This stunning, Turquoise birthstone is a symbol of luck, peace, and protection. This gemstone goes above and beyond the beauty of the blue color they provide.</p>",
+            "link_url": "shopify://collections/december-turquoise",
+            "desktopimg": "column"
+          }
+        },
+        "item_w7xL3d": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/garnet-1.png",
+            "title": "January",
+            "content": "<p>The Garnet is a beautiful red gemstone, representative of people born in January.</p>",
+            "link_url": "shopify://collections/januarygarnet",
+            "desktopimg": "column-reverse"
+          }
+        },
+        "item_7D8dAf": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/ametist-1.png",
+            "title": "February",
+            "content": "<p>Amethyst Gemstone is viewed as a stone of peace and her calming presence produces soothing dreams.</p>",
+            "link_url": "shopify://collections/februaryamethyst",
+            "desktopimg": "column"
+          }
+        }
+      },
+      "block_order": [
+        "item_hNigX6",
+        "item_fB8KCx",
+        "item_w7xL3d",
+        "item_7D8dAf"
+      ],
+      "name": "custom-image-with-text",
+      "settings": {
+        "reveal_on_scroll": true,
+        "stack_items": false,
+        "subheading": "BIRTHSTONE COLLECTION",
+        "title": "12 Months. 12 Gems.",
+        "content": "<p>Choose a thoughtful gift with the <strong>Birthstone Collection</strong> and shop the gemstone that represents her the most. For an extra touch, you can also <strong>personalize the birthstone necklaces </strong>with initials pendants.<br/><br/></p>",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "medium",
+        "spacing": "normal",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "btnlink": "shopify://pages/birthstone-jewellery",
+        "btntxt": "SHOP ALL BIRTHSTONES"
+      }
+    },
+    "image_with_product_AXzKBe": {
+      "type": "image-with-product",
+      "name": "image-with-product",
+      "settings": {
+        "image": "shopify://shop_images/wraped_box.png",
+        "sm_heading": "SHOP JEWELLERY SETS",
+        "heading": "All Wrapped Up & Ready To Gift",
+        "subheading": "Show her how much she means with a beautiful jewellery set neatly packed and ready to gift.",
+        "collection": "jewellery-sets",
+        "desktopimg": "row",
+        "mobileimg": "column"
+      }
+    },
+    "featured_collections_gDcfMk": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_t98YUt": {
+          "type": "collection",
+          "settings": {
+            "collection": "earrings",
+            "label": "",
+            "button_text": "SHOP ALL EARRING GIFTS",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_t98YUt"
+      ],
+      "settings": {
+        "subheading": "SHOP EARRING GIFTS",
+        "title": "Elegant Earrings That She'll Love",
+        "content": "<p>You can’t go wrong with a sizeless gift like these elegant teardrop earrings with genuine gemstones & crystals.</p>",
+        "products_count": 31,
+        "products_per_row": 4,
+        "stack_products": false,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "image_with_text_NXEtHq": {
+      "type": "image-with-text",
+      "blocks": {
+        "item_DWU7Fm": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/PERSONALIESD-JEWELLERY-1.jpg",
+            "tab_label": "Item",
+            "subheading": "PERSONALISED JEWELLERY",
+            "title": "Get Personal, Gift Meaningfully",
+            "content": "<p>Give something thoughtful and personalized like a Necklace or Jewellery Set with their birthmonth gemstone and initials.</p>",
+            "button_text": "PERSONALISE NOW",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_DWU7Fm"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "background_overlap": "image",
+        "image_position": "left",
+        "text_alignment": "center",
+        "cycle_speed": 8,
+        "accent_background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "featured_collections_qymkgP": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_tUNRM7": {
+          "type": "collection",
+          "settings": {
+            "collection": "bangles",
+            "label": "",
+            "button_text": "",
+            "button_url": "shopify://collections/horatios-garden-collection"
+          }
+        }
+      },
+      "block_order": [
+        "collection_tUNRM7"
+      ],
+      "settings": {
+        "subheading": "SHOP MOST POPULAR",
+        "title": "You Can't Go Wrong With Sizeless Gifts",
+        "content": "<p>Worried it won’t fit? Why not choose one of our Adjustable Rings? These rings will expand and shrink to fit her fingers perfectly and comfortably all day long.</p>",
+        "products_count": 4,
+        "products_per_row": 4,
+        "stack_products": false,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "rich_text_dkM8wB": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>This festive season, find the perfect piece with our <strong>Holiday Gift Guide</strong> curated jewellery gift ideas crafted for those you care about most. Whether you’re shopping for her, him or a meaningful token for a milestone, our collection combines elegance, style and ethical craftsmanship.</p><p>Choose from thoughtfully selected sets that arrive beautifully wrapped and ready to gift. From sparkling <strong>stud earrings</strong> and sleek <strong>hoop earrings</strong> to timeless <strong>pendant necklaces</strong>, personalised <strong>birthstone jewellery</strong>, and hand-crafted <strong>solid gold rings</strong>, there’s something to suit every taste and budget.</p><p>At The Jewellery Store London, sustainability is at the heart of our work. We use recycled metals, ethical gemstones and support our artisans so your gift isn’t just beautiful, it’s responsible.</p><p>Discover jewellery gifts under £100 that still deliver luxury, or explore investment-worthy pieces for lasting memories. Browse our guide by recipient, style or price, and make this the season you give a piece that’s as meaningful as it is stylish.</p><p><em>Shop now and take the stress out of gifting your perfect jewellery piece is just a click away.</em></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "rich_text_gUQcbD": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "subheading": "BIRTHSTONE COLLECTION",
+        "title": "12 Months. 12 Gems.",
+        "content": "<p>Choose a thoughtful gift with the <strong>Birthstone Collection</strong> and shop the gemstone that represents her the most. For an extra touch, you can also <strong>personalize the birthstone necklaces </strong>with initials pendants.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "timeline_kVRKNV": {
+      "type": "timeline",
+      "blocks": {
+        "item_ctQPMH": {
+          "type": "item",
+          "settings": {
+            "label": "January",
+            "title": "January",
+            "content": "<p>The Garnet is a beautiful red gemstone, representative of people born in January.</p>",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "item_XxCr9E": {
+          "type": "item",
+          "settings": {
+            "label": "February",
+            "title": "February",
+            "content": "<p>Amethyst Gemstone is viewed as a stone of peace and her calming presence produces soothing dreams.</p>",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "item_jRkYcX": {
+          "type": "item",
+          "settings": {
+            "label": "November",
+            "title": "November",
+            "content": "<p>Those born in November are represented by the soothing, light orange Citrine gemstone.</p>",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "item_4waM3m": {
+          "type": "item",
+          "settings": {
+            "label": "December",
+            "title": "December",
+            "content": "<p>This stunning, Turquoise birthstone is a symbol of luck, peace, and protection. This gemstone goes above and beyond the beauty of the blue color they provide.</p>",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "item_EXaYFi": {
+          "type": "item",
+          "settings": {
+            "label": "Explore all",
+            "title": "",
+            "content": "<p>Choose a thoughtful gift with the <strong>Birthstone Collection</strong> and shop the gemstone that represents her the most. For an extra touch, you can also <strong>personalize the birthstone necklaces </strong>with initials pendants.</p>",
+            "button_text": "SHOP ALL BIRTHSTONES",
+            "button_link": "shopify://pages/birthstone-jewellery"
+          }
+        }
+      },
+      "block_order": [
+        "item_ctQPMH",
+        "item_XxCr9E",
+        "item_jRkYcX",
+        "item_4waM3m",
+        "item_EXaYFi"
+      ],
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "text_position": "middle",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "item_background": "#b8a379",
+        "item_text_color": "#ffffff"
+      }
+    },
+    "image_with_text_DA8tgg": {
+      "type": "image-with-text",
+      "blocks": {
+        "item_8CX9Mc": {
+          "type": "item",
+          "settings": {
+            "tab_label": "Item",
+            "subheading": "SHOP JEWELLERY SETS",
+            "title": "All Wrapped Up & Ready To Gift",
+            "content": "<p>Show her how much she means with a beautiful jewellery set neatly packed and ready to gift.</p>",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_8CX9Mc"
+      ],
+      "disabled": true,
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "background_overlap": "image",
+        "image_position": "right",
+        "text_alignment": "center",
+        "cycle_speed": 8,
+        "accent_background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "featured_collections_Gnbjpf": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_wRa89P": {
+          "type": "collection",
+          "settings": {
+            "collection": "jewellery-sets",
+            "label": "",
+            "button_text": "Shop Jewellery Sets",
+            "button_url": "shopify://collections/jewellery-sets"
+          }
+        }
+      },
+      "block_order": [
+        "collection_wRa89P"
+      ],
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "products_count": 4,
+        "products_per_row": 4,
+        "stack_products": false,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "featured_collections_AYtxEq": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_QrF6xe": {
+          "type": "collection",
+          "settings": {
+            "collection": "earrings",
+            "label": "",
+            "button_text": "Shop All Earring Gifts",
+            "button_url": "shopify://collections/earrings"
+          }
+        }
+      },
+      "block_order": [
+        "collection_QrF6xe"
+      ],
+      "disabled": true,
+      "settings": {
+        "subheading": "SHOP EARRING GIFTS",
+        "title": "Elegant Earrings That She'll Love",
+        "content": "<p>You can’t go wrong with a sizeless gift like these elegant teardrop earrings with genuine gemstones & crystals.</p>",
+        "products_count": 4,
+        "products_per_row": 4,
+        "stack_products": false,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "promotion_blocks_gL6nTy": {
+      "type": "promotion-blocks",
+      "blocks": {
+        "image_CUyrhQ": {
+          "type": "image",
+          "settings": {
+            "highlight": false,
+            "subheading": "",
+            "title": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "middle_center",
+            "background": "#f7f8fd",
+            "text_color": "#1e316a",
+            "button_background": "#ffffff",
+            "button_text_color": "#1e316a"
+          }
+        },
+        "image_J49HfT": {
+          "type": "image",
+          "settings": {
+            "highlight": false,
+            "subheading": "PERSONALISED JEWELLERY",
+            "title": "Get Personal, Gift Meaningfully",
+            "link_text": "PERSONALISE Now",
+            "link_url": "shopify://collections/personaliesed-jewellery",
+            "link_style": "button",
+            "text_position": "middle_center",
+            "background": "#ffffff",
+            "text_color": "#1e316a",
+            "button_background": "#b8a379",
+            "button_text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "image_CUyrhQ",
+        "image_J49HfT"
+      ],
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "section_size": "medium",
+        "stack_on_mobile": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "featured_collections_LYaa7X": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_D77yCd": {
+          "type": "collection",
+          "settings": {
+            "collection": "birthstone-jewellery",
+            "label": "",
+            "button_text": "",
+            "button_url": "shopify://collections/birthstone-jewellery"
+          }
+        }
+      },
+      "block_order": [
+        "collection_D77yCd"
+      ],
+      "disabled": true,
+      "settings": {
+        "subheading": "SHOP MOST POPULAR",
+        "title": "You Can't Go Wrong With Sizeless Gifts",
+        "content": "<p>Worried it won’t fit? Why not choose one of our Adjustable Rings? These rings will expand and shrink to fit her fingers perfectly and comfortably all day long.</p>",
+        "products_count": 4,
+        "products_per_row": 4,
+        "stack_products": false,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "image_with_text_xBP6tg": {
+      "type": "image-with-text",
+      "blocks": {
+        "item_g8jd98": {
+          "type": "item",
+          "settings": {
+            "tab_label": "Item",
+            "subheading": "GIFT CARD",
+            "title": "Can't Decide Or Running Late?",
+            "content": "<p>Grab an e-gift card and let her pick her favorite. Choose your amount and we’ll deliver your gift to the email address of your choice - within minutes!</p>",
+            "button_text": "Get tour Gift Card",
+            "button_link": "shopify://collections/gifts-1"
+          }
+        }
+      },
+      "block_order": [
+        "item_g8jd98"
+      ],
+      "disabled": true,
+      "settings": {
+        "reveal_on_scroll": true,
+        "background_type": "full_width",
+        "background_overlap": "image",
+        "image_position": "left",
+        "text_alignment": "center",
+        "cycle_speed": 8,
+        "accent_background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "testimonials_DrBXdw": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_VD4XK7": {
+          "type": "testimonial",
+          "settings": {
+            "content": "I ordered the 14 inch chain. It sits like a choker on me but a tiny bit looser.  I have attached a pedant to it and it hangs perfectly. I’ve worn it constantly since I got it and it’s stood up to daily life including showers!",
+            "author": "- Tanya"
+          }
+        },
+        "testimonial_AAdU99": {
+          "type": "testimonial",
+          "settings": {
+            "content": "Fantastic service - super helpful and efficient! Absolutely gorgeous product - my daughter loves it. A very special gift .",
+            "author": "- Joy"
+          }
+        },
+        "testimonial_83pX9a": {
+          "type": "testimonial",
+          "settings": {
+            "content": "Beautiful simple but elegant design and the colour was perfect. I was looking for a specific shade which is always a risk when buying online but they were very true to the picture on the website. Perfect!",
+            "author": "- Jackiw"
+          }
+        },
+        "testimonial_Hte4in": {
+          "type": "testimonial",
+          "settings": {
+            "content": "I was very pleased with the ring for my daughter’s birthday which was on the 26th of January. She loved it and goes so well with her necklace, the Tiger’s Eye Acorn Pendant that she received last year.",
+            "author": "- Jane Ryan"
+          }
+        },
+        "testimonial_NfrGrT": {
+          "type": "testimonial",
+          "settings": {
+            "content": "Bought as a gift and I am delighted with it. It is absolutely stunning and far exceeded my expectations. I can’t wait to give it to the person!!",
+            "author": "- Lyndsey Craig"
+          }
+        },
+        "testimonial_embzGL": {
+          "type": "testimonial",
+          "settings": {
+            "content": "Arrived when it said it would great chain bought as a replacement for a pendant that finds no problem definitely buy again ....",
+            "author": "John S."
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_VD4XK7",
+        "testimonial_AAdU99",
+        "testimonial_83pX9a",
+        "testimonial_Hte4in",
+        "testimonial_NfrGrT",
+        "testimonial_embzGL"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".blockquote {font-family: Poppins, sans-serif; font-size: 25px; line-height: 30px;}",
+        ".testimonial__author {font-weight: bold;}"
+      ],
+      "settings": {
+        "reveal_on_scroll": true,
+        "subheading": "",
+        "title": "",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "custom_html_GYEUGd": {
+      "type": "custom-html",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "Gift Now. Pay Later.",
+        "html": "Don’t make her wait another day! Gift now and pay later with <img decoding=\"async\" src=\"https://cdn.shopify.com/s/files/1/1289/9833/files/paypal-icon.svg?v=1666266356\" width=\"74\" height=\"17\" data-lazy-src=\"https://cdn.shopify.com/s/files/1/0882/9157/4087/files/paypal-icon.svg?v=1741607656\" data-ll-status=\"loaded\" class=\"entered lazyloaded\"><noscript><img decoding=\"async\" src=\"https://cdn.shopify.com/s/files/1/0882/9157/4087/files/paypal-icon.svg?v=1741607656\" width=\"74\" height=\"17\"></noscript><br>\nChoose a flexible and easy payment plan with <img decoding=\"async\" src=\"https://cdn.shopify.com/s/files/1/1289/9833/files/paypal-icon.svg?v=1666266356\" width=\"55\" height=\"17\" data-lazy-src=\"https://cdn.shopify.com/s/files/1/1289/9833/files/paypal-icon.svg?v=1666266356\" data-ll-status=\"loaded\" class=\"entered lazyloaded\"><noscript><img decoding=\"async\" src=\"https://cdn.shopify.com/s/files/1/1289/9833/files/paypal-icon.svg?v=1666266356\" width=\"55\" height=\"17\"></noscript> Later at checkout.",
+        "add_vertical_spacing": false,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_MyFNTr",
+    "image_with_product_nBbBny",
+    "image_with_product_U98cr8",
+    "custom_image_with_text_ybBEtH",
+    "image_with_product_AXzKBe",
+    "featured_collections_gDcfMk",
+    "image_with_text_NXEtHq",
+    "featured_collections_qymkgP",
+    "rich_text_dkM8wB",
+    "rich_text_gUQcbD",
+    "timeline_kVRKNV",
+    "image_with_text_DA8tgg",
+    "featured_collections_Gnbjpf",
+    "featured_collections_AYtxEq",
+    "promotion_blocks_gL6nTy",
+    "featured_collections_LYaa7X",
+    "image_with_text_xBP6tg",
+    "testimonials_DrBXdw",
+    "custom_html_GYEUGd"
+  ]
+}

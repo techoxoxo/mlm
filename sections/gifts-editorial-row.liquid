@@ -1,0 +1,443 @@
+{{ 'gifting.css' | asset_url | stylesheet_tag }}
+
+{%- capture section_bg_style -%}style="background-image: url('{%- if section.settings.background_image != blank -%}{{ section.settings.background_image | img_url: '1600x' }}{%- else -%}{{ section.settings.bg_image_fallback | asset_url }}{%- endif -%}');"{%- endcapture -%}
+
+<section class="gifts-editorial-row {% if section.settings.layout == 'row-reverse' %}row-reverse{% endif %}" {{ section_bg_style }}>
+  
+  {%- capture editorial_column -%}
+    <div class="gifts-row-content" style="background-color: {{ section.settings.card_bg_color | default: 'rgba(255, 255, 255, 0.95)' }}; color: {{ section.settings.text_color | default: '#111111' }};">
+      <div class="polaroid-frame {% if section.settings.layout == 'row-reverse' %}polaroid-tilt-right{% else %}polaroid-tilt-left{% endif %}" style="margin-bottom: 25px; text-align: center;">
+        {%- if section.settings.image != blank -%}
+          <img src="{{ section.settings.image | img_url: '600x600', crop: 'center' }}" alt="{{ section.settings.title | escape }}">
+        {%- else -%}
+          <!-- Fallback image -->
+          {%- if section.settings.layout == 'row-reverse' -%}
+            <img src="{{ 'gifts_editorial_model_2.png' | asset_url }}" alt="Editorial Row">
+          {%- else -%}
+            <img src="{{ 'gifts_editorial_model_1.png' | asset_url }}" alt="Editorial Row">
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+      <h3 class="gifting-serif-title" style="color: {{ section.settings.text_color | default: '#111111' }}; font-size: 26px; margin-bottom: 12px;">{{ section.settings.title }}</h3>
+      <p style="color: {{ section.settings.text_color | default: '#111111' }}; opacity: 0.85; font-size: 13.5px; line-height: 1.6; margin-bottom: 20px;">{{ section.settings.text }}</p>
+      {%- if section.settings.collection != blank -%}
+        {%- if section.settings.collection.handle != blank -%}
+          {%- assign selected_collection = section.settings.collection -%}
+        {%- else -%}
+          {%- assign selected_collection = collections[section.settings.collection] -%}
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- assign row_link = section.settings.link_url -%}
+      {%- if row_link == blank and selected_collection != blank -%}
+        {%- assign row_link = selected_collection.url -%}
+      {%- endif -%}
+
+      {%- if row_link != blank -%}
+        <div style="margin-top: 15px;">
+          <a class="gifts-editorial-row-cta" href="{{ row_link }}">
+            {{ section.settings.link_text | default: "Shop Collection" }} →
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endcapture -%}
+
+  {%- capture products_column -%}
+    <div class="gifts-row-carousel-wrap">
+      {%- if selected_collection != blank -%}
+        {%- assign row_collection = selected_collection -%}
+      {%- else -%}
+        {%- if section.settings.layout == 'row-reverse' -%}
+          {%- assign row_collection = collections['rings'] -%}
+        {%- else -%}
+          {%- assign row_collection = collections['necklaces'] -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- if row_collection.products.size > 0 -%}
+        <div class="gifts-carousel-relative-container">
+          <button class="carousel-nav-btn prev-btn" aria-label="Previous">{%- render 'icon' with 'nav-arrow-left' -%}</button>
+          <div class="gifts-row-products-scroller hide-scrollbar">
+            {%- assign sorted_products = row_collection.products | sort: 'published_at' | reverse -%}
+            {%- for product in sorted_products limit: 6 -%}
+              <a href="{{ product.url }}" class="gifts-inline-product-card">
+                <div class="gifts-inline-img-wrap">
+                  <img src="{{ product.featured_image | image_url: width: 350, height: 350, crop: 'center' }}" alt="{{ product.title | escape }}" loading="lazy">
+                </div>
+                <div class="gifts-inline-info">
+                  <h4 class="gifts-inline-product-title">{{ product.title | truncate: 35 }}</h4>
+                  <span class="gifts-inline-product-price">{{ product.price | money }}</span>
+                </div>
+              </a>
+            {%- endfor -%}
+          </div>
+          <button class="carousel-nav-btn next-btn" aria-label="Next">{%- render 'icon' with 'nav-arrow-right' -%}</button>
+        </div>
+        
+        {%- assign bottom_link = section.settings.bottom_cta_link | default: row_link -%}
+        {%- if bottom_link != blank -%}
+          <div class="gifts-carousel-bottom-cta-wrap">
+            <a class="gifts-carousel-bottom-cta" href="{{ bottom_link }}">
+              {%- if section.settings.bottom_cta_text != blank -%}
+                {{ section.settings.bottom_cta_text }}
+              {%- else -%}
+                Shop All {{ row_collection.title | default: "Gifts" }}
+              {%- endif -%}
+              &rarr;
+            </a>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  {%- endcapture -%}
+
+  {%- if section.settings.layout == 'row-reverse' -%}
+    {{ products_column }}
+    {{ editorial_column }}
+  {%- else -%}
+    {{ editorial_column }}
+    {{ products_column }}
+  {%- endif -%}
+  <script>
+    (function() {
+      const initScroller = () => {
+        const container = document.querySelector('#shopify-section-{{ section.id }} .gifts-carousel-relative-container');
+        if (!container) return;
+        const scroller = container.querySelector('.gifts-row-products-scroller');
+        if (!scroller) return;
+
+        let active = true;
+        let scrollAccumulator = scroller.scrollLeft;
+        let resumeTimeout = null;
+        
+        function scrollMarquee() {
+          if (active && scroller.scrollWidth > scroller.clientWidth) {
+            scrollAccumulator += 0.5;
+            scroller.scrollLeft = Math.floor(scrollAccumulator);
+            if (scroller.scrollLeft >= (scroller.scrollWidth - scroller.clientWidth - 4)) {
+              scrollAccumulator = 0;
+              scroller.scrollLeft = 0;
+            }
+          }
+          requestAnimationFrame(scrollMarquee);
+        }
+        requestAnimationFrame(scrollMarquee);
+        
+        // Hide arrows if no overflow after layout stabilizes
+        setTimeout(() => {
+          if (scroller.scrollWidth <= scroller.clientWidth) {
+            container.querySelectorAll('.carousel-nav-btn').forEach(btn => {
+              btn.style.setProperty('display', 'none', 'important');
+            });
+          }
+        }, 600);
+
+        scroller.addEventListener('mouseenter', () => active = false);
+        scroller.addEventListener('mouseleave', () => { active = true; scrollAccumulator = scroller.scrollLeft; });
+        scroller.addEventListener('touchstart', () => active = false, {passive: true});
+        scroller.addEventListener('touchend', () => { active = true; scrollAccumulator = scroller.scrollLeft; }, {passive: true});
+        scroller.addEventListener('scroll', () => {
+          if (!active) {
+            scrollAccumulator = scroller.scrollLeft;
+          }
+        }, {passive: true});
+
+        const prevBtn = container.querySelector('.prev-btn');
+        const nextBtn = container.querySelector('.next-btn');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            active = false;
+            clearTimeout(resumeTimeout);
+            scroller.scrollBy({ left: -240, behavior: 'smooth' });
+            resumeTimeout = setTimeout(() => { scrollAccumulator = scroller.scrollLeft; active = true; }, 2500);
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            active = false;
+            clearTimeout(resumeTimeout);
+            scroller.scrollBy({ left: 240, behavior: 'smooth' });
+            resumeTimeout = setTimeout(() => { scrollAccumulator = scroller.scrollLeft; active = true; }, 2500);
+          });
+        }
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initScroller);
+      } else {
+        initScroller();
+      }
+    })();
+  </script>
+</section>
+
+<style>
+  .gifts-carousel-relative-container {
+    position: relative !important;
+    width: 100% !important;
+  }
+  .carousel-nav-btn {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(0,0,0,0.06) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    z-index: 100 !important;
+    transition: all 0.3s ease !important;
+    color: #2c2927 !important;
+    padding: 0 !important;
+  }
+  .carousel-nav-btn:hover {
+    background: #ac927e !important;
+    color: #ffffff !important;
+  }
+  .prev-btn {
+    left: -22px !important;
+  }
+  .next-btn {
+    right: -22px !important;
+  }
+  .carousel-nav-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  @media screen and (max-width: 991px) {
+    .carousel-nav-btn {
+      display: none !important;
+    }
+  }
+  .gifts-editorial-row-cta {
+    background: linear-gradient(90deg, #c5a880 0%, #b39265 100%) !important;
+    color: #ffffff !important;
+    padding: 12px 28px !important;
+    text-transform: uppercase !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: 1.5px !important;
+    border-radius: 4px !important;
+    box-shadow: 0 4px 15px rgba(179, 146, 101, 0.2) !important;
+    transition: all 0.3s ease !important;
+    display: inline-block !important;
+    text-decoration: none !important;
+  }
+  .gifts-editorial-row-cta:hover {
+    filter: brightness(0.95) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 18px rgba(179, 146, 101, 0.3) !important;
+  }
+  .gifts-row-carousel-wrap {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+    position: relative;
+    z-index: 2;
+  }
+  .gifts-row-products-scroller {
+    display: flex !important;
+    gap: 20px !important;
+    overflow-x: auto !important;
+    padding: 20px 10px 20px 10px !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .gifts-row-products-scroller::after {
+    content: '';
+    flex: 0 0 20px;
+    width: 20px;
+    display: block;
+  }
+  .gifts-inline-product-card {
+    flex: 0 0 220px !important;
+    scroll-snap-align: start !important;
+    background: #ffffff !important;
+    border-radius: 8px !important;
+    padding: 12px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04) !important;
+    text-decoration: none !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .gifts-inline-product-card:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08) !important;
+  }
+  .gifts-inline-img-wrap {
+    width: 100% !important;
+    aspect-ratio: 1 !important;
+    overflow: hidden !important;
+    border-radius: 6px !important;
+    margin-bottom: 12px !important;
+  }
+  .gifts-inline-img-wrap img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+  .gifts-inline-info {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+  }
+  .gifts-inline-product-title {
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    color: #2c2927 !important;
+    margin: 0 !important;
+    line-height: 1.4 !important;
+  }
+  .gifts-inline-product-price {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #ac927e !important;
+  }
+
+  @media screen and (min-width: 992px) {
+    .gifts-editorial-row {
+      display: flex !important;
+      gap: 60px !important;
+      align-items: center !important;
+    }
+    .gifts-row-content {
+      flex: 0 0 340px !important;
+      max-width: 340px !important;
+    }
+    .gifts-row-carousel-wrap {
+      flex: 1 1 0% !important;
+      min-width: 0 !important;
+    }
+  }
+
+  .gifts-carousel-bottom-cta-wrap {
+    text-align: center;
+    margin-top: 30px;
+    width: 100%;
+  }
+  .gifts-carousel-bottom-cta {
+    display: inline-block;
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #111111 !important;
+    padding: 12px 36px;
+    border-radius: 0 !important;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    transition: all 0.3s ease;
+  }
+  .gifts-carousel-bottom-cta:hover {
+    background: #111111 !important;
+    color: #ffffff !important;
+    border-color: #111111 !important;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Gifts Editorial Row",
+  "settings": [
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "rgba(255, 255, 255, 0.95)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Row Background Image"
+    },
+    {
+      "type": "text",
+      "id": "bg_image_fallback",
+      "label": "Background Image Fallback Filename",
+      "default": "gifts_row_bg_1.png"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Polaroid Model Image"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Polaroid alignment",
+      "options": [
+        {
+          "value": "row",
+          "label": "Polaroid Left / Text Right"
+        },
+        {
+          "value": "row-reverse",
+          "label": "Text Left / Polaroid Right"
+        }
+      ],
+      "default": "row"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Editorial Focus"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Include some elegant description text here showcasing the story of the collection."
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link Text",
+      "default": "Explore More"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection for Carousel"
+    },
+    {
+      "type": "text",
+      "id": "bottom_cta_text",
+      "label": "Bottom Carousel CTA Text",
+      "info": "Leave blank to dynamically use 'Shop All [Collection Name]'"
+    },
+    {
+      "type": "url",
+      "id": "bottom_cta_link",
+      "label": "Bottom Carousel CTA Link",
+      "info": "Leave blank to dynamically use the carousel's collection link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gifts Editorial Row",
+      "category": "Gifting"
+    }
+  ]
+}
+{% endschema %}

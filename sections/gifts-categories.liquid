@@ -1,0 +1,126 @@
+{{ 'gifting.css' | asset_url | stylesheet_tag }}
+
+<section class="gifts-categories-section" id="gifting-categories" style="background-color: {{ section.settings.bg_color | default: '#fdfcfb' }}; color: {{ section.settings.text_color | default: '#111111' }};">
+  <!-- Tab navigation pills (Reference Image 2) -->
+  <div class="gifts-tabs-container">
+    <a href="#gifting-categories" class="gifts-tab-item active" style="color: {{ section.settings.text_color | default: '#111111' }}; border-bottom-color: {{ section.settings.accent_color | default: '#BA9806' }};">All Gifts</a>
+    <a href="/pages/gifts-for-her" class="gifts-tab-item" style="color: {{ section.settings.text_color | default: '#111111' }}; opacity: 0.7;">Gifts for Her</a>
+    <a href="/pages/gifts-for-him" class="gifts-tab-item" style="color: {{ section.settings.text_color | default: '#111111' }}; opacity: 0.7;">Gifts for Him</a>
+    <a href="/pages/personalised-gifts" class="gifts-tab-item" style="color: {{ section.settings.text_color | default: '#111111' }}; opacity: 0.7;">Personalised Gifts</a>
+    <a href="/pages/sets-gifts" class="gifts-tab-item" style="color: {{ section.settings.text_color | default: '#111111' }}; opacity: 0.7;">Jewellery Sets</a>
+  </div>
+
+  <!-- Categories Grid (Reference Image 1/3 layout) -->
+  <div class="gifts-categories-grid">
+    {%- for block in section.blocks -%}
+      <div class="gifts-category-card" {{ block.shopify_attributes }}>
+        <div class="gifts-category-image-box">
+          {%- if block.settings.image != blank -%}
+            <img class="gifts-category-image" src="{{ block.settings.image | img_url: '800x800', crop: 'center' }}" alt="{{ block.settings.title | escape }}">
+          {%- else -%}
+            <!-- Fallback standard assets -->
+            {%- if forloop.index == 1 -%}
+              <img class="gifts-category-image" src="{{ 'gifts_category_her.png' | asset_url }}" alt="Gifts for Her">
+            {%- else -%}
+              <img class="gifts-category-image" src="{{ 'gifts_hero_banner.png' | asset_url }}" alt="Gifts Collection">
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+        <div class="gifts-category-info">
+          <h3 class="gifting-serif-title" style="color: {{ section.settings.text_color | default: '#111111' }};">{{ block.settings.title }}</h3>
+          <p style="color: {{ section.settings.text_color | default: '#111111' }}; opacity: 0.85;">{{ block.settings.description }}</p>
+          {%- if block.settings.link_url != blank -%}
+            <a class="gifts-category-link" href="{{ block.settings.link_url }}" style="color: {{ section.settings.text_color | default: '#111111' }}; border-bottom-color: {{ section.settings.text_color | default: '#111111' }};">
+              {{ block.settings.link_text | default: "Shop Category" }}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Gifts Categories",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#fdfcfb"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#BA9806"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category Title",
+          "default": "Gifts for Her"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Category Description",
+          "default": "Find a perfect sizeless gift with our beautiful earrings, adjustable rings, and necklaces."
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link Text",
+          "default": "Explore Collection"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gifts Categories",
+      "category": "Gifting",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "title": "Gifts for Her",
+            "description": "Find a perfect sizeless gift with our beautiful earrings, necklaces, and jewelry sets."
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Gifts for Him",
+            "description": "Premium cufflinks, chains, and rings crafted with solid gold and sterling silver."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

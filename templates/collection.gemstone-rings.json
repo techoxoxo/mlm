@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_tWUjcX": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>Colour has a way of making jewellery feel instantly personal. Our Gemstone Rings collection brings together expressive designs that pair the natural character of gemstones with thoughtfully crafted silhouettes, creating pieces that add depth, colour, and individuality to your jewellery wardrobe.</p><p>Discover rings featuring vibrant stones, subtle accents, and distinctive compositions across styles suited to both everyday wear and more memorable occasions. Whether you are drawn to rich colour, softer tones or the symbolism associated with a particular gemstone, each piece offers its own reason to be chosen.</p><p>A gemstone ring can be more than an accessory. It can become a reminder of a person, a moment or a feeling, while still being something you simply love to wear. Choose a striking design when you want your jewellery to lead the look or a quieter stone accent for everyday elegance.</p><p>Explore the collection by style, stone, or finish and discover a gemstone ring that feels naturally connected to you. Beautifully expressive and made to be enjoyed, these are pieces with personality built in.</p><p>Find a stone that says something about you.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_tWUjcX"
+  ]
+}

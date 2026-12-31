@@ -1,0 +1,736 @@
+<!-- Google Fonts for Editorial Handwritten Accents -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+<section class="tjs-brand-statement" data-section-id="{{ section.id }}">
+  <div class="tjs-brand-statement__container">
+    <div class="tjs-brand-statement__grid">
+      
+      <!-- Left Column: Story & Highlights -->
+      <div class="tjs-brand-statement__left">
+        
+        <!-- Eyebrow with hairline rules -->
+        <div class="tjs-brand-statement__eyebrow-wrapper">
+          <span class="tjs-brand-statement__eyebrow-line"></span>
+          <span class="tjs-brand-statement__eyebrow">{{ section.settings.eyebrow | default: 'THE JEWELLERY STORE LONDON' }}</span>
+          <span class="tjs-brand-statement__eyebrow-line"></span>
+        </div>
+
+        <!-- Heading -->
+        <h2 class="tjs-brand-statement__heading">
+          {{ section.settings.title | default: 'Because Everyday Style Deserves <span class="tjs-brand-statement__italic-gold">Extraordinary</span> Jewellery!' }}
+        </h2>
+
+        <!-- Narrative Content -->
+        <div class="tjs-brand-statement__narrative">
+          {% if section.settings.content != blank %}
+            {{ section.settings.content }}
+          {% else %}
+            <p>We created <strong>The Jewellery Store London</strong> to simplify the way women experience luxury jewellery. No overwhelming choices. No pieces are destined to stay hidden away. Just thoughtfully designed collections that are easy to wear, effortless to style, and crafted to become part of your daily routine.</p>
+            <p>Whether you layer, stack, or wear a single favourite piece, we're here to help you discover jewellery that feels beautifully, authentically yours.</p>
+          {% endif %}
+        </div>
+
+        <!-- Handwritten Script Tagline -->
+        <div class="tjs-brand-statement__script-tagline">
+          <span>Real Jewellery. Real You.</span>
+          <svg class="tjs-brand-statement__underline-svg" width="160" height="12" viewBox="0 0 160 12" fill="none">
+            <path d="M2 9C45 3 115 2 158 8" stroke="#a47843" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- 3 Feature Cards in Horizontal Row -->
+        <div class="tjs-brand-statement__cards-row">
+          
+          <!-- Card 1 -->
+          <div class="tjs-brand-statement__card">
+            <div class="tjs-brand-statement__card-icon-wrap">
+              <!-- Recycle SVG Icon -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.043-1.784L7.196 9.5"/>
+                <path d="M11 19h8.2a1.8 1.8 0 0 0 1.57-.88 1.8 1.8 0 0 0 .044-1.78L17 9.5"/>
+                <path d="m14 2-4.8 8.4"/>
+                <path d="M2 13h5l-2.5-4.5L2 13z"/>
+                <path d="M22 13h-5l2.5-4.5L22 13z"/>
+                <path d="M9.5 22h5l-2.5-4.5L9.5 22z"/>
+              </svg>
+            </div>
+            <h4 class="tjs-brand-statement__card-title">{{ section.settings.card_1_title | default: '100% Recycled Precious Metals' }}</h4>
+            <p class="tjs-brand-statement__card-desc">{{ section.settings.card_1_desc | default: 'Ethically sourced sterling silver, gold vermeil & conflict-free stones.' }}</p>
+            <span class="tjs-brand-statement__card-arrow">⟶</span>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="tjs-brand-statement__card">
+            <div class="tjs-brand-statement__card-icon-wrap">
+              <!-- Diamond SVG Icon -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3h12l4 6-10 13L2 9z"/>
+                <path d="M11 3 8 9l4 13 4-13-3-6"/>
+                <path d="M2 9h20"/>
+              </svg>
+            </div>
+            <h4 class="tjs-brand-statement__card-title">{{ section.settings.card_2_title | default: 'Effortless Everyday Wear' }}</h4>
+            <p class="tjs-brand-statement__card-desc">{{ section.settings.card_2_desc | default: 'Lightweight, versatile silhouettes crafted to layer, stack, and live in.' }}</p>
+            <span class="tjs-brand-statement__card-arrow">⟶</span>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="tjs-brand-statement__card">
+            <div class="tjs-brand-statement__card-icon-wrap">
+              <!-- Heart / Giving SVG Icon -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              </svg>
+            </div>
+            <h4 class="tjs-brand-statement__card-title">{{ section.settings.card_3_title | default: "Giving Back to Horatio's Garden" }}</h4>
+            <p class="tjs-brand-statement__card-desc">{{ section.settings.card_3_desc | default: '25% of purchases support healing gardens for NHS spinal injury patients.' }}</p>
+            <span class="tjs-brand-statement__card-arrow">⟶</span>
+          </div>
+
+        </div>
+
+        <!-- Bottom Row: CTA Button & Sub-Seal -->
+        <div class="tjs-brand-statement__bottom-row">
+          <a href="{{ section.settings.button_link | default: '/pages/about-us' }}" class="tjs-brand-statement__cta-btn">
+            <span>{{ section.settings.button_text | default: 'DISCOVER OUR STORY' }}</span>
+            <span class="tjs-brand-statement__btn-arrow">⟶</span>
+          </a>
+
+          <div class="tjs-brand-statement__bottom-seal">
+            <span class="tjs-brand-statement__seal-line"></span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#a47843">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span class="tjs-brand-statement__seal-text">ETHICALLY HANDCRAFTED & FINISHED</span>
+            <span class="tjs-brand-statement__seal-line"></span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Visual Arch Collage -->
+      <div class="tjs-brand-statement__right">
+        <div class="tjs-brand-statement__visual-frame">
+          
+          <!-- Main Arch Image -->
+          <div class="tjs-brand-statement__main-arch">
+            {% if section.settings.main_image %}
+              <img src="{{ section.settings.main_image | image_url: width: 900 }}" alt="{{ section.settings.title | strip_html | escape }}" class="tjs-brand-statement__arch-img" loading="lazy">
+            {% else %}
+              <img src="{{ 'Sustainable-Jewellery-Making.jpg' | file_img_url: '900x' }}" alt="Sustainable Jewellery Making" class="tjs-brand-statement__arch-img" onerror="this.onerror=null; this.src='https://cdn.shopify.com/s/files/1/0559/3474/6784/files/Sustainable-Jewellery-Making.jpg?v=1716886445';" loading="lazy">
+            {% endif %}
+          </div>
+
+          <!-- Top-Right Circular Stamp Seal -->
+          <div class="tjs-brand-statement__stamp-seal">
+            <svg viewBox="0 0 100 100" class="tjs-brand-statement__stamp-circle-svg">
+              <path id="stampPath-{{ section.id }}" d="M 50, 50 m -35, 0 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0" fill="transparent" />
+              <text font-size="10.8" font-family="'Inter', sans-serif" font-weight="600" letter-spacing="2.2" fill="#8c6239">
+                <textPath href="#stampPath-{{ section.id }}" startOffset="0%">
+                  • LONDON • CONSCIOUS LUXURY 
+                </textPath>
+              </text>
+            </svg>
+            <div class="tjs-brand-statement__stamp-star">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#a47843">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Handwritten Note on Right Side -->
+          <div class="tjs-brand-statement__handwritten-note">
+            <span>Designed<br>for your<br>everyday</span>
+            <div class="tjs-brand-statement__heart">♡</div>
+          </div>
+
+          <!-- Overlapping Floating Polaroid Card -->
+          <div class="tjs-brand-statement__polaroid">
+            <div class="tjs-brand-statement__polaroid-img-wrap">
+              {% if section.settings.polaroid_image %}
+                <img src="{{ section.settings.polaroid_image | image_url: width: 450 }}" alt="Detail" class="tjs-brand-statement__polaroid-img" loading="lazy">
+              {% else %}
+                <img src="{{ '04Studs-700x700.webp' | file_img_url: '450x' }}" alt="Studs" class="tjs-brand-statement__polaroid-img" onerror="this.onerror=null; this.src='https://cdn.shopify.com/s/files/1/0559/3474/6784/files/04Studs-700x700.webp?v=1716886445';" loading="lazy">
+              {% endif %}
+            </div>
+            <div class="tjs-brand-statement__polaroid-caption">
+              Timeless. Elegant. Yours.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .tjs-brand-statement {
+    position: relative;
+    width: 100%;
+    background-color: {{ section.settings.bg_color | default: '#faf8f5' }};
+    padding: 95px 4% 110px;
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .tjs-brand-statement__container {
+    max-width: 1480px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .tjs-brand-statement__grid {
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 55px;
+    align-items: center;
+  }
+
+  /* Left Column */
+  .tjs-brand-statement__left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  /* Eyebrow with hairline rules */
+  .tjs-brand-statement__eyebrow-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .tjs-brand-statement__eyebrow-line {
+    width: 32px;
+    height: 1px;
+    background-color: #c5a982;
+  }
+
+  .tjs-brand-statement__eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    color: #8c6239;
+  }
+
+  /* Main Heading */
+  .tjs-brand-statement__heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.4rem, 3.6vw, 3.7rem);
+    font-weight: 600;
+    line-height: 1.14;
+    color: #1a1a1a;
+    margin: 0 0 24px;
+    letter-spacing: -0.5px;
+  }
+
+  .tjs-brand-statement__italic-gold {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: #a47843;
+    display: inline;
+  }
+
+  /* Narrative Body */
+  .tjs-brand-statement__narrative {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.96rem;
+    line-height: 1.72;
+    color: #4a453e;
+    max-width: 660px;
+    margin-bottom: 20px;
+  }
+
+  .tjs-brand-statement__narrative p {
+    margin: 0 0 14px;
+  }
+  .tjs-brand-statement__narrative p:last-child {
+    margin-bottom: 0;
+  }
+  .tjs-brand-statement__narrative strong {
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+
+  /* Handwritten Script Tagline */
+  .tjs-brand-statement__script-tagline {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    font-family: 'Caveat', cursive;
+    font-size: 2rem;
+    font-weight: 600;
+    color: #a47843;
+    margin: 8px 0 28px;
+    line-height: 1.1;
+  }
+
+  .tjs-brand-statement__underline-svg {
+    position: relative;
+    top: -2px;
+    left: 0;
+    width: 170px;
+    height: 10px;
+  }
+
+  /* 3 Horizontal Cards */
+  .tjs-brand-statement__cards-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 700px;
+    margin-bottom: 38px;
+  }
+
+  .tjs-brand-statement__card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 22px 18px 18px;
+    border: 1px solid rgba(215, 200, 180, 0.55);
+    box-shadow: 0 8px 24px rgba(60, 45, 30, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tjs-brand-statement__card:hover {
+    transform: translateY(-4px);
+    border-color: #a47843;
+    box-shadow: 0 14px 30px rgba(164, 120, 67, 0.12);
+  }
+
+  .tjs-brand-statement__card-icon-wrap {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #faf4eb;
+    color: #a47843;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+  }
+
+  .tjs-brand-statement__card:hover .tjs-brand-statement__card-icon-wrap {
+    transform: scale(1.08);
+    background: #a47843;
+    color: #ffffff;
+  }
+
+  .tjs-brand-statement__card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #1a1a1a;
+    margin: 0 0 8px;
+  }
+
+  .tjs-brand-statement__card-desc {
+    font-size: 0.8rem;
+    line-height: 1.48;
+    color: #66615b;
+    margin: 0 0 14px;
+  }
+
+  .tjs-brand-statement__card-arrow {
+    font-size: 1.1rem;
+    color: #a47843;
+    transition: transform 0.3s ease;
+    align-self: flex-start;
+  }
+
+  .tjs-brand-statement__card:hover .tjs-brand-statement__card-arrow {
+    transform: translateX(4px);
+  }
+
+  /* Bottom Row */
+  .tjs-brand-statement__bottom-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .tjs-brand-statement__cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 38px;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    border-radius: 40px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.35s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .tjs-brand-statement__cta-btn:hover {
+    background-color: #8c6239;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(140, 98, 57, 0.3);
+  }
+
+  .tjs-brand-statement__btn-arrow {
+    font-size: 1.1rem;
+    transition: transform 0.3s ease;
+  }
+
+  .tjs-brand-statement__cta-btn:hover .tjs-brand-statement__btn-arrow {
+    transform: translateX(4px);
+  }
+
+  .tjs-brand-statement__bottom-seal {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tjs-brand-statement__seal-line {
+    width: 24px;
+    height: 1px;
+    background-color: #c5a982;
+  }
+
+  .tjs-brand-statement__seal-text {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: #8c6239;
+  }
+
+  /* Right Column: Visual Arch & Overlays */
+  .tjs-brand-statement__right {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .tjs-brand-statement__visual-frame {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .tjs-brand-statement__main-arch {
+    width: 100%;
+    aspect-ratio: 0.78;
+    border-top-left-radius: 240px;
+    border-top-right-radius: 240px;
+    border-bottom-left-radius: 36px;
+    border-bottom-right-radius: 36px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 25px 60px -10px rgba(60, 45, 30, 0.16);
+    border: 2px solid #ffffff;
+    background-color: #e6dfd8;
+  }
+
+  .tjs-brand-statement__arch-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tjs-brand-statement__visual-frame:hover .tjs-brand-statement__arch-img {
+    transform: scale(1.04);
+  }
+
+  /* Stamp Seal (Top Right) */
+  .tjs-brand-statement__stamp-seal {
+    position: absolute;
+    top: 15px;
+    right: -20px;
+    width: 96px;
+    height: 96px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border: 1px solid rgba(197, 169, 130, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .tjs-brand-statement__stamp-circle-svg {
+    width: 100%;
+    height: 100%;
+    animation: rotateStamp 20s linear infinite;
+  }
+
+  .tjs-brand-statement__stamp-star {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @keyframes rotateStamp {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Handwritten Note on Right */
+  .tjs-brand-statement__handwritten-note {
+    position: absolute;
+    right: -30px;
+    top: 44%;
+    transform: rotate(10deg);
+    font-family: 'Caveat', cursive;
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: #a47843;
+    line-height: 1.1;
+    text-align: center;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .tjs-brand-statement__heart {
+    font-size: 1.35rem;
+    margin-top: 2px;
+  }
+
+  /* Overlapping Polaroid Card */
+  .tjs-brand-statement__polaroid {
+    position: absolute;
+    bottom: -22px;
+    left: -40px;
+    width: 215px;
+    background: #ffffff;
+    padding: 10px 10px 20px 10px;
+    border-radius: 6px;
+    box-shadow: 0 20px 45px rgba(50, 35, 20, 0.16);
+    transform: rotate(-6deg);
+    z-index: 3;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tjs-brand-statement__polaroid:hover {
+    transform: rotate(-2deg) translateY(-6px);
+  }
+
+  .tjs-brand-statement__polaroid-img-wrap {
+    width: 100%;
+    aspect-ratio: 1.12;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: #f5f0eb;
+  }
+
+  .tjs-brand-statement__polaroid-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .tjs-brand-statement__polaroid-caption {
+    font-family: 'Caveat', cursive;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #a47843;
+    text-align: center;
+    margin-top: 10px;
+    line-height: 1;
+  }
+
+  /* Responsive Breakpoints */
+  @media screen and (max-width: 1100px) {
+    .tjs-brand-statement__grid {
+      grid-template-columns: 1fr;
+      gap: 60px;
+    }
+    .tjs-brand-statement__left {
+      align-items: center;
+      text-align: center;
+    }
+    .tjs-brand-statement__cards-row {
+      max-width: 100%;
+    }
+    .tjs-brand-statement__bottom-row {
+      justify-content: center;
+    }
+    .tjs-brand-statement__polaroid {
+      left: 10px;
+      bottom: -15px;
+      width: 180px;
+    }
+    .tjs-brand-statement__handwritten-note {
+      right: 0px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .tjs-brand-statement {
+      padding: 60px 5% 75px;
+    }
+    .tjs-brand-statement__cards-row {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .tjs-brand-statement__card {
+      text-align: left;
+    }
+    .tjs-brand-statement__heading {
+      font-size: 2.2rem;
+    }
+    .tjs-brand-statement__stamp-seal {
+      width: 80px;
+      height: 80px;
+      top: 10px;
+      right: -10px;
+    }
+    .tjs-brand-statement__bottom-row {
+      flex-direction: column;
+      width: 100%;
+    }
+    .tjs-brand-statement__cta-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "TJS Brand Statement",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "THE JEWELLERY STORE LONDON"
+    },
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Heading (HTML allowed)",
+      "default": "Because Everyday Style Deserves <span class=\"tjs-brand-statement__italic-gold\">Extraordinary</span> Jewellery!"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Brand Narrative",
+      "default": "<p>We created <strong>The Jewellery Store London</strong> to simplify the way women experience luxury jewellery. No overwhelming choices. No pieces are destined to stay hidden away. Just thoughtfully designed collections that are easy to wear, effortless to style, and crafted to become part of your daily routine.</p><p>Whether you layer, stack, or wear a single favourite piece, we're here to help you discover jewellery that feels beautifully, authentically yours.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Visuals"
+    },
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "Main Portrait Arch Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "polaroid_image",
+      "label": "Polaroid Detail Image"
+    },
+    {
+      "type": "header",
+      "content": "Card 1"
+    },
+    {
+      "type": "text",
+      "id": "card_1_title",
+      "label": "Card 1 Title",
+      "default": "100% Recycled Precious Metals"
+    },
+    {
+      "type": "text",
+      "id": "card_1_desc",
+      "label": "Card 1 Description",
+      "default": "Ethically sourced sterling silver, gold vermeil & conflict-free stones."
+    },
+    {
+      "type": "header",
+      "content": "Card 2"
+    },
+    {
+      "type": "text",
+      "id": "card_2_title",
+      "label": "Card 2 Title",
+      "default": "Effortless Everyday Wear"
+    },
+    {
+      "type": "text",
+      "id": "card_2_desc",
+      "label": "Card 2 Description",
+      "default": "Lightweight, versatile silhouettes crafted to layer, stack, and live in."
+    },
+    {
+      "type": "header",
+      "content": "Card 3"
+    },
+    {
+      "type": "text",
+      "id": "card_3_title",
+      "label": "Card 3 Title",
+      "default": "Giving Back to Horatio's Garden"
+    },
+    {
+      "type": "text",
+      "id": "card_3_desc",
+      "label": "Card 3 Description",
+      "default": "25% of purchases support healing gardens for NHS spinal injury patients."
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "DISCOVER OUR STORY"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#faf8f5"
+    }
+  ],
+  "presets": [
+    {
+      "name": "TJS Brand Statement"
+    }
+  ]
+}
+{% endschema %}

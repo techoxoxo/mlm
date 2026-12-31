@@ -1,0 +1,15 @@
+<script>
+  const avadaLightJsExclude = ['cdn.nfcube.com', 'assets/ecom.js', 'variant-title-king', 'linked_options_variants', 'smile-loader.js', 'smart-product-filter-search', 'rivo-loyalty-referrals', 'avada-cookie-consent', 'consentmo-gdpr', 'quinn', 'pandectes'];
+  const avadaLightJsInclude = ['https://www.googletagmanager.com/', 'https://connect.facebook.net/', 'https://business-api.tiktok.com/', 'https://static.klaviyo.com/'];
+  window.AVADA_SPEED_BLACKLIST = avadaLightJsInclude.map(item => new RegExp(item, 'i'));
+  window.AVADA_SPEED_WHITELIST = avadaLightJsExclude.map(item => new RegExp(item, 'i'));
+</script>
+
+<script>
+  /* Disabled to prevent high Interaction to Next Paint (INP) latency on mobile devices */
+  const isSpeedUpEnable = false;
+</script>
+
+{%- comment -%}
+  Disabled content_for_header script rewrites to lightJs to ensure smooth mobile interaction (pass INP < 200ms)
+{%- endcomment -%}

@@ -1,0 +1,500 @@
+{%- if section.settings.background_type == 'boxed' -%}
+  {%- assign is_boxed = true -%}
+{%- else -%}
+  {%- assign is_boxed = false -%}
+{%- endif -%}
+
+{%- if section.settings.background != settings.background and section.settings.background != 'rgba(0,0,0,0)' -%}
+  {%- assign blends_with_background = false -%}
+{%- else -%}
+  {%- assign blends_with_background = true -%}
+{%- endif -%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    {%- if section.settings.background == 'rgba(0,0,0,0)' -%}
+      {%- assign section_background = settings.background -%}
+    {%- else -%}
+      {%- assign section_background = section.settings.background -%}
+    {%- endif -%}
+
+    {%- if section.settings.text_color == 'rgba(0,0,0,0)' -%}
+      {%- assign heading_color = settings.heading_color -%}
+      {%- assign text_color = settings.text_color -%}
+    {%- else -%}
+      {%- assign heading_color = section.settings.text_color -%}
+      {%- assign text_color = section.settings.text_color -%}
+    {%- endif -%}
+
+    --heading-color: {{ heading_color.red }}, {{ heading_color.green }}, {{ heading_color.blue }};
+    --text-color: {{ text_color.red }}, {{ text_color.green }}, {{ text_color.blue }};
+    --section-background: {{ section_background.red }}, {{ section_background.green }}, {{ section_background.blue }};
+  }
+
+  /* Performance optimizations - GPU acceleration */
+  .collection-swiper {
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+  }
+
+  .collection-swiper .swiper-slide {
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    will-change: transform, opacity, filter;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, filter 0.3s ease, opacity 0.3s ease;
+    opacity: 0.3;
+    filter: grayscale(100%);
+    height: 320px;
+  }
+
+  .collection-swiper .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .collection-swiper .caption h3 {
+    margin-bottom: 0;
+  }
+  
+  .collection-swiper .caption p {
+    margin-top: 0;
+  }
+
+  /* Desktop styles */
+  @media only screen and (min-width: 768px) {
+    .swiper.collection-swiper.swiper-initialized.swiper-horizontal.swiper-backface-hidden {
+      padding-bottom: 125px;
+    }
+    
+    .our-collections-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 50px 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .our-collections-text {
+      flex: 0 0 26%;
+      font-size: 32px;
+      line-height: 1.3;
+      color: #222;
+      margin-right: 40px;
+    }
+
+    /* Center active image */
+    .collection-swiper .swiper-slide-active {
+      transform: scale(0.9) translateZ(0);
+      -webkit-transform: scale(0.9) translateZ(0);
+      z-index: 3;
+      opacity: 0.7;
+      filter: grayscale(50%);
+    }
+
+    /* Left image (prev) - highlighted */
+    .collection-swiper .swiper-slide-prev {
+      transform: scale(1.3) translateZ(0);
+      -webkit-transform: scale(1.3) translateZ(0);
+      z-index: 4;
+      opacity: 1;
+      filter: grayscale(0%);
+      width: 370px !important;
+    }
+
+    /* Right image (next) */
+    .collection-swiper .swiper-slide-next {
+      transform: scale(0.8) translateZ(0);
+      -webkit-transform: scale(0.8) translateZ(0);
+      z-index: 1;
+      opacity: 0.5;
+      filter: grayscale(74%);
+      position: relative;
+      left: -38px;
+    }
+
+    /* Caption */
+    .collection-swiper .caption {
+      position: absolute;
+      bottom: 35px;
+      left: 40px;
+      color: #fff;
+      padding: 10px 15px;
+      font-family: serif;
+      z-index: 5;
+    }
+    
+    .swiper-button-next {
+      left: 23%;
+    }
+    
+    .swiper-button-prev {
+      left: 16%;
+    }
+    
+    /* Arrows */
+    .swiper-button-next,
+    .swiper-button-prev {
+      color: #b8a379;
+      bottom: 0px;
+      top: auto;
+    }
+  }
+
+  /* Arrow styling */
+  .swiper-button-next,
+  .swiper-button-prev {
+    color: #b8a379;
+  }
+  
+  .swiper-button-next:after, 
+  .swiper-button-prev:after {
+    font-size: 30px;
+  }
+
+  /* Mobile optimizations */
+  @media only screen and (max-width: 767px) {
+    .collection-swiper .swiper-slide {
+      padding: 2px;
+      height: auto;
+    }
+    
+    /* Disable heavy effects on mobile for better performance */
+    .collection-swiper .swiper-slide {
+      filter: none !important;
+      transition: opacity 0.2s ease !important;
+      opacity: 1 !important;
+    }
+
+    .our-collections-wrapper {
+      flex-direction: column;
+      padding: 30px 15px;
+    }
+
+    .our-collections-text {
+      flex: none;
+      width: 100%;
+      margin-right: 0;
+      margin-bottom: 30px;
+      text-align: center;
+      font-size: 28px;
+    }
+
+    .collection-swiper .caption {
+      bottom: 20px;
+      left: 20px;
+      font-size: 14px;
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+      display: none; /* Hide arrows on mobile */
+    }
+  }
+
+  /* Loading state optimization */
+  .collection-swiper:not(.swiper-initialized) {
+    opacity: 0;
+  }
+
+  .collection-swiper.swiper-initialized {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+  }
+</style>
+
+<section class="{% if section.settings.add_vertical_spacing %}section{% endif %} {% unless blends_with_background or is_boxed %}section--flush{% endunless %}">
+  <div {% if is_boxed %}class="container"{% endif %}>
+    <div class="section__color-wrapper {% if is_boxed %}section__color-wrapper--boxed{% endif %}">
+      <div class="{% unless is_boxed %}container{% endunless %} {% unless blends_with_background %}vertical-breather{% endunless %}">
+        
+        {%- if section.settings.subheading != blank or section.settings.title != blank -%}
+          <header class="section__header text-container">
+            {%- if section.settings.subheading != blank -%}
+              <h2 class="heading heading--small">{{ section.settings.subheading | escape }}</h2>
+            {%- endif -%}
+
+            {%- if section.settings.title != blank -%}
+              <h3 class="heading h2">{{ section.settings.title | escape }}</h3>
+            {%- endif -%}
+          </header>
+        {%- endif -%}
+
+        <div class="our-collections-wrapper">
+          <div class="our-collections-text">
+            <h3 class="heading h2">Our<br>Collections</h3>
+          </div>
+
+          <div class="swiper collection-swiper">
+            <div class="swiper-wrapper">
+              {%- for block in section.blocks -%}  
+                <div class="swiper-slide" {{ block.shopify_attributes }}>
+                  <a href="{{ block.settings.url | default: '#' }}">
+                    {%- if block.settings.image != blank -%}
+                      {%- if forloop.first -%}
+                        {%- comment -%} First image: eager loading with high priority {%- endcomment -%}
+                        {{- block.settings.image | image_url: width: 800 | image_tag: 
+                          loading: 'eager',
+                          fetchpriority: 'high',
+                          widths: '400,600,800',
+                          sizes: '(max-width: 767px) 90vw, 370px',
+                          alt: block.settings.title | escape -}}
+                      {%- else -%}
+                        {%- comment -%} Other images: lazy loading {%- endcomment -%}
+                        {{- block.settings.image | image_url: width: 800 | image_tag: 
+                          loading: 'lazy',
+                          widths: '400,600,800',
+                          sizes: '(max-width: 767px) 90vw, 370px',
+                          alt: block.settings.title | escape -}}
+                      {%- endif -%}
+                    {%- else -%}
+                      {%- comment -%} Placeholder if no image {%- endcomment -%}
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    {%- endif -%}
+                    
+                    <div class="caption">
+                      {%- if block.settings.title != blank -%}
+                        <h3>{{ block.settings.title | escape }}</h3>
+                      {%- endif -%}
+                      <p>Explore</p>
+                    </div>
+                  </a>
+                </div>
+              {%- endfor -%}
+            </div>
+            
+            <div class="arrow_div">
+              <div class="swiper-button-next"></div>
+              <div class="swiper-button-prev"></div>
+            </div>
+          </div>
+        </div>
+
+        {%- if section.settings.liquid != blank -%}
+          <div class="liquid">
+            {{- section.settings.liquid -}}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+  
+  // Initialize slider with performance optimizations
+  function initCollectionSlider() {
+    // Check if Swiper is available
+    if (typeof Swiper === 'undefined') {
+      setTimeout(initCollectionSlider, 100);
+      return;
+    }
+    
+    const swiperElement = document.querySelector('.collection-swiper');
+    if (!swiperElement) return;
+    
+    // Initialize Swiper
+    const swiper = new Swiper('.collection-swiper', {
+      slidesPerView: 3,
+      spaceBetween: 0,
+      centeredSlides: false,
+      loop: true,
+      speed: 400, // Reduced for better performance
+      
+      // Lazy loading configuration
+      lazy: {
+        loadPrevNext: true,
+        loadPrevNextAmount: 2,
+        loadOnTransitionStart: true,
+      },
+      
+      // Preload images
+      preloadImages: false,
+      
+      // Autoplay settings
+      autoplay: {
+        delay: 4000,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
+      },
+      
+      // Navigation arrows
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      },
+      
+      // Responsive breakpoints
+      breakpoints: {
+        0: {
+          slidesPerView: 1.5,
+          centeredSlides: false,
+          spaceBetween: 10,
+          speed: 300,
+        },
+        768: {
+          slidesPerView: 3,
+          centeredSlides: true,
+          spaceBetween: 0,
+          speed: 400,
+        },
+      },
+      
+      // Performance optimizations
+      observer: true,
+      observeParents: true,
+      watchSlidesProgress: true,
+      watchSlidesVisibility: true,
+      preventInteractionOnTransition: true,
+      
+      // Callbacks
+      on: {
+        init: function() {
+          // Add initialized class for CSS transition
+          swiperElement.classList.add('swiper-initialized');
+        }
+      }
+    });
+    
+    // Pause autoplay on section visibility change (Shopify theme editor)
+    if (window.Shopify && window.Shopify.designMode) {
+      document.addEventListener('shopify:section:select', function(event) {
+        if (event.target.querySelector('.collection-swiper')) {
+          swiper.autoplay.stop();
+        }
+      });
+      
+      document.addEventListener('shopify:section:deselect', function(event) {
+        if (event.target.querySelector('.collection-swiper')) {
+          swiper.autoplay.start();
+        }
+      });
+    }
+  }
+  
+  // Initialize when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCollectionSlider);
+  } else {
+    initCollectionSlider();
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Custom slider",
+  "class": "shopify-section--custom-slider",
+  "disabled_on": {
+    "groups": ["custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Your subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Your title"
+    },
+    {
+      "type": "liquid",
+      "id": "liquid",
+      "label": "Liquid",
+      "info": "Add app snippets or other Liquid code to create advanced customizations.",
+      "default": "<p style=\"text-align: center\">Write or copy/paste Liquid code</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_vertical_spacing",
+      "label": "Add vertical spacing",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "background_type",
+      "label": "Background",
+      "options": [
+        {
+          "value": "full_width",
+          "label": "Full width"
+        },
+        {
+          "value": "boxed",
+          "label": "Boxed"
+        }
+      ],
+      "default": "full_width"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "rgba(0,0,0,0)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "block",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Recommended: 800x800px"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Collection Name"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom slider",
+      "blocks": [
+        {
+          "type": "block"
+        },
+        {
+          "type": "block"
+        },
+        {
+          "type": "block"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

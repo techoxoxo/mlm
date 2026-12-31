@@ -1,0 +1,692 @@
+{%- comment -%}
+  Homepage E-Gift Card Section - 4K Crisp Coded Editorial Section
+  Features ultra-high-resolution 4K imagery, live vector typography, interactive CTA,
+  and seamless multi-stop edge blending with NO borders.
+  100% editable from the Shopify Theme Editor.
+{%- endcomment -%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --hgc-bg-top: {{ section.settings.bg_color_top | default: '#e6dfd8' }};
+    --hgc-bg-mid: {{ section.settings.bg_color_mid | default: '#f4ede4' }};
+    --hgc-bg-bottom: {{ section.settings.bg_color_bottom | default: '#f4f4f4' }};
+    --hgc-text-dark: {{ section.settings.text_color | default: '#231F1C' }};
+    --hgc-text-muted: {{ section.settings.subtext_color | default: '#5C5044' }};
+    --hgc-btn-bg: {{ section.settings.btn_bg | default: '#231F1C' }};
+    --hgc-btn-text: {{ section.settings.btn_text | default: '#FFFFFF' }};
+    --hgc-btn-hover-bg: {{ section.settings.btn_hover_bg | default: '#3D3631' }};
+    --hgc-btn-hover-text: {{ section.settings.btn_hover_text | default: '#FFFFFF' }};
+    --hgc-btn-border: {{ section.settings.btn_border_color | default: 'transparent' }};
+    --hgc-height-desktop: {{ section.settings.min_height_desktop | default: 520 }}px;
+    --hgc-pt: {{ section.settings.padding_top | default: 0 }}px;
+    --hgc-pb: {{ section.settings.padding_bottom | default: 0 }}px;
+  }
+
+  .home-gc-banner-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: var(--hgc-height-desktop);
+    background-color: var(--hgc-bg-mid);
+    padding-top: var(--hgc-pt);
+    padding-bottom: var(--hgc-pb);
+    overflow: hidden;
+    margin: 0;
+  }
+
+  /* Full-bleed 4K Background Image Layer */
+  .home-gc-bg-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .home-gc-bg-picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .home-gc-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left center;
+    display: block;
+    transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .home-gc-banner-wrapper:hover .home-gc-bg-img {
+    transform: scale(1.015);
+  }
+
+  /* Multi-stop Seamless Edge Fades - 100% Flawless Transition */
+  .home-gc-edge-fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .home-gc-edge-fade--top {
+    top: 0;
+    height: 75px;
+    background: linear-gradient(
+      180deg,
+      var(--hgc-bg-top) 0%,
+      rgba(230, 223, 216, 0.95) 20%,
+      rgba(230, 223, 216, 0.6) 55%,
+      transparent 100%
+    );
+  }
+
+  .home-gc-edge-fade--bottom {
+    bottom: 0;
+    height: 95px;
+    background: linear-gradient(
+      0deg,
+      var(--hgc-bg-bottom) 0%,
+      rgba(244, 244, 244, 0.95) 20%,
+      rgba(244, 244, 244, 0.6) 55%,
+      transparent 100%
+    );
+  }
+
+  /* Layout Container */
+  .home-gc-container {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    max-width: 1540px;
+    margin: 0 auto;
+    height: 100%;
+    min-height: var(--hgc-height-desktop);
+    display: flex;
+    align-items: center;
+  }
+
+  .home-gc-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+  }
+
+  /* Left column: Unobstructed view of the 4K gift card on silk */
+  .home-gc-visual-spacer {
+    min-height: 200px;
+  }
+
+  /* Right column: Live Editorial Content */
+  .home-gc-content-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: clamp(32px, 4vw, 56px) clamp(24px, 4.5vw, 64px) clamp(32px, 4vw, 56px) clamp(16px, 2vw, 32px);
+    box-sizing: border-box;
+  }
+
+  .home-gc-content {
+    max-width: 520px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Eyebrow & Gold Diamond Line */
+  .home-gc-eyebrow-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .home-gc-eyebrow {
+    font-family: var(--heading-font-family, 'Playfair Display', Didot, Georgia, serif);
+    font-size: clamp(0.72rem, 0.9vw, 0.82rem);
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--hgc-text-dark);
+    margin-bottom: 7px;
+  }
+
+  .home-gc-eyebrow-divider {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 90px;
+  }
+
+  .home-gc-eyebrow-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #C5A880, transparent);
+  }
+
+  .home-gc-diamond {
+    font-size: 8px;
+    color: #9B743E;
+    line-height: 1;
+    display: inline-block;
+  }
+
+  /* Main Headline */
+  .home-gc-heading {
+    font-family: var(--heading-font-family, 'Playfair Display', Didot, Georgia, serif);
+    font-size: clamp(2.2rem, 3.5vw, 3.3rem);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.15;
+    color: var(--hgc-text-dark);
+    margin: 0 0 16px 0;
+    letter-spacing: -0.015em;
+  }
+
+  /* Subtitle text */
+  .home-gc-subtext {
+    font-family: var(--text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+    line-height: 1.55;
+    color: var(--hgc-text-muted);
+    margin: 0 0 28px 0;
+    max-width: 440px;
+  }
+
+  /* CTA Button */
+  .home-gc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: var(--hgc-btn-bg);
+    color: var(--hgc-btn-text);
+    border: 1px solid var(--hgc-btn-border);
+    padding: 14px 34px;
+    border-radius: 9999px;
+    font-family: var(--heading-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    font-size: clamp(0.72rem, 0.88vw, 0.8rem);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(35, 31, 28, 0.2);
+    transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .home-gc-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.12), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .home-gc-btn:hover {
+    background-color: var(--hgc-btn-hover-bg);
+    color: var(--hgc-btn-hover-text);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(35, 31, 28, 0.28);
+  }
+
+  .home-gc-btn:hover::before {
+    opacity: 1;
+  }
+
+  /* Style Variants */
+  .home-gc-btn--outline {
+    background-color: transparent !important;
+    border: 1.5px solid var(--hgc-btn-bg) !important;
+    color: var(--hgc-btn-bg) !important;
+    box-shadow: none;
+  }
+  .home-gc-btn--outline:hover {
+    background-color: var(--hgc-btn-bg) !important;
+    color: var(--hgc-btn-text) !important;
+  }
+
+  .home-gc-btn--gold {
+    background-color: #9B743E !important;
+    color: #FFFFFF !important;
+    border-color: #9B743E !important;
+  }
+  .home-gc-btn--gold:hover {
+    background-color: #846130 !important;
+    color: #FFFFFF !important;
+  }
+
+  /* Size Variants */
+  .home-gc-btn--small {
+    padding: 10px 24px;
+    font-size: 0.72rem;
+  }
+  .home-gc-btn--medium {
+    padding: 14px 34px;
+    font-size: clamp(0.72rem, 0.88vw, 0.8rem);
+  }
+  .home-gc-btn--large {
+    padding: 18px 44px;
+    font-size: 0.88rem;
+  }
+
+  .home-gc-btn-arrow {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.3s ease;
+  }
+
+  .home-gc-btn:hover .home-gc-btn-arrow {
+    transform: translateX(4px);
+  }
+
+  .home-gc-btn:focus-visible {
+    outline: 2px solid #9B743E;
+    outline-offset: 3px;
+  }
+
+  /* Responsive Mobile Breakpoint (<= 860px) */
+  @media (max-width: 860px) {
+    .home-gc-banner-wrapper {
+      min-height: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .home-gc-bg-container {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      flex-shrink: 0;
+    }
+
+    .home-gc-bg-img {
+      object-position: center 30%;
+    }
+
+    .home-gc-edge-fade--top {
+      height: 36px;
+    }
+
+    .home-gc-edge-fade--bottom {
+      display: none;
+    }
+
+    /* Soft transition from image into mobile content */
+    .home-gc-bg-container::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 70px;
+      background: linear-gradient(to bottom, transparent, var(--hgc-bg-mid));
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .home-gc-container {
+      min-height: auto;
+      height: auto;
+    }
+
+    .home-gc-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .home-gc-visual-spacer {
+      display: none;
+    }
+
+    .home-gc-content-col {
+      padding: 10px 24px 50px;
+      background-color: var(--hgc-bg-mid);
+    }
+
+    .home-gc-content-col::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 40px;
+      background: linear-gradient(to bottom, transparent, var(--hgc-bg-bottom));
+      pointer-events: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .home-gc-bg-container {
+      height: 320px;
+    }
+
+    .home-gc-heading {
+      font-size: 1.9rem;
+    }
+
+    .home-gc-subtext {
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+
+    .home-gc-btn {
+      width: 100%;
+      max-width: 320px;
+      padding: 13px 24px;
+    }
+  }
+</style>
+
+<div class="home-gc-banner-wrapper" data-section-id="{{ section.id }}">
+
+  <!-- 4K Panoramic Background Image Layer -->
+  <div class="home-gc-bg-container">
+    <picture class="home-gc-bg-picture">
+      {%- if section.settings.image_desktop != blank -%}
+        {%- if section.settings.image_mobile != blank -%}
+          <source media="(max-width: 860px)" srcset="{{ section.settings.image_mobile | image_url: width: 1400 }}">
+        {%- endif -%}
+        <img
+          src="{{ section.settings.image_desktop | image_url: width: 3400 }}"
+          alt="{{ section.settings.heading | escape }} - The Jewellery Store London E-Gift Card"
+          class="home-gc-bg-img"
+          loading="lazy"
+          width="3440"
+          height="1750"
+        >
+      {%- else -%}
+        <source media="(max-width: 860px)" srcset="{{ 'home-gift-card-4k-mobile.jpg' | asset_url }}">
+        <img
+          src="{{ 'home-gift-card-4k-desktop.jpg' | asset_url }}"
+          alt="The Jewellery Store London E-Gift Card"
+          class="home-gc-bg-img"
+          loading="lazy"
+          width="3440"
+          height="1750"
+        >
+      {%- endif -%}
+    </picture>
+  </div>
+
+  <!-- Multi-stop Seamless Edge Fades -->
+  <div class="home-gc-edge-fade home-gc-edge-fade--top" aria-hidden="true"></div>
+  <div class="home-gc-edge-fade home-gc-edge-fade--bottom" aria-hidden="true"></div>
+
+  <!-- Live HTML Typography & Interactive Button -->
+  <div class="home-gc-container">
+    <div class="home-gc-grid">
+
+      <!-- Left Column Spacer: Keeps the 4K card completely visible and unobstructed -->
+      <div class="home-gc-visual-spacer" aria-hidden="true"></div>
+
+      <!-- Right Column: Live Editorial Typography & Interactive CTA -->
+      <div class="home-gc-content-col">
+        <div class="home-gc-content">
+          {%- if section.settings.eyebrow != blank -%}
+            <div class="home-gc-eyebrow-wrap">
+              <span class="home-gc-eyebrow">{{ section.settings.eyebrow }}</span>
+              <div class="home-gc-eyebrow-divider">
+                <span class="home-gc-eyebrow-line"></span>
+                <span class="home-gc-diamond">✦</span>
+                <span class="home-gc-eyebrow-line"></span>
+              </div>
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.heading != blank -%}
+            <h2 class="home-gc-heading">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+
+          {%- if section.settings.subheading != blank -%}
+            <p class="home-gc-subtext">{{ section.settings.subheading }}</p>
+          {%- endif -%}
+
+          {%- assign cta_label = section.settings.button_label | default: 'EXPLORE GIFT CARDS' -%}
+          {%- if cta_label != blank -%}
+            <a
+              href="{{ section.settings.button_link | default: '/products/e-gift-card' }}"
+              class="home-gc-btn home-gc-btn--{{ section.settings.button_style | default: 'pill' }} home-gc-btn--{{ section.settings.button_size | default: 'medium' }}"
+              id="home-gc-btn-{{ section.id }}"
+            >
+              <span>{{ cta_label }}</span>
+              {%- if section.settings.show_button_arrow -%}
+                <svg class="home-gc-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              {%- endif -%}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Home E-Gift Card Banner",
+  "class": "shopify-section--home-gift-card-banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Artwork & Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Custom Desktop 4K Banner",
+      "info": "Overrides the built-in 4K champagne silk gift card photograph."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Custom Mobile Banner",
+      "info": "Overrides the built-in mobile gift card visual."
+    },
+    {
+      "type": "range",
+      "id": "min_height_desktop",
+      "min": 400,
+      "max": 700,
+      "step": 20,
+      "unit": "px",
+      "label": "Desktop Height",
+      "default": 520
+    },
+    {
+      "type": "header",
+      "content": "Editorial Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "E-GIFT CARD"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Give The Gift Of Choice"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Let them choose their favourite piece from our timeless jewellery collections."
+    },
+    {
+      "type": "header",
+      "content": "Call To Action (CTA) Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "EXPLORE GIFT CARDS",
+      "info": "Leave empty to hide the button."
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link",
+      "info": "Destination page, collection, or product."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button_arrow",
+      "label": "Show Arrow Icon (→)",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button Style",
+      "default": "pill",
+      "options": [
+        {
+          "value": "pill",
+          "label": "Luxury Pill (Solid)"
+        },
+        {
+          "value": "outline",
+          "label": "Refined Outline"
+        },
+        {
+          "value": "gold",
+          "label": "Warm Gold Accent"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "Button Size",
+      "default": "medium",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Button Background Color",
+      "default": "#231F1C"
+    },
+    {
+      "type": "color",
+      "id": "btn_text",
+      "label": "Button Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_bg",
+      "label": "Button Hover Background Color",
+      "default": "#3D3631"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_text",
+      "label": "Button Hover Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "btn_border_color",
+      "label": "Button Border Color",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "header",
+      "content": "Seamless Colors & Gradients"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_top",
+      "label": "Top Blend Color",
+      "default": "#e6dfd8",
+      "info": "Seamlessly transitions from the section above (Collection Carousel)."
+    },
+    {
+      "type": "color",
+      "id": "bg_color_mid",
+      "label": "Section Center Background",
+      "default": "#f4ede4"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_bottom",
+      "label": "Bottom Blend Color",
+      "default": "#f4f4f4",
+      "info": "Seamlessly transitions into the section below (Jewellery Catalog)."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Heading & Dark Text",
+      "default": "#231F1C"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Subtext Color",
+      "default": "#5C5044"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home E-Gift Card Banner"
+    }
+  ]
+}
+{% endschema %}

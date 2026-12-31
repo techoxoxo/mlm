@@ -1,0 +1,928 @@
+{%- comment -%}
+  Handcrafted UK Christmas Dispatch Editorial Section
+  - Designed to match The Jewellery Store London's sunlit cashmere-greige (#e6dfd8) palette,
+    Playfair Display + Caveat handwritten accents, and mounted gallery print framing.
+  - Highlights UK final shipping date: 18th Dec, 12 PM (GMT / UK Time).
+  - 100% editable from the Shopify Theme Editor.
+{%- endcomment -%}
+
+{%- liquid
+  assign bg_top = section.settings.bg_top | default: '#e6dfd8'
+  assign bg_mid = section.settings.bg_mid | default: '#f4ede4'
+  assign ink_dark = section.settings.ink_dark | default: '#231F1C'
+  assign ink_muted = section.settings.ink_muted | default: '#5C5044'
+  assign accent_gold = section.settings.accent_gold | default: '#a47843'
+  assign btn_bg = section.settings.btn_bg | default: '#2e251e'
+  assign btn_hover = section.settings.btn_hover | default: '#c5a880'
+
+  assign art_img = 'christmas-uk-dispatch-light.jpg' | asset_url
+  if section.settings.banner_image != blank
+    assign art_img = section.settings.banner_image | image_url: width: 1200
+  endif
+
+  assign primary_url = section.settings.cta_url | default: '/pages/holiday-gift-guide?view=christmas'
+  assign secondary_url = section.settings.secondary_url | default: '/pages/gift-cards'
+-%}
+
+<section
+  id="tjs-xmas-dispatch-{{ section.id }}"
+  class="tjs-xd-atelier"
+  style="
+    --xd-bg-top: {{ bg_top }};
+    --xd-bg-mid: {{ bg_mid }};
+    --xd-ink: {{ ink_dark }};
+    --xd-muted: {{ ink_muted }};
+    --xd-gold: {{ accent_gold }};
+    --xd-btn-bg: {{ btn_bg }};
+    --xd-btn-hover: {{ btn_hover }};
+    --xd-pt: {{ section.settings.padding_top | default: 76 }}px;
+    --xd-pb: {{ section.settings.padding_bottom | default: 84 }}px;
+  "
+  data-cutoff-iso="{{ section.settings.cutoff_iso | default: '2026-12-18T12:00:00Z' | escape }}"
+  data-show-countdown="{{ section.settings.show_countdown }}"
+  aria-labelledby="tjs-xd-title-{{ section.id }}"
+>
+  <div class="tjs-xd-rule-top" aria-hidden="true"></div>
+
+  <div class="tjs-xd-wrap">
+    <div class="tjs-xd-spread">
+      <!-- Left Column: Handcrafted Editorial Typography & Bespoke Cotton Dispatch Slip -->
+      <div class="tjs-xd-copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <div class="tjs-xd-eyebrow-row">
+            <span class="tjs-xd-eyebrow-line" aria-hidden="true"></span>
+            <p class="tjs-xd-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          </div>
+        {%- endif -%}
+
+        <h2 id="tjs-xd-title-{{ section.id }}" class="tjs-xd-title">
+          {%- if section.settings.heading_prefix != blank -%}
+            <span>{{ section.settings.heading_prefix | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading_accent != blank -%}
+            <em class="tjs-xd-title-italic">{{ section.settings.heading_accent | escape }}</em>
+          {%- endif -%}
+        </h2>
+
+        {%- if section.settings.cutoff_note != blank -%}
+          <p class="tjs-xd-lead">{{ section.settings.cutoff_note | escape }}</p>
+        {%- endif -%}
+
+        <!-- Bespoke Hatton Garden Stationery Slip -->
+        <div class="tjs-xd-slip">
+          <div class="tjs-xd-slip-main">
+            {%- if section.settings.cutoff_kicker != blank -%}
+              <p class="tjs-xd-slip-kicker">{{ section.settings.cutoff_kicker | escape }}</p>
+            {%- endif -%}
+            <p class="tjs-xd-slip-date">{{ section.settings.cutoff_datetime | default: '18th Dec · 12:00 PM (UK Time)' | escape }}</p>
+          </div>
+
+          {%- if section.settings.show_countdown -%}
+            <div class="tjs-xd-timer" data-xd-countdown aria-live="off">
+              <div class="tjs-xd-timer-row" data-xd-cd-grid>
+                <div class="tjs-xd-timer-cell">
+                  <span class="tjs-xd-timer-val" data-xd-days>00</span>
+                  <span class="tjs-xd-timer-lbl">Days</span>
+                </div>
+                <span class="tjs-xd-timer-div" aria-hidden="true"></span>
+                <div class="tjs-xd-timer-cell">
+                  <span class="tjs-xd-timer-val" data-xd-hours>00</span>
+                  <span class="tjs-xd-timer-lbl">Hrs</span>
+                </div>
+                <span class="tjs-xd-timer-div" aria-hidden="true"></span>
+                <div class="tjs-xd-timer-cell">
+                  <span class="tjs-xd-timer-val" data-xd-mins>00</span>
+                  <span class="tjs-xd-timer-lbl">Min</span>
+                </div>
+                <span class="tjs-xd-timer-div" aria-hidden="true"></span>
+                <div class="tjs-xd-timer-cell">
+                  <span class="tjs-xd-timer-val" data-xd-secs>00</span>
+                  <span class="tjs-xd-timer-lbl">Sec</span>
+                </div>
+              </div>
+              <p class="tjs-xd-timer-expired" data-xd-expired hidden>
+                {{ section.settings.expired_message | default: 'UK Christmas courier deadline has closed — Instant Digital Gift Cards arrive in seconds' | escape }}
+              </p>
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.script_note != blank -%}
+          <div class="tjs-xd-script-wrap">
+            <span class="tjs-xd-script">{{ section.settings.script_note | escape }}</span>
+            <svg class="tjs-xd-pen-stroke" width="170" height="10" viewBox="0 0 170 10" fill="none" aria-hidden="true">
+              <path d="M2 7.5C48 2 118 2 168 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+        {%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <ul class="tjs-xd-assurances">
+            {%- for block in section.blocks -%}
+              <li class="tjs-xd-assurance" {{ block.shopify_attributes }}>
+                <span class="tjs-xd-assurance-icon" aria-hidden="true">
+                  {%- case block.settings.icon -%}
+                    {%- when 'gift' -%}
+                      <svg width="15" height="15" viewBox="0 0 18 18" fill="none"><rect x="2.5" y="7" width="13" height="8.5" rx="1" stroke="currentColor" stroke-width="1.25"/><path d="M2 7H16V5H2V7Z" stroke="currentColor" stroke-width="1.25"/><path d="M9 5V15.5" stroke="currentColor" stroke-width="1.25"/><path d="M9 5C7.6 5 6 4.2 6 3C6 2.1 6.9 1.6 7.7 2.2C8.4 2.7 9 4.2 9 5ZM9 5C10.4 5 12 4.2 12 3C12 2.1 11.1 1.6 10.3 2.2C9.6 2.7 9 4.2 9 5Z" stroke="currentColor" stroke-width="1.15"/></svg>
+                    {%- when 'clock' -%}
+                      <svg width="15" height="15" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.8" stroke="currentColor" stroke-width="1.25"/><path d="M9 5.2V9.3L11.8 11" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+                    {%- when 'sparkle' -%}
+                      <svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M9 2L10.6 7.4L16 9L10.6 10.6L9 16L7.4 10.6L2 9L7.4 7.4L9 2Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                    {%- else -%}
+                      <svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M1.8 4.5H11.2V12.5H1.8V4.5Z" stroke="currentColor" stroke-width="1.25"/><path d="M11.2 7H14.1L16.2 9.4V12.5H11.2V7Z" stroke="currentColor" stroke-width="1.25"/><circle cx="5" cy="13.2" r="1.4" stroke="currentColor" stroke-width="1.25"/><circle cx="13.5" cy="13.2" r="1.4" stroke="currentColor" stroke-width="1.25"/></svg>
+                  {%- endcase -%}
+                </span>
+                <span>{{ block.settings.text | escape }}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        <div class="tjs-xd-actions">
+          {%- if section.settings.cta_label != blank -%}
+            <a href="{{ primary_url }}" class="tjs-xd-btn-primary">
+              <span>{{ section.settings.cta_label | escape }}</span>
+              <span class="tjs-xd-btn-arrow" aria-hidden="true">&#8594;</span>
+            </a>
+          {%- endif -%}
+
+          {%- if section.settings.secondary_label != blank -%}
+            <a href="{{ secondary_url }}" class="tjs-xd-link-sec">
+              <span>{{ section.settings.secondary_label | escape }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Right Column: Mounted Daylight Gallery Print & Overlapping Handwritten Keepsake Card -->
+      <div class="tjs-xd-visual">
+        <div class="tjs-xd-gallery-frame">
+          <div class="tjs-xd-photo-matte">
+            <img
+              src="{{ art_img }}"
+              alt="{{ section.settings.image_alt | default: 'Handcrafted ivory jewellery gift box wrapped in champagne satin ribbon on warm linen' | escape }}"
+              loading="lazy"
+              width="864"
+              height="1152"
+            >
+          </div>
+
+          {%- if section.settings.show_keepsake_card -%}
+            <div class="tjs-xd-note-card" aria-hidden="true">
+              <div class="tjs-xd-note-inner">
+                <span class="tjs-xd-note-kicker">{{ section.settings.card_note_kicker | default: 'UK COURIER CUT-OFF' | escape }}</span>
+                <span class="tjs-xd-note-main">{{ section.settings.card_note_script | default: '18th Dec · 12 PM' | escape }}</span>
+                <span class="tjs-xd-note-sub">{{ section.settings.card_note_sub | default: 'Hand-packed in London' | escape }}</span>
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tjs-xd-rule-bottom" aria-hidden="true"></div>
+</section>
+
+<style>
+  #tjs-xmas-dispatch-{{ section.id }} {
+    position: relative;
+    background: linear-gradient(
+      180deg,
+      var(--xd-bg-top, #e6dfd8) 0%,
+      var(--xd-bg-mid, #f4ede4) 16%,
+      var(--xd-bg-mid, #f4ede4) 84%,
+      var(--xd-bg-top, #e6dfd8) 100%
+    );
+    padding: var(--xd-pt, 76px) 5% var(--xd-pb, 84px);
+    color: var(--xd-ink, #231F1C);
+    font-family: 'Montserrat', 'Inter', var(--text-font-family, sans-serif);
+    overflow: hidden;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} *,
+  #tjs-xmas-dispatch-{{ section.id }} *::before,
+  #tjs-xmas-dispatch-{{ section.id }} *::after {
+    box-sizing: border-box;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-rule-top,
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-rule-bottom {
+    position: relative;
+    max-width: 1240px;
+    height: 1px;
+    margin: 0 auto;
+    background: linear-gradient(90deg, transparent 0%, rgba(164, 120, 67, 0.28) 20%, rgba(164, 120, 67, 0.28) 80%, transparent 100%);
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-rule-top {
+    margin-bottom: 52px;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-rule-bottom {
+    margin-top: 56px;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+    gap: 64px;
+    align-items: center;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-eyebrow-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-eyebrow-line {
+    width: 32px;
+    height: 1px;
+    background-color: var(--xd-gold, #a47843);
+    opacity: 0.85;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-eyebrow {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #8c6239;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-title {
+    margin: 0 0 18px;
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-weight: 500;
+    font-size: clamp(34px, 3.6vw, 50px);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: var(--xd-ink, #231F1C);
+    text-transform: none !important;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-title-italic {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--xd-gold, #a47843);
+    margin-left: 0.22em;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-lead {
+    margin: 0 0 26px;
+    max-width: 530px;
+    font-size: 14.5px;
+    line-height: 1.72;
+    color: var(--xd-muted, #5C5044);
+    font-weight: 400;
+  }
+
+  /* Architectural Cotton Stationery Dispatch Slip */
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-slip {
+    width: 100%;
+    max-width: 540px;
+    background-color: #FCF9F4;
+    border: 1px solid rgba(164, 120, 67, 0.26);
+    border-left: 3px solid var(--xd-gold, #a47843);
+    padding: 20px 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 10px 28px rgba(46, 37, 30, 0.04);
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-slip-kicker {
+    margin: 0 0 5px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8c6239;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-slip-date {
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: clamp(23px, 2.3vw, 30px);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--xd-ink, #231F1C);
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-timer {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(164, 120, 67, 0.2);
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-timer-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-timer-cell {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-timer-val {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--xd-ink, #231F1C);
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-timer-lbl {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8c6239;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-timer-div {
+    width: 1px;
+    height: 16px;
+    background-color: rgba(164, 120, 67, 0.28);
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-timer-expired {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #8c6239;
+  }
+
+  /* Handwritten Caveat Flourish (Signature Store Detail) */
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-script-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    color: var(--xd-gold, #a47843);
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-script {
+    font-family: 'Caveat', cursive;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--xd-gold, #a47843);
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-pen-stroke {
+    margin-top: 2px;
+    opacity: 0.85;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-assurances {
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-assurance {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--xd-muted, #5C5044);
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-assurance-icon {
+    color: var(--xd-gold, #a47843);
+    display: inline-flex;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 32px;
+    border-radius: 999px;
+    background-color: var(--xd-btn-bg, #2e251e);
+    border: 1px solid var(--xd-btn-bg, #2e251e);
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 18px rgba(46, 37, 30, 0.16);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-btn-primary:hover {
+    background-color: var(--xd-btn-hover, #c5a880);
+    border-color: var(--xd-btn-hover, #c5a880);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(197, 168, 128, 0.32);
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-link-sec {
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--xd-ink, #231F1C) !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid rgba(46, 37, 30, 0.38);
+    padding-bottom: 2px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-link-sec:hover {
+    color: var(--xd-gold, #a47843) !important;
+    border-color: var(--xd-gold, #a47843);
+  }
+
+  /* Right Column: Mounted Daylight Print + Tactile Keepsake Slip */
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-visual {
+    display: flex;
+    justify-content: center;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-gallery-frame {
+    position: relative;
+    width: 100%;
+    max-width: 410px;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-photo-matte {
+    background-color: #FFFFFF;
+    padding: 12px;
+    border-radius: 3px;
+    border: 1px solid rgba(46, 37, 30, 0.06);
+    box-shadow: 0 24px 55px rgba(46, 37, 30, 0.1);
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-photo-matte img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+    border-radius: 2px;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-note-card {
+    position: absolute;
+    left: -34px;
+    bottom: -18px;
+    background-color: #FCF9F4;
+    padding: 13px 18px;
+    border-radius: 3px;
+    border: 1px solid rgba(164, 120, 67, 0.3);
+    box-shadow: 0 18px 38px rgba(46, 37, 30, 0.12);
+    transform: rotate(-3.5deg);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    text-align: center;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-gallery-frame:hover .tjs-xd-note-card {
+    transform: rotate(-1.5deg) translateY(-4px);
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-note-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-note-kicker {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #8c6239;
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-note-main {
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--xd-gold, #a47843);
+  }
+
+  #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-note-sub {
+    font-size: 10.5px;
+    color: var(--xd-muted, #5C5044);
+    letter-spacing: 0.02em;
+  }
+
+  @media (max-width: 991px) {
+    #tjs-xmas-dispatch-{{ section.id }} {
+      padding: 52px 20px 60px;
+    }
+
+    #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-rule-top {
+      margin-bottom: 36px;
+    }
+
+    #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-rule-bottom {
+      margin-top: 40px;
+    }
+
+    #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-spread {
+      grid-template-columns: 1fr;
+      gap: 42px;
+    }
+
+    #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-copy {
+      align-items: center;
+      text-align: center;
+    }
+
+    #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-eyebrow-row {
+      justify-content: center;
+    }
+
+    #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-eyebrow-line {
+      display: none;
+    }
+
+    #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.17em;
+    }
+
+    #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-title-italic {
+      display: block;
+      margin-left: 0;
+    }
+
+    #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-script-wrap {
+      align-items: center;
+    }
+
+    #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-slip {
+      text-align: center;
+      border-left: 1px solid rgba(164, 120, 67, 0.26);
+      border-top: 3px solid var(--xd-gold, #a47843);
+      padding: 18px;
+    }
+
+    #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-timer-row {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+    }
+
+    #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-assurances {
+      justify-content: center;
+    }
+
+    #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-actions {
+      justify-content: center;
+    }
+
+    #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-visual {
+      order: -1;
+    }
+
+    #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-gallery-frame {
+      max-width: 310px;
+    }
+
+    #tjs-xmas-dispatch-{{ section.id }} .tjs-xd-note-card {
+      left: -10px;
+      bottom: -14px;
+      padding: 10px 14px;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const root = document.getElementById('tjs-xmas-dispatch-{{ section.id }}');
+    if (!root || root.getAttribute('data-show-countdown') !== 'true') return;
+
+    const rawIso = (root.getAttribute('data-cutoff-iso') || '').trim();
+    const targetMs = Date.parse(rawIso);
+    if (Number.isNaN(targetMs)) return;
+
+    const cdGrid = root.querySelector('[data-xd-cd-grid]');
+    const expiredEl = root.querySelector('[data-xd-expired]');
+    const daysEl = root.querySelector('[data-xd-days]');
+    const hoursEl = root.querySelector('[data-xd-hours]');
+    const minsEl = root.querySelector('[data-xd-mins]');
+    const secsEl = root.querySelector('[data-xd-secs]');
+    if (!cdGrid || !daysEl || !hoursEl || !minsEl || !secsEl) return;
+
+    function pad(n) {
+      return n < 10 ? '0' + n : String(n);
+    }
+
+    function tick() {
+      const diff = targetMs - Date.now();
+      if (diff <= 0) {
+        cdGrid.style.display = 'none';
+        if (expiredEl) expiredEl.hidden = false;
+        return false;
+      }
+
+      const totalSecs = Math.floor(diff / 1000);
+      daysEl.textContent = pad(Math.floor(totalSecs / 86400));
+      hoursEl.textContent = pad(Math.floor((totalSecs % 86400) / 3600));
+      minsEl.textContent = pad(Math.floor((totalSecs % 3600) / 60));
+      secsEl.textContent = pad(totalSecs % 60);
+      return true;
+    }
+
+    if (tick()) {
+      const timer = window.setInterval(function () {
+        if (!tick()) window.clearInterval(timer);
+      }, 1000);
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "UK Christmas Dispatch",
+  "tag": "section",
+  "class": "shopify-section--home-christmas-dispatch",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Palette & Spacing"
+    },
+    {
+      "type": "color",
+      "id": "bg_top",
+      "label": "Edge blend color",
+      "default": "#e6dfd8"
+    },
+    {
+      "type": "color",
+      "id": "bg_mid",
+      "label": "Studio background color",
+      "default": "#f4ede4"
+    },
+    {
+      "type": "color",
+      "id": "ink_dark",
+      "label": "Primary ink color",
+      "default": "#231F1C"
+    },
+    {
+      "type": "color",
+      "id": "ink_muted",
+      "label": "Body text color",
+      "default": "#5C5044"
+    },
+    {
+      "type": "color",
+      "id": "accent_gold",
+      "label": "Warm gold accent",
+      "default": "#a47843"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Button background",
+      "default": "#2e251e"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover",
+      "label": "Button hover color",
+      "default": "#c5a880"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 76
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 84
+    },
+    {
+      "type": "header",
+      "content": "Shipping Cut-Off Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "UNITED KINGDOM CHRISTMAS DISPATCH"
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading main",
+      "default": "In Time for"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading italic gold accent",
+      "default": "Christmas Morning"
+    },
+    {
+      "type": "textarea",
+      "id": "cutoff_note",
+      "label": "Introductory paragraph",
+      "default": "Every order is hand-finished and lovingly gift-wrapped in our London studio. Place your UK order before our final Christmas cut-off for guaranteed festive delivery."
+    },
+    {
+      "type": "text",
+      "id": "cutoff_kicker",
+      "label": "Cut-off slip label",
+      "default": "LAST SHIPPING DATE FOR CHRISTMAS"
+    },
+    {
+      "type": "text",
+      "id": "cutoff_datetime",
+      "label": "Cut-off date & time highlight",
+      "default": "18th Dec · 12:00 PM (UK Time)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_countdown",
+      "label": "Show live UK GMT countdown",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cutoff_iso",
+      "label": "Countdown target (ISO UTC / GMT)",
+      "default": "2026-12-18T12:00:00Z",
+      "info": "December UK time is GMT (UTC+0), so 12:00 PM UK = 12:00:00Z"
+    },
+    {
+      "type": "text",
+      "id": "expired_message",
+      "label": "Message shown after deadline passes",
+      "default": "UK Christmas courier deadline has closed — Instant Digital Gift Cards arrive in seconds"
+    },
+    {
+      "type": "text",
+      "id": "script_note",
+      "label": "Handwritten signature note",
+      "default": "Hand-wrapped & dispatched from London."
+    },
+    {
+      "type": "header",
+      "content": "Editorial Photography & Keepsake Note"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Editorial photo override"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Photo alt text",
+      "default": "Cream cotton jewellery gift box tied in champagne satin ribbon on sunlit linen"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_keepsake_card",
+      "label": "Show overlapping keepsake note card",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "card_note_kicker",
+      "label": "Keepsake note label",
+      "default": "UK COURIER CUT-OFF"
+    },
+    {
+      "type": "text",
+      "id": "card_note_script",
+      "label": "Keepsake handwritten date",
+      "default": "18th Dec · 12 PM"
+    },
+    {
+      "type": "text",
+      "id": "card_note_sub",
+      "label": "Keepsake sub-label",
+      "default": "Hand-packed in London"
+    },
+    {
+      "type": "header",
+      "content": "Buttons & Links"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Primary button label",
+      "default": "Shop Christmas Gifts"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Primary button URL"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary link label",
+      "default": "Instant Digital Gift Cards"
+    },
+    {
+      "type": "url",
+      "id": "secondary_url",
+      "label": "Secondary link URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "perk",
+      "name": "UK Assurance",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "truck", "label": "UK Dispatch Courier" },
+            { "value": "gift", "label": "Luxury Gift Box" },
+            { "value": "clock", "label": "12 PM Cut-Off Clock" },
+            { "value": "sparkle", "label": "London Craftsmanship" }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Assurance text",
+          "default": "Royal Mail Tracked UK Delivery"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "UK Christmas Dispatch",
+      "blocks": [
+        {
+          "type": "perk",
+          "settings": {
+            "icon": "truck",
+            "text": "Tracked UK Delivery"
+          }
+        },
+        {
+          "type": "perk",
+          "settings": {
+            "icon": "gift",
+            "text": "Luxury Gift Boxed"
+          }
+        },
+        {
+          "type": "perk",
+          "settings": {
+            "icon": "sparkle",
+            "text": "Handcrafted in London"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

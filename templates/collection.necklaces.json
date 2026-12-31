@@ -1,0 +1,231 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": false,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "multi_column_Uyahec": {
+      "type": "multi-column",
+      "blocks": {
+        "item_qayFe3": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "Shop by category",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "center"
+          }
+        },
+        "item_AFmMqN": {
+          "type": "item",
+          "settings": {
+            "image_width": 70,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "Charm Necklaces",
+            "link_url": "shopify://collections/charm-necklaces",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "center"
+          }
+        },
+        "item_yCUjKX": {
+          "type": "item",
+          "settings": {
+            "image_width": 70,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "Chain Necklaces",
+            "link_url": "shopify://collections/chain-necklaces",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_3XwFcQ": {
+          "type": "item",
+          "settings": {
+            "image_width": 70,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "Pendant Necklaces",
+            "link_url": "shopify://collections/pendant-necklaces",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "item_qayFe3",
+        "item_AFmMqN",
+        "item_yCUjKX",
+        "item_3XwFcQ"
+      ],
+      "disabled": true,
+      "settings": {
+        "reveal_on_scroll": true,
+        "stack_items": false,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "small",
+        "desktop_item_size": "medium",
+        "spacing": "normal",
+        "background": "#f7f7f7",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "blocks": {
+        "image_NH8Hk7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/TURQGOLD2.jpg",
+            "subheading": "Your subheading",
+            "title": "Your heading",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "middle_left",
+            "background": "#f7f8fd",
+            "text_color": "#1e316a",
+            "button_background": "#ffffff",
+            "button_text_color": "#1e316a"
+          }
+        }
+      },
+      "block_order": [
+        "image_NH8Hk7"
+      ],
+      "settings": {
+        "show_sort_by": true,
+        "info_bg_color": "rgba(0,0,0,0)",
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": true,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "in_grid",
+        "promotion_grid_index": 4,
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_9zCt93": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<h3>A Necklace for Every Story</h3><p>A necklace has a way of becoming part of you. Worn close to the skin, layered with pieces you already love or chosen as a meaningful gift, it can hold a sentiment, complete an outfit, or simply become one of those everyday pieces you never leave home without. Our Necklaces collection brings together considered designs created for all the ways jewellery becomes part of life.</p><p>Explore delicate chains, distinctive pendants, characterful charms, and gemstone-led designs across a range of finishes and styles. From understated necklaces made for everyday layering to more expressive pieces that naturally draw attention, discover silhouettes that allow your personal style to lead.</p><p>The right necklace is rarely just about how it looks. It is about how effortlessly it fits into your world. Layer different lengths, combine textures, wear a single piece as your signature, or choose a design that carries a meaning known only to you. With versatile styles to suit different moods and occasions, there is room to make every piece your own.</p><p>Thoughtfully created with a focus on responsible sourcing, enduring quality, and wearable design, our necklaces are made to move beyond fleeting trends. Whether you are choosing something for yourself or searching for a gift with meaning, discover jewellery made to be worn, remembered, and loved.</p><p>Find the necklace that feels like it was made for your story.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "collection_list_DDqJbd": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_FWkYGV": {
+          "type": "collection",
+          "settings": {
+            "collection": "charm-necklaces",
+            "subheading": "",
+            "title": "Charm Necklaces",
+            "link_text": "",
+            "link_url": "shopify://collections/hoop-earrings",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 25
+          }
+        },
+        "collection_ggXbRp": {
+          "type": "collection",
+          "settings": {
+            "collection": "chain-necklaces",
+            "subheading": "",
+            "title": "Chain Necklaces",
+            "link_text": "",
+            "link_url": "shopify://collections/chain-necklaces",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 25
+          }
+        },
+        "collection_rTgpqP": {
+          "type": "collection",
+          "settings": {
+            "collection": "pendant-necklaces",
+            "subheading": "",
+            "title": "Pendant Necklaces",
+            "link_text": "",
+            "link_url": "shopify://collections/pendant-necklaces",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 25
+          }
+        }
+      },
+      "block_order": [
+        "collection_FWkYGV",
+        "collection_ggXbRp",
+        "collection_rTgpqP"
+      ],
+      "disabled": true,
+      "settings": {
+        "reveal_on_scroll": true,
+        "layout": "grid",
+        "subheading": "EXPLORE OUR COLLECTIONS",
+        "title": "",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "multi_column_Uyahec",
+    "main",
+    "rich_text_9zCt93",
+    "collection_list_DDqJbd"
+  ]
+}

@@ -1,0 +1,166 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "spao_hero": {
+      "type": "gifts-spao-hero",
+      "settings": {
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 25,
+        "date_left": "10.08",
+        "date_right": "10.18",
+        "giant_left": "70",
+        "giant_right": "%",
+        "title_sub": "TJS",
+        "title_main": "GIFTS COLLECTION",
+        "description": "For birthdays, milestones, quiet thank-yous and unexpected moments of joy. Discover jewellery chosen to make giving feel personal, beautiful and unforgettable.",
+        "bottom_left": "",
+        "bottom_right": ""
+      }
+    },
+    "gifts_charity_showcase_FwnBgp": {
+      "type": "gifts-charity-showcase",
+      "name": "Luxury Charity Showcase",
+      "settings": {
+        "bg_color": "#f7f4f0",
+        "text_color": "#333333",
+        "accent_color": "#ac927e",
+        "image": "shopify://shop_images/horatios-garden-about-the-cause3-1.jpg",
+        "collage_image_front": "shopify://shop_images/horatios-garden-about-the-cause.jpg",
+        "badge_text": "25% Donated",
+        "label": "CHARITY PARTNERSHIP",
+        "title": "Meaningful Gifts That Give Back",
+        "text": "For every piece of jewellery bought from this collection, we donate 25% of its net value to Horatio's Garden Charity \u2014 helping them heal people affected by spinal injury.",
+        "collection": "horatios-garden-collection",
+        "products_limit": 2,
+        "btn_text": "View Collection",
+        "btn_link": "shopify://collections/horatios-garden-collection",
+        "btn_text_color": "#ffffff",
+        "charity_note": "Horatio's Garden creates and nurtures beautiful gardens in NHS spinal injury centres across the UK."
+      }
+    },
+    "gifts_hero": {
+      "type": "gifts-editorial-hero",
+      "settings": {
+        "bg_color": "#f7f4f0",
+        "text_color": "#111111",
+        "accent_color": "#ac927e",
+        "image_left": "shopify://shop_images/feather1.webp",
+        "image_center": "shopify://shop_images/TURQGOLD2.jpg",
+        "image_right": "shopify://shop_images/009_ea2702b6-aaac-403e-a40e-09e8a82a107a.webp",
+        "hero_tag": "GIFTS WITH INTENTION",
+        "title": "A Gift Can Carry More Than Meaning",
+        "subheading": "Some gestures stay with us because of what they represent. Explore jewellery chosen for the stories, sentiments and connections that make a gift truly personal.",
+        "collection": "most-gifted",
+        "cta_label": "Explore Collections"
+      }
+    },
+    "gifts_row_1": {
+      "type": "gifts-editorial-row",
+      "settings": {
+        "card_bg_color": "#fffffff2",
+        "text_color": "#111111",
+        "background_image": "shopify://shop_images/RIGHT_SIDE_copy.jpg",
+        "bg_image_fallback": "gifts_row_bg_1.png",
+        "image": "shopify://shop_images/crown_set_turquoise.png",
+        "layout": "row",
+        "title": "THE ONES WORTH GIVING",
+        "text": "\"For the people who make ordinary days brighter, choose something beautiful enough to remind them just how much they mean.\"",
+        "link_text": "Shop The Gifts",
+        "link_url": "",
+        "collection": "gifts-for-her",
+        "bottom_cta_text": "",
+        "bottom_cta_link": ""
+      }
+    },
+    "gifts_row_2": {
+      "type": "gifts-editorial-row",
+      "settings": {
+        "card_bg_color": "#fffffff2",
+        "text_color": "#111111",
+        "background_image": "shopify://shop_images/skulls-plain.jpg",
+        "bg_image_fallback": "gifts_row_bg_2.png",
+        "image": "shopify://shop_images/skulls.webp",
+        "layout": "row-reverse",
+        "title": "Refined & Rugged: The Shared Wardrobe",
+        "text": "\"Understated luxury for him and her. Built to last, designed to be lived in, and crafted to elevate their everyday look.\"",
+        "link_text": "Explore More",
+        "link_url": "",
+        "collection": "gifts-for-him",
+        "bottom_cta_text": "Shop the shared wardrobe",
+        "bottom_cta_link": ""
+      }
+    },
+    "spao_collage": {
+      "type": "gifts-spao-collage",
+      "settings": {
+        "bg_color": "#f9f6f0",
+        "left_image": "shopify://shop_images/may-birthstone-jewellery-set-emerald-ring-earrings-necklace_c7d62b47-f68f-44e9-bfca-3fcc7712edb1.webp",
+        "left_vertical_label": "Written in the Stars",
+        "left_title": "Written in the Stars: The Birthstone",
+        "center_image": "shopify://shop_images/rings-gif.gif",
+        "center_num": "6",
+        "center_tip_title": "Good Fortune",
+        "center_tip_desc": "\"A splash of natural color that belongs entirely to them. Vibrant, meaningful gems that turn fine jewellery into a personal talisman.\"",
+        "right_top_image": "shopify://shop_images/january-birthstone-ring-garnet-in-sterling-silver-on-table.webp",
+        "right_script_label": "Good Fortune",
+        "right_mid_image": "shopify://shop_images/MOONSTONE_bf3748e0-2b35-4be2-b2ea-367bfb77da5d.jpg",
+        "right_vertical_label": "",
+        "product_image": "shopify://shop_images/WhatsApp_Image_2026-07-14_at_14.14.20.jpg",
+        "product_title": "STACKABLE RING",
+        "product_code": "TJS-R49W01",
+        "product_btn_text": "SHOP NOW",
+        "product_link": "shopify://pages/birthstone-guide",
+        "collection": "birthstone-sets",
+        "collection_2": "birthstones-earrings",
+        "collection_3": "birthstones-rings",
+        "bottom_cta_text": "Shop The Collection \u2192",
+        "bottom_cta_url": "shopify://pages/birthstone-guide"
+      }
+    },
+    "gifts_values_split": {
+      "type": "gifts-values-split",
+      "settings": {
+        "bg_color": "#fdfcfb",
+        "text_color": "#ffffff",
+        "overlay_color": "#00000066",
+        "btn_color": "#ffffff",
+        "row3_title": "Stylish.",
+        "row3_text": "",
+        "row3_btn_text": "Shop Now",
+        "row3_btn_link": "",
+        "row3_image": "shopify://shop_images/WhatsApp_Image_2026-07-14_at_12.02.36.jpg",
+        "carousel_title": "Featured jewellery Sets",
+        "collection": "jewellery-sets"
+      }
+    },
+    "gifts_quote": {
+      "type": "gifts-quote",
+      "settings": {
+        "bg_color": "#e6dfd8",
+        "text_color": "#111111",
+        "accent_color": "#eaeaea",
+        "quote": "\"Some things are bought for the occasion. The most special ones become reminders of the people, places, and moments we never want to forget.\"",
+        "author": "Ethics in Every Piece \u2022 Designed for Daily Wear \u2022 Crafted Beyond Trends"
+      }
+    }
+  },
+  "order": [
+    "spao_hero",
+    "gifts_charity_showcase_FwnBgp",
+    "gifts_hero",
+    "gifts_row_1",
+    "gifts_row_2",
+    "spao_collage",
+    "gifts_values_split",
+    "gifts_quote"
+  ]
+}

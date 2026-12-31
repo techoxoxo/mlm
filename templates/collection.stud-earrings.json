@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_BPbhpV": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>Few jewellery styles are as effortlessly timeless as the hoop earring. Reinvented through contemporary design and exceptional craftsmanship, our Hoop Earrings Collection celebrates a classic silhouette that continues to evolve with every generation.</p><p>From delicate everyday hoops to sculptural statement designs, each pair is handcrafted using recycled sterling silver, luxurious gold vermeil and selected precious materials chosen for their beauty, durability and comfort. Clean lines, balanced proportions and refined finishes create earrings designed to elevate every look without overpowering it.</p><p>Versatile enough for work, weekends and evening occasions alike, hoop earrings have become an essential part of every jewellery wardrobe. Whether worn alone for understated elegance or layered with studs and ear cuffs for a personalised look, they offer endless styling possibilities.</p><p>At The Jewellery Store London, every pair reflects our belief that timeless design should feel effortless to wear and meaningful to own.</p><p>Created with intention and crafted to last, our hoop earrings are designed to become the pieces you reach for every day.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_BPbhpV"
+  ]
+}

@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_U8DtCY": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<h3>Colour With a Story to Tell</h3><p>There is something inherently captivating about a gemstone. Its colour, character and natural individuality can transform a simple necklace into something deeply expressive. Our Gemstone Necklaces collection brings together pieces that celebrate that beauty while making colour an effortless part of your everyday jewellery wardrobe.</p><p>Discover necklaces featuring gemstone details across refined and more expressive silhouettes. From rich, vibrant tones to softer, understated hues, each stone brings its own visual character to the piece. Choose a design that complements your style or let the gemstone itself become the starting point for your look.</p><p>Beyond colour, gemstones can make jewellery feel more personal. A particular stone may remind you of a place, a person, a season or a moment in your life. Whether chosen for its appearance, symbolism, or simply because you cannot stop looking at it, the right gemstone necklace can become a piece you return to for years.</p><p>Thoughtfully crafted with attention to materials, detail, and lasting wear, these necklaces bring together beauty and intention. Explore the collection and discover a gemstone piece that adds colour, character, and a little more meaning to your jewellery story.</p><p>Find your colour. Discover the stone that stays with you.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_U8DtCY"
+  ]
+}

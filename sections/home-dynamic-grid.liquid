@@ -1,0 +1,642 @@
+<section class="dynamic-grid" id="DynamicGrid-{{ section.id }}">
+  <div class="dynamic-grid__container">
+    {% if section.settings.title != blank %}
+      <div class="dynamic-grid__header">
+        <h2 class="dynamic-grid__title">{{ section.settings.title }}</h2>
+        {% if section.settings.subtitle != blank %}
+          <p class="dynamic-grid__subtitle">{{ section.settings.subtitle }}</p>
+        {% endif %}
+        {% assign grid_coll = collections[section.settings.collection] %}
+        <a href="{{ grid_coll.url | default: '/collections' }}" class="dynamic-grid__header-link">
+          View All New Arrivals
+        </a>
+      </div>
+    {% endif %}
+
+    <div class="dynamic-grid__wrapper">
+      {% assign items_per_page = section.settings.items_per_page | default: 9 %}
+      {% assign max_products = items_per_page | times: section.settings.max_pages %}
+      {% assign current_collection = collections[section.settings.collection] %}
+      
+      {% if current_collection != blank and current_collection.products.size > 0 %}
+        {% assign sorted_products = current_collection.products | sort: 'published_at' | reverse %}
+        {% for product in sorted_products limit: max_products %}
+          {% assign mod = forloop.index0 | modulo: items_per_page %}
+          {% if mod == 0 %}
+            <div class="dynamic-grid__page {% if forloop.first %}is-active{% endif %}">
+              <div class="dynamic-grid__grid" style="grid-template-columns: repeat({{ section.settings.grid_cols }}, 1fr);">
+          {% endif %}
+
+          <div class="dynamic-grid__item">
+            <div class="dynamic-grid__item-image">
+              <img src="{{ product.featured_image | img_url: '800x' }}" alt="{{ product.title | escape }}" loading="lazy" class="dynamic-grid__primary-image">
+              {% if product.media.size > 1 %}
+                <img src="{{ product.media[1] | image_url: width: 800 }}" alt="{{ product.media[1].alt | default: product.title | escape }}" loading="lazy" class="dynamic-grid__secondary-image">
+              {% endif %}
+            </div>
+            <div class="dynamic-grid__item-overlay" style="background-color: {{ section.settings.overlay_color | color_modify: 'alpha', section.settings.overlay_opacity }};">
+              <div class="dynamic-grid__item-details">
+                <h3 class="dynamic-grid__item-title">{{ product.title }}</h3>
+                <p class="dynamic-grid__item-price">{{ product.price | money }}</p>
+                <a href="{{ product.url }}" class="dynamic-grid__btn">View Details</a>
+              </div>
+            </div>
+          </div>
+
+          {% assign end_mod = forloop.index0 | plus: 1 | modulo: items_per_page %}
+          {% if end_mod == 0 or forloop.last %}
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        {% for i in (1..2) %}
+          <div class="dynamic-grid__page {% if forloop.first %}is-active{% endif %}">
+            <div class="dynamic-grid__grid" style="grid-template-columns: repeat({{ section.settings.grid_cols }}, 1fr);">
+              {% for j in (1..items_per_page) %}
+                <div class="dynamic-grid__item">
+                  <div class="dynamic-grid__item-image placeholder">
+                    {% assign p_index = forloop.index | modulo: 6 | plus: 1 %}
+                    {{ 'product-' | append: p_index | placeholder_svg_tag: 'placeholder-svg' }}
+                  </div>
+                  <div class="dynamic-grid__item-overlay" style="background-color: {{ section.settings.overlay_color | color_modify: 'alpha', section.settings.overlay_opacity }};">
+                    <div class="dynamic-grid__item-details">
+                      <h3 class="dynamic-grid__item-title">Luxury Product</h3>
+                      <p class="dynamic-grid__item-price">$299.00</p>
+                      <a href="#" class="dynamic-grid__btn">View Details</a>
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    {% style %}
+      #dg-footer-{{ section.id }} {
+        background-color: {{ section.settings.footer_bg_color }};
+      }
+      #dg-footer-{{ section.id }} .dynamic-grid__view-all {
+        color: {{ section.settings.view_all_btn_color }};
+        border-color: {{ section.settings.view_all_btn_color }};
+      }
+      #dg-footer-{{ section.id }} .dynamic-grid__view-all:hover {
+        background-color: {{ section.settings.view_all_btn_hover_bg }};
+        color: {{ section.settings.view_all_btn_hover_color }};
+        border-color: {{ section.settings.view_all_btn_hover_bg }};
+      }
+    {% endstyle %}
+
+  </div>
+</section>
+
+<style>
+  .dynamic-grid {
+    padding: 80px 0 0 0;
+    background-color: {{ section.settings.bg_color }};
+  }
+  
+  .dynamic-grid__container {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .dynamic-grid__header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  
+  .dynamic-grid__title {
+    font-family: var(--heading-font-family, 'Playfair Display', serif);
+    font-size: clamp(32px, 5vw, 48px);
+    color: {{ section.settings.text_color }};
+    margin: 0 0 15px 0;
+  }
+  
+  .dynamic-grid__subtitle {
+    font-family: 'Inter', sans-serif;
+    color: {{ section.settings.text_color }};
+    opacity: 0.8;
+  }
+  
+  .dynamic-grid__header-link {
+    display: inline-block;
+    margin-top: 15px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: {{ section.settings.text_color }};
+    border-bottom: 1.5px solid {{ section.settings.text_color }};
+    padding-bottom: 3px;
+    transition: opacity 0.3s ease, border-color 0.3s ease;
+  }
+
+  .dynamic-grid__header-link:hover {
+    opacity: 0.7;
+    border-color: transparent;
+  }
+  
+  .dynamic-grid__wrapper {
+    position: relative;
+    width: 100%;
+  }
+  
+  .dynamic-grid__page {
+    width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+    z-index: 1;
+  }
+  
+  .dynamic-grid__page.is-active {
+    opacity: 1;
+    visibility: visible;
+    position: relative;
+    z-index: 5;
+  }
+  
+  .dynamic-grid__grid {
+    display: grid;
+    gap: {{ section.settings.grid_gap }}px;
+  }
+  
+  .dynamic-grid__item {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #fdfdfd;
+  }
+  
+  .dynamic-grid__item-image {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .dynamic-grid__item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.4s ease, transform 0.6s ease;
+  }
+
+  .dynamic-grid__primary-image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+    display: block;
+  }
+
+  .dynamic-grid__secondary-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    display: block;
+  }
+  
+  .dynamic-grid__item-image.placeholder svg {
+    width: 100%;
+    height: 100%;
+  }
+  
+  @media screen and (pointer: fine) and (hover: hover) {
+    .dynamic-grid__item:hover .dynamic-grid__primary-image {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+    }
+
+    .dynamic-grid__item:hover .dynamic-grid__secondary-image {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1.04);
+    }
+  }
+  
+  .dynamic-grid__item-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+  }
+  
+  .dynamic-grid__item:hover .dynamic-grid__item-overlay {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .dynamic-grid__item-details {
+    text-align: center;
+    transform: translateY(20px);
+    transition: transform 0.4s ease;
+    padding: 20px;
+    width: 100%;
+  }
+  
+  .dynamic-grid__item:hover .dynamic-grid__item-details {
+    transform: translateY(0);
+  }
+  
+  .dynamic-grid__item-title {
+    font-family: var(--heading-font-family, 'Playfair Display', serif);
+    font-size: 1.5rem;
+    color: {{ section.settings.overlay_text_color }};
+    margin: 0 0 5px 0;
+  }
+  
+  .dynamic-grid__item-price {
+    font-family: 'Inter', sans-serif;
+    color: {{ section.settings.overlay_text_color }};
+    opacity: 0.9;
+    margin: 0 0 20px 0;
+  }
+  
+  .dynamic-grid__btn {
+    display: inline-block;
+    padding: 10px 24px;
+    background: {{ section.settings.btn_bg_color }};
+    color: {{ section.settings.btn_text_color }};
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    border-radius: 40px;
+    transition: opacity 0.3s ease;
+  }
+  
+  .dynamic-grid__btn:hover {
+    opacity: 0.8;
+  }
+  
+  .dynamic-grid__controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 40px;
+  }
+  
+  .dynamic-grid__ctrl-btn {
+    background: transparent;
+    border: 1px solid rgba(0,0,0,0.1);
+    color: {{ section.settings.text_color }};
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .dynamic-grid__ctrl-btn:hover {
+    background: {{ section.settings.text_color }};
+    color: {{ section.settings.bg_color }};
+  }
+
+  @media screen and (max-width: 900px) {
+    .dynamic-grid__grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+  }
+  
+  @media screen and (max-width: 600px) {
+    .dynamic-grid {
+      padding: 40px 0 0 0;
+    }
+    .dynamic-grid__grid {
+      grid-template-columns: 1fr !important;
+    }
+    .dynamic-grid__title {
+      font-size: clamp(2.5rem, 8vw, 3rem);
+    }
+  }
+
+  /* View All Footer */
+  .dynamic-grid__footer {
+    display: flex;
+    justify-content: center;
+    padding: 40px 40px 20px;
+  }
+
+  .dynamic-grid__view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Inter', 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: {{ section.settings.text_color }};
+    text-decoration: none;
+    border: 1.5px solid {{ section.settings.text_color }};
+    border-radius: 50px;
+    padding: 14px 36px;
+    transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  .dynamic-grid__view-all svg {
+    transition: transform 0.3s ease;
+  }
+
+  .dynamic-grid__view-all:hover {
+    background-color: {{ section.settings.text_color }};
+    color: {{ section.settings.bg_color }};
+  }
+
+  .dynamic-grid__view-all:hover svg {
+    transform: translateX(5px);
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.dynamic-grid');
+    
+    sections.forEach(section => {
+      const pages = section.querySelectorAll('.dynamic-grid__page');
+      if (pages.length <= 1) return; // No pagination needed
+      
+      const prevBtn = section.querySelector('.prev-btn');
+      const nextBtn = section.querySelector('.next-btn');
+      const pauseBtn = section.querySelector('.pause-btn');
+      const iconPause = section.querySelector('.icon-pause');
+      const iconPlay = section.querySelector('.icon-play');
+      
+      // The speed in milliseconds (from Shopify schema, defaulted to 2500)
+      const speed = parseInt('{{ section.settings.speed }}') * 1000;
+      let currentIndex = 0;
+      let timer;
+      let isPaused = false;
+      
+      function showPage(index) {
+        pages.forEach((page, i) => {
+          if (i === index) {
+            page.classList.add('is-active');
+          } else {
+            page.classList.remove('is-active');
+          }
+        });
+      }
+      
+      function next() {
+        currentIndex = (currentIndex + 1) % pages.length;
+        showPage(currentIndex);
+      }
+      
+      function prev() {
+        currentIndex = (currentIndex - 1 + pages.length) % pages.length;
+        showPage(currentIndex);
+      }
+      
+      function start() {
+        if (isPaused) return;
+        stop();
+        timer = setInterval(next, speed);
+      }
+      
+      function stop() {
+        clearInterval(timer);
+      }
+      
+      function togglePause() {
+        isPaused = !isPaused;
+        if (isPaused) {
+          stop();
+          if (iconPause) iconPause.style.display = 'none';
+          if (iconPlay) iconPlay.style.display = 'block';
+        } else {
+          start();
+          if (iconPlay) iconPlay.style.display = 'none';
+          if (iconPause) iconPause.style.display = 'block';
+        }
+      }
+      
+      // Event Listeners
+      if (nextBtn) nextBtn.addEventListener('click', () => { next(); stop(); setTimeout(start, 5000); });
+      if (prevBtn) prevBtn.addEventListener('click', () => { prev(); stop(); setTimeout(start, 5000); });
+      if (pauseBtn) pauseBtn.addEventListener('click', togglePause);
+      
+      // Hovering pauses the slider
+      const wrapper = section.querySelector('.dynamic-grid__wrapper');
+      if (wrapper) {
+        wrapper.addEventListener('mouseenter', stop);
+        wrapper.addEventListener('mouseleave', start);
+      }
+      
+      // Start initially
+      start();
+      
+      // GSAP Animations
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        const header = section.querySelector('.dynamic-grid__header');
+        if (header) {
+          gsap.from(header, {
+            scrollTrigger: {
+              trigger: section,
+              start: "top 80%",
+              toggleActions: "play none none reverse"
+            },
+            y: 30,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power2.out"
+          });
+        }
+        
+        const gridItems = section.querySelectorAll('.dynamic-grid__item');
+        if (gridItems.length > 0) {
+          gsap.from(gridItems, {
+            scrollTrigger: {
+              trigger: section,
+              start: "top 80%",
+              toggleActions: "play none none reverse"
+            },
+            scale: 0.8,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.05,
+            ease: "back.out(1.2)"
+          });
+        }
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Dynamic Fading Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "New Arrivals"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Hover to reveal details"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select Collection"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Animation Speed",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "grid_cols",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "Desktop Columns",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "items_per_page",
+      "min": 4,
+      "max": 16,
+      "step": 1,
+      "label": "Products per view (Desktop)",
+      "default": 9
+    },
+    {
+      "type": "range",
+      "id": "max_pages",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "Max Pages to Render",
+      "default": 3,
+      "info": "E.g. 3 pages of 9 items = 27 products max."
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Grid Gap",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Hover Overlay Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "Overlay Opacity",
+      "default": 0.8
+    },
+    {
+      "type": "color",
+      "id": "overlay_text_color",
+      "label": "Overlay Text Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Button Background",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "View All Button"
+    },
+    {
+      "type": "color",
+      "id": "footer_bg_color",
+      "label": "Footer Background",
+      "default": "#e6dfd8"
+    },
+    {
+      "type": "color",
+      "id": "view_all_btn_color",
+      "label": "Button Text & Border",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "view_all_btn_hover_bg",
+      "label": "Button Hover Background",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "view_all_btn_hover_color",
+      "label": "Button Hover Text",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dynamic Fading Grid"
+    }
+  ]
+}
+{% endschema %}

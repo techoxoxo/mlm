@@ -1,0 +1,1334 @@
+{%- comment -%}
+  Horatio's Garden page layout modeled after premium design mockup with dynamic waves, background colors, and images editable from Shopify Editor
+{%- endcomment -%}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Poppins:wght@300;400;500;600&display=swap');
+
+  html, body, #MainContent {
+    overflow-x: hidden !important;
+  }
+
+  .hg-designer-body {
+    width: 100%;
+    overflow-x: hidden;
+    background-color: {{ section.settings.bg_color | default: '#faf6f0' }};
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Script Font styling */
+  .hg-script-font {
+    font-family: 'Alex Brush', cursive !important;
+    font-size: 56px !important;
+    font-weight: 400 !important;
+    text-transform: none !important;
+    line-height: 1.1 !important;
+    color: #ac927e;
+  }
+
+  /* Serif Heading styling */
+  .hg-serif-heading {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+    font-weight: 300 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 2px !important;
+    line-height: 1.25 !important;
+  }
+
+  /* SVG Wave Dividers */
+  .hg-wave-divider {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    line-height: 0;
+    z-index: 10;
+    pointer-events: none;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+  }
+  .hg-wave-divider svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: translate3d(0, 0, 0);
+    shape-rendering: geometricPrecision;
+  }
+  .hg-wave-bottom {
+    bottom: -1px;
+  }
+  .hg-wave-top {
+    top: -1px;
+    transform: rotate(180deg) translate3d(0, 0, 0);
+    backface-visibility: hidden;
+  }
+
+  /* 1. HERO SECTION */
+  .hg-designer-hero {
+    background-color: {{ section.settings.hero_bg_color | default: '#8c725e' }};
+    {%- if section.settings.hero_bg_image != blank -%}
+      background-image: url('{{ section.settings.hero_bg_image | image_url: width: 2000 }}');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    {%- endif -%}
+    color: #ffffff;
+    padding: 80px 60px 240px 60px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hg-designer-hero-container {
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 12;
+  }
+  .hg-designer-hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .hg-hero-brand-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hg-hero-brand-main {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(3rem, 7vw, 4.5rem);
+    font-weight: 300;
+    color: #5c4434;
+    line-height: 0.9;
+  }
+  .hg-hero-brand-sub {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+    letter-spacing: 5px;
+    color: #5c4434;
+    margin-top: 6px;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+  .hg-hero-cross {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.6rem;
+    color: #5c4434;
+    margin: 12px 0;
+    font-weight: 300;
+  }
+  .hg-hero-partner-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+  .hg-hero-partner-main {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+    font-weight: 300;
+    color: #8c725e;
+    line-height: 1;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .hg-hero-partner-sub {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    letter-spacing: 6px;
+    color: #8c725e;
+    margin-top: 8px;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+  .hg-hero-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 320px;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .hg-hero-divider-line {
+    flex: 1;
+    height: 1px;
+    background-color: #ac927e;
+    opacity: 0.5;
+  }
+  .hg-hero-divider-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hg-hero-tagline {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(0.7rem, 2vw, 0.8rem);
+    letter-spacing: 4px;
+    color: #5c4434;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .hg-hero-descr {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(0.85rem, 2.2vw, 0.92rem);
+    line-height: 1.8;
+    color: #5c4434;
+    opacity: 0.85;
+    max-width: 480px;
+  }
+  /* Arch shape image */
+  .hg-designer-hero-image-frame {
+    width: 100%;
+    aspect-ratio: 0.78;
+    border-radius: 180px 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    background-color: rgba(255, 255, 255, 0.05);
+    position: relative;
+    z-index: 12;
+    transform: translateY(60px);
+  }
+  .hg-designer-hero-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* 2. INTRO SECTION (Hey there!) */
+  .hg-designer-intro {
+    background-color: {{ section.settings.intro_bg_color | default: '#f7f4f0' }};
+    padding: 120px 60px;
+    position: relative;
+    text-align: left;
+  }
+  .hg-designer-intro-container {
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 5;
+  }
+  .hg-intro-collage-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+  }
+  .hg-intro-vertical-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: #ac927e;
+    font-weight: 500;
+    opacity: 0.8;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .hg-intro-collage-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 100%;
+    position: relative;
+  }
+  .hg-intro-collage-img-1 {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    aspect-ratio: 1.15;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+  }
+  .hg-intro-collage-img-2 {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    aspect-ratio: 0.78;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+  }
+  .hg-intro-collage-img-3 {
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
+    aspect-ratio: 0.7;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+    align-self: center;
+  }
+  .hg-intro-collage-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hg-designer-intro-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  /* Colors palette indicator circles */
+  .hg-designer-palette {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+  }
+  .hg-palette-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+  }
+  .hg-designer-intro-title {
+    font-size: 32px;
+    color: {{ section.settings.intro_text_color | default: '#333333' }};
+    margin: 15px 0 25px 0;
+    line-height: 1.3;
+  }
+  .hg-designer-intro-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: {{ section.settings.intro_text_color | default: '#666666' }};
+    margin-bottom: 40px;
+  }
+
+  /* 3. STORY SECTION (Overlapping Images) */
+  .hg-designer-story {
+    background-color: {{ section.settings.story_bg_color | default: '#d2c4b9' }};
+    {%- if section.settings.story_bg_image != blank -%}
+      background-image: url('{{ section.settings.story_bg_image | image_url: width: 2000 }}');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    {%- endif -%}
+    padding: 220px 60px 240px 60px;
+    position: relative;
+  }
+  .hg-designer-story-container {
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    position: relative;
+    z-index: 5;
+  }
+  /* Overlapping images container */
+  .hg-designer-story-images {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    z-index: 15;
+    margin-top: -80px;
+  }
+  .hg-story-img-back {
+    position: absolute;
+    width: 65%;
+    aspect-ratio: 1;
+    left: 0;
+    top: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+  }
+  .hg-story-img-front {
+    position: absolute;
+    width: 65%;
+    aspect-ratio: 0.85;
+    right: 5%;
+    bottom: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.18);
+    border: 6px solid {{ section.settings.story_bg_color | default: '#d2c4b9' }};
+  }
+  .hg-designer-story-images img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hg-designer-story-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: {{ section.settings.story_text_color | default: '#333333' }};
+  }
+  .hg-designer-story-subtitle {
+    color: {{ section.settings.story_text_color | default: '#333333' }};
+    opacity: 0.8;
+  }
+  .hg-designer-story-title {
+    font-size: 34px;
+    color: {{ section.settings.story_text_color | default: '#333333' }};
+    margin: 15px 0 25px 0;
+  }
+  .hg-designer-story-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: {{ section.settings.story_text_color | default: '#444444' }};
+  }
+  .hg-designer-story-text p {
+    margin-bottom: 20px;
+  }
+  .hg-designer-story-text p:first-of-type {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+    font-size: 22px !important;
+    line-height: 1.5 !important;
+    font-style: italic !important;
+    font-weight: 300 !important;
+    color: {{ section.settings.story_text_color | default: '#333333' }} !important;
+  }
+
+  /* 4. THREE COLUMN SERVICES GRID */
+  .hg-designer-services {
+    background-color: {{ section.settings.services_bg_color | default: '#f7f4f0' }};
+    padding: 120px 60px;
+    text-align: center;
+    position: relative;
+  }
+  .hg-designer-services-title {
+    font-size: 36px;
+    margin: 10px 0 60px 0;
+    color: #333333;
+  }
+  .hg-designer-services-grid {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    position: relative;
+    z-index: 15;
+    margin-bottom: -50px;
+  }
+  /* Service Card styling matching mockup */
+  .hg-service-card {
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.4s ease;
+  }
+  .hg-service-card:hover {
+    transform: translateY(-8px);
+  }
+  .hg-service-card-image {
+    width: 100%;
+    aspect-ratio: 0.78;
+    border-radius: 160px 160px 0 0;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+  }
+  .hg-service-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hg-service-card-info {
+    width: 100%;
+    background-color: transparent;
+    color: #333333;
+    padding: 15px 10px 0 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+  .hg-service-card-divider {
+    width: 60px;
+    height: 1px;
+    background-color: #ac927e;
+    margin-bottom: 20px;
+  }
+  .hg-service-card-title {
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 0 12px 0;
+    color: #5c4434;
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+  .hg-service-card-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #666666;
+    margin: 0;
+    font-style: italic;
+  }
+
+  /* 5. ABOUT THE COLLECTION SECTION */
+  .hg-designer-about-collection {
+    background-color: {{ section.settings.about_bg_color | default: '#5c4434' }};
+    {%- if section.settings.about_bg_image != blank -%}
+      background-image: url('{{ section.settings.about_bg_image | image_url: width: 2000 }}');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    {%- endif -%}
+    color: #ffffff;
+    padding: 120px 60px 240px 60px;
+    position: relative;
+    overflow: visible;
+  }
+  .hg-designer-about-container {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 5;
+  }
+  .hg-designer-about-title {
+    font-size: 34px;
+    margin: 15px 0 35px 0;
+    color: #ffffff;
+  }
+  .hg-designer-about-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    opacity: 0.9;
+  }
+  .hg-designer-about-desc p {
+    margin-bottom: 20px;
+  }
+  .hg-designer-about-desc p:first-of-type {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+    font-size: 24px !important;
+    line-height: 1.5 !important;
+    font-style: italic !important;
+    font-weight: 300 !important;
+    color: #ac927e !important;
+    margin-bottom: 30px !important;
+  }
+
+  /* 6. PRODUCTS COLLAGE GRID */
+  .hg-designer-products {
+    background-color: {{ section.settings.products_bg_color | default: '#faf6f0' }};
+    padding: 100px 60px;
+    position: relative;
+  }
+  .hg-designer-products-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .hg-designer-products-title {
+    font-size: 36px;
+    color: #333333;
+  }
+  .hg-designer-products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    max-width: 1300px;
+    margin: 0 auto 60px auto;
+  }
+
+  /* RESPONSIVE MEDIA QUERIES */
+  @media screen and (max-width: 991px) {
+    .hg-designer-hero {
+      padding: 80px 20px 100px 20px;
+      background-size: cover !important;
+      background-position: center !important;
+    }
+    .hg-designer-hero-container {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+    .hg-designer-intro {
+      padding: 60px 20px;
+    }
+    .hg-designer-intro-container {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+    .hg-intro-collage-wrapper {
+      flex-direction: column;
+      gap: 20px;
+    }
+    .hg-intro-vertical-text {
+      writing-mode: horizontal-tb;
+      transform: none;
+      white-space: normal;
+      text-align: center;
+      letter-spacing: 2px;
+      line-height: 1.4;
+    }
+    .hg-wave-divider {
+      height: 80px !important;
+    }
+    .hg-designer-story {
+      padding: 140px 20px 140px 20px;
+    }
+    .hg-designer-about-collection {
+      padding: 70px 20px 170px 20px !important;
+    }
+    .hg-designer-story-container {
+      grid-template-columns: 1fr;
+      gap: 60px;
+    }
+    .hg-designer-story-images {
+      height: 340px;
+      margin-top: 0;
+    }
+    .hg-designer-products {
+      padding: 60px 20px;
+    }
+    .hg-designer-products-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+  }
+  @media screen and (max-width: 480px) {
+    .hg-designer-products-grid {
+      grid-template-columns: 1fr;
+    }
+    .hg-designer-story-images {
+      height: 260px;
+    }
+  }
+</style>
+
+<div class="hg-designer-body">
+  
+  <!-- 1. HERO SECTION -->
+  <section class="hg-designer-hero">
+    <div class="hg-designer-hero-container">
+      <div class="hg-designer-hero-content">
+        {%- if section.settings.hero_title_1 != blank or section.settings.hero_title_1_sub != blank -%}
+          <div class="hg-hero-brand-wrap">
+            {%- if section.settings.hero_title_1 != blank -%}<div class="hg-hero-brand-main">{{ section.settings.hero_title_1 }}</div>{%- endif -%}
+            {%- if section.settings.hero_title_1_sub != blank -%}<div class="hg-hero-brand-sub">{{ section.settings.hero_title_1_sub }}</div>{%- endif -%}
+          </div>
+        {%- endif -%}
+        
+        {%- if section.settings.hero_title_1 != blank or section.settings.hero_title_2 != blank -%}
+          <div class="hg-hero-cross">×</div>
+        {%- endif -%}
+        
+        {%- if section.settings.hero_title_2 != blank or section.settings.hero_title_2_sub != blank -%}
+          <div class="hg-hero-partner-wrap">
+            {%- if section.settings.hero_title_2 != blank -%}<h1 class="hg-hero-partner-main">{{ section.settings.hero_title_2 }}</h1>{%- endif -%}
+            {%- if section.settings.hero_title_2_sub != blank -%}<div class="hg-hero-partner-sub">{{ section.settings.hero_title_2_sub }}</div>{%- endif -%}
+          </div>
+        {%- endif -%}
+        
+        <div class="hg-hero-divider">
+          <span class="hg-hero-divider-line"></span>
+          <span class="hg-hero-divider-icon">
+            {%- if section.settings.hero_icon_image != blank -%}
+              <img src="{{ section.settings.hero_icon_image | image_url: width: 60 }}" alt="The Jewellery Store London - Horatio's Garden Charity Partnership Icon" style="max-width: 32px; max-height: 32px; object-fit: contain; display: block; margin: 0 auto;">
+            {%- elsif section.settings.hero_icon_svg != blank -%}
+              {{ section.settings.hero_icon_svg }}
+            {%- else -%}
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ac927e" stroke-width="1.2">
+                <path d="M2 22C2 22 8 20 12 16C16 12 20 6 22 2C22 2 16 4 12 8C8 12 6 16 2 22Z"/>
+                <path d="M12 16L15 13M9 19L11 17M15 13L18 10M17 11L19 9"/>
+              </svg>
+            {%- endif -%}
+          </span>
+          <span class="hg-hero-divider-line"></span>
+        </div>
+        
+        {%- if section.settings.hero_tagline != blank -%}
+          <div class="hg-hero-tagline">{{ section.settings.hero_tagline }}</div>
+        {%- endif -%}
+        
+        <div class="hg-hero-descr">
+          {%- if section.settings.hero_desc != blank -%}
+            {{ section.settings.hero_desc }}
+          {%- elsif page.content != blank -%}
+            {{ page.content }}
+          {%- else -%}
+            <p>We are proud to partner with Horatio's Garden, a charity dedicated to creating and nurturing beautiful gardens in NHS spinal injury centres. Together, we help enrich the lives of those living with life-changing injuries.</p>
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="hg-designer-hero-image-pane">
+        <div class="hg-designer-hero-image-frame">
+          {%- if section.settings.hero_image != blank -%}
+            <img src="{{ section.settings.hero_image | image_url: width: 1200 }}" alt="{{ section.settings.hero_title | escape }}" loading="lazy">
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+    <!-- Bottom Wave Divider (drawn using cream color matching Intro background) -->
+    <div class="hg-wave-divider hg-wave-bottom">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,60 C480,60 960,0 1440,0 L1440,125 L0,125 Z" fill="{{ section.settings.intro_bg_color | default: '#f7f4f0' }}"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 2. INTRO SECTION -->
+  {%- if section.settings.show_intro -%}
+    <section class="hg-designer-intro">
+      <div class="hg-designer-intro-container">
+        <!-- Left: 3-Image Collage & Vertical Text matching mockup -->
+        <div class="hg-intro-collage-wrapper">
+          <div class="hg-intro-vertical-text">inner peace • serenity • hope • healing • charity • partnership</div>
+          <div class="hg-intro-collage-grid">
+            <div class="hg-intro-collage-img-1">
+              {%- if section.settings.collage_image_4 != blank -%}
+                <img src="{{ section.settings.collage_image_4 | image_url: width: 600 }}" alt="Horatio's Garden Charity Collection Jewellery Detail" loading="lazy">
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag }}
+              {%- endif -%}
+            </div>
+            <div class="hg-intro-collage-img-2">
+              {%- if section.settings.collage_image_5 != blank -%}
+                <img src="{{ section.settings.collage_image_5 | image_url: width: 600 }}" alt="Handcrafted Silver Jewellery from Horatio's Garden Collection" loading="lazy">
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag }}
+              {%- endif -%}
+            </div>
+            <div class="hg-intro-collage-img-3">
+              {%- if section.settings.collage_image_6 != blank -%}
+                <img src="{{ section.settings.collage_image_6 | image_url: width: 600 }}" alt="Gemstone Jewellery from Horatio's Garden Charity Collaboration" loading="lazy">
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag }}
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Text Content -->
+        <div class="hg-designer-intro-content">
+          <h2 class="hg-serif-heading hg-designer-intro-title">{{ section.settings.intro_title }}</h2>
+          <div class="hg-designer-intro-text">
+            {{ section.settings.intro_text }}
+          </div>
+          {%- if section.settings.intro_link_text != blank and section.settings.intro_link_url != blank -%}
+            <a href="{{ section.settings.intro_link_url }}" class="button button--secondary button--small" target="_blank" style="border-color: #333333; color: #333333; background: transparent; padding: 12px 24px;">
+              {{ section.settings.intro_link_text }}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  <!-- 3. STORY SECTION (Overlapping Images) -->
+  <section class="hg-designer-story">
+    <!-- Top Wave Divider (curves Intro background color into Story background) -->
+    <div class="hg-wave-divider hg-wave-top">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,100 C480,100 960,20 1440,20 L1440,125 L0,125 Z" fill="{{ section.settings.intro_bg_color | default: '#f7f4f0' }}"></path>
+      </svg>
+    </div>
+
+    <div class="hg-designer-story-container">
+      <!-- Left: Text Content -->
+      <div class="hg-designer-story-content">
+        <h2 class="hg-serif-heading hg-designer-story-title" style="color: #5c4434;">{{ section.settings.split_right_title }}</h2>
+        <div class="hg-designer-story-text">
+          {{ section.settings.split_right_text }}
+        </div>
+      </div>
+
+      <!-- Right: Overlapping Images -->
+      <div class="hg-designer-story-images">
+        <!-- Back overlapping image -->
+        <div class="hg-story-img-back">
+          {%- if section.settings.split_left_image != blank -%}
+            <img src="{{ section.settings.split_left_image | image_url: width: 800 }}" alt="Horatio's Garden Charity Partnership - Healing Gardens in NHS Spinal Injury Centres" loading="lazy">
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+        <!-- Front overlapping image -->
+        <div class="hg-story-img-front">
+          {%- if section.settings.split_right_image != blank -%}
+            <img src="{{ section.settings.split_right_image | image_url: width: 800 }}" alt="The Jewellery Store London Charitable Giving and Sustainability Initiative" loading="lazy">
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Wave Divider (curves About background color into Story background) -->
+    <div class="hg-wave-divider hg-wave-bottom">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,100 C480,100 960,20 1440,20 L1440,125 L0,125 Z" fill="{{ section.settings.about_bg_color | default: '#5c4434' }}"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 5. ABOUT THE COLLECTION SECTION -->
+  {%- if section.settings.collage_desc != blank -%}
+    <section class="hg-designer-intro hg-designer-about-collection" style="background-color: {{ section.settings.about_bg_color | default: '#5c4434' }}; color: #ffffff; position: relative; overflow: visible;">
+      <div class="hg-designer-intro-container" style="grid-template-columns: 1.15fr 0.85fr; position: relative; z-index: 15;">
+        
+        <!-- Left: 3-Image Collage & Vertical Text matching the page design -->
+        <div class="hg-intro-collage-wrapper">
+          <div class="hg-intro-collage-grid">
+            <div class="hg-intro-collage-img-1" style="box-shadow: 0 10px 25px rgba(0,0,0,0.15);">
+              {%- if section.settings.collage_image_1 != blank -%}
+                <img src="{{ section.settings.collage_image_1 | image_url: width: 600 }}" alt="Patients enjoying therapeutic outdoor spaces supported by Horatio's Garden Charity" loading="lazy">
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag }}
+              {%- endif -%}
+            </div>
+            <div class="hg-intro-collage-img-2" style="box-shadow: 0 15px 30px rgba(0,0,0,0.2);">
+              {%- if section.settings.collage_image_2 != blank -%}
+                <img src="{{ section.settings.collage_image_2 | image_url: width: 600 }}" alt="Therapeutic support and recovery in spinal injury centre gardens" loading="lazy">
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag }}
+              {%- endif -%}
+            </div>
+            <div class="hg-intro-collage-img-3" style="box-shadow: 0 20px 35px rgba(0,0,0,0.25);">
+              {%- if section.settings.collage_image_3 != blank -%}
+                <img src="{{ section.settings.collage_image_3 | image_url: width: 600 }}" alt="Horatio's Garden Jewellery Collection - Healing and Hope Presentation" loading="lazy">
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag }}
+              {%- endif -%}
+            </div>
+          </div>
+          <div class="hg-intro-vertical-text" style="color: #d2c4b9; opacity: 0.9;">MAISON TJS • RESTORATIVE GARDENS • GIVING BACK</div>
+        </div>
+
+        <!-- Right: Text Content -->
+        <div class="hg-designer-intro-content" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center; height: 100%;">
+          <span style="font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #d2c4b9; text-transform: uppercase; margin-bottom: 15px; display: block;">
+            {{ section.settings.collage_title | default: "ABOUT THE COLLECTION" }}
+          </span>
+          <h2 class="hg-serif-heading" style="color: #ffffff; font-size: 38px; line-height: 1.2; margin: 0 0 25px 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;">
+            Meaningful Jewellery that makes a difference
+          </h2>
+          <div style="font-family: 'Poppins', sans-serif; font-size: 15px; line-height: 1.8; color: #eae4de; font-weight: 300;">
+            {{ section.settings.collage_desc }}
+          </div>
+          {%- assign about_btn_link = section.settings.about_btn_link | default: 'https://www.horatiosgarden.org.uk/' -%}
+          {%- assign about_btn_text = section.settings.about_btn_text | default: "Visit Horatio's Garden Official Website" -%}
+          {%- if about_btn_text != blank and about_btn_link != blank -%}
+            <div class="hg-about-btn-wrapper">
+              <a href="{{ about_btn_link }}" target="_blank" rel="noopener noreferrer" class="hg-about-charity-btn" aria-label="{{ about_btn_text }}">
+                <span class="hg-about-btn-text">{{ about_btn_text }}</span>
+                <span class="hg-about-btn-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+
+      </div>
+
+      <!-- Bottom Wave Divider (curves Products background color into About background) -->
+      <div class="hg-wave-divider hg-wave-bottom">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,100 C480,100 960,20 1440,20 L1440,125 L0,125 Z" fill="{{ section.settings.products_bg_color | default: '#faf6f0' }}"></path>
+        </svg>
+      </div>
+    </section>
+    
+    <style>
+      .hg-about-btn-wrapper {
+        margin-top: 36px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .hg-about-charity-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background-color: #ffffff;
+        color: #4a3424 !important;
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        padding: 15px 32px;
+        font-family: 'Poppins', var(--text-font-family, sans-serif);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        text-decoration: none;
+        border-radius: 50px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+        transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+        cursor: pointer;
+        line-height: 1.2;
+      }
+      .hg-about-charity-btn .hg-about-btn-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background-color: rgba(74, 52, 36, 0.08);
+        color: #4a3424;
+        transition: all 0.35s ease;
+        flex-shrink: 0;
+      }
+      .hg-about-charity-btn:hover {
+        background-color: #faf7f2;
+        color: #2b1c12 !important;
+        border-color: #ffffff;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.26);
+      }
+      .hg-about-charity-btn:hover .hg-about-btn-icon {
+        background-color: #4a3424;
+        color: #ffffff;
+        transform: translate(2px, -2px);
+      }
+      .hg-about-charity-btn:active {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      }
+      @media screen and (max-width: 991px) {
+        .hg-designer-about-collection .hg-designer-intro-container {
+          grid-template-columns: 1fr !important;
+          gap: 50px !important;
+        }
+        .hg-designer-about-collection .hg-designer-intro-content {
+          text-align: center !important;
+          align-items: center !important;
+        }
+        .hg-about-btn-wrapper {
+          margin-top: 28px;
+          width: 100%;
+          justify-content: center;
+        }
+        .hg-about-charity-btn {
+          padding: 13px 24px;
+          font-size: 11px;
+          letter-spacing: 1.2px;
+          width: 100%;
+          max-width: 380px;
+        }
+      }
+    </style>
+  {%- endif -%}
+
+  <!-- 6. PRODUCTS COLLAGE GRID -->
+  {%- assign products_collection = blank -%}
+  {%- if section.settings.products_collection != blank -%}
+    {%- if section.settings.products_collection.handle != blank -%}
+      {%- assign products_collection = section.settings.products_collection -%}
+    {%- else -%}
+      {%- assign products_collection = collections[section.settings.products_collection] -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- assign show_placeholders = false -%}
+  {%- if products_collection == blank or products_collection.products.size == 0 -%}
+    {%- assign show_placeholders = true -%}
+  {%- endif -%}
+
+  <section class="hg-designer-products">
+    <div class="hg-designer-products-header">
+      <h2 class="hg-serif-heading hg-designer-products-title">
+        {{ section.settings.products_heading | default: "The Horatio's Garden Collection" }}
+      </h2>
+    </div>
+
+    <div class="hg-designer-products-grid">
+      {%- if show_placeholders -%}
+        {%- for i in (1..section.settings.products_limit) -%}
+          {%- capture placeholder_image_name -%}product-{{ forloop.index | modulo: 6 | plus: 1 }}{%- endcapture -%}
+          <div class="hg-product-collage-item">
+            {%- render 'product-item-placeholder', product_image: placeholder_image_name, reveal: false -%}
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign sorted_products = products_collection.products | sort: 'published_at' | reverse -%}
+        {%- for product in sorted_products limit: section.settings.products_limit -%}
+          <div class="hg-product-collage-item">
+            {%- render 'product-item', product: product, reveal: false -%}
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.products_btn_text != blank -%}
+      <div style="text-align: center;">
+        {%- assign collection_url = "/collections/all" -%}
+        {%- if products_collection != blank -%}
+          {%- assign collection_url = products_collection.url -%}
+        {%- endif -%}
+        <a href="{{ collection_url }}" class="button button--primary button--small" style="background-color: {{ section.settings.btn_bg_color | default: '#b8a379' }}; color: {{ section.settings.btn_text_color | default: '#ffffff' }}; border: none;">
+          {{ section.settings.products_btn_text }}
+        </a>
+      </div>
+    {%- endif -%}
+  </section>
+
+</div>
+
+{% schema %}
+{
+  "name": "Horatio's Garden Custom",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Page Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Base Background Color",
+      "default": "#faf6f0"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Base Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "header",
+      "content": "1. Hero Banner Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Right Arched Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_bg_image",
+      "label": "Hero Section Background Image"
+    },
+    {
+      "type": "color",
+      "id": "hero_bg_color",
+      "label": "Hero Section Background Color",
+      "default": "#8c725e"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero Title",
+      "default": "hope"
+    },
+    {
+      "type": "text",
+      "id": "hero_subheading",
+      "label": "Hero Subheading",
+      "default": "Charity Partnership"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_1",
+      "label": "Brand Name Main (e.g. TJS)",
+      "default": "TJS"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_1_sub",
+      "label": "Brand Name Sub (e.g. FINE JEWELRY)",
+      "default": "FINE JEWELRY"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_2",
+      "label": "Partner Name (e.g. HORATIO'S GARDEN)",
+      "default": "HORATIO'S GARDEN"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_2_sub",
+      "label": "Partner Subtitle (e.g. PARTNERSHIP)",
+      "default": "PARTNERSHIP"
+    },
+    {
+      "type": "text",
+      "id": "hero_tagline",
+      "label": "Hero Tagline",
+      "default": "BEAUTY THAT GIVES BACK"
+    },
+    {
+      "type": "richtext",
+      "id": "hero_desc",
+      "label": "Hero Description",
+      "default": "<p>We are proud to partner with Horatio's Garden, a charity dedicated to creating and nurturing beautiful gardens in NHS spinal injury centres. Together, we help enrich the lives of those living with life-changing injuries.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_icon_image",
+      "label": "Divider Icon Image (PNG/JPG)",
+      "info": "Upload a PNG or JPG file to use as the divider icon. Override settings order: Image -> SVG -> Default Leaf"
+    },
+    {
+      "type": "html",
+      "id": "hero_icon_svg",
+      "label": "Custom SVG Code for Divider Icon",
+      "info": "Paste raw SVG XML code here to override the leaf icon if no image is uploaded. (Recommended size: 24x24px)"
+    },
+    {
+      "type": "header",
+      "content": "2. Intro Section Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_intro",
+      "label": "Show Intro Section",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "intro_bg_color",
+      "label": "Intro Background Color",
+      "default": "#f7f4f0"
+    },
+    {
+      "type": "color",
+      "id": "intro_text_color",
+      "label": "Intro Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "intro_heading_color",
+      "label": "Intro Heading Color",
+      "default": "#111111"
+    },
+    {
+      "type": "text",
+      "id": "intro_subheading",
+      "label": "Intro Subheading",
+      "default": "HORATIO'S GARDEN CHARITY PARTNERSHIP"
+    },
+    {
+      "type": "text",
+      "id": "intro_title",
+      "label": "Intro Title",
+      "default": "Together we can support those affected from spinal cord injuries"
+    },
+    {
+      "type": "richtext",
+      "id": "intro_text",
+      "label": "Intro Text"
+    },
+    {
+      "type": "text",
+      "id": "intro_link_text",
+      "label": "Intro Link Text",
+      "default": "Find out more about the charity"
+    },
+    {
+      "type": "url",
+      "id": "intro_link_url",
+      "label": "Intro Link URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "collage_image_4",
+      "label": "Intro Collage Image 1 (Top Left)"
+    },
+    {
+      "type": "image_picker",
+      "id": "collage_image_5",
+      "label": "Intro Collage Image 2 (Bottom Left)"
+    },
+    {
+      "type": "image_picker",
+      "id": "collage_image_6",
+      "label": "Intro Collage Image 3 (Right Tall)"
+    },
+    {
+      "type": "header",
+      "content": "3. Story Section Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "story_bg_image",
+      "label": "Story Section Background Image"
+    },
+    {
+      "type": "color",
+      "id": "story_bg_color",
+      "label": "Story Section Background Color",
+      "default": "#d2c4b9"
+    },
+    {
+      "type": "color",
+      "id": "story_text_color",
+      "label": "Story Section Text Color",
+      "default": "#333333"
+    },
+    {
+      "type": "image_picker",
+      "id": "split_left_image",
+      "label": "Left Panel Overlapping Image (Back)"
+    },
+    {
+      "type": "image_picker",
+      "id": "split_right_image",
+      "label": "Left Panel Overlapping Image (Front)"
+    },
+    {
+      "type": "text",
+      "id": "split_right_title",
+      "label": "Right Panel Heading",
+      "default": "With Gratitude & Hope we saw a way to Give Back"
+    },
+    {
+      "type": "richtext",
+      "id": "split_right_text",
+      "label": "Right Panel Text"
+    },
+    {
+      "type": "header",
+      "content": "4. Services / Highlights Settings"
+    },
+    {
+      "type": "color",
+      "id": "services_bg_color",
+      "label": "Services Section Background",
+      "default": "#f7f4f0"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Highlight Cards Background Color",
+      "default": "#ac927e"
+    },
+    {
+      "type": "text",
+      "id": "split_left_label",
+      "label": "Highlights Section Title",
+      "default": "Why we chose this partnership"
+    },
+    {
+      "type": "image_picker",
+      "id": "collage_image_1",
+      "label": "Card 1 Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "collage_image_2",
+      "label": "Card 2 Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "collage_image_3",
+      "label": "Card 3 Image"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Primary Button Background",
+      "default": "#b8a379"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Primary Button Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "5. About Collection Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "about_bg_image",
+      "label": "About Section Background Image"
+    },
+    {
+      "type": "color",
+      "id": "about_bg_color",
+      "label": "About Section Background Color",
+      "default": "#5c4434"
+    },
+    {
+      "type": "text",
+      "id": "collage_title",
+      "label": "About Section Title",
+      "default": "ABOUT THE COLLECTION"
+    },
+    {
+      "type": "richtext",
+      "id": "collage_desc",
+      "label": "About Section Description"
+    },
+    {
+      "type": "text",
+      "id": "about_btn_text",
+      "label": "About Section Button Text",
+      "default": "Visit Horatio's Garden Official Website"
+    },
+    {
+      "type": "url",
+      "id": "about_btn_link",
+      "label": "About Section Button Link",
+      "info": "Link to Horatio's Garden charity website (defaults to https://www.horatiosgarden.org.uk/)"
+    },
+    {
+      "type": "header",
+      "content": "6. Products Collection Settings"
+    },
+    {
+      "type": "collection",
+      "id": "products_collection",
+      "label": "Products Collection"
+    },
+    {
+      "type": "text",
+      "id": "products_heading",
+      "label": "Products Grid Heading",
+      "default": "The Horatio's Garden Collection"
+    },
+    {
+      "type": "color",
+      "id": "products_bg_color",
+      "label": "Products Section Background",
+      "default": "#faf6f0"
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "label": "Max Products to Display",
+      "min": 4,
+      "max": 16,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "text",
+      "id": "products_btn_text",
+      "label": "Products View All Button Text",
+      "default": "Shop All Horatio's Garden"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Horatio's Garden Custom",
+      "category": "Charity"
+    }
+  ]
+}
+{% endschema %}

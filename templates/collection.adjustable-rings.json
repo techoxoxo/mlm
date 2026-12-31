@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_DkEFHx": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>Good jewellery should fit naturally into your life. Our Adjustable Rings collection offers flexible designs created to make choosing and wearing a ring wonderfully effortless, with silhouettes that allow for a more adaptable fit.</p><p>Explore refined bands and contemporary open designs across versatile finishes, with pieces that can be styled individually or incorporated into a layered ring look. Their adaptable nature makes them an especially thoughtful choice when you want beautiful jewellery without the guesswork of a fixed size.</p><p>Wear them across different fingers, pair them with your existing favourites or change the way you style them from one day to the next. Adjustable rings offer freedom without compromising on the considered details that make a piece feel special.</p><p>Discover the collection and find a design that works around you. Easy to style, personal in feel, and made for everyday versatility, these are rings created with freedom of wear in mind.</p><p>Find your fit. Style it your way.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_DkEFHx"
+  ]
+}

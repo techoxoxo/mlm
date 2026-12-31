@@ -1,0 +1,38 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "happy_customers": {
+      "type": "happy-customers-page",
+      "settings": {}
+    },
+    "newsletter_split": {
+      "type": "newsletter-split",
+      "settings": {
+        "video_url": "https://www.youtube.com/watch?v=YgNUiSbJkK4",
+        "title": "<span class=\"ns-sans\">An invitation</span> <em class=\"ns-serif\">to our</em><br><em class=\"ns-serif\">concious</em> <span class=\"ns-sans\">community</span>",
+        "text": "Hello—I’m Nidhi. Welcome to a more intentional way of wearingjewelry. Join our family-led journey and enjoy 10% off your first piece of conscious, London-designed luxury.",
+        "email_placeholder": "Enter Your Email",
+        "footer_text": "No Spam, only quality articles to help you be more radient. You can opt out anytime.",
+        "overlay_color": "#e6dfd8",
+        "overlay_opacity": 60,
+        "card_bg_color": "#333230",
+        "text_color": "#ffffff",
+        "subtext_color": "#a8a8a8",
+        "btn_bg_color": "#8c8c8c",
+        "btn_text_color": "#1a1a1a"
+      }
+    }
+  },
+  "order": [
+    "happy_customers",
+    "newsletter_split"
+  ]
+}

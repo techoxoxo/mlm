@@ -1,0 +1,110 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "gifts-details-category",
+      "blocks": {
+        "hero_column_j3Hgkr": {
+          "type": "hero_column",
+          "settings": {
+            "collection": "gifts-for-her",
+            "title": "Gifts for Her",
+            "link": ""
+          }
+        },
+        "hero_column_kk7EHf": {
+          "type": "hero_column",
+          "settings": {
+            "collection": "birthstone-sets",
+            "title": "Birthstone",
+            "link": ""
+          }
+        },
+        "hero_column_J9cki8": {
+          "type": "hero_column",
+          "settings": {
+            "collection": "most-gifted",
+            "image": "shopify://shop_images/Gemini_Generated_Image_o792r8o792r8o792.png",
+            "title": "Most Gifted",
+            "link": ""
+          }
+        },
+        "hero_column_GDYh3G": {
+          "type": "hero_column",
+          "settings": {
+            "collection": "horatios-garden-collection",
+            "title": "Meaningful Gifts",
+            "link": ""
+          }
+        },
+        "hero_column_gifts_him": {
+          "type": "hero_column",
+          "settings": {
+            "collection": "gifts-for-him",
+            "title": "The Shared Wardrobe",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "hero_column_j3Hgkr",
+        "hero_column_kk7EHf",
+        "hero_column_J9cki8",
+        "hero_column_GDYh3G",
+        "hero_column_gifts_him"
+      ],
+      "settings": {
+        "collection": "most-gifted",
+        "meta_tag": "Curated Selection",
+        "title": "",
+        "description": "",
+        "products_count": 48,
+        "show_sort_by": true,
+        "show_filters": true,
+        "show_filter_group_name": false,
+        "show_color_swatch": true,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "bg_color": "#e6dfd8",
+        "text_color": "#111111",
+        "heading_color": "#111111",
+        "accent_color": "#ba9806",
+        "hero_text_color": "#ffffff",
+        "promotion_position": "in_grid",
+        "promotion_grid_index": 4,
+        "promotion_height": "medium"
+      }
+    },
+    "rich_text_seo": {
+      "type": "rich-text",
+      "name": "SEO Description",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<h3>For Her, In Every Kind of Moment</h3><p>Finding jewellery for her should feel exciting, not overwhelming. Our Gifts for Her collection brings together pieces for the women in your life, from the person who loves understated elegance to the one who is always looking for her next statement piece.</p><p>Whether you are celebrating your partner, mother, sister, daughter, best friend or simply treating someone who deserves a little something beautiful, discover jewellery selected to suit different personalities, occasions and styles.</p><p>Choose something delicate for everyday wear, a considered piece to mark a milestone or a design that feels a little more unexpected. The collection is made to make gifting personal, giving you plenty of ways to match the jewellery to the woman you know.</p><p>And when you are not quite sure what she would choose for herself? Start with something effortlessly wearable. Jewellery that slips naturally into her existing wardrobe can become the piece she reaches for without thinking\u2014and sometimes those are the gifts that mean the most.</p><p>Take your time, explore the collection and find something that feels unmistakably hers.</p><p>Because the best jewellery feels like it was chosen just for her.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_seo"
+  ]
+}

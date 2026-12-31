@@ -1,0 +1,208 @@
+<!-- Updated stacked 3-layer slider with BOOK STACK EFFECT -->
+<section class="our-collections-wrapper">
+  <div class="collections-heading">
+    <h2>{{ section.settings.heading }}</h2>
+  </div>
+
+  <div class="swiper stackedSwiper">
+    <div class="swiper-wrapper">
+
+      {% for block in section.blocks %}
+      <div class="swiper-slide stacked-slide">
+
+        {% if block.settings.image %}
+          <img src="{{ block.settings.image | img_url: '900x' }}" alt="{{ block.settings.title }}" />
+        {% endif %}
+
+        <div class="collection-info">
+          <h3>{{ block.settings.title }}</h3>
+          {% if block.settings.link %}
+          <a href="{{ block.settings.link }}" class="explore-btn">Explore</a>
+          {% endif %}
+        </div>
+
+      </div>
+      {% endfor %}
+
+    </div>
+
+    <div class="stacked-arrows">
+  <div class="swiper-button-prev custom-arrow">‹</div>
+  <div class="swiper-button-next custom-arrow">›</div>
+</div>
+
+
+    {% comment %} <div class="swiper-pagination"></div> {% endcomment %}
+  </div>
+</section>
+
+<style>
+/* -------------------------------- */
+/* Reduce the large gap on the left */
+/* -------------------------------- */
+.our-collections-wrapper {
+  display: flex;
+  gap: 40px; /* reduced from 60px */
+  align-items: center;
+  padding: 40px 5%; /* reduced padding */
+}
+
+.collections-heading h2 {
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+/* Swiper container */
+.stackedSwiper {
+  width: 70%;
+  position: relative;
+}
+
+/* Slides */
+.stacked-slide {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.4s ease-in-out;
+}
+
+.stacked-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* BOOK STACK EFFECT */
+.stacked-slide:nth-child(1) {
+  width: 350px !important;
+  height: 420px !important;
+  z-index: 3;
+}
+
+.stacked-slide:nth-child(2) {
+  width: 300px !important;
+  height: 360px !important;
+  z-index: 2;
+  transform: translateY(35px);
+  opacity: 0.92;
+}
+
+.stacked-slide:nth-child(3) {
+  width: 250px !important;
+  height: 300px !important;
+  z-index: 1;
+  transform: translateY(70px);
+  opacity: 0.85;
+}
+
+/* center slides */
+.stackedSwiper .swiper-slide {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Text overlay */
+.collection-info {
+  position: absolute;
+  bottom: 30px;
+  left: 25px;
+  color: white;
+}
+
+.collection-info h3 {
+  font-family: var(--font-heading-family) !important;
+  font-weight: var(--font-heading-weight);
+  font-size: 26px;
+}
+
+/* Explore button */
+.explore-btn {
+  font-family: var(--font-body-family) !important;
+  font-weight: var(--font-body-weight);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #D2A679;
+  text-decoration: none;
+}
+
+
+.custom-arrow {
+  font-size: 42px;
+  font-weight: 300;
+  color: #b59b84;
+  cursor: pointer;
+  user-select: none;
+  transition: 0.2s ease-in-out;
+}
+
+.custom-arrow:hover {
+  color: #8a6f58;
+  transform: scale(1.1);
+}
+
+{% comment %} /* Pagination dots */
+.swiper-pagination-bullet {
+  background: #c7b4a3;
+  opacity: 0.5;
+} {% endcomment %}
+
+.swiper-pagination-bullet-active {
+  opacity: 1;
+  /* Force all slides to center so arrow movement works */
+.stackedSwiper .swiper-slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+}
+</style>
+<script>
+var swiper = new Swiper('.stackedSwiper', {
+  slidesPerView: 1,        // move one slide per click
+  centeredSlides: true,
+  loop: true,
+  allowTouchMove: true,
+  speed: 600,
+
+  navigation: {
+    nextEl: '.swiper-button-next',
+    prevEl: '.swiper-button-prev',
+  },
+
+  pagination: {
+    el: '.swiper-pagination',
+    clickable: true,
+  },
+});
+</script>
+{% schema %}
+{
+  "name": "Stacked Collection Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our Collections"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Collection Name" }
+      ]
+    }
+  ],
+  "max_blocks": 15,
+  "presets": [
+    { "name": "Stacked Collection Slider" }
+  ]
+}
+{% endschema %}

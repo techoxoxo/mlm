@@ -1,0 +1,640 @@
+{%- comment -%}
+------------------------------------------------------------------------------------------------------------------------
+NOTE TO DEVELOPERS: welcome to Focal theme! We hope that you will enjoy editing this theme as much as we did for
+  developing it. We have put a lot of work to make this theme as developer friendly as possible by offering you
+  hooks to integrate into critical parts of the theme. You will find the complete technical documentation (including
+  all events, dependencies...) in the "custom.js" file, located in the Assets folder.
+------------------------------------------------------------------------------------------------------------------------
+{%- endcomment -%}
+
+<!doctype html>
+
+{%- assign direction = 'ltr' -%}
+{%- case request.locale.iso_code -%}
+  {%- when 'ar' or 'arc' or 'dv' or 'fa' or 'ha' or 'he' or 'kwh' or 'ks' or 'ku' or 'ps' or 'ur' or 'yi' -%}
+    {%- assign direction = 'rtl' -%}
+{%- endcase -%}
+
+<html class="no-js" lang="{{ request.locale.iso_code }}" dir="{{ direction }}">
+  <head>
+	<!-- Added by AVADA SEO Suite -->
+	{% include 'avada-seo' %}
+	<!-- /Added by AVADA SEO Suite -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="{{ settings.header_background }}">
+    <meta name="business-profile-verification" content="RIDEF0wLTviLWFs5QZ_TLzK1mwd8thPi5CcEtE8XRfs">
+
+    <script>
+      (function() {
+        var p = window.location.pathname.replace(/\/+$/, '');
+        if (p === '/collections/gold-vermeil-1') {
+          try {
+            window.history.replaceState(null, '', '/collections/gold-vermeil-findings' + window.location.search + window.location.hash);
+          } catch(e) {}
+        }
+        if (p === '/collections/925-sterling-silver') {
+          try {
+            window.history.replaceState(null, '', '/collections/sterling-silver-findings' + window.location.search + window.location.hash);
+          } catch(e) {}
+        }
+        if (p === '/pages/gold-vermeil-findings') {
+          window.location.replace('/pages/gold-vermeil' + window.location.search + window.location.hash);
+          return;
+        }
+        if (p === '/pages/sterling-silver-findings') {
+          window.location.replace('/pages/sterling-silver' + window.location.search + window.location.hash);
+          return;
+        }
+        if (p === '/collections/birthstone-jewellery') {
+          window.location.replace('/pages/birthstone-jewellery' + window.location.search + window.location.hash);
+          return;
+        }
+
+        // Auto sort collection listings by latest products (created-descending) if no sort_by is specified
+        if (p.indexOf('/collections/') === 0 && p.length > 13 && p.indexOf('/products/') === -1) {
+          var search = window.location.search;
+          if (search.indexOf('sort_by=') === -1) {
+            var targetUrl = new URL(window.location.href);
+            targetUrl.searchParams.set('sort_by', 'created-descending');
+            window.location.replace(targetUrl.toString());
+            return;
+          }
+        }
+
+        function appendSortToCollectionHref(href) {
+          if (!href || href.indexOf('sort_by=') !== -1 || href.indexOf('/products/') !== -1) {
+            return href;
+          }
+          if (href.indexOf('/collections/') === 0 || (href.indexOf('http') === 0 && href.indexOf(window.location.host + '/collections/') !== -1)) {
+            var pathOnly = href.split('?')[0].split('#')[0].replace(/\/+$/, '');
+            if (pathOnly !== '/collections' && pathOnly.indexOf('/collections/') === 0 && pathOnly.length > 13) {
+              var hashParts = href.split('#');
+              var mainPart = hashParts[0];
+              var hash = hashParts[1] ? ('#' + hashParts[1]) : '';
+              var sep = mainPart.indexOf('?') === -1 ? '?' : '&';
+              return mainPart + sep + 'sort_by=created-descending' + hash;
+            }
+          }
+          return href;
+        }
+
+        function enhanceCollectionLinks() {
+          var links = document.querySelectorAll('a[href*="/collections/"]');
+          for (var i = 0; i < links.length; i++) {
+            var a = links[i];
+            var href = a.getAttribute('href');
+            var newHref = appendSortToCollectionHref(href);
+            if (newHref !== href) {
+              a.setAttribute('href', newHref);
+            }
+          }
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', enhanceCollectionLinks);
+        } else {
+          enhanceCollectionLinks();
+        }
+        document.addEventListener('shopify:section:load', enhanceCollectionLinks);
+
+        document.addEventListener('click', function(e) {
+          var a = e.target.closest('a[href]');
+          if (!a) return;
+          var href = a.getAttribute('href');
+          if (!href) return;
+
+          if (href.indexOf('/pages/gold-vermeil-findings') !== -1) {
+            e.preventDefault();
+            window.location.href = href.replace('/pages/gold-vermeil-findings', '/pages/gold-vermeil');
+            return;
+          } else if (href.indexOf('/pages/sterling-silver-findings') !== -1) {
+            e.preventDefault();
+            window.location.href = href.replace('/pages/sterling-silver-findings', '/pages/sterling-silver');
+            return;
+          } else if (href.indexOf('/collections/gold-vermeil-findings') !== -1) {
+            e.preventDefault();
+            var target = href.replace('/collections/gold-vermeil-findings', '/collections/gold-vermeil-1');
+            window.location.href = appendSortToCollectionHref(target);
+            return;
+          } else if (href.indexOf('/collections/sterling-silver-findings') !== -1) {
+            e.preventDefault();
+            var target = href.replace('/collections/sterling-silver-findings', '/collections/925-sterling-silver');
+            window.location.href = appendSortToCollectionHref(target);
+            return;
+          } else if (href.indexOf('/collections/birthstone-jewellery') !== -1) {
+            e.preventDefault();
+            window.location.href = href.replace('/collections/birthstone-jewellery', '/pages/birthstone-jewellery');
+            return;
+          }
+
+          var newHref = appendSortToCollectionHref(href);
+          if (newHref !== href) {
+            a.setAttribute('href', newHref);
+          }
+        }, true);
+      })();
+    </script>
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NPDLZGHM');</script>
+<!-- End Google Tag Manager -->
+
+    {%- assign seo_title = avada_seo_meta_title | strip | default: page_title -%}
+    {%- assign seo_description = avada_seo_meta_description | strip | default: page_description -%}
+
+    <title>
+      {% if seo_title == blank %}
+        {{ shop.name }}
+      {% else %}
+        {{ seo_title }}
+      {% if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif %}
+      {% unless template contains 'index' %} | The Jewellery Store London {% endunless %}
+    {% endif %}
+    </title>
+
+    {%- if seo_description != blank -%}
+        <meta name="description" content="{{ seo_description | escape }} ">
+    {%- endif -%}
+
+    {%- assign custom_canonical = canonical_url | replace: '/pages/gold-vermeil-findings', '/pages/gold-vermeil' | replace: '/pages/sterling-silver-findings', '/pages/sterling-silver' | replace: '/collections/gold-vermeil-1', '/collections/gold-vermeil-findings' | replace: '/collections/925-sterling-silver', '/collections/sterling-silver-findings' -%}
+    <link rel="canonical" href="{{ custom_canonical }}">
+
+    {%- if shop.published_locales.size > 1 -%}
+      {%- assign current_path = request.path | remove: request.locale.root_url -%}
+      {%- for locale in shop.published_locales -%}
+        <link rel="alternate" hreflang="{{ locale.iso_code }}" href="{{ request.origin }}{{ locale.root_url }}{{ current_path }}">
+      {%- endfor -%}
+      <link rel="alternate" hreflang="x-default" href="{{ request.origin }}{{ shop.published_locales.first.root_url }}{{ current_path }}">
+    {%- endif -%}
+
+    {%- if settings.favicon -%}
+      <link rel="shortcut icon" href="{{ settings.favicon | image_url: width: 96 }}" type="image/png">
+    {%- endif -%}
+
+    {%- if template.name == 'index' -%}
+      <!-- Swiper CSS (non-blocking; only index sliders need it) -->
+      <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'">
+      <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"></noscript>
+      <!-- Swiper JS -->
+      <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    {%- endif -%}
+
+    {%- comment -%}Few prefech to increase performance on commonly used third-parties{%- endcomment -%}
+    <link rel="preconnect" href="https://cdn.shopify.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://productreviews.shopifycdn.com">
+    <link rel="dns-prefetch" href="https://www.google-analytics.com">
+
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"></noscript>
+
+    {%- unless settings.heading_font.system? and settings.text_font.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+
+    {%- comment -%}Preload important resources{%- endcomment -%}
+    <link rel="preload" as="style" href="{{ 'theme.css' | asset_url }}">
+    <link rel="preload" as="script" href="{{ 'vendor.min.js' | asset_url }}">
+    <link rel="preload" as="script" href="{{ 'theme.js' | asset_url }}">
+
+    {%- if request.page_type == 'product' -%}
+      <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+      <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    {%- endif -%}
+    {%- comment -%}
+      IMPLEMENTATION NOTE: for improving performance, Focal tries to preload images on known pages (such as blog page,
+      product or collection pages). In order to keep a main JS file size minimal, the theme also lazyloads non-essential
+      libraries (such as PhotoSwipe or Flickity) and only loads them on demand.
+    {%- endcomment -%}
+    {%- if request.page_type == 'product' -%}
+      {%- assign selected_media = product.selected_variant.featured_media | default: product.featured_media -%}
+
+      <link rel="preload" as="fetch" href="{{ product.url }}.js" crossorigin>
+
+      {%- if selected_media != blank -%}
+        <link rel="preload" as="image" href="{{ selected_media | image_url: width: 600 }}" imagesrcset="{{ selected_media | image_url: width: 400 }} 400w, {{ selected_media | image_url: width: 600 }} 600w, {{ selected_media | image_url: width: 800 }} 800w, {{ selected_media | image_url: width: 1000 }} 1000w" imagesizes="(max-width: 740px) 100vw, 600px">
+      {%- endif -%}
+
+      {%- if product.media.size > 1 -%}
+        <link rel="preload" as="script" href="{{ 'flickity.js' | asset_url }}">
+      {%- endif -%}
+    {%- elsif request.page_type == 'collection' and collection.products.size > 0 -%}
+      {%- assign first_product_image = collection.products.first.featured_media -%}
+      {%- if first_product_image != blank -%}
+        <link rel="preload" as="image" href="{{ first_product_image | image_url: width: 400 }}" imagesrcset="{{ first_product_image | image_url: width: 300 }} 300w, {{ first_product_image | image_url: width: 400 }} 400w, {{ first_product_image | image_url: width: 500 }} 500w, {{ first_product_image | image_url: width: 600 }} 600w" imagesizes="(max-width: 740px) calc(50vw - 20px), 400px">
+      {%- endif -%}
+    {%- endif -%}
+
+    {% render 'social-meta-tags' %}
+    {% render 'microdata-schema' %}
+    {% render 'css-variables', direction: direction %}
+    {% render 'js-variables', direction: direction %}
+
+    <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+
+    <script src="{{ 'vendor.min.js' | asset_url }}" defer></script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    {% comment %} <script src="{{ 'custom.js' | asset_url }}" defer></script> {% endcomment %}
+
+    <script>
+      window.jdgmSettings = window.jdgmSettings || {};
+      window.jdgmSettings.default_sort_method = 'most-recent';
+      window.jdgmSettings.all_reviews_widget_v2025_default_sort_method = 'most-recent';
+    </script>
+
+    {{ content_for_header }}
+    <style>
+      .mega-menu__columns-wrapper.hide_for_Jewellery.Sets {
+    width: 100%;
+}
+      .mega-menu {
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: 100vw !important;
+        max-width: 100vw !important;
+      }
+      a.header__linklist-link.link--animated:hover, li.linklist__item:hover, span.mega-menu__title.heading.heading--small:hover {
+    color: #b8a379;
+}
+      .header__linklist-item .mega-menu a[href*="/collections/earrings"], .header__linklist-item .mega-menu a[href*="/collections/rings"] , .header__linklist-item .mega-menu a[href*="/collections/necklaces"] , .header__linklist-item .mega-menu a[href*="/collections/all-bracelets-and-bangles"] , .header__linklist-item .mega-menu a[href*="/collections/all-jewellery"]  {
+        font-weight:bold;
+      }
+      /* Shop By Metals Mega Menu */
+      .mega-menu--shop-by-metals {
+        background-color: #e6dfd8 !important;
+        border-top: none !important;
+        border-bottom: none !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04) !important;
+      }
+      .mega-menu--shop-by-metals .container {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        max-width: 100% !important;
+      }
+      .mega-menu--shop-by-metals .shop-by-metals__inner {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 50px !important;
+        padding-top: 24px !important;
+        padding-bottom: 24px !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      @media screen and (min-width: 1200px) {
+        .mega-menu--shop-by-metals .shop-by-metals__inner {
+          gap: 70px !important;
+          padding-top: 28px !important;
+          padding-bottom: 28px !important;
+        }
+      }
+      .mega-menu--shop-by-metals .shop-by-metals__column {
+        margin: 0 !important;
+        padding: 0 !important;
+        flex: 0 0 auto !important;
+        text-align: center !important;
+      }
+      .mega-menu--shop-by-metals .shop-by-metals__link {
+        font-family: var(--text-font-family, 'Poppins', sans-serif) !important;
+        font-size: 13.5px !important;
+        font-weight: 600 !important;
+        letter-spacing: 1.5px !important;
+        text-transform: uppercase !important;
+        color: #2a2622 !important;
+        text-decoration: none !important;
+        display: inline-block !important;
+        padding: 6px 12px !important;
+        position: relative !important;
+        transition: color 0.25s ease, opacity 0.25s ease, transform 0.25s ease !important;
+      }
+      .mega-menu--shop-by-metals .shop-by-metals__link:hover {
+        color: #b8a379 !important;
+        transform: translateY(-1px) !important;
+      }
+      @media screen and (min-width: 1200px) {
+    .mega-menu__image-push:only-child {
+        width: 501px;
+    }
+}
+      @media screen and (max-width: 740px) {
+    .multi-column__inner--scroller {
+        grid-auto-columns: 30vw;
+    }
+}
+span.jdgm-carousel-number-of-reviews.jdgm-carousel-number-of-reviews--verified svg {
+    display: none !important;
+}
+ a#tjs_Just\ In {
+    font-weight: bold;
+}
+a#tjs_Pendant\ Bails {
+    font-weight: bold;
+}
+
+/* TJS Redesign CSS */
+store-header:not([data-scrolled="true"]) {
+  background-color: #e6dfd8 !important; /* Beige background */
+  border-bottom: none !important;
+}
+.header {
+  background-color: transparent !important;
+  border-bottom: none !important;
+}
+.header__logo-text {
+  font-family: 'Italiana', serif !important;
+  font-size: 42px !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase;
+  color: #333 !important;
+}
+.header__bottom-navigation .header__linklist-link {
+  font-family: 'Poppins', sans-serif !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.5px !important;
+  font-size: 13px !important;
+  color: #333 !important;
+}
+.header__bottom-navigation .header__linklist-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.header__icon-wrapper svg {
+  color: #333 !important;
+}
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+    </style>
+    <!-- Google Fonts for Luxury Aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Italiana&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet"></noscript>
+    
+    {%- if template.name == 'index' or template.name == 'product' -%}
+      <!-- GSAP for Smooth Scroll Effects -->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    {%- endif -%}
+
+    {%- comment -%}Christmas Edit dedicated page router and URL synchronizer{%- endcomment -%}
+    {%- if request.page_type == '404' -%}
+      <script>
+        (function() {
+          var p = window.location.pathname.replace(/\/+$/, '');
+          if (p === '/pages/christmas' || p.indexOf('/pages/christmas') !== -1) {
+            window.location.replace('/pages/holiday-gift-guide?view=christmas');
+          }
+        })();
+      </script>
+    {%- endif -%}
+    <script>
+      (function() {
+        if (window.location.search && window.location.search.indexOf('view=christmas') !== -1 && window.history && window.history.replaceState) {
+          window.history.replaceState(null, document.title, '/pages/christmas');
+        }
+      })();
+    </script>
+  {% render 'wsg-custom' %}
+</head>
+
+  {%- assign feature_classes = '' -%}
+
+  {%- if settings.show_image_zoom -%}
+    {% assign feature_classes = feature_classes | append: ' features--image-zoom' %}
+  {%- endif -%}
+
+  <body class="no-focus-outline {{ feature_classes }} template-{{ template.name | handle }} {% if template.suffix %}template-suffix-{{ template.suffix | handle }}{% endif %}" data-instant-allow-query-string>
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NPDLZGHM"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+    {%- comment -%}Common SVG definitions that we are re-using in several places{%- endcomment -%}
+    <svg class="visually-hidden">
+      <linearGradient id="rating-star-gradient-half">
+        <stop offset="50%" stop-color="rgb(var(--product-star-rating))" />
+        <stop offset="50%" stop-color="rgb(var(--product-star-rating))" stop-opacity="0.4" />
+      </linearGradient>
+    </svg>
+
+    <a href="#main" class="visually-hidden skip-to-content">{{ 'general.accessibility.skip_to_content' | t }}</a>
+    <loading-bar class="loading-bar"></loading-bar>
+
+    {%- render 'christmas-theme-overlay' -%}
+
+    {%- if request.page_type != 'gift_card' and request.page_type != 'password' -%}
+      {%- sections 'header-group' -%}
+      {%- sections 'overlay-group' -%}
+
+      {%- unless settings.cart_type == 'page' or request.page_type == 'cart' -%}
+        {%- section 'mini-cart' -%}
+      {%- endunless -%}
+    {%- endif -%}
+
+    <div id="main" role="main" class="anchor">
+   
+      {%- if request.page_type == 'collection' or request.page_type == 'search' -%}
+        {%- assign active_filters_count = 0 -%}
+
+        {%- if request.page_type == 'collection' -%}
+          {%- assign filters = collection.filters -%}
+        {%- else -%}
+          {%- assign filters = search.filters -%}
+        {%- endif -%}
+
+        {%- for filter in filters -%}
+          {%- if filter.type == 'list' -%}
+            {%- assign active_filters_count = active_filters_count | plus: filter.active_values.size -%}
+          {%- elsif filter.type == 'price_range' and filter.min_value.value or filter.max_value.value -%}
+            {%- assign active_filters_count = active_filters_count | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- assign is_toolbar_collapsed = false -%}
+
+        {%- if request.page_type == 'search' and search.results.first.object_type != 'product' and search.results_count > 0 -%}
+          {%- assign is_toolbar_collapsed = true -%}
+        {%- endif -%}
+
+        <div id="mobile-facet-toolbar" class="mobile-toolbar {% if is_toolbar_collapsed %}is-collapsed{% endif %} hidden-lap-and-up">
+          <button is="toggle-button" class="mobile-toolbar__item mobile-toolbar__item--filters {% if active_filters_count > 0 %}has-filters{% endif %}" aria-expanded="false" aria-controls="facet-filters" style="display: none">
+            {%- render 'icon' with 'filters' -%}
+            <span class="mobile-toolbar__item-label">{{- 'collection.general.filters' | t -}}</span>
+          </button>
+
+          <button is="toggle-button" class="mobile-toolbar__item mobile-toolbar__item--sort" aria-expanded="false" aria-controls="sort-by-popover" style="display: none">
+            <span class="mobile-toolbar__item-label">{{- 'collection.general.sort_by' | t -}}</span>
+            {%- render 'icon' with 'chevron' -%}
+          </button>
+        </div>
+      {%- endif -%}
+
+      {{ content_for_layout }}
+    </div>
+
+    {%- if request.page_type != 'gift_card' and request.page_type != 'password' -%}
+      {%- sections 'footer-group' -%}
+    {%- endif -%}
+{% render 'sticky-discount-banner-integrated' %}
+<script>
+(function () {
+  function reorderJudgeMeHeader() {
+    const header = document.querySelector('.jm-review-widget__header.jm-review-widget-header');
+    const summary = document.querySelector('.jm-review-widget-header__summary-section');
+    const titleRating = document.querySelector('.jm-review-widget-header__title-and-rating');
+    const mainContent = document.querySelector('.jm-review-widget-header__main-content');
+    const medals = document.querySelector('.jm-medals');
+
+    if (!header || !summary || !titleRating || !mainContent || !medals) return false;
+
+    if (summary.firstElementChild !== titleRating) {
+      summary.prepend(titleRating);
+    }
+
+    if (mainContent.nextElementSibling !== medals) {
+      header.insertBefore(medals, mainContent.nextSibling);
+    }
+    return true;
+  }
+
+  function initJudgeMeReorder() {
+    const targetNode = document.querySelector('.jdgm-all-reviews-page, .jdgm-rev-widg, #judgeme_product_reviews');
+    if (!targetNode) return;
+    if (reorderJudgeMeHeader()) return;
+
+    const observer = new MutationObserver((mutations, obs) => {
+      if (reorderJudgeMeHeader()) {
+        obs.disconnect();
+      }
+    });
+
+    observer.observe(targetNode, {
+      childList: true,
+      subtree: true
+    });
+
+    setTimeout(() => {
+      reorderJudgeMeHeader();
+      observer.disconnect();
+    }, 2000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initJudgeMeReorder);
+  } else {
+    initJudgeMeReorder();
+  }
+
+  window.addEventListener('load', reorderJudgeMeHeader);
+})();
+</script>
+<!-- D2C Tracking Pixel -->
+<script>
+  window.__TRACKING_CONFIG__ = {
+    enableTracking: true,
+    enableLogs: true,
+    serverUrl: 'https://api.growthoas.com',
+    apiEndpoint: '/api/track'
+  };
+</script>
+<script src="{{ 'tracking-pixel.js' | asset_url }}" defer></script>
+<script src="https://api.goaffpro.com/loader.js?shop=thejewellerystorelondon1.myshopify.com" defer></script>
+{% render 'judgeme-custom-styles' %}
+    {%- section 'quick-links-drawer' -%}
+
+    <!-- Dynamic UI Enhancements (Modals & Metal Swatches) -->
+    <script>
+    (function() {
+
+      // Hoist Quick Buy Modals to document.body to break free from section stacking contexts
+      function hoistQuickBuyModals() {
+        document.querySelectorAll('quick-buy-drawer, quick-buy-popover').forEach(el => {
+          if (el.parentNode && el.parentNode !== document.body) {
+            document.body.appendChild(el);
+          }
+        });
+      }
+
+      function formatMetalSwatches() {
+        document.querySelectorAll('.block-swatch, .color-swatch, .variant-swatch').forEach(swatch => {
+          const input = swatch.querySelector('input');
+          const label = swatch.querySelector('label, a');
+          const textContent = ((input ? (input.value || input.getAttribute('aria-label') || '') : '') + ' ' + (label ? (label.getAttribute('for') || '') + ' ' + label.textContent : '')).toLowerCase();
+
+          if (textContent.includes('gold') || textContent.includes('silver')) {
+            swatch.classList.add('is-metal-swatch-item');
+            swatch.style.width = '26px';
+            swatch.style.height = '26px';
+            swatch.style.minWidth = '26px';
+            swatch.style.minHeight = '26px';
+            swatch.style.borderRadius = '50%';
+            swatch.style.border = '1px solid #b0b0b0';
+            swatch.style.background = '#ffffff';
+            swatch.style.padding = '2px';
+            swatch.style.margin = '0 8px 0 0';
+            swatch.style.display = 'inline-flex';
+            swatch.style.alignItems = 'center';
+            swatch.style.justifyContent = 'center';
+
+            const item = swatch.querySelector('.block-swatch__item, .color-swatch__item, .variant-swatch__item') || label;
+            if (item) {
+              item.style.width = '20px';
+              item.style.height = '20px';
+              item.style.minWidth = '20px';
+              item.style.minHeight = '20px';
+              item.style.borderRadius = '50%';
+              item.style.border = 'none';
+              item.style.fontSize = '0';
+              item.style.color = 'transparent';
+              item.style.backgroundImage = 'none';
+              item.style.margin = '0';
+              item.style.padding = '0';
+
+              if (textContent.includes('gold')) {
+                item.style.background = 'linear-gradient(135deg, #f3d478 0%, #c49a37 100%)';
+              } else if (textContent.includes('silver')) {
+                item.style.background = 'linear-gradient(135deg, #f5f5f5 0%, #b0b0b0 100%)';
+              }
+            }
+          }
+        });
+      }
+
+      let enhancementTimeout;
+      function initDynamicEnhancements() {
+        hoistQuickBuyModals();
+        formatMetalSwatches();
+      }
+
+      function debouncedEnhancements() {
+        if (enhancementTimeout) clearTimeout(enhancementTimeout);
+        enhancementTimeout = setTimeout(initDynamicEnhancements, 150);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initDynamicEnhancements);
+      } else {
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(initDynamicEnhancements, { timeout: 1000 });
+        } else {
+          initDynamicEnhancements();
+        }
+      }
+
+      document.addEventListener('shopify:section:load', debouncedEnhancements);
+      document.addEventListener('variant:changed', debouncedEnhancements);
+    })();
+    </script>
+  </body>
+</html>

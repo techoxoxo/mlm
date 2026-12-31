@@ -1,0 +1,73 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": false,
+        "section_height": "small",
+        "text_width": "fill",
+        "background": "rgba(0,0,0,0)",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "info_bg_color": "rgba(0,0,0,0)",
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "quick_links": "",
+        "show_subcategory": true,
+        "subcategory_align": "center",
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_grid_index": 4,
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_dNKD6Y": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>True vitality begins within. It is found in clarity, confidence and the quiet balance we carry into each day. Inspired by ancient symbolism and modern minimalism, the Vitality Collection was designed to celebrate that inner strength through jewellery with intention.</p><p>Each piece incorporates carefully selected gemstones associated with balance, resilience and positive energy, creating jewellery that serves as both a beautiful accessory and a meaningful daily reminder. Elegant necklaces, delicate bracelets, refined rings and understated earrings are crafted to complement every aspect of contemporary life while carrying a deeper personal significance.</p><p>Designed in London and handcrafted using responsibly sourced materials, the collection reflects our belief that luxury should support wellbeing as much as style. Clean lines, timeless silhouettes and thoughtful craftsmanship ensure every piece remains effortlessly wearable while holding lasting emotional value.</p><p>Whether chosen as a personal talisman, a meaningful gift or a daily symbol of growth, the Vitality Collection celebrates jewellery that becomes part of your own journey.</p><p>Because the most powerful kind of beauty begins with the confidence you carry within yourself.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_dNKD6Y"
+  ]
+}

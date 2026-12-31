@@ -1,0 +1,740 @@
+<style>
+/* ==========================================================================
+   EXACT TARGET DESIGN FOR PRODUCT DETAIL PAGE REVIEWS (1:1 Match)
+   ========================================================================== */
+
+/* 1. SECTION CONTAINER */
+.pdp-item-reviews-section,
+.pdp-reviews-custom-section,
+body.template-product #judgeme_product_reviews:not(.pdp-item-reviews-section *):not(.pdp-reviews-custom-section *),
+body.template-product .jdgm-rev-widg:not(.pdp-item-reviews-section *):not(.pdp-reviews-custom-section *),
+body.template-product .jdgm-widget-container:not(.pdp-item-reviews-section *):not(.pdp-reviews-custom-section *),
+body.template-product .jdgm-review-widget:not(.pdp-item-reviews-section *):not(.pdp-reviews-custom-section *) {
+  background-color: #e6dfd8 !important;
+  padding: 60px 20px 80px 20px !important;
+  font-family: var(--text-font-family, sans-serif) !important;
+  border-top: 1px solid rgba(197, 160, 89, 0.25) !important;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.25) !important;
+  max-width: 100% !important;
+}
+
+.pdp-item-reviews-section #judgeme_product_reviews,
+.pdp-item-reviews-section .jdgm-rev-widg,
+.pdp-item-reviews-section .jdgm-widget-container,
+.pdp-item-reviews-section .jdgm-review-widget,
+body.template-product .pdp-item-reviews-section #judgeme_product_reviews,
+body.template-product .pdp-item-reviews-section .jdgm-rev-widg,
+body.template-product .pdp-item-reviews-section .jdgm-widget-container,
+body.template-product .pdp-item-reviews-section .jdgm-review-widget,
+.pdp-reviews-custom-section #judgeme_product_reviews,
+.pdp-reviews-custom-section .jdgm-rev-widg,
+.pdp-reviews-custom-section .jdgm-widget-container,
+.pdp-reviews-custom-section .jdgm-review-widget {
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+.pdp-reviews-container,
+body.template-product .jdgm-rev-widg__body,
+body.template-product .jdgm-all-reviews-widget,
+body.template-product .jdgm-widget {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  max-width: 1100px !important;
+  margin: 0 auto !important;
+}
+
+/* 2. SECTION HEADING ("Customer Reviews" + Gold Ornament) */
+body.template-product .jdgm-rev-widg__title {
+  font-family: 'Italiana', 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 38px !important;
+  font-weight: 400 !important;
+  color: #111111 !important;
+  letter-spacing: 0.04em !important;
+  text-align: center !important;
+  width: 100% !important;
+  margin: 0 0 8px 0 !important;
+  text-transform: none !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+/* Gold Ornament Line under title */
+body.template-product .jdgm-rev-widg__title:after {
+  content: '—— ◆ ——' !important;
+  display: block !important;
+  font-family: var(--text-font-family, sans-serif) !important;
+  font-size: 11px !important;
+  color: #C5A059 !important;
+  letter-spacing: 4px !important;
+  margin-top: 8px !important;
+  margin-bottom: 12px !important;
+  font-weight: 300 !important;
+  visibility: visible !important;
+}
+
+/* 3. SUMMARY HEADER (Centered Title + Score | Histogram | Medals) */
+body.template-product .jdgm-rev-widg__header {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.3) !important;
+  border-radius: 0 !important;
+  padding: 10px 0 32px 0 !important;
+  box-shadow: none !important;
+  margin-bottom: 10px !important;
+  display: block !important;
+  width: 100% !important;
+}
+
+body.template-product .jdgm-row-stars {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 48px !important;
+  max-width: 920px !important;
+  margin: 24px auto 0 auto !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* Column 1: Average Score + Stars + Verified Count */
+body.template-product .jdgm-rev-widg__summary {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  min-width: 210px !important;
+  width: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+}
+
+body.template-product .jdgm-rev-widg__summary-inner {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  text-align: center !important;
+}
+
+body.template-product .jdgm-rev-widg__summary-stars {
+  display: flex !important;
+  flex-direction: column-reverse !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
+body.template-product .jdgm-rev-widg__summary-average {
+  font-family: 'Italiana', 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 32px !important;
+  font-weight: 400 !important;
+  color: #111111 !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0.02em !important;
+  display: block !important;
+  margin: 0 !important;
+}
+
+body.template-product .jdgm-rev-widg__summary-stars-img {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+}
+
+body.template-product .jdgm-rev-widg__summary-text {
+  font-family: var(--text-font-family, sans-serif) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #666666 !important;
+  line-height: 1.4 !important;
+  margin: 2px 0 0 0 !important;
+  visibility: visible !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+}
+
+body.template-product .jdgm-verified-checkmark {
+  width: 15px !important;
+  height: 15px !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+body.template-product .jdgm-star {
+  color: #C5A059 !important;
+  font-size: 16px !important;
+}
+
+body.template-product .jdgm-rev-widg__summary-count {
+  font-size: 12px !important;
+  color: #666666 !important;
+  margin-top: 4px !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+/* Column 2: Histogram Bars */
+body.template-product .jdgm-histogram {
+  flex: 1 1 320px !important;
+  max-width: 440px !important;
+  margin: 0 !important;
+  padding: 0 24px !important;
+  border: none !important;
+  border-left: 1px solid rgba(197, 160, 89, 0.25) !important;
+}
+
+body.template-product .jdgm-histogram__row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-bottom: 6px !important;
+  font-size: 12px !important;
+  color: #555555 !important;
+  height: auto !important;
+}
+
+body.template-product .jdgm-histogram__star {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+}
+
+body.template-product .jdgm-histogram__star .jdgm-star {
+  font-size: 13px !important;
+}
+
+body.template-product .jdgm-histogram__bar {
+  flex-grow: 1 !important;
+  background: rgba(197, 160, 89, 0.18) !important;
+  border-radius: 3px !important;
+  height: 6px !important;
+  overflow: hidden !important;
+}
+
+body.template-product .jdgm-histogram__bar-content {
+  background-color: #C5A059 !important;
+  border-radius: 3px !important;
+}
+
+body.template-product .jdgm-histogram__frequency {
+  min-width: 24px !important;
+  text-align: right !important;
+  font-size: 12px !important;
+  color: #666666 !important;
+}
+
+/* Medals Row */
+body.template-product .jdgm-row-media {
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  margin-top: 24px !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+body.template-product .jdgm-medals-wrapper {
+  display: flex !important;
+  justify-content: center !important;
+  width: 100% !important;
+  border: none !important;
+  border-top: none !important;
+}
+
+body.template-product .jdgm-medals {
+  border: none !important;
+  background: transparent !important;
+  margin: 0 auto !important;
+}
+
+/* Write a Review Outline Button */
+body.template-product .jdgm-write-rev-link {
+  display: inline-block !important;
+  background: transparent !important;
+  color: #C5A059 !important;
+  border: 1px solid #C5A059 !important;
+  border-radius: 2px !important;
+  padding: 12px 30px !important;
+  font-family: var(--text-font-family, sans-serif) !important;
+  font-size: 13px !important;
+  letter-spacing: 0.5px !important;
+  text-transform: none !important;
+  font-weight: 500 !important;
+  transition: all 0.3s ease !important;
+}
+
+body.template-product .jdgm-write-rev-link:hover {
+  background: #C5A059 !important;
+  color: #ffffff !important;
+}
+
+body.template-product .jdgm-row-actions {
+  border: none !important;
+  padding: 10px 0 !important;
+}
+
+/* 4. INDIVIDUAL REVIEW ITEMS */
+body.template-product .jdgm-rev-widg__reviews {
+  border: none !important;
+}
+
+body.template-product .jdgm-rev {
+  background: transparent !important;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.22) !important;
+  border-radius: 0 !important;
+  padding: 28px 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  display: block !important;
+  width: 100% !important;
+}
+
+body.template-product .jdgm-rev:last-child {
+  border-bottom: none !important;
+}
+
+body.template-product .jdgm-rev__header {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin-bottom: 12px !important;
+  padding: 0 !important;
+}
+
+body.template-product .jdgm-row-rating {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  gap: 12px !important;
+}
+
+body.template-product .jdgm-rev__rating {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+}
+
+body.template-product .jdgm-rev__timestamp {
+  color: #888888 !important;
+  font-size: 12px !important;
+  margin-left: auto !important;
+  white-space: nowrap !important;
+}
+
+body.template-product .jdgm-row-profile {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+/* Avatar Circle with Initials */
+body.template-product .jdgm-rev__author-avatar,
+body.template-product .jdgm-rev__icon {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  border-radius: 50% !important;
+  background: #EFEBE4 !important;
+  color: #C5A059 !important;
+  font-family: 'Italiana', 'Cormorant Garamond', serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  border: 1px solid rgba(197, 160, 89, 0.25) !important;
+}
+
+body.template-product .jdgm-rev__author-wrapper {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+/* Author Name & Verified Badge */
+body.template-product .jdgm-rev__author {
+  font-family: var(--text-font-family, sans-serif) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #111111 !important;
+}
+
+body.template-product .jdgm-rev__buyer-badge {
+  background: #EDE6D8 !important;
+  color: #9A7732 !important;
+  font-size: 10px !important;
+  text-transform: none !important;
+  letter-spacing: 0.3px !important;
+  padding: 2px 9px !important;
+  border-radius: 12px !important;
+  border: none !important;
+  font-weight: 600 !important;
+}
+
+body.template-product .jdgm-rev__br,
+body.template-product .jdgm-row-product:empty,
+body.template-product .jdgm-row-extra:empty {
+  display: none !important;
+}
+
+body.template-product .jdgm-rev__content {
+  padding-left: 56px !important;
+  margin: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+body.template-product .jdgm-rev__title {
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  color: #111111 !important;
+  margin: 0 0 6px 0 !important;
+  display: block !important;
+}
+
+body.template-product .jdgm-rev__title:empty {
+  display: none !important;
+}
+
+body.template-product .jdgm-rev__body {
+  color: #2f2c2a !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+  margin: 0 !important;
+}
+
+body.template-product .jdgm-rev__body p {
+  margin: 0 0 8px 0 !important;
+}
+
+body.template-product .jdgm-rev__pics {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  margin-top: 10px !important;
+}
+
+body.template-product .jdgm-rev__pic-link {
+  display: inline-block !important;
+  width: 78px !important;
+  height: 78px !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(197, 160, 89, 0.35) !important;
+  background: #f5f2ed !important;
+}
+
+body.template-product .jdgm-rev__pic-link.jdgm--loading {
+  background-image: none !important;
+  border-color: rgba(197, 160, 89, 0.35) !important;
+}
+
+body.template-product .jdgm-rev__pic-link.jdgm--loading:after {
+  display: none !important;
+  content: none !important;
+}
+
+body.template-product .jdgm-rev__pic-link.jdgm--loading .jdgm-rev__pic-img {
+  visibility: visible !important;
+  height: 100% !important;
+}
+
+body.template-product .jdgm-rev__pic-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  opacity: 1 !important;
+}
+
+body.template-product .jdgm-rev__transparency-badge-wrapper {
+  margin-top: 10px !important;
+}
+
+body.template-product .jdgm-rev__transparency-badge {
+  background: rgba(255, 255, 255, 0.45) !important;
+  border: 1px solid rgba(197, 160, 89, 0.28) !important;
+  border-radius: 4px !important;
+  color: #6b655e !important;
+  font-size: 11px !important;
+  padding: 3px 9px !important;
+}
+
+body.template-product .jdgm-paginate {
+  padding-top: 24px !important;
+  border: none !important;
+}
+
+body.template-product .jdgm-paginate__page {
+  color: #666666 !important;
+  font-size: 13px !important;
+  padding: 6px 10px !important;
+}
+
+body.template-product .jdgm-paginate__page.jdgm-curt {
+  color: #111111 !important;
+  font-weight: 700 !important;
+  border-bottom: 1.5px solid #C5A059 !important;
+}
+
+@media screen and (max-width: 768px) {
+  body.template-product .jdgm-rev-widg__title {
+    font-size: 28px !important;
+  }
+  body.template-product .jdgm-row-stars {
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+  body.template-product .jdgm-histogram {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    border-left: none !important;
+    border-top: 1px solid rgba(197, 160, 89, 0.25) !important;
+    padding: 20px 0 0 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  body.template-product .jdgm-rev__content {
+    padding-left: 0 !important;
+  }
+}
+</style>
+
+<script>
+/**
+ * Automated Review Sorting Enforcer (Product-Specific & Store Reviews)
+ * Ensures newest / latest reviews always appear first on all widgets and review grids.
+ */
+(function() {
+  function enforceJdgmSettings() {
+    window.jdgmSettings = window.jdgmSettings || {};
+    window.jdgmSettings.default_sort_method = 'most-recent';
+    window.jdgmSettings.all_reviews_widget_v2025_default_sort_method = 'most-recent';
+  }
+  enforceJdgmSettings();
+
+  function safeParseDateString(str) {
+    if (!str) return 0;
+    var trimmed = str.trim();
+    // Normalize Judge.me "YYYY-MM-DD HH:MM:SS UTC" for Safari/iOS WebKit compatibility
+    var iso = trimmed.replace(/^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2}:\d{2})\s*UTC$/i, '$1T$2Z');
+    var parsed = Date.parse(iso);
+    if (!isNaN(parsed) && parsed > 0) return parsed;
+    parsed = Date.parse(trimmed);
+    return (!isNaN(parsed) && parsed > 0) ? parsed : 0;
+  }
+
+  function parseReviewDate(el) {
+    if (!el) return 0;
+
+    // 1. Judge.me review timestamp
+    var timeEl = el.querySelector('.jdgm-rev__timestamp');
+    if (timeEl) {
+      var content = timeEl.getAttribute('data-content');
+      var parsedContent = safeParseDateString(content);
+      if (parsedContent > 0) return parsedContent;
+
+      var datetime = timeEl.getAttribute('datetime');
+      var parsedDt = safeParseDateString(datetime);
+      if (parsedDt > 0) return parsedDt;
+
+      var text = timeEl.textContent ? timeEl.textContent.trim() : '';
+      var parsedText = safeParseDateString(text);
+      if (parsedText > 0) return parsedText;
+    }
+
+    // 2. Custom review date (.pdp-review-date)
+    var customDateEl = el.querySelector('.pdp-review-date, .hc-rev-card__date');
+    if (customDateEl) {
+      var dateStr = customDateEl.textContent ? customDateEl.textContent.replace(/[\n\r∨^]/g, '').trim() : '';
+      var parsedCustom = safeParseDateString(dateStr);
+      if (parsedCustom > 0) return parsedCustom;
+    }
+
+    return 0;
+  }
+
+  var isSorting = false;
+
+  function sortReviewsInContainer(container, itemSelector) {
+    if (!container || isSorting) return;
+    var items = Array.from(container.querySelectorAll(itemSelector));
+    if (items.length <= 1) return;
+
+    var hasValidDates = false;
+    var isAlreadySorted = true;
+
+    for (var i = 0; i < items.length - 1; i++) {
+      var dateA = parseReviewDate(items[i]);
+      var dateB = parseReviewDate(items[i + 1]);
+      if (dateA > 0 || dateB > 0) {
+        hasValidDates = true;
+      }
+      if (dateA > 0 && dateB > 0 && dateA < dateB) {
+        isAlreadySorted = false;
+        break;
+      }
+    }
+
+    if (!hasValidDates || isAlreadySorted) return;
+
+    isSorting = true;
+    try {
+      items.sort(function(a, b) {
+        var dateA = parseReviewDate(a);
+        var dateB = parseReviewDate(b);
+        return dateB - dateA;
+      });
+      items.forEach(function(item) {
+        container.appendChild(item);
+      });
+    } catch(err) {
+      // Ignore sorting errors
+    } finally {
+      isSorting = false;
+    }
+  }
+
+  function hydrateReviewPhotos() {
+    var imgs = document.querySelectorAll('.jdgm-rev__pic-img[data-src]');
+    imgs.forEach(function(img) {
+      var dataSrc = img.getAttribute('data-src');
+      if (dataSrc && !img.getAttribute('src')) {
+        img.setAttribute('src', dataSrc);
+      }
+      var parentLink = img.closest('.jdgm-rev__pic-link');
+      if (parentLink && parentLink.classList.contains('jdgm--loading')) {
+        if (img.complete && img.naturalWidth > 0) {
+          parentLink.classList.remove('jdgm--loading');
+        } else {
+          img.addEventListener('load', function() {
+            parentLink.classList.remove('jdgm--loading');
+          }, { once: true });
+        }
+      }
+    });
+  }
+
+  function enforceLatestReviews() {
+    enforceJdgmSettings();
+    hydrateReviewPhotos();
+
+    // 1. Process sort dropdowns
+    var dropdowns = document.querySelectorAll('.jdgm-sort-dropdown');
+    dropdowns.forEach(function(dropdown) {
+      if (!dropdown.dataset.autoSortInit) {
+        dropdown.dataset.autoSortInit = 'true';
+        dropdown.addEventListener('change', function(e) {
+          if (e.isTrusted) {
+            dropdown.dataset.userChosen = dropdown.value;
+          }
+        });
+        if (!dropdown.dataset.userChosen && dropdown.value !== 'most-recent') {
+          var opt = dropdown.querySelector('option[value="most-recent"]');
+          if (opt) {
+            dropdown.value = 'most-recent';
+            dropdown.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        }
+      }
+    });
+
+    // 2. Sort Judge.me review lists (product reviews & all store reviews)
+    var jdgmReviewContainers = document.querySelectorAll(
+      '.jdgm-rev-widg__reviews, .jdgm-all-reviews__body, .jdgm-rev-widg, .jdgm-all-reviews-widget'
+    );
+    jdgmReviewContainers.forEach(function(cont) {
+      sortReviewsInContainer(cont, ':scope > .jdgm-rev');
+      var innerBody = cont.querySelector('.jdgm-rev-widg__reviews, .jdgm-all-reviews__body');
+      if (innerBody && innerBody !== cont) {
+        sortReviewsInContainer(innerBody, ':scope > .jdgm-rev');
+      }
+    });
+
+    // 3. Sort custom review lists (.pdp-reviews-list)
+    var customLists = document.querySelectorAll('.pdp-reviews-list');
+    customLists.forEach(function(list) {
+      sortReviewsInContainer(list, ':scope > .pdp-review-item');
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', enforceLatestReviews);
+  } else {
+    enforceLatestReviews();
+  }
+  window.addEventListener('load', enforceLatestReviews);
+
+  if (window.jdgm && typeof window.jdgm.on === 'function') {
+    try {
+      window.jdgm.on('widgetLoaded', enforceLatestReviews);
+      window.jdgm.on('allReviewsLoaded', enforceLatestReviews);
+      window.jdgm.on('reviewsLoaded', enforceLatestReviews);
+    } catch(e) {}
+  }
+  window.addEventListener('jdgm.widgetLoaded', enforceLatestReviews);
+  window.addEventListener('jdgm.allReviewsLoaded', enforceLatestReviews);
+
+  var debounceTimer = null;
+  var observer = new MutationObserver(function(mutations) {
+    if (isSorting) return;
+    var relevantChange = false;
+    for (var i = 0; i < mutations.length; i++) {
+      var m = mutations[i];
+      if (m.addedNodes.length > 0) {
+        for (var j = 0; j < m.addedNodes.length; j++) {
+          var node = m.addedNodes[j];
+          if (node.nodeType === 1) {
+            if (
+              (node.classList && (
+                node.classList.contains('jdgm-rev') ||
+                node.classList.contains('jdgm-widget') ||
+                node.classList.contains('jdgm-rev-widg') ||
+                node.classList.contains('jdgm-all-reviews-widget')
+              )) ||
+              (node.querySelector && node.querySelector('.jdgm-rev, .jdgm-sort-dropdown, .pdp-review-item'))
+            ) {
+              relevantChange = true;
+              break;
+            }
+          }
+        }
+      }
+      if (relevantChange) break;
+    }
+
+    if (relevantChange) {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(enforceLatestReviews, 100);
+    }
+  });
+
+  observer.observe(document.documentElement, {
+    childList: true,
+    subtree: true
+  });
+})();
+</script>

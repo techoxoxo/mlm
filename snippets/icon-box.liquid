@@ -1,0 +1,12 @@
+<style>
+  .icon-wh_item h4{
+    font-size:16px;
+  }
+</style>
+<div class="icon-wh_item" {% comment %}style="flex: 1; min-width: 220px; background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center;"{% endcomment %}>
+  {% if icon_url %}
+    <img src="{{ icon_url }}" alt="Icon" style="height: 40px; margin-bottom: 10px;" />
+  {% endif %}
+  <h4 style="margin: 0 0 10px;">{{ title }}</h4>
+  <p style="margin: 0; font-size: 14px;">{{ description }}</p>
+</div>

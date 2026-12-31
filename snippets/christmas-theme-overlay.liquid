@@ -1,0 +1,734 @@
+{%- comment -%}
+  -----------------------------------------------------------------------------
+  CHRISTMAS THEME OVERLAY - THE JEWELLERY STORE LONDON
+  -----------------------------------------------------------------------------
+  - Marquee Background: Festive ambient bokeh texture & golden glow inside the marquee banner.
+  - Clean Sections: First two sections (hero & luxury-hero) have zero background image.
+  - Transparent PNG Hangings:
+    * Hanging gold bauble on the left (framing header).
+    * Corner pine branch with gold ribbon on the right.
+    * Slim garland & micro fairy lights under the marquee.
+    * Luxury Christmas tree in the right margin.
+    * Luxury gift boxes in the left margin.
+  - Ethereal snowfall particle canvas (smooth 60fps, pointer-events: none).
+  - Customer Holiday Mood toggle switch in bottom-left.
+  -----------------------------------------------------------------------------
+{%- endcomment -%}
+
+{%- liquid
+  assign xmas_enabled = true
+  if settings.enable_christmas_theme != blank
+    assign xmas_enabled = settings.enable_christmas_theme
+  endif
+
+
+
+  assign show_snow = true
+  if settings.xmas_show_snow != blank
+    assign show_snow = settings.xmas_show_snow
+  endif
+
+  assign show_decorations = true
+  if settings.xmas_show_decorations != blank
+    assign show_decorations = settings.xmas_show_decorations
+  endif
+
+  assign dec_opacity = settings.xmas_decorations_opacity | default: 75 | divided_by: 100.0
+-%}
+
+{%- if xmas_enabled -%}
+<div id="tjs-xmas-root" class="tjs-xmas-layer" aria-hidden="true" data-opacity="{{ dec_opacity }}">
+
+  <!-- 1. High Performance Falling Snow Canvas -->
+  {%- if show_snow -%}
+    <canvas id="tjs-xmas-snow-canvas" class="tjs-xmas-snow-canvas"></canvas>
+  {%- endif -%}
+
+  <!-- 2. Transparent Luxury PNG Hangings & Floating Elements -->
+  {%- if show_decorations -%}
+    <div class="tjs-xmas-hangings-wrap" id="tjs-xmas-hangings">
+
+      <!-- Decoration 1: Left Hanging Luxury Champagne Jingle Bells -->
+      <div class="tjs-xmas-hanging-item tjs-xmas-bells-left" data-parallax-speed="0.06">
+        <div class="tjs-xmas-cord"></div>
+        <img
+          src="{{ 'christmas-jingle-bells.png' | asset_url }}"
+          alt="Festive Jingle Bells"
+          class="tjs-xmas-img sway-slow-bells"
+          loading="lazy"
+          decoding="async"
+          width="160"
+          height="160"
+        >
+      </div>
+
+      <!-- Decoration 2: Left Floating Luxury Wrapped Gift Boxes -->
+      <div class="tjs-xmas-hanging-item tjs-xmas-hero-gifts" data-parallax-speed="0.05">
+        <img
+          src="{{ 'christmas-gift-luxury.png' | asset_url }}"
+          alt="Festive Gift Boxes"
+          class="tjs-xmas-img float-gentle"
+          loading="lazy"
+          decoding="async"
+          width="160"
+          height="160"
+        >
+      </div>
+
+      <!-- Decoration 3: Right Floating Luxury Frosted Christmas Tree -->
+      <div class="tjs-xmas-hanging-item tjs-xmas-hero-tree" data-parallax-speed="0.05">
+        <img
+          src="{{ 'christmas-tree-luxury.png' | asset_url }}"
+          alt="Christmas Tree"
+          class="tjs-xmas-img float-gentle-alt"
+          loading="lazy"
+          decoding="async"
+          width="160"
+          height="220"
+        >
+      </div>
+
+      <!-- Decoration 4: Right Hanging Luxury Gold Bauble -->
+      <div class="tjs-xmas-hanging-item tjs-xmas-bauble-right" data-parallax-speed="0.06">
+        <div class="tjs-xmas-cord"></div>
+        <img
+          src="{{ 'christmas-bauble-gold.png' | asset_url }}"
+          alt="Festive Bauble"
+          class="tjs-xmas-img sway-slow-right"
+          loading="lazy"
+          decoding="async"
+          width="160"
+          height="160"
+        >
+      </div>
+
+    </div>
+  {%- endif -%}
+
+  <!-- 3. Customer Holiday Mood Toggle Switch -->
+  <aside class="tjs-xmas-toggle-pill" id="tjs-xmas-pill" aria-label="Holiday Atmosphere Control">
+    <button type="button" class="tjs-xmas-toggle-btn" id="tjs-xmas-toggle-btn" title="Toggle Holiday Atmosphere">
+      <span class="tjs-xmas-icon">❄️</span>
+      <span class="tjs-xmas-label">Holiday Mood</span>
+      <span class="tjs-xmas-switch"><span class="tjs-xmas-switch-dot"></span></span>
+    </button>
+  </aside>
+
+</div>
+
+<style>
+  /* ==========================================================================
+     TJS LUXURY CHRISTMAS THEME STYLING
+     ========================================================================== */
+
+  .tjs-xmas-layer {
+    position: relative;
+    z-index: 25 !important;
+    pointer-events: none !important;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* When customer toggles Holiday Mood OFF */
+  body.is-festive-off .tjs-xmas-snow-canvas,
+  body.is-festive-off .tjs-xmas-hangings-wrap {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: opacity 0.4s ease, visibility 0.4s linear;
+  }
+
+  body.is-festive-off .marquee-wrapper,
+  body.is-festive-off .announcement-bar {
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+
+  /* --------------------------------------------------------------------------
+     1. GUARANTEE CLEAN FIRST TWO SECTIONS (Zero decorative bg image)
+     -------------------------------------------------------------------------- */
+  #shopify-section-template--30473733898624__tjs_hero,
+  #shopify-section-template--30473733898624__luxury_hero,
+  .tjs-hero,
+  .luxury-hero,
+  .tjs-hero__slide {
+    background-image: none !important;
+  }
+
+  /* --------------------------------------------------------------------------
+     2. Festive Background Treatment INSIDE THE MARQUEE ON TOP (Left & Right Blended)
+     -------------------------------------------------------------------------- */
+  .announcement-bar,
+  .marquee-wrapper {
+    position: relative !important;
+    background-color: #8c734b !important;
+    background-image: 
+      linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(140, 115, 75, 0.45) 12%, 
+        rgba(140, 115, 75, 0.9) 20%, 
+        #8c734b 24%, 
+        #8c734b 76%, 
+        rgba(140, 115, 75, 0.9) 80%, 
+        rgba(140, 115, 75, 0.45) 88%, 
+        transparent 100%
+      ),
+      url("{{ 'christmas-bg-ambient.jpg' | asset_url }}") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15) !important;
+    border-bottom: 1.5px solid rgba(247, 223, 165, 0.4) !important;
+  }
+
+  .marquee-content,
+  .marquee-item {
+    color: #ffffff !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55) !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.4px !important;
+  }
+
+  .marquee-item strong {
+    color: #ffe6aa !important;
+    text-shadow: 0 0 6px rgba(255, 230, 170, 0.4) !important;
+  }
+
+  .marquee-separator {
+    color: #ffd88a !important;
+    opacity: 0.85 !important;
+    margin: 0 8px !important;
+  }
+
+  /* --------------------------------------------------------------------------
+     3. Snowfall Particle Canvas
+     -------------------------------------------------------------------------- */
+  .tjs-xmas-snow-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 50;
+    pointer-events: none !important;
+    transition: opacity 0.5s ease;
+  }
+
+  /* --------------------------------------------------------------------------
+     4. Transparent Luxury PNG Hangings & Floating Festive Elements
+        (z-index: 25 - Strictly BEHIND header & dropdown menus, never blocks text)
+     -------------------------------------------------------------------------- */
+  .tjs-xmas-hangings-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none !important;
+    z-index: 25 !important;
+    overflow: visible;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+
+  /* CRITICAL: Whenever ANY navigation dropdown, mega-menu, search, or drawer is active/hovered,
+     immediately hide all floating decorations so they NEVER override or obstruct menus */
+  #shopify-section-header:hover ~ * .tjs-xmas-hangings-wrap,
+  #shopify-section-header:focus-within ~ * .tjs-xmas-hangings-wrap,
+  body:has(#shopify-section-header:hover) .tjs-xmas-hangings-wrap,
+  body:has(#shopify-section-header:focus-within) .tjs-xmas-hangings-wrap,
+  body:has(.mega-menu:not([hidden])) .tjs-xmas-hangings-wrap,
+  body:has(.mega-menu:hover) .tjs-xmas-hangings-wrap,
+  body:has(.header__inline-menu:hover) .tjs-xmas-hangings-wrap,
+  body:has([aria-expanded="true"]) .tjs-xmas-hangings-wrap,
+  body:has(.drawer[open]) .tjs-xmas-hangings-wrap,
+  body:has(cart-drawer[open]) .tjs-xmas-hangings-wrap,
+  body.nav-menu-active .tjs-xmas-hangings-wrap {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  .tjs-xmas-hanging-item {
+    position: absolute;
+    pointer-events: none !important;
+    will-change: transform;
+    opacity: {{ dec_opacity }};
+    transition: opacity 0.35s ease;
+  }
+
+  .tjs-xmas-img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.12));
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  /* Golden Cords for Hanging Luxury Bells & Baubles */
+  .tjs-xmas-cord {
+    width: 1px;
+    height: 42px;
+    background: linear-gradient(to bottom, rgba(212, 175, 55, 0.9), rgba(247, 223, 165, 0.7));
+    margin: 0 auto;
+    box-shadow: 0 0 3px rgba(212, 175, 55, 0.4);
+  }
+
+  /* --------------------------------------------------------------------------
+     A. HOMEPAGE FLOATING POSITIONS (Flanking Hero Cards & Section 2)
+     -------------------------------------------------------------------------- */
+  body.template-index .tjs-xmas-bells-left {
+    top: 88px;
+    left: 110px;
+    width: 82px;
+    transform-origin: top center;
+  }
+
+  body.template-index .tjs-xmas-bauble-right {
+    top: 88px;
+    right: 110px;
+    width: 68px;
+    transform-origin: top center;
+  }
+
+  body.template-index .tjs-xmas-hero-gifts {
+    top: 140px;
+    left: 230px;
+    width: 75px;
+  }
+
+  body.template-index .tjs-xmas-hero-tree {
+    top: 125px;
+    right: 230px;
+    width: 70px;
+  }
+
+  /* --------------------------------------------------------------------------
+     B. OTHER PAGES FLOATING POSITIONS (Outer Viewport Gutters - Never Cover Content)
+     -------------------------------------------------------------------------- */
+  body:not(.template-index) .tjs-xmas-bells-left {
+    top: 70px;
+    left: 22px;
+    width: 74px;
+    transform-origin: top center;
+  }
+
+  body:not(.template-index) .tjs-xmas-bauble-right {
+    top: 70px;
+    right: 22px;
+    width: 60px;
+    transform-origin: top center;
+  }
+
+  body:not(.template-index) .tjs-xmas-hero-gifts,
+  body:not(.template-index) .tjs-xmas-hero-tree {
+    display: none !important;
+  }
+
+  /* Completely suppress floating clipart baubles on Christmas landing page */
+  body:has(#xmas-page-root) .tjs-xmas-hanging-decorations,
+  body:has(.xmas-exact-page) .tjs-xmas-hanging-decorations,
+  body:has(.xmas-ref-page) .tjs-xmas-hanging-decorations,
+  .template-page .tjs-xmas-hanging-decorations {
+    display: none !important;
+  }
+
+  body:not(.template-index) .tjs-xmas-bells-floating {
+    top: 960px;
+    left: 26px;
+    width: 78px;
+  }
+
+  body:not(.template-index) .tjs-xmas-s2-tree {
+    top: 1020px;
+    right: 26px;
+    width: 85px;
+  }
+
+  body:not(.template-index) .tjs-xmas-s2-gifts {
+    top: 1560px;
+    left: 26px;
+    width: 85px;
+  }
+
+  /* On collection and product pages, ensure product grids and pricing are completely unobstructed */
+  body.template-collection .tjs-xmas-hero-gifts,
+  body.template-collection .tjs-xmas-hero-tree,
+  body.template-collection .tjs-xmas-bells-floating,
+  body.template-collection .tjs-xmas-s2-tree,
+  body.template-collection .tjs-xmas-s2-gifts,
+  body.template-product .tjs-xmas-hero-gifts,
+  body.template-product .tjs-xmas-hero-tree,
+  body.template-product .tjs-xmas-bells-floating,
+  body.template-product .tjs-xmas-s2-tree,
+  body.template-product .tjs-xmas-s2-gifts {
+    display: none !important;
+  }
+
+  body.template-collection .tjs-xmas-bells-left,
+  body.template-product .tjs-xmas-bells-left {
+    top: 36px;
+    left: 14px;
+    width: 52px;
+  }
+
+  body.template-collection .tjs-xmas-bauble-right,
+  body.template-product .tjs-xmas-bauble-right {
+    top: 36px;
+    right: 14px;
+    width: 46px;
+  }
+
+  /* Responsive Protection: Hide side floating items when screen is narrow */
+  @media screen and (max-width: 1200px) {
+    body:not(.template-index) .tjs-xmas-hangings-wrap {
+      display: none !important;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .tjs-xmas-hangings-wrap {
+      display: none !important;
+    }
+  }
+
+  /* Smooth Floating & Swaying Micro-Animations */
+  .float-gentle {
+    animation: xmasFloatGentle 6s infinite ease-in-out;
+  }
+
+  .float-gentle-alt {
+    animation: xmasFloatGentleAlt 7s infinite ease-in-out;
+  }
+
+  .sway-slow-left {
+    animation: xmasSwaySlowLeft 5.5s infinite ease-in-out;
+  }
+
+  .sway-slow-right {
+    animation: xmasSwaySlowRight 6s infinite ease-in-out;
+    animation-delay: 0.8s;
+  }
+
+  .sway-slow-bells {
+    animation: xmasSwaySlowBells 5s infinite ease-in-out;
+    transform-origin: top center;
+  }
+
+  @keyframes xmasFloatGentle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+
+  @keyframes xmasFloatGentleAlt {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes xmasSwaySlowLeft {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+
+  @keyframes xmasSwaySlowRight {
+    0%, 100% { transform: rotate(2deg); }
+    50% { transform: rotate(-2deg); }
+  }
+
+  @keyframes xmasSwaySlowBells {
+    0%, 100% { transform: rotate(-3.5deg); }
+    50% { transform: rotate(3.5deg); }
+  }
+
+  /* --------------------------------------------------------------------------
+     5. Customer Holiday Mood Toggle Button
+     -------------------------------------------------------------------------- */
+  .tjs-xmas-toggle-pill {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    z-index: 100;
+    pointer-events: auto !important;
+  }
+
+  .tjs-xmas-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(184, 163, 121, 0.35);
+    border-radius: 30px;
+    padding: 6px 13px 6px 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: #4a453f;
+    transition: all 0.25s ease;
+  }
+
+  .tjs-xmas-toggle-btn:hover {
+    background: #ffffff;
+    border-color: #b8a379;
+    box-shadow: 0 6px 20px rgba(184, 163, 121, 0.22);
+    transform: translateY(-1px);
+  }
+
+  .tjs-xmas-icon {
+    font-size: 13px;
+    line-height: 1;
+    display: inline-block;
+    animation: xmasSpinSlow 12s infinite linear;
+  }
+
+  .tjs-xmas-switch {
+    position: relative;
+    display: inline-block;
+    width: 26px;
+    height: 14px;
+    background: #b8a379;
+    border-radius: 10px;
+    transition: background 0.25s ease;
+  }
+
+  .tjs-xmas-switch-dot {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 10px;
+    height: 10px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.25s ease;
+  }
+
+  body.is-festive-off .tjs-xmas-switch {
+    background: #c5bfb8 !important;
+  }
+
+  body.is-festive-off .tjs-xmas-switch-dot {
+    transform: translateX(-12px) !important;
+  }
+
+  @keyframes xmasSpinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* --------------------------------------------------------------------------
+     RESPONSIVENESS & MOBILE HANDLING
+     -------------------------------------------------------------------------- */
+  @media (max-width: 1200px) {
+    .tjs-xmas-hero-gifts,
+    .tjs-xmas-hero-tree,
+    .tjs-xmas-s2-gifts,
+    .tjs-xmas-s2-tree {
+      display: none !important;
+    }
+    .tjs-xmas-bauble-left {
+      left: 60px;
+      width: 58px;
+    }
+    .tjs-xmas-bauble-right {
+      right: 60px;
+      width: 58px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .tjs-xmas-bauble-left,
+    .tjs-xmas-bauble-right,
+    .tjs-xmas-hero-gifts,
+    .tjs-xmas-hero-tree,
+    .tjs-xmas-s2-gifts,
+    .tjs-xmas-s2-tree {
+      display: none !important;
+    }
+
+    .tjs-xmas-toggle-pill {
+      bottom: 80px;
+      left: 14px;
+      transform: scale(0.9);
+      transform-origin: bottom left;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sway-gentle,
+    .sway-slow,
+    .float-subtle,
+    .tjs-xmas-icon,
+    .xmas-light {
+      animation: none !important;
+    }
+    .tjs-xmas-snow-canvas {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    'use strict';
+
+    // Check user preference in localStorage
+    const savedPref = localStorage.getItem('tjs_christmas_layer');
+    if (savedPref === 'off') {
+      document.body.classList.add('is-festive-off');
+    }
+
+    // Toggle button handler
+    const toggleBtn = document.getElementById('tjs-xmas-toggle-btn');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const isOff = document.body.classList.toggle('is-festive-off');
+        localStorage.setItem('tjs_christmas_layer', isOff ? 'off' : 'on');
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       PREVENT OVERLAP WITH EXPANDED MENUS & DRAWERS
+       ------------------------------------------------------------------------ */
+    const headerEl = document.getElementById('shopify-section-header');
+    if (headerEl) {
+      let navTimer = null;
+      const hideNavDecorations = () => {
+        clearTimeout(navTimer);
+        document.body.classList.add('nav-menu-active');
+      };
+      const restoreNavDecorations = () => {
+        navTimer = setTimeout(() => {
+          const hasOpen = document.querySelector('.mega-menu:not([hidden]), [aria-expanded="true"], .drawer[open]');
+          if (!hasOpen && !headerEl.matches(':hover')) {
+            document.body.classList.remove('nav-menu-active');
+          }
+        }, 120);
+      };
+
+      headerEl.addEventListener('mouseenter', hideNavDecorations, { passive: true });
+      headerEl.addEventListener('focusin', hideNavDecorations, { passive: true });
+      headerEl.addEventListener('mouseleave', restoreNavDecorations, { passive: true });
+      headerEl.addEventListener('focusout', restoreNavDecorations, { passive: true });
+
+      // Observe mega-menu open/close state mutations
+      const navObserver = new MutationObserver(() => {
+        const hasOpen = document.querySelector('.mega-menu:not([hidden]), [aria-expanded="true"], .drawer[open]');
+        if (hasOpen) {
+          document.body.classList.add('nav-menu-active');
+        } else if (!headerEl.matches(':hover')) {
+          document.body.classList.remove('nav-menu-active');
+        }
+      });
+      navObserver.observe(headerEl, { attributes: true, subtree: true, attributeFilter: ['hidden', 'aria-expanded', 'open', 'class'] });
+    }
+
+    /* ------------------------------------------------------------------------
+       1. SMOOTH PARALLAX FOR GUTTER HANGINGS (Desktop Only - Hidden on Mobile)
+       ------------------------------------------------------------------------ */
+    const isMobile = window.innerWidth <= 768;
+    const parallaxItems = document.querySelectorAll('.tjs-xmas-hanging-item[data-parallax-speed]');
+    let ticking = false;
+
+    function updateParallax() {
+      const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+      for (let i = 0; i < parallaxItems.length; i++) {
+        const item = parallaxItems[i];
+        const speed = parseFloat(item.getAttribute('data-parallax-speed')) || 0;
+        const offset = scrollY * speed;
+        item.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+      }
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        window.requestAnimationFrame(updateParallax);
+        ticking = true;
+      }
+    }
+
+    if (!isMobile && parallaxItems.length > 0) {
+      window.addEventListener('scroll', onScroll, { passive: true });
+      updateParallax();
+    }
+
+    /* ------------------------------------------------------------------------
+       2. SILKY 60FPS LUXURY SNOWFALL (HTML5 Canvas Particle System - Desktop only)
+       ------------------------------------------------------------------------ */
+    const canvas = document.getElementById('tjs-xmas-snow-canvas');
+    if (canvas && !isMobile && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const flakeCount = width < 768 ? 22 : 40;
+      const flakes = [];
+
+      for (let i = 0; i < flakeCount; i++) {
+        flakes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 1.8 + 0.7,
+          speedY: Math.random() * 0.55 + 0.25,
+          speedX: Math.random() * 0.26 - 0.13,
+          opacity: Math.random() * 0.45 + 0.22,
+          swaySpeed: Math.random() * 0.016 + 0.006,
+          swayOffset: Math.random() * Math.PI * 2
+        });
+      }
+
+      let animationFrameId = null;
+      let isVisible = true;
+
+      function renderSnow() {
+        if (!isVisible || document.body.classList.contains('is-festive-off')) {
+          animationFrameId = requestAnimationFrame(renderSnow);
+          return;
+        }
+
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.swayOffset += f.swaySpeed;
+          f.x += f.speedX + Math.sin(f.swayOffset) * 0.3;
+          f.y += f.speedY;
+
+          if (f.y > height + 4) {
+            f.y = -4;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 4) {
+            f.x = -4;
+          } else if (f.x < -4) {
+            f.x = width + 4;
+          }
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+          ctx.fill();
+        }
+
+        animationFrameId = requestAnimationFrame(renderSnow);
+      }
+
+      function handleResize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      window.addEventListener('resize', handleResize, { passive: true });
+
+      document.addEventListener('visibilitychange', function() {
+        isVisible = !document.hidden;
+      });
+
+      animationFrameId = requestAnimationFrame(renderSnow);
+    }
+
+  })();
+</script>
+{%- endif -%}

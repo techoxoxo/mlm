@@ -1,0 +1,532 @@
+<section class="layered-images-banner" id="LayeredImagesBanner-{{ section.id }}">
+  <div class="layered-images-banner__container container {% if section.settings.section_alignment != 'center' %}layered-images-banner__container--split-{{ section.settings.section_alignment }}{% endif %}">
+    
+    <div class="layered-images-banner__text-box">
+      {% if section.settings.heading != blank %}
+        <h2 class="layered-images-banner__heading heading h2">{{ section.settings.heading }}</h2>
+      {% endif %}
+      {% if section.settings.description != blank %}
+        <div class="layered-images-banner__description">{{ section.settings.description }}</div>
+      {% endif %}
+      {% if section.settings.button_label != blank %}
+        <a href="{{ section.settings.button_link }}" class="layered-images-banner__btn">{{ section.settings.button_label }}</a>
+      {% endif %}
+    </div>
+
+    <div class="layered-images-banner__layout layered-images-banner__layout--{{ section.settings.overlay_position }}">
+      <div class="layered-images-banner__main-image-wrapper">
+        {% if section.settings.main_image != blank %}
+          {{ section.settings.main_image | image_url: width: 1400 | image_tag: class: 'layered-images-banner__main-image', loading: 'lazy' }}
+        {% else %}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'layered-images-banner__main-image placeholder-svg' }}
+        {% endif %}
+      </div>
+
+      <div class="layered-images-banner__overlay-card">
+        {% assign target_link = section.settings.link_url %}
+        {% if target_link == blank and section.settings.category != blank %}
+          {% assign target_link = section.settings.category.url %}
+        {% endif %}
+        
+        {% assign target_text = section.settings.overlay_text %}
+        {% if target_text == blank and section.settings.category != blank %}
+          {% assign target_text = section.settings.category.title %}
+        {% endif %}
+
+        {% if target_link != blank %}
+          <a href="{{ target_link }}" class="layered-images-banner__link">
+        {% endif %}
+        
+        <div class="layered-images-banner__overlay-image-wrapper">
+          {% assign target_image = section.settings.overlay_image %}
+          {% if target_image == blank and section.settings.category != blank %}
+            {% assign target_image = section.settings.category.image | default: section.settings.category.products.first.featured_image %}
+          {% endif %}
+
+          {% if target_image != blank %}
+            {{ target_image | image_url: width: 800 | image_tag: class: 'layered-images-banner__overlay-image', loading: 'lazy' }}
+          {% else %}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'layered-images-banner__overlay-image placeholder-svg' }}
+          {% endif %}
+          
+          {% if target_text != blank %}
+            <div class="layered-images-banner__overlay-text">
+              {{ target_text }}
+            </div>
+          {% endif %}
+        </div>
+
+        {% if target_link != blank %}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #LayeredImagesBanner-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  .layered-images-banner__container {
+    max-width: var(--container-max-width, 1400px);
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .layered-images-banner__text-box {
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  .layered-images-banner__heading {
+    font-family: var(--heading-font-family);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: var(--heading-font-weight, 400);
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+  }
+
+  .layered-images-banner__description {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 2vw, 32px);
+    color: #333;
+    margin-bottom: 40px;
+    line-height: 1.4;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    font-style: italic;
+  }
+
+  .layered-images-banner__btn {
+    display: inline-flex;
+    align-items: center;
+    color: #1a1a1a;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #1a1a1a;
+    padding-bottom: 5px;
+    transition: opacity 0.3s ease, gap 0.3s ease;
+    gap: 8px;
+  }
+  
+  .layered-images-banner__btn::after {
+    content: '⟶';
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+
+  .layered-images-banner__btn:hover {
+    opacity: 0.7;
+    gap: 12px;
+  }
+
+  .layered-images-banner__layout {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    align-items: center;
+    max-width: 900px; /* Constrain overall width */
+    margin: 0 auto; /* Default */
+  }
+
+  /* Split Layouts for Left/Right Alignment */
+  .layered-images-banner__container--split-left,
+  .layered-images-banner__container--split-right {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+  }
+  
+  .layered-images-banner__container--split-left {
+    flex-direction: row-reverse; /* Images left, text right */
+  }
+
+  .layered-images-banner__container--split-right {
+    flex-direction: row; /* Text left, images right */
+  }
+
+  .layered-images-banner__container--split-left .layered-images-banner__text-box,
+  .layered-images-banner__container--split-right .layered-images-banner__text-box {
+    flex: 0 0 40%;
+    text-align: left;
+    margin-bottom: 0;
+  }
+
+  .layered-images-banner__container--split-left .layered-images-banner__description,
+  .layered-images-banner__container--split-right .layered-images-banner__description {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .layered-images-banner__container--split-left .layered-images-banner__layout,
+  .layered-images-banner__container--split-right .layered-images-banner__layout {
+    flex: 0 0 55%;
+    max-width: 55%;
+    margin: 0;
+  }
+
+  /* Main Image */
+  .layered-images-banner__main-image-wrapper {
+    width: 90%; /* Decreased from 100% */
+    border-radius: 30px;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+
+  .layered-images-banner__main-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    border-radius: 30px;
+  }
+  
+  .layered-images-banner__main-image-wrapper .placeholder-svg {
+    background: #f4f4f4;
+    fill: #ccc;
+    width: 100%;
+    height: 400px;
+  }
+
+  /* Overlay Image - Mobile (Stacked with slight overlap) */
+  .layered-images-banner__overlay-card {
+    width: 90%;
+    margin-top: -20px; /* Slight overlap on mobile */
+    z-index: 2;
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  
+  .layered-images-banner__overlay-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+  }
+
+  /* Desktop layout */
+  @media screen and (min-width: 769px) {
+    .layered-images-banner__layout {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 400px; /* Adjusted min-height */
+    }
+
+    .layered-images-banner__main-image-wrapper {
+      width: 65%; /* Adjusted relative to the new 900px max-width */
+    }
+
+    .layered-images-banner__overlay-card {
+      position: absolute;
+      width: 45%; /* Overlaps main image nicely within 900px container */
+      margin-top: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    
+    .layered-images-banner__overlay-card:hover {
+      transform: translateY(calc(-50% - 5px));
+    }
+
+    /* Modifiers for Left vs Right */
+    .layered-images-banner__layout--right .layered-images-banner__main-image-wrapper {
+      margin-right: auto;
+      margin-left: 0;
+    }
+    .layered-images-banner__layout--right .layered-images-banner__overlay-card {
+      right: -5%; /* Pull slightly outside the 900px container for dynamic feel */
+      left: auto;
+    }
+
+    .layered-images-banner__layout--left .layered-images-banner__main-image-wrapper {
+      margin-left: auto;
+      margin-right: 0;
+    }
+    .layered-images-banner__layout--left .layered-images-banner__overlay-card {
+      left: -5%;
+      right: auto;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    #LayeredImagesBanner-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top | divided_by: 2 }}px !important;
+      padding-bottom: {{ section.settings.padding_bottom | divided_by: 2 }}px !important;
+    }
+    .layered-images-banner__container--split-left,
+    .layered-images-banner__container--split-right {
+      flex-direction: column;
+      gap: 40px;
+    }
+    .layered-images-banner__container--split-left .layered-images-banner__text-box,
+    .layered-images-banner__container--split-right .layered-images-banner__text-box {
+      text-align: center;
+      flex: 0 0 100%;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .layered-images-banner__container--split-left .layered-images-banner__description,
+    .layered-images-banner__container--split-right .layered-images-banner__description {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .layered-images-banner__container--split-left .layered-images-banner__layout,
+    .layered-images-banner__container--split-right .layered-images-banner__layout {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+  }
+
+  .layered-images-banner__link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    width: 100%;
+    height: 100%;
+  }
+
+  .layered-images-banner__overlay-image-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 Aspect ratio to match wide design */
+    background: #eaeaea;
+    border-radius: 30px;
+    overflow: hidden;
+  }
+
+  .layered-images-banner__overlay-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+  
+  .layered-images-banner__overlay-image-wrapper .placeholder-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    fill: #ccc;
+  }
+  
+  .layered-images-banner__overlay-card:hover .layered-images-banner__overlay-image,
+  .layered-images-banner__overlay-card:hover .placeholder-svg {
+    transform: scale(1.05);
+  }
+
+  .layered-images-banner__overlay-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffffff;
+    font-family: var(--heading-font-family);
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    z-index: 3;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+      
+      const banner = document.querySelector('#LayeredImagesBanner-{{ section.id }}');
+      if (!banner) return;
+      
+      const textBox = banner.querySelector('.layered-images-banner__text-box');
+      const mainImage = banner.querySelector('.layered-images-banner__main-image-wrapper');
+      const overlayCard = banner.querySelector('.layered-images-banner__overlay-card');
+      
+      // Text Box Fade Up
+      if (textBox) {
+        gsap.from(textBox, {
+          scrollTrigger: {
+            trigger: banner,
+            start: "top 80%",
+            toggleActions: "play none none reverse"
+          },
+          y: 50,
+          opacity: 0,
+          duration: 1,
+          ease: "power3.out"
+        });
+      }
+      
+      // Main Image Slight Zoom In
+      if (mainImage) {
+        gsap.from(mainImage, {
+          scrollTrigger: {
+            trigger: banner,
+            start: "top 85%",
+            toggleActions: "play none none reverse"
+          },
+          scale: 0.95,
+          opacity: 0,
+          duration: 1.2,
+          ease: "power2.out"
+        });
+      }
+      
+      // Overlay Card Parallax Float
+      if (overlayCard) {
+        gsap.fromTo(overlayCard, 
+          { y: 50 },
+          {
+            scrollTrigger: {
+              trigger: banner,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1
+            },
+            y: -50,
+            ease: "none"
+          }
+        );
+      }
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Layered Images Banner",
+  "class": "shopify-section--layered-images-banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Women's Summer Essentials"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Discover the perfect pieces to elevate your look this season.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "Main Image",
+      "info": "The large background image."
+    },
+    {
+      "type": "image_picker",
+      "id": "overlay_image",
+      "label": "Overlay Image",
+      "info": "Overrides the category image."
+    },
+    {
+      "type": "collection",
+      "id": "category",
+      "label": "Category / Collection",
+      "info": "Selecting a collection will automatically use its name, link, and image (if no overlay image is provided)."
+    },
+    {
+      "type": "text",
+      "id": "overlay_text",
+      "label": "Overlay Text",
+      "info": "Overrides the category name."
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL",
+      "info": "Overrides the category link."
+    },
+    {
+      "type": "select",
+      "id": "overlay_position",
+      "label": "Overlay Position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "select",
+      "id": "section_alignment",
+      "label": "Section Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Layered Images Banner",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

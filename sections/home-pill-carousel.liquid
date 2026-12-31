@@ -1,0 +1,693 @@
+<section class="pill-carousel" id="PillCarousel-{{ section.id }}">
+  <div class="pill-carousel__container">
+    
+    <div class="pill-carousel__header" style="text-align: {{ section.settings.heading_alignment }};">
+      {% if section.settings.title != blank %}
+        <h2 class="pill-carousel__title">{{ section.settings.title }}</h2>
+      {% endif %}
+      {% if section.settings.tagline != blank %}
+        <p class="pill-carousel__tagline">{{ section.settings.tagline }}</p>
+      {% endif %}
+      {% if section.settings.button_label != blank %}
+        <a href="{{ section.settings.button_link }}" class="pill-carousel__btn">{{ section.settings.button_label }}</a>
+      {% endif %}
+    </div>
+
+  </div>
+
+  <div class="pill-carousel__slider-wrapper">
+    <div class="pill-carousel__track" data-speed="{{ section.settings.speed | default: 1 }}" data-loop="{{ section.settings.enable_loop }}">
+      {% capture carousel_items %}
+        {% if section.settings.source == 'blocks' %}
+          {% for block in section.blocks %}
+            {% if block.type == 'collection_list' %}
+              {% for collection in block.settings.collection_list %}
+                <a href="{{ collection.url | default: '#' }}" class="pill-carousel__item">
+                  <div class="pill-carousel__image-wrap">
+                    {% if collection.image %}
+                      <img src="{{ collection.image | img_url: '600x' }}" alt="{{ collection.title | escape }}" loading="lazy">
+                    {% else %}
+                      {{ 'collection-' | append: forloop.index | placeholder_svg_tag: 'placeholder-svg' }}
+                    {% endif %}
+                  </div>
+                  <div class="pill-carousel__text-wrap">
+                    <h3 class="pill-carousel__item-title">{{ collection.title | default: 'Collection Title' }}</h3>
+                  </div>
+                </a>
+              {% endfor %}
+            {% else %}
+              {% if block.type == 'collection' %}
+                {% assign item = collections[block.settings.collection] %}
+                {% assign default_img = item.image %}
+              {% elsif block.type == 'product' %}
+                {% assign item = all_products[block.settings.product] %}
+                {% assign default_img = item.featured_image %}
+              {% endif %}
+              
+              <a href="{{ item.url | default: '#' }}" class="pill-carousel__item">
+                <div class="pill-carousel__image-wrap">
+                  {% if block.settings.image %}
+                    <img src="{{ block.settings.image | img_url: '600x' }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+                  {% elsif default_img %}
+                    <img src="{{ default_img | img_url: '600x' }}" alt="{{ item.title | escape }}" loading="lazy" class="pill-carousel__img-primary">
+                    {% if item.media.size > 1 %}
+                      <img src="{{ item.media[1] | image_url: width: 600 }}" alt="{{ item.media[1].alt | default: item.title | escape }}" loading="lazy" class="pill-carousel__img-secondary">
+                    {% endif %}
+                  {% else %}
+                    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                  {% endif %}
+                </div>
+                <div class="pill-carousel__text-wrap">
+                  <h3 class="pill-carousel__item-title">{{ block.settings.title | default: item.title | default: 'Item Title' }}</h3>
+                  {% if block.settings.subtitle != blank %}
+                    <p class="pill-carousel__item-subtitle"><em>{{ block.settings.subtitle }}</em></p>
+                  {% endif %}
+                </div>
+              </a>
+            {% endif %}
+          {% endfor %}
+
+        {% elsif section.settings.source == 'collections' %}
+          {% for collection in section.settings.source_collections %}
+            <a href="{{ collection.url }}" class="pill-carousel__item">
+              <div class="pill-carousel__image-wrap">
+                {% if collection.image %}
+                  <img src="{{ collection.image | img_url: '600x' }}" alt="{{ collection.title | escape }}" loading="lazy">
+                {% else %}
+                  {{ 'collection-' | append: forloop.index | placeholder_svg_tag: 'placeholder-svg' }}
+                {% endif %}
+              </div>
+              <div class="pill-carousel__text-wrap">
+                <h3 class="pill-carousel__item-title">{{ collection.title }}</h3>
+              </div>
+            </a>
+          {% endfor %}
+          
+        {% elsif section.settings.source == 'products' %}
+          {% for product in section.settings.source_products %}
+            <a href="{{ product.url }}" class="pill-carousel__item">
+              <div class="pill-carousel__image-wrap">
+                {% if product.featured_image %}
+                  <img src="{{ product.featured_image | img_url: '600x' }}" alt="{{ product.title | escape }}" loading="lazy" class="pill-carousel__img-primary">
+                  {% if product.media.size > 1 %}
+                    <img src="{{ product.media[1] | image_url: width: 600 }}" alt="{{ product.media[1].alt | default: product.title | escape }}" loading="lazy" class="pill-carousel__img-secondary">
+                  {% endif %}
+                {% else %}
+                  {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {% endif %}
+              </div>
+              <div class="pill-carousel__text-wrap">
+                <h3 class="pill-carousel__item-title">{{ product.title }}</h3>
+                <p class="pill-carousel__item-subtitle"><em>{{ product.price | money }}</em></p>
+              </div>
+            </a>
+          {% endfor %}
+        {% endif %}
+      {% endcapture %}
+
+      {{ carousel_items }}
+      
+      {%- if section.settings.enable_loop -%}
+        <!-- Duplicate items for true infinite circular loop -->
+        <div style="display: contents;" aria-hidden="true">
+          {{ carousel_items }}
+        </div>
+      {%- endif -%}
+
+    </div>
+
+    <!-- Navigation Buttons -->
+    <button class="pill-carousel__nav pill-carousel__nav--prev" aria-label="Previous">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <button class="pill-carousel__nav pill-carousel__nav--next" aria-label="Next">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+  </div>
+
+  <!-- View All Button -->
+  <div class="pill-carousel__footer" id="pill-footer-{{ section.id }}">
+    <a href="/collections" class="pill-carousel__view-all">
+      View All Collections
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </a>
+  </div>
+
+{% style %}
+  #pill-footer-{{ section.id }} {
+    background-color: {{ section.settings.footer_bg_color }};
+  }
+  #pill-footer-{{ section.id }} .pill-carousel__view-all {
+    color: {{ section.settings.view_all_btn_color }};
+    border-color: {{ section.settings.view_all_btn_color }};
+  }
+  #pill-footer-{{ section.id }} .pill-carousel__view-all:hover {
+    background-color: {{ section.settings.view_all_btn_hover_bg }};
+    color: {{ section.settings.view_all_btn_hover_color }};
+    border-color: {{ section.settings.view_all_btn_hover_bg }};
+  }
+{% endstyle %}
+
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const track = document.querySelector('#PillCarousel-{{ section.id }} .pill-carousel__track');
+    const prevBtn = document.querySelector('#PillCarousel-{{ section.id }} .pill-carousel__nav--prev');
+    const nextBtn = document.querySelector('#PillCarousel-{{ section.id }} .pill-carousel__nav--next');
+    
+    if (track && prevBtn && nextBtn) {
+      const scrollAmount = 300; /* Item width (260) + gap (40) */
+      let isHovered = false;
+      let animationId;
+      
+      // GSAP Animation
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        const header = track.closest('.pill-carousel').querySelector('.pill-carousel__header');
+        if (header) {
+          gsap.from(header, {
+            scrollTrigger: {
+              trigger: track.closest('.pill-carousel'),
+              start: "top 85%",
+              toggleActions: "play none none reverse"
+            },
+            y: 30,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power2.out"
+          });
+        }
+        
+        const items = track.querySelectorAll('.pill-carousel__item');
+        gsap.from(items, {
+          scrollTrigger: {
+            trigger: track,
+            start: "top 85%",
+            toggleActions: "play none none reverse"
+          },
+          y: 40,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: "power2.out"
+        });
+      }
+      
+      const autoScroll = () => {
+        if (!isHovered) {
+          track.scrollLeft += 1;
+          /* Seamless jump when hitting exactly half the scrollWidth */
+          if (track.scrollLeft >= track.scrollWidth / 2) {
+            track.scrollLeft = 0;
+          }
+        }
+        animationId = requestAnimationFrame(autoScroll);
+      };
+
+      animationId = requestAnimationFrame(autoScroll);
+
+      prevBtn.addEventListener('click', () => {
+        if (track.scrollLeft <= 0) {
+          track.scrollLeft = track.scrollWidth / 2;
+        }
+        track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+      });
+      
+      nextBtn.addEventListener('click', () => {
+        track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        setTimeout(() => {
+          if (track.scrollLeft >= track.scrollWidth / 2) {
+             track.scrollLeft -= track.scrollWidth / 2;
+          }
+        }, 500);
+      });
+
+      track.addEventListener('mouseenter', () => isHovered = true);
+      track.addEventListener('mouseleave', () => isHovered = false);
+      prevBtn.addEventListener('mouseenter', () => isHovered = true);
+      nextBtn.addEventListener('mouseenter', () => isHovered = true);
+      prevBtn.addEventListener('mouseleave', () => isHovered = false);
+      nextBtn.addEventListener('mouseleave', () => isHovered = false);
+    }
+  });
+</script>
+
+<style>
+  .pill-carousel {
+    padding: 40px 0 50px;
+    background-color: {{ section.settings.bg_color }};
+    overflow: hidden;
+  }
+
+  .pill-carousel__container {
+    max-width: var(--container-max-width, 1400px);
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .pill-carousel__header {
+    margin-bottom: 30px;
+  }
+
+  .pill-carousel__title {
+    font-family: var(--heading-font-family, 'Playfair Display', serif);
+    font-size: clamp(32px, 5vw, 56px);
+    color: #1a1a1a;
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+
+  .pill-carousel__tagline {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 25px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .pill-carousel__btn {
+    display: inline-block;
+    padding: 10px 25px;
+    border: 1px solid #1a1a1a;
+    border-radius: 50px;
+    color: #1a1a1a;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+  }
+
+  .pill-carousel__btn:hover {
+    background-color: #1a1a1a;
+    color: #fff;
+  }
+
+  .pill-carousel__slider-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  .pill-carousel__track {
+    display: flex;
+    gap: 40px;
+    padding: 20px 40px 40px; /* Increased bottom padding to prevent vertical text clipping */
+    overflow-x: auto;
+    overflow-y: hidden;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .pill-carousel__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pill-carousel__item {
+    flex: 0 0 auto;
+    width: 260px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.4s ease;
+  }
+
+  .pill-carousel__item:hover {
+    transform: translateY(-10px);
+  }
+
+  .pill-carousel__image-wrap {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 999px; /* Creates the perfect pill/capsule shape */
+    overflow: hidden;
+    margin-bottom: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    border: 5px solid rgba(0, 0, 0, 0.08); /* Premium border */
+    position: relative;
+  }
+
+  .pill-carousel__image-wrap img,
+  .pill-carousel__image-wrap svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.4s ease, transform 0.8s ease;
+  }
+
+  .pill-carousel__img-primary {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+    display: block;
+  }
+
+  .pill-carousel__img-secondary {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    display: block;
+  }
+
+  @media screen and (pointer: fine) and (hover: hover) {
+    .pill-carousel__item:hover .pill-carousel__img-primary {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.05);
+    }
+
+    .pill-carousel__item:hover .pill-carousel__img-secondary {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1.05);
+    }
+  }
+
+  .pill-carousel__text-wrap {
+    text-align: center;
+  }
+
+  .pill-carousel__item-title {
+    font-family: var(--heading-font-family, 'Playfair Display', serif);
+    font-size: 1.4rem;
+    color: #1a1a1a;
+    margin-bottom: 5px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .pill-carousel__item-subtitle {
+    font-family: var(--heading-font-family, 'Playfair Display', serif);
+    font-size: 1.2rem;
+    color: #1a1a1a;
+    font-weight: 400;
+    margin: 0;
+  }
+  
+  .pill-carousel__item-subtitle em {
+    font-style: italic;
+  }
+
+  /* Navigation Buttons */
+  .pill-carousel__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    z-index: 5;
+    transition: all 0.3s ease;
+  }
+
+  .pill-carousel__nav:hover {
+    background: #1a1a1a;
+    color: #fff;
+    transform: translateY(-50%) scale(1.05);
+  }
+
+  .pill-carousel__nav--prev {
+    left: 20px;
+  }
+
+  .pill-carousel__nav--next {
+    right: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .pill-carousel__container {
+      padding: 0 20px;
+    }
+    .pill-carousel__item {
+      width: 220px;
+    }
+    .pill-carousel__track {
+      gap: 20px;
+      padding: 10px 20px;
+    }
+    .pill-carousel__nav {
+      display: none; /* Hide buttons on mobile to encourage swipe */
+    }
+    .pill-carousel__title {
+      font-size: clamp(2rem, 8vw, 3rem);
+    }
+  }
+
+  /* View All Footer */
+  .pill-carousel__footer {
+    display: flex;
+    justify-content: center;
+    padding: 20px 40px 40px;
+  }
+
+  .pill-carousel__view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Inter', 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    text-decoration: none;
+    border: 1.5px solid #1a1a1a;
+    border-radius: 50px;
+    padding: 14px 36px;
+    transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  .pill-carousel__view-all svg {
+    transition: transform 0.3s ease;
+  }
+
+  .pill-carousel__view-all:hover {
+    background-color: #1a1a1a;
+    color: #ffffff;
+  }
+
+  .pill-carousel__view-all:hover svg {
+    transform: translateX(5px);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Pill Carousel Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Carousel Slider Collection"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Discover our beautiful selection"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Watch Tutorial"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Carousel Content Source"
+    },
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Select what to render",
+      "options": [
+        { "value": "blocks", "label": "Manual Blocks (Mix & Match)" },
+        { "value": "collections", "label": "Selected Collections list" },
+        { "value": "products", "label": "Selected Products list" }
+      ],
+      "default": "blocks",
+      "info": "Choose how you want to populate the carousel."
+    },
+    {
+      "type": "collection_list",
+      "id": "source_collections",
+      "label": "Source Collections",
+      "info": "Used if 'Selected Collections list' is selected above."
+    },
+    {
+      "type": "product_list",
+      "id": "source_products",
+      "label": "Source Products",
+      "info": "Used if 'Selected Products list' is selected above."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#e9e4df"
+    },
+    {
+      "type": "header",
+      "content": "View All Button"
+    },
+    {
+      "type": "color",
+      "id": "footer_bg_color",
+      "label": "Footer Background",
+      "default": "#e9e4df"
+    },
+    {
+      "type": "color",
+      "id": "view_all_btn_color",
+      "label": "Button Text & Border",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "view_all_btn_hover_bg",
+      "label": "Button Hover Background",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "view_all_btn_hover_color",
+      "label": "Button Hover Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Auto-scroll Speed",
+      "min": 0,
+      "max": 5,
+      "step": 0.5,
+      "default": 1,
+      "unit": "px",
+      "info": "Set to 0 to disable auto-scrolling."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_loop",
+      "label": "Enable Infinite Loop",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_list",
+      "name": "Multiple Collections",
+      "settings": [
+        {
+          "type": "collection_list",
+          "id": "collection_list",
+          "label": "Select Multiple Collections"
+        }
+      ]
+    },
+    {
+      "type": "collection",
+      "name": "Collection Block",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Select Collection / Category"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom Image",
+          "info": "Overrides the default collection image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Custom Title line 1",
+          "info": "Overrides the default collection title"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Custom Title line 2 (Italic)",
+          "info": "Creates the second italicized line under the title"
+        }
+      ]
+    },
+    {
+      "type": "product",
+      "name": "Product Block",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom Image",
+          "info": "Overrides the default product image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Custom Title line 1",
+          "info": "Overrides the default product title"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Custom Title line 2 (Italic)",
+          "info": "Creates the second italicized line under the title"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pill Carousel Slider",
+      "category": "Collection",
+      "blocks": [
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "product" },
+        { "type": "product" }
+      ]
+    }
+  ]
+}
+{% endschema %}

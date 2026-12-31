@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { verifyWebhookSignature } from "@/lib/razcrypto";
+import { verifyWebhookSignature, mapPaymentStatus } from "@/lib/razcrypto";
 import type { RazPaymentStatus } from "@/lib/razcrypto";
 import { enqueuePaymentCredit } from "@/lib/queue";
 import { db, schema } from "@/db";
@@ -10,19 +10,35 @@ import { connection } from "@/lib/redis";
 export async function POST(req: Request) {
   try {
     const rawBody = await req.text();
-    const signature = req.headers.get("x-razcrypto-signature") || "";
-
-    const isValid = verifyWebhookSignature(rawBody, signature);
+    const isValid = verifyWebhookSignature(rawBody, {
+      id: req.headers.get("webhook-id"),
+      timestamp: req.headers.get("webhook-timestamp"),
+      signature: req.headers.get("webhook-signature"),
+      legacy: req.headers.get("x-razcrypto-signature"),
+    });
     if (!isValid) {
       console.warn("RazCrypto Webhook: Invalid signature verification");
       return NextResponse.json({ error: "Invalid signature verification" }, { status: 401 });
     }
 
-    const body = JSON.parse(rawBody);
+    const raw = JSON.parse(rawBody);
+    // New gateway: { type: "payment.paid", data: { object: payment } }. The local mock sandbox still posts the flat shape.
+    let body: { payment_id?: string; status?: string; order_id?: string; custom_data?: { orderId?: string } } = raw;
+    if (typeof raw.type === "string") {
+      const obj = raw.data?.object;
+      if (!obj?.id) return NextResponse.json({ ok: true, ignored: raw.type });
+      if (raw.type === "payment.underpaid") {
+        console.warn(`RazCrypto Webhook: ${obj.id} was underpaid, not credited`);
+        return NextResponse.json({ ok: true, underpaid: true });
+      }
+      const status = raw.type === "payment.paid" ? "paid" : raw.type === "payment.confirming" ? "confirming" : raw.type === "payment.expired" ? "expired" : raw.type === "payment.cancelled" ? "cancelled" : null;
+      if (!status) return NextResponse.json({ ok: true, ignored: raw.type });
+      body = { payment_id: obj.id, status, order_id: obj.metadata?.orderId || obj.reference_id };
+    }
 
     if (body.payment_id) {
       const paymentId = String(body.payment_id);
-      const paymentStatus: RazPaymentStatus = body.status;
+      const paymentStatus: RazPaymentStatus = mapPaymentStatus(body.status);
 
       console.log(`RazCrypto Webhook: Payment ID ${paymentId} status: ${paymentStatus}`);
 
@@ -39,7 +55,8 @@ export async function POST(req: Request) {
       let parsedAmountPoints: number | null = null;
 
       const isRoiInvest = payloadOrderId.startsWith("roi:");
-      if (payloadOrderId.startsWith("dep:") || payloadOrderId.startsWith("act:") || isRoiInvest) {
+      const isNpPackage = payloadOrderId.startsWith("np:");
+      if (payloadOrderId.startsWith("dep:") || payloadOrderId.startsWith("act:") || isRoiInvest || isNpPackage) {
         const parts = payloadOrderId.split(":");
         parsedUserId = parts[1];
         parsedAmountPoints = parseInt(parts[2], 10);
@@ -55,30 +72,34 @@ export async function POST(req: Request) {
           return NextResponse.json({ ok: true, duplicate: true });
         }
 
-        let targetUserId = ctx?.userId;
-        let targetAmountPoints = ctx?.amountPoints;
-
-        // Perform cross-verification to prevent database collisions or mapping failures
-        if (ctx) {
-          if (ctx.status === "completed") {
-            console.log(`RazCrypto Webhook: Payment ${paymentId} already completed, skipping`);
-            return NextResponse.json({ ok: true, already_completed: true });
-          }
-
-          if (parsedUserId && ctx.userId !== parsedUserId) {
-            console.warn(`RazCrypto Webhook: Mismatch detected for paymentId ${paymentId}. DB userId: ${ctx.userId}, Payload userId: ${parsedUserId}. Overriding with verified payload.`);
-            targetUserId = parsedUserId;
-            targetAmountPoints = parsedAmountPoints ?? ctx.amountPoints;
-          }
-        } else if (parsedUserId) {
-          console.warn(`RazCrypto Webhook: No DB record found for paymentId ${paymentId}, using verified payload fallback.`);
-          targetUserId = parsedUserId;
-          targetAmountPoints = parsedAmountPoints ?? 0;
+        // Only a payment WE created counts, and only for the member and amount we recorded.
+        // The payload is checked against that record, never used to override it.
+        if (!ctx) {
+          console.error(`RazCrypto Webhook: ${paymentId} matches none of our invoices, ignored`);
+          await connection.del(idempotencyKey).catch(() => {});
+          return NextResponse.json({ ok: true, unknown_payment: true });
         }
+        if (ctx.status === "completed") {
+          console.log(`RazCrypto Webhook: Payment ${paymentId} already completed, skipping`);
+          return NextResponse.json({ ok: true, already_completed: true });
+        }
+        if (parsedUserId && (ctx.userId !== parsedUserId || (parsedAmountPoints !== null && ctx.amountPoints !== parsedAmountPoints))) {
+          console.error(`RazCrypto Webhook: ${paymentId} order "${payloadOrderId}" does not match our record (${ctx.userId}, ${ctx.amountPoints}), rejected`);
+          await connection.del(idempotencyKey).catch(() => {});
+          return NextResponse.json({ error: "Order does not match this payment" }, { status: 409 });
+        }
+        const targetUserId = ctx.userId;
+        const targetAmountPoints = ctx.amountPoints;
 
         if (targetUserId && targetAmountPoints) {
           console.log(`RazCrypto Webhook: Enqueuing credit of ${targetAmountPoints} points to user ${targetUserId}`);
-          await enqueuePaymentCredit(targetUserId, paymentId, targetAmountPoints, isRoiInvest ? "roi_invest" : undefined);
+          try {
+            await enqueuePaymentCredit(targetUserId, paymentId, targetAmountPoints, isRoiInvest ? "roi_invest" : isNpPackage ? "np_package" : undefined);
+          } catch (enqueueErr) {
+            // Free the key so the gateway's retry is not mistaken for a duplicate and the payment is not lost.
+            await connection.del(idempotencyKey).catch(() => {});
+            throw enqueueErr;
+          }
         } else {
           console.error(`RazCrypto Webhook: Failed to resolve user ID or amount points for paymentId ${paymentId}`);
         }

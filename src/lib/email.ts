@@ -76,6 +76,8 @@ export async function sendOtpEmail(email: string, otp: string): Promise<boolean>
       return false;
     }
 
+    const info = await response.json().catch(() => null);
+    console.log(`[EMAIL SENT] to=${email} from=${senderEmail} brevoMessageId=${info?.messageId ?? "n/a"}`);
     return true;
   } catch (error) {
     console.error("Failed to dispatch email via Brevo:", error);

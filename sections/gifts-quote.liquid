@@ -1,0 +1,56 @@
+{{ 'gifting.css' | asset_url | stylesheet_tag }}
+
+<section class="gifts-quote-section" style="background-color: {{ section.settings.bg_color | default: '#fdfcfb' }}; border-top-color: {{ section.settings.accent_color | default: '#eaeaea' }}; border-bottom-color: {{ section.settings.accent_color | default: '#eaeaea' }}; padding: 50px 20px;">
+  {%- if section.settings.quote != blank -%}
+    <blockquote class="gifts-quote-content" style="color: {{ section.settings.text_color | default: '#111111' }};">
+      "{{ section.settings.quote }}"
+      {%- if section.settings.author != blank -%}
+        <cite class="gifts-quote-author" style="color: {{ section.settings.text_color | default: '#555555' }}; opacity: 0.8;">— {{ section.settings.author }}</cite>
+      {%- endif -%}
+    </blockquote>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Gifts Quote",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#fdfcfb"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Border/Accent Color",
+      "default": "#eaeaea"
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Quote Text",
+      "default": "We've taken an iconic motif and infused new dimensionality, a bolder persona and, of course, striking diamonds."
+    },
+    {
+      "type": "text",
+      "id": "author",
+      "label": "Author",
+      "default": "Chief Creative Officer"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gifts Quote",
+      "category": "Gifting"
+    }
+  ]
+}
+{% endschema %}

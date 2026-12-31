@@ -1,0 +1,136 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "text-with-icons": {
+      "type": "text-with-icons",
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-box",
+            "custom_icon": "shopify://shop_images/real-gemstones.svg",
+            "custom_icon_width": 60,
+            "title": "Ethics in Every Piece",
+            "content": ""
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-phone",
+            "custom_icon": "shopify://shop_images/WhatsApp_Image_2026-09-30_at_12.33.11-Photoroom.png",
+            "custom_icon_width": 110,
+            "title": "Designed for Daily Wear",
+            "content": ""
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-lock",
+            "custom_icon": "shopify://shop_images/ChatGPT_Image_Jul_14_2026_04_30_44_PM-Photoroom.png",
+            "custom_icon_width": 40,
+            "title": "Crafted Beyond Trends",
+            "content": ""
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3"
+      ],
+      "settings": {
+        "background": "#e6dfd8",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "disabled": true,
+      "custom_css": [
+        "svg.image-with-text-block__image.image-with-text-block__image--placeholder.placeholder-background {display: none;}",
+        ".image-with-text-block__image-wrapper {background: #d1bb946b;}"
+      ],
+      "settings": {
+        "reveal_on_scroll": false,
+        "subheading": "Subscribe to our newsletter",
+        "content": "<p>Promotions, new products and sales. Directly to your inbox.</p>",
+        "text_position": "center",
+        "text_alignment": "left",
+        "text_background": "#4a5d75",
+        "text_color": "#f8f5f2",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "text": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "title": "",
+            "content": "<p>We take our inspiration from nature and help it tell its own story as a tribute to its wonders.</p><p>Ground Floor, &nbsp;11 Station Road<br/>Office 24, WD17 1AP<br/>01923 254 088<br/>sales@thejewellerystorelondon.co.uk<br/></p>"
+          }
+        },
+        "social_media_qPBCWn": {
+          "type": "social_media",
+          "settings": {
+            "logo": "shopify://shop_images/footer-logo2_1_-Photoroom.png",
+            "logo_width": 200,
+            "title": "",
+            "content": "<p>We take our inspiration from nature and help it tell its own story as a tribute to its wonders.</p><p>Ground Floor, &nbsp;11 Station Road<br/>Office 24, WD17 1AP<br/>01923 254 088<br/>sales@thejewellerystorelondon.co.uk</p>"
+          }
+        },
+        "links": {
+          "type": "links",
+          "settings": {
+            "menu": "quick-links"
+          }
+        },
+        "links_X88NTk": {
+          "type": "links",
+          "settings": {
+            "menu": "help-center"
+          }
+        },
+        "links_VEgDVa": {
+          "type": "links",
+          "settings": {
+            "menu": "product-categories"
+          }
+        }
+      },
+      "block_order": [
+        "text",
+        "social_media_qPBCWn",
+        "links",
+        "links_X88NTk",
+        "links_VEgDVa"
+      ],
+      "settings": {
+        "show_payment_icons": true,
+        "enable_follow_on_shop": true,
+        "show_country_selector": true,
+        "show_locale_selector": true
+      }
+    }
+  },
+  "order": [
+    "text-with-icons",
+    "newsletter",
+    "footer"
+  ]
+}

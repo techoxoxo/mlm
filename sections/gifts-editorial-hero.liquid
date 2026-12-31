@@ -1,0 +1,558 @@
+{{ 'gifting.css' | asset_url | stylesheet_tag }}
+
+<section class="gifts-editorial-hero-combined" style="background-color: {{ section.settings.bg_color | default: '#fdfcfb' }}; color: {{ section.settings.text_color | default: '#111111' }};">
+  
+  <!-- Architectural Jewelry Accents (Floating Gold Outlines) -->
+  <div class="luxury-bg-circle"></div>
+  <div class="luxury-bg-glow-1"></div>
+  <div class="luxury-bg-glow-2"></div>
+
+  <!-- Three-Image Premium Triptych Gallery (Aligned Perfectly) -->
+  <div class="gifts-hero-collage-wrap">
+    <div class="gifts-hero-triptych">
+      <!-- Left Image Frame -->
+      <div class="gifts-triptych-frame side-frame left-frame">
+        {%- if section.settings.image_left != blank -%}
+          <img src="{{ section.settings.image_left | image_url: width: 500, height: 600, crop: 'center' }}" alt="Gallery Left" loading="lazy">
+        {%- else -%}
+          <img src="{{ 'gifts_editorial_product_2.png' | asset_url }}" alt="Gallery Left" loading="lazy">
+        {%- endif -%}
+      </div>
+
+      <!-- Center Featured Image (With Signature Leaf Shape) -->
+      <div class="gifts-triptych-frame center-frame">
+        {%- if section.settings.image_center != blank -%}
+          <img src="{{ section.settings.image_center | image_url: width: 700, height: 800, crop: 'center' }}" alt="Gallery Center" class="gifts-organic-leaf-img" loading="lazy">
+        {%- else -%}
+          <img src="{{ 'gifts_editorial_model_1.png' | asset_url }}" alt="Gallery Center" class="gifts-organic-leaf-img" loading="lazy">
+        {%- endif -%}
+      </div>
+
+      <!-- Right Image Frame -->
+      <div class="gifts-triptych-frame side-frame right-frame">
+        {%- if section.settings.image_right != blank -%}
+          <img src="{{ section.settings.image_right | image_url: width: 500, height: 600, crop: 'center' }}" alt="Gallery Right" loading="lazy">
+        {%- else -%}
+          <img src="{{ 'gifts_editorial_model_2.png' | asset_url }}" alt="Gallery Right" loading="lazy">
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Heading, Quote, and Main CTA Button -->
+  <div class="gifts-editorial-hero-intro-box">
+    {%- if section.settings.hero_tag != blank -%}
+      <span class="gifts-editorial-hero-tag">{{ section.settings.hero_tag }}</span>
+    {%- endif -%}
+    
+    {%- if section.settings.title != blank -%}
+      <h1 class="gifts-editorial-hero-title">
+        {%- if section.settings.title contains ',' -%}
+          {%- assign title_parts = section.settings.title | split: ',' -%}
+          {{ title_parts[0] }}, <span class="serif-italic">{{ title_parts[1] }}</span>
+        {%- else -%}
+          {{ section.settings.title }}
+        {%- endif -%}
+      </h1>
+      <div class="gifts-editorial-hero-divider"></div>
+    {%- endif -%}
+    
+    {%- if section.settings.subheading != blank -%}
+      <div class="gifts-editorial-hero-quote-wrap">
+        <span class="luxury-quote-mark">“</span>
+        <p class="gifts-editorial-hero-subheading">{{ section.settings.subheading }}</p>
+      </div>
+    {%- endif -%}
+    
+    {%- if section.settings.collection != blank -%}
+      {%- if section.settings.collection.handle != blank -%}
+        {%- assign selected_collection = section.settings.collection -%}
+      {%- else -%}
+        {%- assign selected_collection = collections[section.settings.collection] -%}
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if selected_collection != blank -%}
+      {%- assign hero_collection = selected_collection -%}
+    {%- else -%}
+      {%- assign hero_collection = collections['gifts'] -%}
+      {%- if hero_collection == blank or hero_collection.products.size == 0 -%}
+        {%- assign hero_collection = collections['all-jewellery-sets'] -%}
+      {%- endif -%}
+      {%- if hero_collection == blank or hero_collection.products.size == 0 -%}
+        {%- assign hero_collection = collections['necklaces'] -%}
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- assign hero_cta_url = '#' -%}
+    {%- if selected_collection != blank -%}
+      {%- assign hero_cta_url = selected_collection.url -%}
+    {%- elsif hero_collection != blank -%}
+      {%- assign hero_cta_url = hero_collection.url -%}
+    {%- endif -%}
+
+    {%- if hero_cta_url != blank and section.settings.cta_label != blank -%}
+      <div style="margin-top: 30px;">
+        <a href="{{ hero_cta_url }}" class="gifts-editorial-hero-cta">
+          {{ section.settings.cta_label }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <!-- Integrated scrolling product grid below -->
+  {%- if hero_collection.products.size > 0 -%}
+    <div class="gifts-hero-products-wrap">
+      <div class="gifts-carousel-relative-container">
+        <button class="carousel-nav-btn prev-btn" aria-label="Previous">{%- render 'icon' with 'nav-arrow-left' -%}</button>
+        <div class="gifts-hero-products-inner hide-scrollbar">
+          {%- assign sorted_products = hero_collection.products | sort: 'published_at' | reverse -%}
+          {%- for product in sorted_products limit: 6 -%}
+            <a href="{{ product.url }}" class="gifts-inline-product-card hero-style">
+              <div class="gifts-inline-img-wrap">
+                <img src="{{ product.featured_image | image_url: width: 350, height: 350, crop: 'center' }}" alt="{{ product.title | escape }}" loading="lazy">
+              </div>
+              <div class="gifts-inline-info" style="text-align: center;">
+                <h4 class="gifts-inline-product-title">{{ product.title | truncate: 35 }}</h4>
+                <span class="gifts-inline-product-price">{{ product.price | money }}</span>
+              </div>
+            </a>
+          {%- endfor -%}
+        </div>
+        <button class="carousel-nav-btn next-btn" aria-label="Next">{%- render 'icon' with 'nav-arrow-right' -%}</button>
+      </div>
+    </div>
+  {%- endif -%}
+  <script>
+    (function() {
+      const initScroller = () => {
+        const container = document.querySelector('#shopify-section-{{ section.id }} .gifts-carousel-relative-container');
+        if (!container) return;
+        const scroller = container.querySelector('.gifts-hero-products-inner');
+        if (!scroller) return;
+
+        let active = true;
+        let scrollAccumulator = scroller.scrollLeft;
+        let resumeTimeout = null;
+        
+        function scrollMarquee() {
+          if (active && scroller.scrollWidth > scroller.clientWidth) {
+            scrollAccumulator += 0.5;
+            scroller.scrollLeft = Math.floor(scrollAccumulator);
+            if (scroller.scrollLeft >= (scroller.scrollWidth - scroller.clientWidth - 4)) {
+              scrollAccumulator = 0;
+              scroller.scrollLeft = 0;
+            }
+          }
+          requestAnimationFrame(scrollMarquee);
+        }
+        requestAnimationFrame(scrollMarquee);
+        
+        // Hide arrows if no overflow after layout stabilizes
+        setTimeout(() => {
+          if (scroller.scrollWidth <= scroller.clientWidth) {
+            container.querySelectorAll('.carousel-nav-btn').forEach(btn => {
+              btn.style.setProperty('display', 'none', 'important');
+            });
+          }
+        }, 600);
+
+        scroller.addEventListener('mouseenter', () => active = false);
+        scroller.addEventListener('mouseleave', () => { active = true; scrollAccumulator = scroller.scrollLeft; });
+        scroller.addEventListener('touchstart', () => active = false, {passive: true});
+        scroller.addEventListener('touchend', () => { active = true; scrollAccumulator = scroller.scrollLeft; }, {passive: true});
+        scroller.addEventListener('scroll', () => {
+          if (!active) {
+            scrollAccumulator = scroller.scrollLeft;
+          }
+        }, {passive: true});
+
+        const prevBtn = container.querySelector('.prev-btn');
+        const nextBtn = container.querySelector('.next-btn');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            active = false;
+            clearTimeout(resumeTimeout);
+            scroller.scrollBy({ left: -264, behavior: 'smooth' });
+            resumeTimeout = setTimeout(() => { scrollAccumulator = scroller.scrollLeft; active = true; }, 2500);
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            active = false;
+            clearTimeout(resumeTimeout);
+            scroller.scrollBy({ left: 264, behavior: 'smooth' });
+            resumeTimeout = setTimeout(() => { scrollAccumulator = scroller.scrollLeft; active = true; }, 2500);
+          });
+        }
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initScroller);
+      } else {
+        initScroller();
+      }
+    })();
+  </script>
+</section>
+
+<style>
+  .gifts-carousel-relative-container {
+    position: relative !important;
+    width: 100% !important;
+  }
+  .carousel-nav-btn {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(0,0,0,0.06) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    z-index: 100 !important;
+    transition: all 0.3s ease !important;
+    color: #2c2927 !important;
+    padding: 0 !important;
+  }
+  .carousel-nav-btn:hover {
+    background: #ac927e !important;
+    color: #ffffff !important;
+  }
+  .prev-btn {
+    left: -22px !important;
+  }
+  .next-btn {
+    right: -22px !important;
+  }
+  .carousel-nav-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  @media screen and (max-width: 991px) {
+    .carousel-nav-btn {
+      display: none !important;
+    }
+  }
+  .gifts-editorial-hero-combined {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 30%, rgba(248, 245, 242, 0.6) 0%, rgba(253, 252, 251, 1) 100%) !important;
+    margin-bottom: 80px !important;
+    padding-top: 80px !important;
+    padding-bottom: 180px !important;
+  }
+  .gifts-editorial-hero-combined:has(.gifts-hero-products-wrap) {
+    padding-bottom: 100px !important;
+  }
+
+  /* Thin Elegant Gold Jewelry Outlines */
+  .luxury-bg-circle {
+    position: absolute;
+    top: 15%;
+    left: -4%;
+    width: 280px;
+    height: 280px;
+    border: 1px dashed rgba(179, 146, 101, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .luxury-bg-glow-1 {
+    position: absolute;
+    top: 5%;
+    left: 20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(197, 168, 128, 0.04) 0%, rgba(255,255,255,0) 70%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .luxury-bg-glow-2 {
+    position: absolute;
+    bottom: 25%;
+    right: 5%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(179, 146, 101, 0.04) 0%, rgba(255,255,255,0) 70%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Three-Image Perfectly Aligned Gallery */
+  .gifts-hero-collage-wrap {
+    max-width: 1500px;
+    margin: 0 auto 50px auto;
+    padding: 0 60px;
+    position: relative;
+    z-index: 3;
+  }
+  .gifts-hero-triptych {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+  }
+  .gifts-triptych-frame {
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(140, 114, 94, 0.08);
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    background-color: #ffffff;
+  }
+  .gifts-triptych-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  .gifts-triptych-frame:hover img {
+    transform: scale(1.03);
+  }
+
+  /* Side Images: Smaller & clean rounded corners */
+  .side-frame {
+    flex: 0 1 400px;
+    aspect-ratio: 0.85;
+    border-radius: 12px;
+  }
+  .left-frame {
+    transform: translateY(15px);
+  }
+  .right-frame {
+    transform: translateY(-15px);
+  }
+
+  /* Center Featured Image: Larger & Signature Leaf Shape */
+  .center-frame {
+    flex: 0 1 520px;
+    aspect-ratio: 0.88;
+    border-top-left-radius: 170px;
+    border-bottom-right-radius: 170px;
+    border-top-right-radius: 16px;
+    border-bottom-left-radius: 16px;
+    z-index: 5;
+    box-shadow: 0 20px 50px rgba(140, 114, 94, 0.12);
+  }
+
+  /* Intro Box */
+  .gifts-editorial-hero-intro-box {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 60px auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .gifts-editorial-hero-tag {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #ac927e;
+    margin-bottom: 12px;
+  }
+  .gifts-editorial-hero-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 54px;
+    font-weight: 300;
+    line-height: 1.15;
+    color: #1e1a17;
+    margin: 0 0 16px 0;
+    letter-spacing: -0.5px;
+  }
+  .gifts-editorial-hero-title .serif-italic {
+    font-style: italic;
+    font-weight: 300;
+    color: #b39265;
+  }
+  .gifts-editorial-hero-divider {
+    width: 60px;
+    height: 1px;
+    background-color: #ac927e;
+    margin-bottom: 25px;
+  }
+
+  /* Quote Wrap */
+  .gifts-editorial-hero-quote-wrap {
+    position: relative;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .luxury-quote-mark {
+    position: absolute;
+    left: -10px;
+    top: -12px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 50px;
+    line-height: 1;
+    color: #ac927e;
+    opacity: 0.35;
+    user-select: none;
+  }
+  .gifts-editorial-hero-subheading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #5c5450;
+    margin: 0;
+    font-weight: 300;
+  }
+
+  .gifts-editorial-hero-cta {
+    background: linear-gradient(90deg, #c5a880 0%, #b39265 100%);
+    color: #ffffff !important;
+    padding: 14px 36px;
+    text-transform: uppercase;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(179, 146, 101, 0.2);
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+  }
+  .gifts-editorial-hero-cta:hover {
+    filter: brightness(0.95);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(179, 146, 101, 0.3);
+  }
+
+  .gifts-hero-products-wrap {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    overflow: visible;
+    position: relative;
+    z-index: 4;
+  }
+  .gifts-hero-products-inner {
+    display: flex !important;
+    gap: 24px !important;
+    overflow-x: auto !important;
+    padding: 10px 4px !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  
+  @media screen and (max-width: 991px) {
+    .gifts-hero-triptych {
+      gap: 16px;
+    }
+    .side-frame {
+      flex: 0 1 200px;
+    }
+    .center-frame {
+      flex: 0 1 260px;
+    }
+    .gifts-editorial-hero-title {
+      font-size: 42px;
+    }
+    .gifts-hero-products-inner {
+      justify-content: flex-start !important;
+    }
+  }
+
+  @media screen and (max-width: 650px) {
+    .gifts-hero-triptych {
+      flex-direction: column;
+      gap: 20px;
+    }
+    .side-frame, .center-frame {
+      width: 100%;
+      max-width: 320px;
+      flex: 1 1 auto;
+      transform: none !important;
+    }
+    .luxury-quote-mark {
+      display: none;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Gifts Editorial Hero",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#fdfcfb"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#BA9806"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_left",
+      "label": "Left Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_center",
+      "label": "Center Featured Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_right",
+      "label": "Right Image"
+    },
+    {
+      "type": "text",
+      "id": "hero_tag",
+      "label": "Tag",
+      "default": "THE GIFT SHOP"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Love, Written in Gold"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "For effortless, confident style, look to our new TJS collections, which merge contemporary silhouettes with timeless craftsmanship."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection for Carousel"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA Button Label",
+      "default": "Shop Most Gifted"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gifts Editorial Hero",
+      "category": "Gifting"
+    }
+  ]
+}
+{% endschema %}

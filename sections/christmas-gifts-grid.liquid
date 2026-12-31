@@ -1,0 +1,243 @@
+{%- comment -%}
+  Combined product listing: merges products from several hand-picked collections
+  into a single grid, so visitors see one "shop all" style page instead of being
+  sent to the entire catalog or to separate per-collection carousels.
+
+  NOTE: this intentionally avoids the `concat` and `uniq` filters — on this store's
+  Liquid renderer they silently returned an empty array when combining Product
+  objects (confirmed via step-by-step tracing), instead of raising an error.
+  Products are merged with plain nested for-loops and deduplicated by product id
+  using a comma-delimited string + `contains`, which only relies on basic Liquid
+  features (for, if/unless, append, contains, plus).
+{%- endcomment -%}
+
+{%- assign fallback_handles = "you-are-loved,venus-pearl-collection,sovereign-the-power-of-self,jewellery-sets,horatios-garden-collection" | split: ',' -%}
+{%- assign use_picker = false -%}
+{%- if section.settings.collection_list.size > 0 -%}
+  {%- assign use_picker = true -%}
+{%- endif -%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --section-products-per-row: {{ section.settings.mobile_products_per_row | times: 1 }};
+    padding: 50px 0;
+    background-color: {{ section.settings.bg_color | default: 'transparent' }};
+  }
+
+  @media screen and (max-width: 740px) {
+    #shopify-section-{{ section.id }} {
+      --section-products-per-row: {{ section.settings.mobile_products_per_row | times: 1 }};
+      padding: 30px 0;
+    }
+    #shopify-section-{{ section.id }} .product-list__inner {
+      grid-template-columns: repeat(var(--section-products-per-row), minmax(0, 1fr)) !important;
+    }
+  }
+
+  @media screen and (min-width: 741px) {
+    #shopify-section-{{ section.id }} {
+      --section-products-per-row: {{ section.settings.desktop_products_per_row }};
+    }
+    #shopify-section-{{ section.id }} .product-list__inner {
+      grid-template-columns: repeat(var(--section-products-per-row), minmax(0, 1fr)) !important;
+    }
+  }
+
+  #shopify-section-{{ section.id }} .christmas-grid__header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 36px auto;
+  }
+  #shopify-section-{{ section.id }} .christmas-grid__title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 400;
+    color: #241c16;
+    margin: 0 0 10px 0;
+  }
+  #shopify-section-{{ section.id }} .christmas-grid__subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    color: #55473c;
+    margin: 0;
+  }
+  #shopify-section-{{ section.id }} .christmas-grid__item--hidden {
+    display: none;
+  }
+  #shopify-section-{{ section.id }} .christmas-grid__load-more-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+  }
+</style>
+
+<section id="{{ section.settings.anchor_id | default: 'xmas-combined-grid' }}" class="section anchor">
+  <div class="container">
+
+    {%- if section.settings.title != blank or section.settings.subtitle != blank -%}
+      <div class="christmas-grid__header">
+        {%- if section.settings.title != blank -%}
+          <h2 class="christmas-grid__title">{{ section.settings.title | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subtitle != blank -%}
+          <p class="christmas-grid__subtitle">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- assign initial_batch_size = section.settings.products_per_page -%}
+    {%- assign seen_ids = "," -%}
+    {%- assign total_rendered = 0 -%}
+
+    <product-list {% if settings.stagger_products_apparition %}stagger-apparition{% endif %} class="product-facet__product-list product-list">
+      <div class="product-list__inner">
+        {%- assign desktop_number_of_products_minus_one = section.settings.desktop_products_per_row | minus: 1 -%}
+        {%- assign gap_width = 24.0 | divided_by: section.settings.desktop_products_per_row | times: desktop_number_of_products_minus_one -%}
+        {%- capture sizes_attribute -%}(max-width: 740px) calc({{ 100.0 | divided_by: section.settings.mobile_products_per_row | ceil }}vw - 24px), calc((min(100vw - 80px, 1520px)) / {{ section.settings.desktop_products_per_row }} - {{ gap_width | ceil }}px){%- endcapture -%}
+
+        {%- if use_picker -%}
+          {%- for picked_collection in section.settings.collection_list -%}
+            {%- if picked_collection -%}
+              {%- for product in picked_collection.products -%}
+                {%- assign id_token = product.id | prepend: "," | append: "," -%}
+                {%- unless seen_ids contains id_token -%}
+                  {%- assign seen_ids = seen_ids | append: id_token -%}
+                  {%- assign total_rendered = total_rendered | plus: 1 -%}
+                  <div class="christmas-grid__item{% if total_rendered > initial_batch_size %} christmas-grid__item--hidden{% endif %}">
+                    {%- render 'product-item', product: product, sizes_attribute: sizes_attribute, reveal: settings.stagger_products_apparition -%}
+                  </div>
+                {%- endunless -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for handle in fallback_handles -%}
+            {%- assign loop_collection = collections[handle] -%}
+            {%- if loop_collection -%}
+              {%- for product in loop_collection.products -%}
+                {%- assign id_token = product.id | prepend: "," | append: "," -%}
+                {%- unless seen_ids contains id_token -%}
+                  {%- assign seen_ids = seen_ids | append: id_token -%}
+                  {%- assign total_rendered = total_rendered | plus: 1 -%}
+                  <div class="christmas-grid__item{% if total_rendered > initial_batch_size %} christmas-grid__item--hidden{% endif %}">
+                    {%- render 'product-item', product: product, sizes_attribute: sizes_attribute, reveal: settings.stagger_products_apparition -%}
+                  </div>
+                {%- endunless -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </product-list>
+
+    {%- if total_rendered > initial_batch_size -%}
+      {%- assign remaining_count = total_rendered | minus: initial_batch_size -%}
+      <div class="christmas-grid__load-more-wrap">
+        <button type="button" class="button christmas-grid__load-more" data-christmas-grid-load-more data-batch-size="{{ initial_batch_size }}">
+          Load More ({{ remaining_count }})
+        </button>
+      </div>
+    {%- endif -%}
+
+    {%- if total_rendered == 0 -%}
+      <p class="text-center">{{ 'collection.general.no_results_label' | t }}</p>
+    {%- endif -%}
+
+  </div>
+</section>
+
+<script>
+  (function() {
+    var root = document.getElementById('shopify-section-{{ section.id }}');
+    if (!root) return;
+    var btn = root.querySelector('[data-christmas-grid-load-more]');
+    if (!btn) return;
+    btn.addEventListener('click', function() {
+      var batchSize = parseInt(btn.getAttribute('data-batch-size'), 10) || 24;
+      var hiddenItems = root.querySelectorAll('.christmas-grid__item--hidden');
+      for (var i = 0; i < batchSize && i < hiddenItems.length; i++) {
+        hiddenItems[i].classList.remove('christmas-grid__item--hidden');
+      }
+      var stillHidden = root.querySelectorAll('.christmas-grid__item--hidden').length;
+      if (stillHidden === 0) {
+        btn.parentElement.style.display = 'none';
+      } else {
+        var label = btn.textContent.replace(/\(\d+\)\s*$/, '').trim();
+        btn.textContent = label + ' (' + stillHidden + ')';
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Combined Collection Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID (for linking from a button elsewhere on the page)",
+      "default": "xmas-combined-grid"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Shop All Christmas Gifts"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "collection_list",
+      "id": "collection_list",
+      "label": "Collections to combine",
+      "info": "Products from all selected collections are merged into one grid, with duplicates removed. If left empty, defaults to You Are Loved, Venus Pearl Collection, The Sovereign, Jewellery Sets, and Horatio's Garden Collection."
+    },
+    {
+      "type": "header",
+      "content": "Grid"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "mobile_products_per_row",
+      "label": "Products per row on mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "desktop_products_per_row",
+      "label": "Products per row on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Combined Collection Grid"
+    }
+  ]
+}
+{% endschema %}

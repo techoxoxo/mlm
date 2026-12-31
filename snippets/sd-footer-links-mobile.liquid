@@ -1,0 +1,48 @@
+{% comment SDAD: 20250424 %}
+{% endcomment  %}
+<div class="sdr-mob-footer">
+<ul class="mobile-nav list--unstyled" role="list">
+<li class="mobile-nav__item sdr-mobile-nav__item_boder" data-level="1" style="opacity: 1;"><button is="toggle-button" class="mobile-nav__link heading h5" aria-controls="mobile-menu-AD11{{ menu_cnt }}" aria-expanded="false">  <p class="footer__item-title heading heading--small"> {{ menu.title }}</p><span class="animated-plus"></span>
+</button>
+   
+<collapsible-content id="mobile-menu-AD11{{ menu_cnt }}" class="collapsible" style="overflow: visible;">
+    <div class="footer__item-content">
+      <ul class="mobile-nav list--unstyled" role="list">{% assign cnt = 0 %}
+        {%- for link in menu.links -%}
+          {% assign cnt = cnt| plus:1 %}
+          <li class="linklist__item">
+           <a href="{{ link.url }}" class="link--faded">{{ link.title }}</a>
+          </li>
+        {%- endfor -%}
+        {%- assign menu_title_downcase = menu.title | downcase | strip -%}
+        {%- if menu_title_downcase == 'quick links' or menu_title_downcase == 'quick-links' or menu.handle == 'quick-links' -%}
+          <li class="linklist__item">
+            <a href="https://affiliatesthejewellerystorelondon.goaffpro.com" class="link--faded">Affiliate Program</a>
+          </li>
+        {%- endif -%}
+      </ul>
+    </div>
+</collapsible-content>
+</li>
+</ul>
+</div>
+  <div class="sdr-desk-footer">
+ 
+      <p class="footer__item-title heading heading--small">{{ menu.title }}</p>
+
+                  <div class="footer__item-content">
+                    <ul class="linklist list--unstyled" role="list">
+                      {%- for link in menu.links -%}
+                        <li class="linklist__item">
+                          <a href="{{ link.url }}" class="link--faded">{{ link.title }}</a>
+                        </li>
+                      {%- endfor -%}
+                      {%- assign menu_title_downcase = menu.title | downcase | strip -%}
+                      {%- if menu_title_downcase == 'quick links' or menu_title_downcase == 'quick-links' or menu.handle == 'quick-links' -%}
+                        <li class="linklist__item">
+                          <a href="https://affiliatesthejewellerystorelondon.goaffpro.com" class="link--faded">Affiliate Program</a>
+                        </li>
+                      {%- endif -%}
+                    </ul>
+                  </div>
+  </div>

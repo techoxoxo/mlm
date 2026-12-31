@@ -1,0 +1,533 @@
+<section class="newsletter-split" data-section-id="{{ section.id }}">
+  <div class="newsletter-split__background">
+    {% if section.settings.video %}
+      {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, class: 'newsletter-split__bg-media' }}
+    {% elsif section.settings.video_url %}
+      {% if section.settings.video_url.type == 'youtube' %}
+        <iframe src="https://www.youtube.com/embed/{{ section.settings.video_url.id }}?autoplay=1&mute=1&loop=1&playlist={{ section.settings.video_url.id }}&controls=0&showinfo=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&playsinline=1&enablejsapi=1&origin={{ request.origin }}" class="newsletter-split__bg-media" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      {% elsif section.settings.video_url.type == 'vimeo' %}
+        <iframe src="https://player.vimeo.com/video/{{ section.settings.video_url.id }}?autoplay=1&loop=1&muted=1&background=1" class="newsletter-split__bg-media" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      {% endif %}
+    {% elsif section.settings.fallback_image %}
+      <img src="{{ section.settings.fallback_image | image_url: width: 2000 }}" alt="Background" class="newsletter-split__bg-media">
+    {% else %}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'newsletter-split__bg-media' }}
+    {% endif %}
+    <div class="newsletter-split__overlay"></div>
+  </div>
+
+  <div class="newsletter-split__card-wrapper">
+    <div class="newsletter-split__card">
+      <h2 class="newsletter-split__title">
+        {{ section.settings.title }}
+      </h2>
+      <p class="newsletter-split__text">
+        {{ section.settings.text }}
+      </p>
+
+      {%- assign newsletter_id = 'newsletter-split-' | append: section.id -%}
+      {%- form 'customer', id: newsletter_id, class: 'newsletter-split__form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <input type="hidden" name="contact[context]" value="{{ newsletter_id }}">
+        
+        {%- if form.posted_successfully? -%}
+          <div class="newsletter-split__success" tabindex="-1" autofocus>
+            <p>Thank you for subscribing to our registry.</p>
+          </div>
+        {%- elsif form.errors -%}
+          <div class="newsletter-split__error" tabindex="-1" autofocus>
+            <p>{{ form.errors.translated_fields['email'] | capitalize }} {{ form.errors.messages['email'] }}</p>
+          </div>
+        {%- endif -%}
+
+        <div class="newsletter-split__input-group">
+          <input type="email"
+                 name="contact[email]"
+                 class="newsletter-split__input"
+                 value="{{ form.email }}"
+                 placeholder="{{ section.settings.email_placeholder }}"
+                 required>
+        </div>
+        
+        <button type="submit" is="loader-button" class="newsletter-split__submit-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 12H19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 5L19 12L12 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <span class="newsletter-split__submit-text">SUBSCRIBE</span>
+      {%- endform -%}
+
+      <div class="newsletter-split__badges">
+        <span class="newsletter-split__badge">Ethics in Every Piece</span>
+        <span class="newsletter-split__badge-dot">•</span>
+        <span class="newsletter-split__badge">Designed for Daily Wear</span>
+        <span class="newsletter-split__badge-dot">•</span>
+        <span class="newsletter-split__badge">Crafted Beyond Trends</span>
+      </div>
+
+      <div class="newsletter-split__footer">
+        <p>{{ section.settings.footer_text }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .newsletter-split {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .newsletter-split__background {
+    width: 100%;
+    height: 600px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .newsletter-split__bg-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+  .newsletter-split__overlay {
+    position: absolute;
+    inset: 0;
+    background-color: {{ section.settings.overlay_color | default: '#000000' }};
+    opacity: {{ section.settings.overlay_opacity | default: 0 | divided_by: 100.0 }};
+    z-index: 2;
+    pointer-events: auto;
+  }
+
+  /* Responsive video iframe cover container without leaking viewport width */
+  iframe.newsletter-split__bg-media {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    height: 56.25vw;
+    min-height: 100%;
+    min-width: 177.78vh;
+    border: none;
+    pointer-events: none;
+  }
+
+  .newsletter-split__card-wrapper {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 5%;
+    width: 48%;
+    max-width: 540px;
+    display: flex;
+    justify-content: center;
+    z-index: 10;
+    box-sizing: border-box;
+  }
+
+  .newsletter-split__card {
+    background-color: {{ section.settings.card_bg_color | color_modify: 'alpha', 0.85 }};
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 24px;
+    padding: 60px 48px 45px;
+    width: 100%;
+    max-width: 540px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+    box-sizing: border-box;
+  }
+
+  .newsletter-split__title {
+    font-size: 2.6rem;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    color: {{ section.settings.text_color }};
+    font-weight: normal;
+  }
+  
+  .newsletter-split__title .ns-sans {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+  }
+
+  .newsletter-split__title .ns-serif {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .newsletter-split__text {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: {{ section.settings.subtext_color }};
+    line-height: 1.5;
+    margin: 0 auto 35px;
+    max-width: 400px;
+  }
+
+  .newsletter-split__form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  .newsletter-split__success {
+    background-color: rgba(220, 206, 186, 0.1);
+    border: 1px solid #dcceba;
+    color: #dcceba;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+  }
+
+  .newsletter-split__error {
+    background-color: rgba(244, 67, 54, 0.1);
+    border: 1px solid #F44336;
+    color: #ff8a80;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+  }
+
+  .newsletter-split__input-group {
+    width: 100%;
+    margin-bottom: 25px;
+    box-sizing: border-box;
+  }
+
+  .newsletter-split__input {
+    width: 100%;
+    background: transparent;
+    border: 1px solid {{ section.settings.subtext_color }};
+    border-radius: 30px;
+    padding: 16px 24px;
+    color: {{ section.settings.text_color }};
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+  }
+
+  .newsletter-split__input::placeholder {
+    color: {{ section.settings.subtext_color }};
+  }
+
+  .newsletter-split__input:focus {
+    border-color: {{ section.settings.text_color }};
+  }
+
+  .newsletter-split__submit-btn {
+    background-color: {{ section.settings.btn_bg_color }};
+    border: none;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: {{ section.settings.btn_text_color }};
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    margin-bottom: 12px;
+  }
+
+  .newsletter-split__submit-btn:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+
+  .newsletter-split__submit-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: {{ section.settings.btn_bg_color }};
+    text-decoration: underline;
+    margin-bottom: 25px;
+    display: inline-block;
+  }
+
+  .newsletter-split__badges {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-bottom: 25px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: {{ section.settings.subtext_color | default: '#d0c5ba' }};
+  }
+
+  .newsletter-split__badge-dot {
+    opacity: 0.5;
+  }
+
+  .newsletter-split__footer {
+    border-top: 1px solid {{ section.settings.subtext_color }};
+    padding-top: 25px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    color: {{ section.settings.subtext_color }};
+    line-height: 1.4;
+  }
+
+  @media screen and (max-width: 900px) {
+    .newsletter-split {
+      margin-bottom: 60px;
+    }
+    
+    .newsletter-split__overlay {
+      opacity: 0.15 !important;
+    }
+
+    .newsletter-split__background {
+      height: 380px;
+    }
+    
+    iframe.newsletter-split__bg-media {
+      width: 250%;
+      height: 100%;
+      min-width: 100%;
+      min-height: 100%;
+    }
+    
+    .newsletter-split__card-wrapper {
+      position: relative;
+      top: auto;
+      transform: none;
+      right: auto;
+      left: auto;
+      bottom: auto;
+      width: 100%;
+      max-width: 100%;
+      margin: -60px auto 0;
+      padding: 0 16px;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+    }
+
+    .newsletter-split__card {
+      width: 100%;
+      max-width: 480px;
+      padding: 40px 24px 30px;
+      border-radius: 20px;
+      box-sizing: border-box;
+      margin: 0 auto;
+    }
+    
+    .newsletter-split__title {
+      font-size: clamp(1.8rem, 6.5vw, 2.4rem);
+      margin-bottom: 15px;
+    }
+
+    .newsletter-split__text {
+      font-size: 0.85rem;
+      margin-bottom: 25px;
+      padding: 0 5px;
+    }
+
+    .newsletter-split__input-group {
+      margin-bottom: 20px;
+    }
+
+    .newsletter-split__input {
+      padding: 14px 20px;
+      font-size: 0.95rem;
+    }
+
+    .newsletter-split__badges {
+      font-size: 0.68rem;
+      gap: 6px 10px;
+      margin-bottom: 20px;
+    }
+
+    .newsletter-split__footer {
+      padding-top: 20px;
+      font-size: 0.68rem;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      const section = document.querySelector('#NewsletterSplit-{{ section.id }}') || document.querySelector('.newsletter-split');
+      if (!section) return;
+      
+      const bg = section.querySelector('.newsletter-split__background');
+      const card = section.querySelector('.newsletter-split__card');
+      
+      if (bg) {
+        gsap.from(bg, {
+          scrollTrigger: {
+            trigger: section,
+            start: "top 75%",
+            toggleActions: "play none none reverse"
+          },
+          opacity: 0,
+          duration: 1.5,
+          ease: "power2.out"
+        });
+      }
+      
+      // Card Fade Up
+      if (card) {
+        gsap.from(card, {
+          scrollTrigger: {
+            trigger: section,
+            start: "top 60%",
+            toggleActions: "play none none reverse"
+          },
+          y: 60,
+          opacity: 0,
+          duration: 1,
+          ease: "power2.out",
+          delay: 0.2
+        });
+      }
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Newsletter Split",
+  "settings": [
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Background Video (Shopify-hosted)",
+      "info": "Replaces the background image."
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "label": "YouTube/Vimeo URL (Fallback)",
+      "accept": ["youtube", "vimeo"],
+      "info": "Used if no Shopify video is provided."
+    },
+    {
+      "type": "image_picker",
+      "id": "fallback_image",
+      "label": "Fallback Background Image",
+      "info": "Used if no video is provided."
+    },
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Heading",
+      "default": "<span class='ns-sans'>Let The</span> <em class='ns-serif'>house</em><br><em class='ns-serif'>remember</em> <span class='ns-sans'>You</span>"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Subheading",
+      "default": "Be quietly invited to capsule previews, sacred unveilings, and private offerings. Your name becomes part of the registry. The House remembers."
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email Placeholder",
+      "default": "Enter Your Email"
+    },
+    {
+      "type": "textarea",
+      "id": "footer_text",
+      "label": "Footer Text",
+      "default": "No Spam, only quality articles to help you be more radient. You can opt out anytime."
+    },
+    {
+      "type": "header",
+      "content": "Video Overlay"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay Color",
+      "default": "#000000",
+      "info": "Color filter applied over the background video."
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay Opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 0,
+      "info": "0% = no overlay, 100% = fully opaque."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "#333230"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Subtext and Border Color",
+      "default": "#a8a8a8"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Button Background Color",
+      "default": "#8c8c8c"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Icon Color",
+      "default": "#1a1a1a"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter Split"
+    }
+  ]
+}
+{% endschema %}

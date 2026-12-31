@@ -1,0 +1,58 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-terms-and-conditions",
+      "blocks": {
+        "box_1": {
+          "type": "box",
+          "settings": {
+            "title": "How to Care for Your Jewellery",
+            "content": "<p><strong>Every piece of TJS London jewellery is made of natural gemstones, precious metals, and a lot of love.</strong></p><p>Follow these simple care instructions to make sure that your favourite pieces of jewellery always look like new.</p><ul><li>Store your jewellery in a soft-lined box or pouch and try to keep them separately so that they don\u2019t scratch or tangle.</li><li>Avoid as much as you can, exposing them to extreme temperatures or chemicals as this can cause tarnishing.</li><li>It is recommended to keep your sterling silver and gold vermeil jewellery in dark places.</li></ul>"
+          }
+        },
+        "box_2": {
+          "type": "box",
+          "settings": {
+            "title": "Cleaning & Protection Tips",
+            "content": "<ul><li>Clean your jewellery carefully with a soft cloth or toothbrush, lukewarm water, and a very mild, chemical-free liquid soap. Avoid using other substances such as polish remover or toothpaste as these contain chemicals that will destroy your jewellery over time.</li><li>Your jewellery might damage from the effects of chemicals present in perfume, hairspray, make-up, body lotion, and deodorant.</li><li>Gently dry your jewellery after exposure to water. Chlorine and saltwater can damage precious metals and gemstones by dulling or eroding them.</li><li>Sterling silver is a precious metal that reacts with oxygen and tarnishes over time. Therefore, in this case, you can slow down tarnishing by cleaning your jewellery regularly.</li></ul>"
+          }
+        },
+        "box_3": {
+          "type": "box",
+          "settings": {
+            "title": "Special Metals & Gemstone Care",
+            "content": "<ul><li><strong>Oxidised jewellery:</strong> We oxidise some of our jewellery to give it an antique look. This should not be considered as a defect as it\u2019s part of some collections\u2019 design. Avoid cleaning the jewellery aggressively as it will rub off the finish.</li><li><strong>Gold Vermeil:</strong> Gold vermeil is a thick 18k or 14k gold coating over sterling silver. To protect the plating, avoid friction and keep away from swimming pools and hot tubs.</li><li><strong>Natural Gemstones:</strong> Avoid ultrasonic cleaners for porous gemstones like turquoise, emerald, opal, and pearls. Wipe them with a damp microfibre cloth.</li></ul>"
+          }
+        },
+        "box_4": {
+          "type": "box",
+          "settings": {
+            "title": "Storage Best Practices",
+            "content": "<p>Keep your pieces in the provided TJS London pouch or an airtight container with anti-tarnish strips to maintain their radiant shine for years to come.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "box_1",
+        "box_2",
+        "box_3",
+        "box_4"
+      ],
+      "settings": {
+        "content_mode": "blocks"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

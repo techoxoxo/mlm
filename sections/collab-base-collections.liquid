@@ -1,0 +1,282 @@
+{{ 'collab-base.css' | asset_url | stylesheet_tag }}
+
+{% style %}
+  .cb-collections-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+  }
+  .cb-collections-{{ section.id }} .cb-collections-heading {
+    color: {{ section.settings.heading_color }};
+  }
+  .cb-collections-{{ section.id }} .cb-coll-name {
+    color: {{ section.settings.collection_name_color }};
+  }
+  .cb-collections-{{ section.id }} .cb-coll-tab.active {
+    border-color: {{ section.settings.accent_color }};
+    color: {{ section.settings.accent_color }};
+  }
+  .cb-collections-{{ section.id }} .cb-coll-product-btn {
+    background-color: {{ section.settings.accent_color }};
+    color: {{ section.settings.btn_text_color }};
+  }
+{% endstyle %}
+
+<div id="collab-collections" class="cb-section cb-collections cb-collections-{{ section.id }}">
+
+  {%- if section.settings.section_title != blank -%}
+    <div class="cb-collections-header">
+      <h2 class="cb-collections-heading">{{ section.settings.section_title }}</h2>
+      {%- if section.settings.section_subtitle != blank -%}
+        <p class="cb-collections-subheading">{{ section.settings.section_subtitle }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.blocks.size > 1 -%}
+    {%- comment -%} Tab navigation for multiple collections {%- endcomment -%}
+    <div class="cb-coll-tabs" id="cb-tabs-{{ section.id }}">
+      {%- for block in section.blocks -%}
+        {%- assign coll = collections[block.settings.collection] -%}
+        <button
+          class="cb-coll-tab {% if forloop.first %}active{% endif %}"
+          data-tab="{{ section.id }}-{{ forloop.index }}"
+          onclick="cbSwitchTab('{{ section.id }}', {{ forloop.index }})"
+        >
+          {{ block.settings.tab_label | default: coll.title | default: 'Collection' }}
+        </button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  {%- for block in section.blocks -%}
+    {%- assign coll = collections[block.settings.collection] -%}
+    <div
+      class="cb-coll-panel {% if forloop.first %}active{% endif %}"
+      id="cb-panel-{{ section.id }}-{{ forloop.index }}"
+      {{ block.shopify_attributes }}
+    >
+      <div class="cb-coll-panel-header">
+        <div class="cb-coll-name-wrap">
+          {%- if block.settings.icon_emoji != blank -%}
+            <span class="cb-coll-icon">{{ block.settings.icon_emoji }}</span>
+          {%- endif -%}
+          <span class="cb-coll-name">
+            {{ block.settings.tab_label | default: coll.title | default: 'Collection' }}
+          </span>
+        </div>
+        <div class="cb-coll-header-actions">
+          {%- if coll != blank -%}
+            <a href="{{ coll.url }}" class="cb-coll-view-all">View All →</a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="cb-coll-row-container">
+        <button class="cb-coll-arrow-btn prev" onclick="cbScrollRow('cb-row-{{ section.id }}-{{ forloop.index }}', -1)" aria-label="Previous products">‹</button>
+        
+        <div class="cb-coll-product-row" id="cb-row-{{ section.id }}-{{ forloop.index }}">
+          {%- if coll != blank and coll.products_count > 0 -%}
+            {%- assign sorted_products = coll.products | sort: 'published_at' | reverse -%}
+            {%- for product in sorted_products -%}
+              <a href="{{ product.url }}" class="cb-coll-product-card">
+                <div class="cb-coll-product-img-wrap">
+                  {%- if product.featured_image != blank -%}
+                    <img
+                      src="{{ product.featured_image | img_url: '400x400', crop: 'center' }}"
+                      alt="{{ product.title | escape }}"
+                      loading="lazy"
+                    >
+                  {%- else -%}
+                    {{ 'product-1' | placeholder_svg_tag: 'cb-coll-placeholder' }}
+                  {%- endif -%}
+                  <div class="cb-coll-product-overlay">
+                    <span class="cb-coll-product-btn">Quick View</span>
+                  </div>
+                </div>
+                <div class="cb-coll-product-info">
+                  <p class="cb-coll-product-title">{{ product.title }}</p>
+                  <p class="cb-coll-product-price">{{ product.price | money }}</p>
+                </div>
+              </a>
+            {%- endfor -%}
+          {%- else -%}
+            {%- comment -%} Placeholder cards if no collection set {%- endcomment -%}
+            {%- for i in (1..6) -%}
+              <div class="cb-coll-product-card cb-coll-placeholder-card">
+                <div class="cb-coll-product-img-wrap">
+                  {{ 'product-1' | placeholder_svg_tag: 'cb-coll-placeholder' }}
+                </div>
+                <div class="cb-coll-product-info">
+                  <p class="cb-coll-product-title">Example Product {{ i }}</p>
+                  <p class="cb-coll-product-price">£0.00</p>
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+
+        <button class="cb-coll-arrow-btn next" onclick="cbScrollRow('cb-row-{{ section.id }}-{{ forloop.index }}', 1)" aria-label="Next products">›</button>
+      </div>
+
+      {%- if block.settings.show_view_all -%}
+        <div class="cb-coll-footer">
+          <a href="{{ coll.url | default: '/collections' }}" class="cb-coll-product-btn cb-coll-footer-btn">
+            Shop {{ block.settings.tab_label | default: coll.title | default: 'Collection' }} →
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endfor -%}
+
+</div>
+
+<script>
+  function cbSwitchTab(sectionId, index) {
+    // Deactivate all tabs and panels for this section
+    document.querySelectorAll('#cb-tabs-' + sectionId + ' .cb-coll-tab').forEach(function(tab) {
+      tab.classList.remove('active');
+    });
+    document.querySelectorAll('[id^="cb-panel-' + sectionId + '-"]').forEach(function(panel) {
+      panel.classList.remove('active');
+    });
+    // Activate selected
+    var activeTab = document.querySelector('[data-tab="' + sectionId + '-' + index + '"]');
+    var activePanel = document.getElementById('cb-panel-' + sectionId + '-' + index);
+    if (activeTab) activeTab.classList.add('active');
+    if (activePanel) activePanel.classList.add('active');
+  }
+
+  function cbScrollRow(rowId, direction) {
+    var row = document.getElementById(rowId);
+    if (!row) return;
+    var card = row.querySelector('.cb-coll-product-card');
+    if (!card) return;
+    var cardWidth = card.offsetWidth + 24; // width + gap
+    row.scrollBy({
+      left: direction * cardWidth,
+      behavior: 'smooth'
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Collab Collections",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Our Collections"
+    },
+    {
+      "type": "text",
+      "id": "section_subtitle",
+      "label": "Section Subtitle",
+      "default": "Explore our curated jewellery ranges"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f7f3ef"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Section Title Color",
+      "default": "#3a322e"
+    },
+    {
+      "type": "color",
+      "id": "collection_name_color",
+      "label": "Collection Name Color",
+      "default": "#604738"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent / Button Color",
+      "default": "#8b624c"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_row",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "tab_label",
+          "label": "Tab / Display Name",
+          "info": "Leave blank to use collection title"
+        },
+        {
+          "type": "text",
+          "id": "icon_emoji",
+          "label": "Icon (emoji)",
+          "placeholder": "💍",
+          "info": "Optional emoji shown beside the collection name"
+        },
+        {
+          "type": "range",
+          "id": "products_to_show",
+          "label": "Products to show",
+          "min": 2,
+          "max": 8,
+          "step": 1,
+          "default": 4
+        },
+        {
+          "type": "checkbox",
+          "id": "show_view_all",
+          "label": "Show 'Shop Collection' button",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collab Collections",
+      "blocks": [
+        {
+          "type": "collection_row",
+          "settings": {
+            "tab_label": "Earrings",
+            "icon_emoji": "✨",
+            "products_to_show": 4
+          }
+        },
+        {
+          "type": "collection_row",
+          "settings": {
+            "tab_label": "Necklaces",
+            "icon_emoji": "💎",
+            "products_to_show": 4
+          }
+        },
+        {
+          "type": "collection_row",
+          "settings": {
+            "tab_label": "Rings",
+            "icon_emoji": "💍",
+            "products_to_show": 4
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

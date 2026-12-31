@@ -1,0 +1,45 @@
+{%- comment -%}
+  Extract a style from the color swatch config. You must passed two parameters to this snippet:
+
+  - color_swatch_config: extracted from the theme settings
+  - value: the actual color
+  - swatch: a swatch object that can contains either an image or a color
+{%- endcomment -%}
+
+{%- liquid
+  if swatch.image != blank
+    assign color_swatch_image = swatch.image | image_url: width: 72
+    assign color_swatch_style = 'background-image: url(' | append: color_swatch_image | append: ')'
+  elsif swatch.color != blank
+    assign color_swatch_style = 'background-color: ' | append: swatch.color
+  else
+    assign color_value_downcase = value | downcase
+    if color_value_downcase contains 'gold'
+      assign color_swatch_style = 'background: linear-gradient(135deg, #f3d478 0%, #c49a37 100%)'
+    elsif color_value_downcase contains 'silver'
+      assign color_swatch_style = 'background: linear-gradient(135deg, #f5f5f5 0%, #b0b0b0 100%)'
+    else
+      assign color_swatch_style = 'background-color: ' | append: color_value_downcase
+    endif
+
+    for color_swatch_item in color_swatch_config
+      assign color_swatch_parts = color_swatch_item | split: ':'
+      assign color_swatch_name = color_swatch_parts.first | downcase | strip
+
+      if color_value_downcase == color_swatch_name
+        assign color_swatch_value = color_swatch_parts.last | strip
+
+        if color_swatch_value contains '#'
+          assign color_swatch_style = 'background-color: ' | append: color_swatch_value
+        elsif images[color_swatch_value] != blank
+          assign color_swatch_image = images[color_swatch_value] | image_url: width: 72
+          assign color_swatch_style = 'background-image: url(' | append: color_swatch_image | append: ')'
+        endif
+
+        break
+      endif
+    endfor
+  endif
+
+  echo color_swatch_style
+-%}

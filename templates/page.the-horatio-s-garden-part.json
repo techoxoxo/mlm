@@ -1,0 +1,43 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "horatios-garden",
+      "settings": {
+        "hero_title": "Horatio's Garden Charity Partnership",
+        "hero_subheading": "Charity Partnership",
+        "show_intro": true,
+        "intro_subheading": "HORATIO'S GARDEN CHARITY PARTNERSHIP",
+        "intro_title": "Creating Spaces Where Healing Can Bloom",
+        "intro_text": "<p>A spinal cord injury changes life in an instant. Yet healing is about far more than medical treatment; it's about finding moments of peace, dignity, and hope along the journey.</p><p>Horatio's Garden creates beautiful, accessible gardens within NHS spinal injury centres, offering patients, families, and healthcare teams a sanctuary away from hospital wards. These carefully designed spaces provide opportunities to reconnect with nature, restore well-being, and find comfort during some of life's most challenging moments.</p><p>At The Jewellery Store London, we are proud to support this remarkable mission because we believe beauty has the power to heal in ways words sometimes cannot.</p>",
+        "intro_link_text": "Find out more about the charity",
+        "intro_link_url": "https://www.horatiosgarden.org.uk/",
+        "split_left_label": "Why we chose this partnership",
+        "split_right_title": "With Gratitude, We Found a Way to Give Back",
+        "split_right_text": "<p>This collection began with a deeply personal experience.</p><p>\u201cThis collection was inspired by a moment from my real-life story. Because of a spinal stroke, I was hospitalized for several months, and Horatio\u2019s Garden was where I felt I could be vulnerable, where I could heal, hope, and smile again.\u201d</p><p>That experience inspired our partnership with Horatio's Garden and strengthened our belief that jewellery, too, can carry purpose beyond itself.</p><p>Every piece in this collection is a celebration of resilience, kindness, and the remarkable strength found within the human spirit.</p><p><strong>Dipesh S.</strong><br>Co-Founder, The Jewellery Store London</p>",
+        "collage_title": "ABOUT THE COLLECTION",
+        "collage_desc": "<p><strong>Meaningful Jewellery. Meaningful Impact.</strong></p><p>Inspired by the colours, textures, and quiet beauty of Horatio's Garden, this collection celebrates resilience, renewal, and the healing power of nature.</p><p>Delicate botanical forms, organic gemstones, and timeless craftsmanship come together to create jewellery that carries meaning far beyond its design. Every detail serves as a reminder that even the smallest acts of care can create lasting change. More importantly, this collection gives back.</p><p>For every piece purchased, 25% of its value (excluding VAT) is donated directly to Horatio's Garden, helping create and maintain restorative gardens for people living with spinal cord injuries across the UK.</p><p>Because the most beautiful things are those that leave the world a little better than they found it.</p>",
+        "about_btn_text": "Visit Horatio's Garden Official Website",
+        "about_btn_link": "https://www.horatiosgarden.org.uk/",
+        "products_collection": "horatios-garden-collection",
+        "products_heading": "The Horatio's Garden Jewellery",
+        "hero_title_1": "TJS",
+        "hero_title_2": "HORATIO'S GARDEN",
+        "hero_title_2_sub": "PARTNERSHIP",
+        "hero_tagline": "BEAUTY THAT GIVES BACK",
+        "hero_desc": "<p>We are proud to partner with Horatio's Garden, a charity dedicated to creating and nurturing beautiful gardens in NHS spinal injury centres. Together, we help enrich the lives of those living with life-changing injuries.</p>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,782 @@
+{%- assign menu = linklists[section.settings.menu] -%}
+{%- assign has_blocks = false -%}
+{%- if section.blocks.size > 0 -%}
+  {%- assign has_blocks = true -%}
+{%- endif -%}
+
+{%- if section.settings.show_trigger and has_blocks or menu != blank -%}
+  <div class="quick-links-drawer-wrapper">
+    <!-- Floating Action Button (radial speed-dial) -->
+    {%- if has_blocks -%}
+      {%- assign qld_count = section.blocks.size -%}
+    {%- else -%}
+      {%- assign qld_count = menu.links.size -%}
+    {%- endif -%}
+    {%- assign qld_denom = qld_count | minus: 1 -%}
+    {%- if qld_denom < 1 -%}{%- assign qld_denom = 1 -%}{%- endif -%}
+
+    <div class="qld-fab-wrap" id="qld-fab-wrap">
+      <div class="qld-fab-items" id="qld-fab-items">
+        {%- if has_blocks -%}
+          {%- for block in section.blocks -%}
+            {%- assign is_drawer_trigger = false -%}
+            {%- if block.settings.url == blank or block.settings.url == '#' or block.settings.url == '#quick-menu' -%}
+              {%- assign is_drawer_trigger = true -%}
+            {%- endif -%}
+            {%- assign icon_name = block.settings.icon | default: 'compass' -%}
+            {%- assign bar_label = block.settings.title | default: "Link" -%}
+            {%- assign ang = forloop.index0 | times: 90 | divided_by: qld_denom | plus: 90 -%}
+
+            <a href="{{ block.settings.url | default: '#' }}"
+               class="qld-fab-item {% if is_drawer_trigger %}qld-trigger-item{% endif %}"
+               style="--ang: {{ ang }}deg;"
+               {% if is_drawer_trigger %}role="button" aria-haspopup="dialog"{% endif %}
+               {{ block.shopify_attributes }}>
+              <span class="qld-fab-item-label">{{ bar_label }}</span>
+              <span class="qld-fab-item-icon">{%- render 'qld-icon', icon_name: icon_name -%}</span>
+            </a>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for link in menu.links -%}
+            {%- assign is_drawer_trigger = false -%}
+            {%- if link.url == blank or link.url == '#' or link.url == '#quick-menu' -%}
+              {%- assign is_drawer_trigger = true -%}
+            {%- endif -%}
+
+            {%- assign link_title_lowercase = link.title | downcase -%}
+            {%- assign icon_name = 'compass' -%}
+            {%- if link_title_lowercase contains 'gift' or link_title_lowercase contains 'present' -%}
+              {%- assign icon_name = 'gift' -%}
+            {%- elsif link_title_lowercase contains 'star' or link_title_lowercase contains 'new' or link_title_lowercase contains 'special' or link_title_lowercase contains 'feature' -%}
+              {%- assign icon_name = 'star' -%}
+            {%- elsif link_title_lowercase contains 'heart' or link_title_lowercase contains 'love' or link_title_lowercase contains 'wish' -%}
+              {%- assign icon_name = 'heart' -%}
+            {%- elsif link_title_lowercase contains 'mail' or link_title_lowercase contains 'join' or link_title_lowercase contains 'news' or link_title_lowercase contains 'subscribe' -%}
+              {%- assign icon_name = 'mail' -%}
+            {%- elsif link_title_lowercase contains 'help' or link_title_lowercase contains 'faq' or link_title_lowercase contains 'support' or link_title_lowercase contains 'contact' -%}
+              {%- assign icon_name = 'help' -%}
+            {%- endif -%}
+            {%- assign ang = forloop.index0 | times: 90 | divided_by: qld_denom | plus: 90 -%}
+
+            <a href="{{ link.url | default: '#' }}"
+               class="qld-fab-item {% if is_drawer_trigger %}qld-trigger-item{% endif %}"
+               style="--ang: {{ ang }}deg;"
+               {% if is_drawer_trigger %}role="button" aria-haspopup="dialog"{% endif %}>
+              <span class="qld-fab-item-label">{{ link.title }}</span>
+              <span class="qld-fab-item-icon">{%- render 'qld-icon', icon_name: icon_name -%}</span>
+            </a>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      <button type="button" class="qld-fab-main" id="qld-fab-main" aria-label="Open quick navigation" aria-expanded="false">
+        <svg class="qld-fab-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <svg class="qld-fab-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Overlay -->
+    <div class="qld-overlay" id="qld-overlay"></div>
+
+    <!-- Slide-out Drawer -->
+    <div class="qld-drawer" id="qld-drawer" role="dialog" aria-modal="true" aria-labelledby="qld-title">
+      <!-- Header -->
+      <div class="qld-header">
+        <h3 id="qld-title" class="qld-drawer-title">{{ section.settings.drawer_title | default: "Explore TJS" }}</h3>
+        <button type="button" class="qld-close-btn" id="qld-close-btn" aria-label="Close Quick Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Scrollable Content -->
+      <div class="qld-content">
+        <!-- Description / Intro -->
+        {%- if section.settings.drawer_intro != blank -%}
+          <p class="qld-intro-text">{{ section.settings.drawer_intro }}</p>
+        {%- endif -%}
+
+        <!-- Links List inside Drawer -->
+        <div class="qld-links-list">
+          {%- if has_blocks -%}
+            {%- for block in section.blocks -%}
+              {%- assign is_drawer_trigger = false -%}
+              {%- if block.settings.url == blank or block.settings.url == '#' or block.settings.url == '#quick-menu' -%}
+                {%- assign is_drawer_trigger = true -%}
+              {%- endif -%}
+              {%- assign icon_name = block.settings.icon | default: 'compass' -%}
+
+              <a href="{{ block.settings.url | default: '#' }}" class="qld-link-item" {{ block.shopify_attributes }}>
+                <div class="qld-link-icon-box">
+                  {%- case icon_name -%}
+                    {%- when 'gift' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8V22M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.5 4.5 0 0 1 12 7.5a4.5 4.5 0 0 1 4.5-4.5 2.5 2.5 0 0 1 0 5H12"/></svg>
+                    {%- when 'star' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    {%- when 'heart' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    {%- when 'compass' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                    {%- when 'mail' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    {%- when 'help' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  {%- endcase -%}
+                </div>
+                <div class="qld-link-text-box">
+                  <span class="qld-link-title">{{ block.settings.title }}</span>
+                </div>
+                <span class="qld-link-arrow">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
+              </a>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for link in menu.links -%}
+              {%- assign is_drawer_trigger = false -%}
+              {%- if link.url == blank or link.url == '#' or link.url == '#quick-menu' -%}
+                {%- assign is_drawer_trigger = true -%}
+              {%- endif -%}
+
+              {%- assign link_title_lowercase = link.title | downcase -%}
+              {%- assign icon_name = 'compass' -%}
+              
+              {%- if link_title_lowercase contains 'gift' or link_title_lowercase contains 'present' -%}
+                {%- assign icon_name = 'gift' -%}
+              {%- elsif link_title_lowercase contains 'star' or link_title_lowercase contains 'new' or link_title_lowercase contains 'special' or link_title_lowercase contains 'feature' -%}
+                {%- assign icon_name = 'star' -%}
+              {%- elsif link_title_lowercase contains 'heart' or link_title_lowercase contains 'love' or link_title_lowercase contains 'wish' -%}
+                {%- assign icon_name = 'heart' -%}
+              {%- elsif link_title_lowercase contains 'mail' or link_title_lowercase contains 'join' or link_title_lowercase contains 'news' or link_title_lowercase contains 'subscribe' -%}
+                {%- assign icon_name = 'mail' -%}
+              {%- elsif link_title_lowercase contains 'help' or link_title_lowercase contains 'faq' or link_title_lowercase contains 'support' or link_title_lowercase contains 'contact' -%}
+                {%- assign icon_name = 'help' -%}
+              {%- endif -%}
+
+              <a href="{{ link.url | default: '#' }}" class="qld-link-item">
+                <div class="qld-link-icon-box">
+                  {%- case icon_name -%}
+                    {%- when 'gift' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8V22M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.5 4.5 0 0 1 12 7.5a4.5 4.5 0 0 1 4.5-4.5 2.5 2.5 0 0 1 0 5H12"/></svg>
+                    {%- when 'star' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    {%- when 'heart' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    {%- when 'compass' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                    {%- when 'mail' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    {%- when 'help' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  {%- endcase -%}
+                </div>
+                <div class="qld-link-text-box">
+                  <span class="qld-link-title">{{ link.title }}</span>
+                </div>
+                <span class="qld-link-arrow">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
+              </a>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="qld-footer">
+        {%- if section.settings.footer_text != blank -%}
+          <div class="qld-footer-text">{{ section.settings.footer_text }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <style>
+    /* Base & Variables */
+    {%- assign opacity_decimal = section.settings.bg_opacity | divided_by: 100.0 -%}
+    :root {
+      --qld-accent: {{ section.settings.accent_color | default: '#BA9806' }};
+      --qld-bg: {{ section.settings.bg_color | color_modify: 'alpha', opacity_decimal }};
+      --qld-bg-solid: {{ section.settings.bg_color }};
+      --qld-text: {{ section.settings.text_color | default: '#111111' }};
+      --qld-text-muted: {{ section.settings.text_muted_color | default: '#777777' }};
+      --qld-border: rgba(0, 0, 0, 0.08);
+      
+      /* New size customizers */
+      --qld-sidebar-icon-size: {{ section.settings.sidebar_icon_size | default: 20 }}px;
+      --qld-sidebar-label-size: {{ section.settings.sidebar_label_size | default: 8 }}px;
+      --qld-drawer-icon-size: {{ section.settings.drawer_icon_size | default: 20 }}px;
+      --qld-drawer-label-size: {{ section.settings.drawer_label_size | default: 14 }}px;
+    }
+
+    /* Floating Action Button (radial speed-dial) */
+    .qld-fab-wrap {
+      position: fixed;
+      right: 10px;
+      bottom: 90px;
+      z-index: 999;
+      width: 56px;
+      height: 56px;
+      --qld-fab-radius: 120px;
+    }
+
+    /* Main round button */
+    .qld-fab-main {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: var(--qld-accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.3s ease;
+      z-index: 2;
+    }
+
+    .qld-fab-main:hover { transform: scale(1.06); box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28); }
+
+    .qld-fab-main svg {
+      position: absolute;
+      transition: opacity 0.25s ease, transform 0.3s ease;
+    }
+    .qld-fab-icon-close { opacity: 0; transform: rotate(-90deg); }
+    .qld-fab-wrap.is-open .qld-fab-icon-open { opacity: 0; transform: rotate(90deg); }
+    .qld-fab-wrap.is-open .qld-fab-icon-close { opacity: 1; transform: rotate(0deg); }
+
+    /* Radial items container — anchored to the button center */
+    .qld-fab-items {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 56px;
+      height: 56px;
+    }
+
+    /* Each item: an absolutely-positioned circular icon */
+    .qld-fab-item {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--qld-text);
+      z-index: 1;
+      /* collapsed at center */
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(0, 0) scale(0.4);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0.25s ease;
+    }
+
+    /* Hovered item (and its label) lifts above its neighbours */
+    .qld-fab-wrap.is-open .qld-fab-item:hover { z-index: 10; }
+
+    /* Fan out along the quarter-arc (up & left) when open */
+    .qld-fab-wrap.is-open .qld-fab-item {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate(
+        calc(cos(var(--ang)) * var(--qld-fab-radius)),
+        calc(sin(var(--ang)) * var(--qld-fab-radius) * -1)
+      ) scale(1);
+    }
+    /* gentle stagger */
+    .qld-fab-wrap.is-open .qld-fab-item:nth-child(1) { transition-delay: 0.02s; }
+    .qld-fab-wrap.is-open .qld-fab-item:nth-child(2) { transition-delay: 0.06s; }
+    .qld-fab-wrap.is-open .qld-fab-item:nth-child(3) { transition-delay: 0.10s; }
+    .qld-fab-wrap.is-open .qld-fab-item:nth-child(4) { transition-delay: 0.14s; }
+    .qld-fab-wrap.is-open .qld-fab-item:nth-child(5) { transition-delay: 0.18s; }
+    .qld-fab-wrap.is-open .qld-fab-item:nth-child(6) { transition-delay: 0.22s; }
+
+    .qld-fab-item-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--qld-bg-solid);
+      color: var(--qld-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+      border: 1px solid var(--qld-border);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .qld-fab-item-icon svg {
+      width: var(--qld-sidebar-icon-size) !important;
+      height: var(--qld-sidebar-icon-size) !important;
+    }
+
+    .qld-fab-item:hover .qld-fab-item-icon {
+      transform: scale(1.12);
+      background: var(--qld-accent);
+      color: #fff;
+    }
+
+    /* Label appears as a tooltip to the left of the icon, on hover */
+    .qld-fab-item-label {
+      position: absolute;
+      right: calc(100% + 10px);
+      top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      background: var(--qld-bg-solid);
+      color: var(--qld-text);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      white-space: nowrap;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+      border: 1px solid var(--qld-border);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .qld-fab-item:hover .qld-fab-item-label {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    /* Fallback for browsers without CSS trig: stack vertically */
+    @supports not (transform: translate(calc(cos(45deg) * 10px), 0)) {
+      .qld-fab-wrap.is-open .qld-fab-item:nth-child(1) { transform: translate(0, -68px) scale(1); }
+      .qld-fab-wrap.is-open .qld-fab-item:nth-child(2) { transform: translate(0, -136px) scale(1); }
+      .qld-fab-wrap.is-open .qld-fab-item:nth-child(3) { transform: translate(0, -204px) scale(1); }
+      .qld-fab-wrap.is-open .qld-fab-item:nth-child(4) { transform: translate(0, -272px) scale(1); }
+      .qld-fab-wrap.is-open .qld-fab-item:nth-child(5) { transform: translate(0, -340px) scale(1); }
+      .qld-fab-wrap.is-open .qld-fab-item:nth-child(6) { transform: translate(0, -408px) scale(1); }
+    }
+
+    /* Override Appstle loyalty widget launcher alignment */
+    .appstle-loyalty-right {
+      right: 10px !important;
+    }
+
+    @media only screen and (max-width: 749px) {
+      .qld-fab-wrap { right: 10px; bottom: 84px; --qld-fab-radius: 104px; } /* Shifted up to clear the loyalty points widget launcher on mobile */
+    }
+
+    /* Overlay */
+    .qld-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .qld-overlay.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Drawer Container */
+    .qld-drawer {
+      position: fixed;
+      top: 0;
+      right: -380px;
+      width: 100%;
+      max-width: 360px;
+      height: 100%;
+      background: var(--qld-bg-solid);
+      color: var(--qld-text);
+      z-index: 1001;
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+      box-sizing: border-box;
+    }
+
+    .qld-drawer.is-active {
+      transform: translateX(-380px);
+    }
+
+    /* Header */
+    .qld-header {
+      padding: 24px 20px;
+      border-bottom: 1px solid var(--qld-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .qld-drawer-title {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      margin: 0;
+      color: var(--qld-text);
+    }
+
+    .qld-close-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--qld-text);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    .qld-close-btn:hover {
+      opacity: 1;
+    }
+
+    /* Content */
+    .qld-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 20px;
+    }
+
+    .qld-intro-text {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--qld-text-muted);
+      margin: 0 0 24px 0;
+    }
+
+    /* Links list inside drawer */
+    .qld-links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .qld-link-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--qld-text);
+      transition: all 0.3s ease;
+    }
+
+    .qld-link-item:hover {
+      background: #ffffff;
+      border-color: var(--qld-accent);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .qld-link-icon-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--qld-accent);
+      flex-shrink: 0;
+    }
+    
+    .qld-link-icon-box svg {
+      width: var(--qld-drawer-icon-size) !important;
+      height: var(--qld-drawer-icon-size) !important;
+    }
+
+    .qld-link-text-box {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .qld-link-title {
+      font-size: var(--qld-drawer-label-size) !important;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qld-link-subtitle {
+      font-size: 11px;
+      color: var(--qld-text-muted);
+      margin-top: 2px;
+    }
+
+    .qld-link-arrow {
+      color: var(--qld-text-muted);
+      opacity: 0.5;
+      transition: transform 0.2s;
+    }
+
+    .qld-link-item:hover .qld-link-arrow {
+      transform: translateX(4px);
+      color: var(--qld-accent);
+      opacity: 1;
+    }
+
+    /* Footer */
+    .qld-footer {
+      padding: 20px;
+      border-top: 1px solid var(--qld-border);
+      background: rgba(0, 0, 0, 0.01);
+    }
+
+    .qld-footer-text {
+      font-size: 11px;
+      text-align: center;
+      color: var(--qld-text-muted);
+      line-height: 1.4;
+    }
+  </style>
+
+  <script>
+    (function() {
+      function setupQuickDrawer() {
+        const triggers = document.querySelectorAll('.qld-trigger-item');
+        const close = document.getElementById('qld-close-btn');
+        const overlay = document.getElementById('qld-overlay');
+        const drawer = document.getElementById('qld-drawer');
+        const fabMain = document.getElementById('qld-fab-main');
+        const fabWrap = document.getElementById('qld-fab-wrap');
+
+        if (fabMain && fabWrap) {
+          fabMain.addEventListener('click', function(e) {
+            e.stopPropagation();
+            e.preventDefault();
+            const open = fabWrap.classList.toggle('is-open');
+            fabMain.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+
+          // Close the speed-dial when clicking outside it
+          document.addEventListener('click', function(e) {
+            if (fabWrap.classList.contains('is-open') && !fabWrap.contains(e.target)) {
+              fabWrap.classList.remove('is-open');
+              fabMain.setAttribute('aria-expanded', 'false');
+            }
+          });
+
+          // Close on Escape
+          document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && fabWrap.classList.contains('is-open')) {
+              fabWrap.classList.remove('is-open');
+              fabMain.setAttribute('aria-expanded', 'false');
+            }
+          });
+
+          // Collapse the stack after tapping any item
+          fabWrap.querySelectorAll('.qld-fab-item').forEach(function(item) {
+            item.addEventListener('click', function() {
+              fabWrap.classList.remove('is-open');
+              fabMain.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        if (!drawer) return;
+
+        function openDrawer(e) {
+          if (e) e.preventDefault();
+          drawer.classList.add('is-active');
+          overlay.classList.add('is-active');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeDrawer() {
+          drawer.classList.remove('is-active');
+          overlay.classList.remove('is-active');
+          document.body.style.overflow = '';
+        }
+
+        triggers.forEach(t => t.addEventListener('click', openDrawer));
+        if (close) close.addEventListener('click', closeDrawer);
+        if (overlay) overlay.addEventListener('click', closeDrawer);
+
+        // Support opening via hash links (e.g. href="#quick-menu")
+        window.addEventListener('hashchange', function() {
+          if (window.location.hash === '#quick-menu') {
+            openDrawer();
+          }
+        });
+        if (window.location.hash === '#quick-menu') {
+          openDrawer();
+        }
+      }
+
+      setupQuickDrawer();
+      document.addEventListener('shopify:section:load', setupQuickDrawer);
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Quick Links Drawer",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_trigger",
+      "label": "Show Floating Sidebar Menu",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Sidebar Navigation Menu",
+      "info": "Select the default menu. If blocks are defined below, they will override this menu."
+    },
+    {
+      "type": "range",
+      "id": "bg_opacity",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Background Opacity",
+      "default": 85
+    },
+    {
+      "type": "text",
+      "id": "drawer_title",
+      "label": "Drawer Title",
+      "default": "Quick Menu"
+    },
+    {
+      "type": "textarea",
+      "id": "drawer_intro",
+      "label": "Drawer Intro Text",
+      "default": "Access exclusive guides, customer support, and current campaigns instantly."
+    },
+    {
+      "type": "richtext",
+      "id": "footer_text",
+      "label": "Footer Text",
+      "default": "<p>© The Jewellery Store London. Need help? Contact us.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Sizes & Typography"
+    },
+    {
+      "type": "range",
+      "id": "sidebar_icon_size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Sidebar Icon Size",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "sidebar_label_size",
+      "min": 6,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Sidebar Label Size",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "drawer_icon_size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Drawer Item Icon Size",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "drawer_label_size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Drawer Item Label Size",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Color Palette"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Drawer Background",
+      "default": "#fdfcfb"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "text_muted_color",
+      "label": "Muted Text Color",
+      "default": "#777777"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#BA9806"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu_item",
+      "name": "Custom Menu Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Link Label",
+          "default": "Custom Link"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link URL"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon to display",
+          "options": [
+            { "value": "gift", "label": "Gift" },
+            { "value": "star", "label": "Star / New" },
+            { "value": "heart", "label": "Heart / Wishlist" },
+            { "value": "compass", "label": "Compass / Explore" },
+            { "value": "mail", "label": "Mail / Newsletter" },
+            { "value": "help", "label": "Help / Support" }
+          ],
+          "default": "compass"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Quick Links Drawer"
+    }
+  ]
+}
+{% endschema %}

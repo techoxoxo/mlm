@@ -1,0 +1,518 @@
+{%- comment -%}
+  Premium Editorial Redesign for the Sustainability Page Section
+  Integrating luxury typography, arch masks, leaf shadow overlays, and sand/linen section offsets.
+{%- endcomment -%}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+  .sustain-wrapper {
+    background-color: #f7f3ef;
+    color: #2e2620;
+    font-family: 'Montserrat', sans-serif;
+    padding: 100px 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Reference 3: Branch/Leaf Shadow Overlay Effect */
+  .sustain-shadow-overlay {
+    position: absolute;
+    top: 2%;
+    left: -8%;
+    width: 600px;
+    height: 600px;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 1;
+    transform: rotate(15deg);
+  }
+
+  .sustain-shadow-overlay-right {
+    position: absolute;
+    bottom: 5%;
+    right: -10%;
+    width: 550px;
+    height: 550px;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 1;
+    transform: rotate(-10deg);
+  }
+
+  .sustain-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Typography */
+  .sustain-serif-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 3rem;
+    line-height: 1.15;
+    color: #2e2620;
+    margin: 0 0 20px 0;
+  }
+
+  .sustain-script-accent {
+    font-family: 'Alex Brush', cursive;
+    font-size: 4rem;
+    color: #8b624c;
+    line-height: 0.8;
+    margin-bottom: 5px;
+    display: block;
+    font-weight: normal;
+  }
+
+  /* Header Card */
+  .sustain-header-card {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 100px auto;
+  }
+
+  .sustain-header-card p.intro-paragraph {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: #5a4f46;
+    margin-bottom: 24px;
+  }
+
+  /* Alternating Editorial Sections */
+  .sustain-editorial-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 120px;
+    padding: 60px 40px;
+    border-radius: 8px;
+    background: transparent;
+    transition: background 0.4s ease;
+  }
+
+  /* Soft sand/linen offset background for alternating blocks */
+  .sustain-editorial-block.tinted {
+    background-color: #efeae4;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.01);
+  }
+
+  /* Standard image frame for tinted blocks (2 and 4) */
+  .sustain-img-frame {
+    width: 100%;
+    aspect-ratio: 0.85;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 12px 35px rgba(46, 38, 32, 0.08);
+    border: 1px solid rgba(46, 38, 32, 0.05);
+  }
+
+  .sustain-img-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .sustain-img-frame:hover img {
+    transform: scale(1.04);
+  }
+
+  /* ── Editorial Panel Layout for Sections 1 & 3 ── */
+  .sustain-panel-wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  /* Terracotta accent bar on the left edge */
+  .sustain-panel-wrap::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: -18px;
+    width: 4px;
+    height: calc(100% - 80px);
+    background: linear-gradient(to bottom, #8b624c, #c8a882);
+    border-radius: 2px;
+    z-index: 2;
+  }
+
+  .sustain-panel-img {
+    width: 100%;
+    aspect-ratio: 0.78;
+    overflow: hidden;
+    border-radius: 3px;
+    box-shadow: 14px 14px 0 0 #efeae4, 16px 16px 0 0 rgba(139,98,76,0.18);
+  }
+
+  .sustain-panel-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .sustain-panel-wrap:hover .sustain-panel-img img {
+    transform: scale(1.045);
+  }
+
+  /* Number badge — overlaid at the top-right corner of the panel image */
+  .sustain-panel-badge {
+    position: absolute;
+    top: -18px;
+    right: -18px;
+    width: 64px;
+    height: 64px;
+    background: #8b624c;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    box-shadow: 0 4px 16px rgba(139,98,76,0.35);
+  }
+
+  .sustain-panel-badge span {
+    font-family: 'Alex Brush', cursive;
+    font-size: 1.9rem;
+    color: #f7f3ef;
+    line-height: 1;
+    padding-top: 4px;
+  }
+
+  .sustain-content-pane {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sustain-content-num {
+    font-family: 'Alex Brush', cursive;
+    font-size: 4.5rem;
+    color: #8b624c;
+    line-height: 1;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .sustain-content-pane p {
+    font-size: 0.98rem;
+    line-height: 1.8;
+    color: #5a4f46;
+    margin: 0;
+  }
+
+  /* Button styling matching the minimalist luxury look */
+  .sustain-btn-minimal {
+    margin-top: 30px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #2e2620;
+    border: 1px solid #2e2620;
+    padding: 12px 32px;
+    background: transparent;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 0;
+  }
+
+  .sustain-btn-minimal:hover {
+    background: #8b624c;
+    border-color: #8b624c;
+    color: #f3e5b6;
+  }
+
+  .sustain-btn-secondary {
+    margin-top: 30px;
+    margin-left: 15px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: #8b624c;
+    border: 1px solid #8b624c;
+    padding: 12px 32px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .sustain-btn-secondary:hover {
+    background: transparent;
+    color: #8b624c;
+  }
+
+  /* Responsiveness */
+  @media screen and (max-width: 999px) {
+    .sustain-editorial-block {
+      grid-template-columns: 1fr !important;
+      gap: 40px;
+      padding: 40px 20px;
+    }
+    .sustain-btn-secondary {
+      margin-left: 0;
+      margin-top: 15px;
+      display: block;
+      text-align: center;
+    }
+    .sustain-btn-minimal {
+      display: block;
+      text-align: center;
+    }
+    .sustain-panel-wrap::before {
+      left: -10px;
+    }
+    .sustain-panel-badge {
+      top: -12px;
+      right: -12px;
+      width: 50px;
+      height: 50px;
+    }
+    .sustain-panel-badge span {
+      font-size: 1.5rem;
+    }
+    .sustain-panel-img {
+      box-shadow: 8px 8px 0 0 #efeae4, 10px 10px 0 0 rgba(139,98,76,0.15);
+    }
+  }
+</style>
+
+<div class="sustain-wrapper">
+  
+  <!-- Shadow Overlay graphics for editorial depth -->
+  <svg class="sustain-shadow-overlay" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#2e2620" d="M10 80 Q 20 50 50 40 T 90 20 M 50 40 Q 40 30 30 35 M 65 33 Q 60 20 50 25 M 35 55 Q 25 45 15 50 M 45 42 Q 55 55 65 50" stroke="#2e2620" stroke-width="1.5" fill-opacity="0.3" stroke-linecap="round"/>
+    <path d="M50 40 C 45 35 48 30 55 33 C 58 35 55 42 50 40 Z" fill="#2e2620" fill-opacity="0.4"/>
+    <path d="M30 35 C 25 30 28 25 35 28 C 38 30 35 37 30 35 Z" fill="#2e2620" fill-opacity="0.4"/>
+    <path d="M65 33 C 60 28 63 23 70 26 C 73 28 70 35 65 33 Z" fill="#2e2620" fill-opacity="0.4"/>
+    <path d="M35 55 C 30 50 33 45 40 48 C 43 50 40 57 35 55 Z" fill="#2e2620" fill-opacity="0.4"/>
+  </svg>
+
+  <svg class="sustain-shadow-overlay-right" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#2e2620" d="M90 80 Q 80 50 50 40 T 10 20 M 50 40 Q 60 30 70 35 M 35 33 Q 40 20 50 25 M 65 55 Q 75 45 85 50 M 55 42 Q 45 55 35 50" stroke="#2e2620" stroke-width="1.5" fill-opacity="0.3" stroke-linecap="round"/>
+    <path d="M50 40 C 55 35 52 30 45 33 C 42 35 45 42 50 40 Z" fill="#2e2620" fill-opacity="0.4"/>
+    <path d="M70 35 C 75 30 72 25 65 28 C 62 30 65 37 70 35 Z" fill="#2e2620" fill-opacity="0.4"/>
+    <path d="M35 33 C 40 28 37 23 30 26 C 27 28 30 35 35 33 Z" fill="#2e2620" fill-opacity="0.4"/>
+    <path d="M65 55 C 70 50 67 45 60 48 C 57 50 60 57 65 55 Z" fill="#2e2620" fill-opacity="0.4"/>
+  </svg>
+
+  <div class="sustain-container">
+    
+    <!-- Header Block -->
+    <div class="sustain-header-card">
+      <span class="sustain-script-accent">{{ section.settings.subheading_text | default: "we are committed to" }}</span>
+      <h1 class="sustain-serif-title">{{ section.settings.heading_text | default: "Our Values & Vision" }}</h1>
+      <p class="intro-paragraph">{{ section.settings.intro_paragraph_1 }}</p>
+      <p class="intro-paragraph">{{ section.settings.intro_paragraph_2 }}</p>
+    </div>
+
+    <!-- Section 01: Responsible Jewellery Sourcing -->
+    <div class="sustain-editorial-block">
+      <div class="sustain-panel-wrap">
+        <div class="sustain-panel-badge"><span>01</span></div>
+        <div class="sustain-panel-img">
+          {%- if section.settings.image_1 != blank -%}
+            <img src="{{ section.settings.image_1 | img_url: '900x' }}" alt="Responsible Jewellery Sourcing">
+          {%- else -%}
+            <img src="https://cdn.shopify.com/s/files/1/0920/2194/8800/files/responsible-jewellery-sourcing.png?v=1750310862" alt="Responsible Sourcing">
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="sustain-content-pane">
+        <h2 class="sustain-serif-title">{{ section.settings.title_1 | default: "Responsible Jewellery Sourcing" }}</h2>
+        <p>{{ section.settings.desc_1 }}</p>
+      </div>
+    </div>
+
+    <!-- Section 02: Slow Fashion Principle -->
+    <div class="sustain-editorial-block tinted" style="grid-template-columns: 1fr 1fr;">
+      <div class="sustain-content-pane">
+        <span class="sustain-content-num">02</span>
+        <h2 class="sustain-serif-title">{{ section.settings.title_2 | default: "A sustainable philosophy centered on a slow fashion principle" }}</h2>
+        <p>{{ section.settings.desc_2 }}</p>
+      </div>
+      <div class="sustain-img-frame">
+        {%- if section.settings.image_2 != blank -%}
+          <img src="{{ section.settings.image_2 | img_url: '800x' }}" alt="Slow Fashion Principle">
+        {%- else -%}
+          <img src="https://cdn.shopify.com/s/files/1/0920/2194/8800/files/tjs-london-jaipur-workshop-3_1.jpg?v=1750310861" alt="Slow Fashion">
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Section 03: Ethical Labour Practices -->
+    <div class="sustain-editorial-block">
+      <div class="sustain-panel-wrap">
+        <div class="sustain-panel-badge"><span>03</span></div>
+        <div class="sustain-panel-img">
+          {%- if section.settings.image_3 != blank -%}
+            <img src="{{ section.settings.image_3 | img_url: '900x' }}" alt="Ethical Labour Practices">
+          {%- else -%}
+            <img src="https://cdn.shopify.com/s/files/1/0920/2194/8800/files/tjs-london-jaipur-workshop-4.jpg?v=1750311145" alt="Ethical Labour">
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="sustain-content-pane">
+        <h2 class="sustain-serif-title">{{ section.settings.title_3 | default: "Ethical work practices" }}</h2>
+        <p>{{ section.settings.desc_3 }}</p>
+        <div>
+          <a href="/pages/about-us" class="sustain-btn-minimal">Find out more about us</a>
+          <a href="/collections/silver-gold-jewellery" class="sustain-btn-secondary">See products</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 04: Eco-Friendly Packaging -->
+    <div class="sustain-editorial-block tinted reverse-mobile" style="grid-template-columns: 1fr 1fr;">
+      <div class="sustain-content-pane">
+        <span class="sustain-content-num">04</span>
+        <h2 class="sustain-serif-title">{{ section.settings.title_4 | default: "Eco-Friendly Packaging" }}</h2>
+        <p>{{ section.settings.desc_4 }}</p>
+      </div>
+      <div class="sustain-img-frame">
+        {%- if section.settings.image_4 != blank -%}
+          <img src="{{ section.settings.image_4 | img_url: '800x' }}" alt="Sustainable Packaging">
+        {%- else -%}
+          <img src="https://cdn.shopify.com/s/files/1/0920/2194/8800/files/tjs-london-sustainable-enviromental-friendly-packaging.jpg?v=1750310862" alt="Sustainable Packaging">
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Sustainability Page",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header Section"
+    },
+    {
+      "type": "text",
+      "id": "subheading_text",
+      "label": "Script Subheading",
+      "default": "we are committed to"
+    },
+    {
+      "type": "text",
+      "id": "heading_text",
+      "label": "Serif Heading",
+      "default": "Our Values & Vision"
+    },
+    {
+      "type": "textarea",
+      "id": "intro_paragraph_1",
+      "label": "Introduction Paragraph 1",
+      "default": "Our craft is our passion and is something deeply engrained into who we are as human beings and into our day to day life, so it only makes sense that our beliefs and values also be reflected in what we most love to do, beautiful timeless jewellery."
+    },
+    {
+      "type": "textarea",
+      "id": "intro_paragraph_2",
+      "label": "Introduction Paragraph 2",
+      "default": "We believe in authenticity, creativity, kindness and respect for the world around us and we know that jewellery can have the ability to manifest and inspire uplifting feelings and emotions. That is why TJS London as a brand and family business is committed to quality and sustainability and that is why we continuously strive to better our processes, from manufacturing to packaging, by implementing sustainable and ethical practices to honour what we do as jewellery makers and the impact that it can have on our clients and on our planet."
+    },
+    {
+      "type": "header",
+      "content": "Section 01"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1"
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "Heading 1",
+      "default": "Responsible Jewellery Sourcing"
+    },
+    {
+      "type": "textarea",
+      "id": "desc_1",
+      "label": "Description 1",
+      "default": "We are aware of the impact that the jewellery industry can have on the environment, so first of all we try to reduce our mark by opting for clean sources for our materials. Our jewellery is designed here in UK and is handcrafted by local artisans in a small Jaipur workshop. The materials that we use are also locally sourced from our trusted suppliers. All our gemstones come from sustainable and ethical sources and we use recycled sterling silver. Also, we import all our goods in the UK by using green delivery alternatives to reduce our carbon footprint."
+    },
+    {
+      "type": "header",
+      "content": "Section 02"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image 2"
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "Heading 2",
+      "default": "A sustainable philosophy centered on a slow fashion principle"
+    },
+    {
+      "type": "textarea",
+      "id": "desc_2",
+      "label": "Description 2",
+      "default": "We believe that jewellery should bring joy and should be made to last and that’s why we opt for producing in small batches, handcrafting each piece with attention to detail using traditional polishing techniques. For example, opting for hand polishing techniques of the stones and metal on simple electric motors opposed to industrial polishing tumblers that run a long time on high-voltage electricity can reduce the overall energy consumption from the manufacturing process. Also, our way of crafting the jewellery implies a slow and artful process that gives a certain poetic beauty and personal touch to each piece, something that only a skillful and patient craftsman can imprint in their work."
+    },
+    {
+      "type": "header",
+      "content": "Section 03"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image 3"
+    },
+    {
+      "type": "text",
+      "id": "title_3",
+      "label": "Heading 3",
+      "default": "Ethical work practices"
+    },
+    {
+      "type": "textarea",
+      "id": "desc_3",
+      "label": "Description 3",
+      "default": "TJS London is a family based business and this shows up even in our work practices. We assure safe and good working conditions for our team, above the market living wages and we do not tolerate any child labour or any other unfair practices in our workshop or in our suppliers’ processes. More so, we have implemented a special sponsorship program for the families of our permanent staff to support their children’s educational efforts."
+    },
+    {
+      "type": "header",
+      "content": "Section 04"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Image 4"
+    },
+    {
+      "type": "text",
+      "id": "title_4",
+      "label": "Heading 4",
+      "default": "Environmentally Conscious Packaging"
+    },
+    {
+      "type": "textarea",
+      "id": "desc_4",
+      "label": "Description 4",
+      "default": "We always try to find the best solutions for our packaging with low environmental impact and that’s why our packaging suppliers are based within the UK, maintaining a lower carbon footprint. And all of them are FSC certified, using paper from responsible forestry practices and recycled sources."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sustainability Page",
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}

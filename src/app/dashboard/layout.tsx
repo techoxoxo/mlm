@@ -7,6 +7,8 @@ import { db, schema } from "@/db";
 import { eq } from "drizzle-orm";
 import { ActivationPaymentScreen } from "@/components/ActivationPaymentScreen";
 import { MockPaymentGate } from "@/components/MockPaymentGate";
+import { loadConfig } from "@/lib/newPlan/core";
+import { NpGuard } from "@/components/np/NpGuard";
 
 const items: NavItem[] = [
   { href: "/dashboard", label: "Overview", icon: "dashboard" },
@@ -31,6 +33,30 @@ export default async function DashboardLayout({ children }: { children: React.Re
   // their session to expire naturally.
   if (user.frozen) redirect("/logout");
 
+  const npCfg = await loadConfig().catch(() => null);
+  const npOn = !!npCfg?.enabled;
+  const npItem: NavItem = { href: "/dashboard/new-plan", label: "New plan", icon: "growth" };
+
+  // New-plan members never pay the old activation fee, so they must not be
+  // stuck on that screen. They get a menu limited to the new plan.
+  if (user.status === "registered" && npOn) {
+    const npItems: NavItem[] = [
+      npItem,
+      { href: "/dashboard/new-plan/team", label: "My team", icon: "users" },
+      { href: "/dashboard/support", label: "Support", icon: "zap" },
+      { href: "/dashboard/security", label: "Security", icon: "settings" },
+    ];
+    return (
+      <MockPaymentGate>
+        <AppShell items={npItems} title={`Welcome, ${user.name.split(" ")[0]}`} subtitle="Your new income plan">
+          <LiveRefresh />
+          <NpGuard allowed={npItems.map((i) => i.href)} home="/dashboard/new-plan" />
+          {children}
+        </AppShell>
+      </MockPaymentGate>
+    );
+  }
+
   if (user.status === "registered") {
     return (
       <>
@@ -43,7 +69,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   return (
     <MockPaymentGate>
       <AppShell
-        items={items}
+        items={npOn ? [items[0], npItem, ...items.slice(1)] : items}
         title={`Welcome back, ${user.name.split(" ")[0]}`}
         subtitle="Here's how your matrix is growing"
         badge={<span className="pill pill-green tnum">{user.pointsBalance.toLocaleString()} pts</span>}

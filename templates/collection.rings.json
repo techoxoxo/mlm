@@ -1,0 +1,380 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": false,
+        "section_height": "small",
+        "text_width": "fill",
+        "background": "rgba(0,0,0,0)",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "multi_column_Qh4zUd": {
+      "type": "multi-column",
+      "blocks": {
+        "item_tGmtNk": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "Shop by category",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_alignment": "left",
+            "vertical_alignment": "center"
+          }
+        },
+        "item_TyXM6p": {
+          "type": "item",
+          "settings": {
+            "image_width": 60,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "Eternity Band Rings",
+            "link_url": "shopify://collections/eternity-band-rings",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_JbQpJ6": {
+          "type": "item",
+          "settings": {
+            "image_width": 60,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "Cocktail Rings",
+            "link_url": "shopify://collections/cocktail-rings",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_YYphNU": {
+          "type": "item",
+          "settings": {
+            "image_width": 60,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "Stacking Rings",
+            "link_url": "shopify://collections/stacking-rings",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_RrzYBC": {
+          "type": "item",
+          "settings": {
+            "image_width": 60,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "Signet Rings",
+            "link_url": "shopify://collections/signet-rings",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_wbWGkY": {
+          "type": "item",
+          "settings": {
+            "image_width": 60,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "Adjustable Rings",
+            "link_url": "shopify://collections/adjustable-rings",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_9GqpWb": {
+          "type": "item",
+          "settings": {
+            "image_width": 60,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "Dainty Rings",
+            "link_url": "shopify://collections/dainty-rings",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_9AEQxh": {
+          "type": "item",
+          "settings": {
+            "image_width": 60,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "Band Rings",
+            "link_url": "shopify://collections/band-rings",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_ejxQGz": {
+          "type": "item",
+          "settings": {
+            "image_width": 60,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "Toe Rings",
+            "link_url": "shopify://collections/toe-rings",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "item_tGmtNk",
+        "item_TyXM6p",
+        "item_JbQpJ6",
+        "item_YYphNU",
+        "item_RrzYBC",
+        "item_wbWGkY",
+        "item_9GqpWb",
+        "item_9AEQxh",
+        "item_ejxQGz"
+      ],
+      "disabled": true,
+      "settings": {
+        "reveal_on_scroll": true,
+        "stack_items": false,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "small",
+        "desktop_item_size": "medium",
+        "spacing": "tight",
+        "background": "#f7f7f7",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "blocks": {
+        "image_GbLFL8": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/rings-gif.gif",
+            "subheading": "",
+            "title": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "middle_left",
+            "background": "#f7f8fd",
+            "text_color": "#111111",
+            "button_background": "#ffffff",
+            "button_text_color": "#111111"
+          }
+        }
+      },
+      "block_order": [
+        "image_GbLFL8"
+      ],
+      "settings": {
+        "show_sort_by": true,
+        "info_bg_color": "rgba(0,0,0,0)",
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "quick_links": "",
+        "show_subcategory": true,
+        "subcategory_align": "center",
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": true,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "in_grid",
+        "promotion_grid_index": 4,
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_JU6rUj": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<h3>A ring can be a quiet signature, a personal symbol or simply the finishing detail that brings everything together. Our Rings collection brings together thoughtfully designed silhouettes for every expression of style, from delicate everyday pieces to distinctive designs made to be noticed. Explore rings created to complement the way you live, layer and wear your jewellery.</h3><p>Discover a considered selection across gold vermeil, sterling silver and gemstone designs, with silhouettes ranging from refined bands and effortless stacking rings to characterful cocktail and signet styles. Whether you prefer clean lines, meaningful details or something with a little more presence, there is a shape to suit every jewellery wardrobe.</p><p>The beauty of a ring lies in how personal it becomes. Worn alone, layered with your favourites or chosen to mark something meaningful, the right piece can become part of your everyday rituals and your most memorable moments. Our collection is designed with that sense of individuality at its heart.</p><p>Explore by style or material and find the ring that feels instinctively yours. From understated essentials to expressive statement pieces, discover jewellery made to be worn often, styled freely and treasured for longer.</p><p>Find the ring that becomes part of your story.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "collection_list_DDqJbd": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_FWkYGV": {
+          "type": "collection",
+          "settings": {
+            "collection": "hoop-earrings",
+            "subheading": "",
+            "title": "Eternity Bands Rings",
+            "link_text": "",
+            "link_url": "shopify://collections/eternity-band-rings",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 25
+          }
+        },
+        "collection_ggXbRp": {
+          "type": "collection",
+          "settings": {
+            "collection": "stud-earrings",
+            "subheading": "",
+            "title": "Cocktail Rings",
+            "link_text": "",
+            "link_url": "shopify://collections/cocktail-rings",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 25
+          }
+        },
+        "collection_rTgpqP": {
+          "type": "collection",
+          "settings": {
+            "collection": "stacking-rings",
+            "subheading": "",
+            "title": "Staking Rings",
+            "link_text": "",
+            "link_url": "shopify://collections/dangle-earrings",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 25
+          }
+        },
+        "collection_E8j6bC": {
+          "type": "collection",
+          "settings": {
+            "collection": "signet-rings",
+            "subheading": "",
+            "title": "Signet Rings",
+            "link_text": "",
+            "link_url": "shopify://collections/signet-rings",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 24
+          }
+        },
+        "collection_zMnpfJ": {
+          "type": "collection",
+          "settings": {
+            "collection": "adjustable-rings",
+            "subheading": "",
+            "title": "Adjustable Rings",
+            "link_text": "",
+            "link_url": "shopify://collections/adjustable-rings",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 24
+          }
+        },
+        "collection_Lfq4Tg": {
+          "type": "collection",
+          "settings": {
+            "collection": "dainty-rings",
+            "subheading": "",
+            "title": "Dainty Rings",
+            "link_text": "",
+            "link_url": "shopify://collections/dainty-rings",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 24
+          }
+        },
+        "collection_Tx4wxY": {
+          "type": "collection",
+          "settings": {
+            "collection": "band-rings",
+            "subheading": "",
+            "title": "Bands Rings",
+            "link_text": "",
+            "link_url": "shopify://collections/band-rings",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 24
+          }
+        },
+        "collection_fhbWp3": {
+          "type": "collection",
+          "settings": {
+            "collection": "toe-rings",
+            "subheading": "",
+            "title": "Toe Rings",
+            "link_text": "",
+            "link_url": "shopify://collections/toe-rings",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "collection_FWkYGV",
+        "collection_ggXbRp",
+        "collection_rTgpqP",
+        "collection_E8j6bC",
+        "collection_zMnpfJ",
+        "collection_Lfq4Tg",
+        "collection_Tx4wxY",
+        "collection_fhbWp3"
+      ],
+      "disabled": true,
+      "settings": {
+        "reveal_on_scroll": true,
+        "layout": "carousel",
+        "subheading": "EXPLORE OUR COLLECTIONS",
+        "title": "",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "multi_column_Qh4zUd",
+    "main",
+    "rich_text_JU6rUj",
+    "collection_list_DDqJbd"
+  ]
+}

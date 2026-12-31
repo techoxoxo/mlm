@@ -1,0 +1,237 @@
+<style>
+/* Custom premium overrides for all customer account pages */
+.shopify-section--main-customers-account,
+.shopify-section--main-customers-order,
+.shopify-section--main-customers-addresses,
+.shopify-section--main-customers-login,
+.shopify-section--main-customers-register {
+  background-color: #faf9f5 !important;
+  padding: 60px 0 !important;
+  min-height: 80vh;
+}
+
+/* Link Bar (Tabs navigation) styling */
+.link-bar {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e5e0d8 !important;
+  margin-bottom: 40px !important;
+  padding: 15px 0 !important;
+}
+
+.link-bar__linklist {
+  display: flex !important;
+  justify-content: center !important;
+  gap: 30px !important;
+  margin: 0 !important;
+}
+
+.link-bar__link {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 1.5px !important;
+  text-transform: uppercase !important;
+  color: #767676 !important;
+  transition: color 0.3s ease !important;
+  text-decoration: none !important;
+}
+
+.link-bar__link:hover,
+.link-bar__link.text--underlined {
+  color: #111111 !important;
+  text-decoration: none !important;
+  border-bottom: 2px solid #b8a379 !important;
+  padding-bottom: 5px !important;
+}
+
+/* Page Headers */
+.page-header {
+  text-align: center !important;
+  margin-bottom: 40px !important;
+}
+
+.page-header h1,
+.page-header .heading {
+  font-family: 'Italiana', 'Playfair Display', serif !important;
+  font-size: 36px !important;
+  font-weight: 400 !important;
+  color: #111111 !important;
+  letter-spacing: 1px !important;
+  margin-bottom: 10px !important;
+}
+
+.page-header p {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 14px !important;
+  color: #767676 !important;
+}
+
+/* Account Details and Table Area */
+.account__block-list,
+.account__orders-table,
+.account__orders-list,
+.account--order .container--small,
+.account--order-list .container--small {
+  background: #ffffff !important;
+  border: 1px solid #e5e0d8 !important;
+  border-radius: 4px !important;
+  padding: 40px !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.02) !important;
+}
+
+/* Table styling */
+.table {
+  border-collapse: collapse !important;
+  width: 100% !important;
+  margin-top: 20px !important;
+}
+
+.table th {
+  background-color: #fcfbf9 !important;
+  border-bottom: 1px solid #e5e0d8 !important;
+  padding: 15px !important;
+  text-align: left !important;
+}
+
+.table th .heading {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  color: #111111 !important;
+}
+
+.table td {
+  border-bottom: 1px solid #f3eff9 !important;
+  padding: 15px !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 13px !important;
+  color: #2b2b2b !important;
+}
+
+.account__order-table-item:hover {
+  background-color: #faf9f5 !important;
+  cursor: pointer !important;
+}
+
+.account__order-table-item td span.link--animated {
+  color: #b8a379 !important;
+  font-weight: 500 !important;
+}
+
+/* Forms (Login, Register, Recover) */
+.form {
+  max-width: 500px !important;
+  margin: 0 auto !important;
+}
+
+.input__field {
+  background-color: #fcfbf9 !important;
+  border: 1px solid #dcd6cc !important;
+  border-radius: 2px !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 14px !important;
+  padding: 15px !important;
+  color: #111111 !important;
+  transition: all 0.3s ease !important;
+}
+
+.input__field:focus {
+  border-color: #b8a379 !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 1px #b8a379 !important;
+}
+
+.input__label {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 12px !important;
+  color: #767676 !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* Buttons */
+.button.button--primary,
+.form__submit {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+  background-color: #111111 !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 15px 30px !important;
+  border-radius: 40px !important;
+  transition: all 0.3s ease !important;
+}
+
+.button.button--primary:hover,
+.form__submit:hover {
+  background-color: #b8a379 !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(184, 163, 121, 0.2) !important;
+}
+
+.button.button--outline,
+.account__back-button {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  border: 1px solid #111111 !important;
+  color: #111111 !important;
+  background: transparent !important;
+  padding: 10px 20px !important;
+  border-radius: 30px !important;
+  transition: all 0.3s ease !important;
+}
+
+.button.button--outline:hover,
+.account__back-button:hover {
+  background-color: #111111 !important;
+  color: #ffffff !important;
+  border-color: #111111 !important;
+}
+
+/* Secondary Actions links under forms */
+.form__secondary-action,
+.popover__choice-item,
+.input__field-link {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 13px !important;
+}
+
+.form__secondary-action a.link,
+.input__field-link {
+  color: #b8a379 !important;
+  text-decoration: underline !important;
+  transition: color 0.3s ease !important;
+}
+
+.form__secondary-action a.link:hover,
+.input__field-link:hover {
+  color: #111111 !important;
+}
+
+/* Mobile responsive padding adjustments */
+@media screen and (max-width: 740px) {
+  .shopify-section--main-customers-account,
+  .shopify-section--main-customers-order,
+  .shopify-section--main-customers-addresses,
+  .shopify-section--main-customers-login,
+  .shopify-section--main-customers-register {
+    padding: 30px 0 !important;
+  }
+  
+  .account__block-list,
+  .account__orders-table,
+  .account__orders-list,
+  .account--order .container--small,
+  .account--order-list .container--small {
+    padding: 20px !important;
+  }
+}
+</style>

@@ -132,14 +132,14 @@ export default async function TermsPage() {
           <Logo size={19} />
           <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
             <nav className="landing-nav-links" style={{ display: "flex", gap: 26, alignItems: "center" }}>
-              {[["How it works", "/#how"], ["The 2-Pool", "/#ladder"], ["Earnings", "/#earn"], ["FAQ", "/#faq"], ["About", "/#benefits"]].map(([l, h]) => (
+              {[["How it works", "/#how"], ["Ways to earn", "/#incomes"], ["Calculator", "/#earn"], ["Rewards", "/#ladder"], ["FAQ", "/#faq"]].map(([l, h]) => (
                 <Link key={l} href={h} className="lp-nav-link">{l}</Link>
               ))}
             </nav>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <ThemeToggle />
               {session ? (
-                <Link href={session.role === "admin" ? "/admin" : "/dashboard"} className="btn btn-primary landing-nav-auth-btn" style={{ padding: "8px 16px", fontSize: 13.5 }}>
+                <Link href={session.role === "admin" ? "/admin/np" : "/dashboard"} className="btn btn-primary landing-nav-auth-btn" style={{ padding: "8px 16px", fontSize: 13.5 }}>
                   <Wallet size={15} /> Dashboard
                 </Link>
               ) : (
@@ -168,7 +168,7 @@ export default async function TermsPage() {
                 1. Acceptance of Terms
               </h2>
               <p className="doc-text">
-                By registering an account or participating in any matrix structure, queue, or auto pool on Revolutionary Group, you confirm that you have read, understood, and agreed to be bound by these Terms of Service in their entirety.
+                By registering an account or participating in any income plan on Revolutionary Group, you confirm that you have read, understood, and agreed to be bound by these Terms of Service in their entirety.
               </p>
               <p className="doc-text">
                 You must be at least 18 years of age (or the legal age of majority in your jurisdiction) to participate. If you do not agree to these terms, you are not authorized to use the platform.
@@ -178,17 +178,23 @@ export default async function TermsPage() {
             <div className="doc-section">
               <h2 className="doc-section-title">
                 <HelpCircle size={20} />
-                2. Platform & Matrix Mechanics
+                2. Platform & Income Plan Rules
               </h2>
               <p className="doc-text">
-                Revolutionary Group is an algorithmic matrix and queue-based auto pool platform. Slot allocations, referrals, direct slab completions, and cycles operate according to public algorithms:
+                Revolutionary Group is a package-based income plan with team income. Packages, spins, referrals, rewards and payouts operate according to the following rules:
               </p>
               <ul className="doc-list">
                 <li className="doc-list-item">
-                  <strong>Referrals & Downline:</strong> Direct referral connections are permanent and dictate line-of-completion mechanics according to matrix tier configurations.
+                  <strong>Referrals & Team:</strong> Direct referral connections are permanent and determine direct income, team income and team business for reward steps.</li>
+                <li className="doc-list-item">
+                  <strong>Earning Limit:</strong> Total income is limited to 2× your package, or 5× once a direct referral of yours has invested. Income earned in any form counts towards the limit, except Bonanza. Amounts above the limit are not credited.</li>
+                <li className="doc-list-item">
+                  <strong>Daily Spin:</strong> One spin per weekday. The result is drawn on our server and is not guaranteed. There is no income of any kind on Saturday or Sunday.</li>
+                <li className="doc-list-item">
+                  <strong>Payouts & Withdrawals:</strong> Weekly closing is on Saturday and payouts are made on Monday. The minimum withdrawal is $10, in multiples of $10. 20% of each withdrawal is deducted: 10% to your Green Wallet and 10% to the pool.
                 </li>
                 <li className="doc-list-item">
-                  <strong>Matrix Queueing & Pools:</strong> The speed and occurrence of auto pool advancements depend on total community velocity and slot fills. The platform does not guarantee any specific speed, payout rate, or return on slot activations.
+                  <strong>No Guaranteed Returns:</strong> Income from your team and from the pool depends on community activity. The platform does not guarantee any specific payout rate or return on a package.
                 </li>
               </ul>
             </div>
@@ -203,7 +209,7 @@ export default async function TermsPage() {
                   IMPORTANT NOTICE ON REFUNDS:
                 </p>
                 <p className="doc-text" style={{ margin: "8px 0 0", fontSize: "14.5px" }}>
-                  All slot activations, package purchases, and tier advancements are final, immediate, and strictly non-refundable. Because funds are autonomously allocated to reward other members in the pool structure at the moment of activation, transactions cannot be reversed, canceled, or refunded.
+                  All package purchases and top-ups are final, immediate, and strictly non-refundable. Because funds are allocated to the income plan, including direct income and team income for other members, transactions cannot be reversed, canceled, or refunded.
                 </p>
               </div>
             </div>
@@ -232,7 +238,7 @@ export default async function TermsPage() {
                 5. Risk Disclosures & Disclaimers
               </h2>
               <p className="doc-text">
-                Participating in networking, matrix-fill, or auto pool structures involves risk. Velocity depends strictly on new entries, slot cycles, and community activity. 
+                Participating in networking and team-income structures involves risk. Income depends on community activity and new entries. 
               </p>
               <p className="doc-text">
                 The platform is provided on an "as is" and "as available" basis without warranties of any kind. We do not guarantee that the platform will be error-free, uninterrupted, or that you will achieve any financial returns. You participate entirely at your own risk.
@@ -249,7 +255,7 @@ export default async function TermsPage() {
               </p>
               <ul className="doc-list">
                 <li className="doc-list-item">
-                  Attempt to exploit bugs, use automatic scripts to manipulate queues, or conduct sybil attacks.
+                  Attempt to exploit bugs, use automatic scripts to manipulate spins or income, or create accounts with another person's email.
                 </li>
                 <li className="doc-list-item">
                   Spread false, deceptive, or misleading advertising materials regarding potential earnings.
@@ -279,7 +285,7 @@ export default async function TermsPage() {
           <div>
             <Logo size={18} color="rgba(255,255,255,0.88)" />
             <p style={{ color: "rgba(255,255,255,0.32)", fontSize: 13, marginTop: 14, lineHeight: 1.7, maxWidth: 200 }}>
-              A global matrix + auto pool platform based on fair algorithms. Built to create long-term value for everyone.
+              A team-based income platform with clear rules, clear limits and weekly payouts.
             </p>
             <div style={{ display: "flex", gap: 8, marginTop: 18 }}>
               {[
@@ -295,7 +301,7 @@ export default async function TermsPage() {
             </div>
           </div>
           {[
-            { head: "Navigate", links: [["How it works", "/#how"], ["The 2-Pool", "/#ladder"], ["Earnings", "/#earn"], ["FAQ", "/#faq"], ["About", "/#benefits"]] },
+            { head: "Navigate", links: [["How it works", "/#how"], ["Ways to earn", "/#incomes"], ["Calculator", "/#earn"], ["Rewards", "/#ladder"], ["FAQ", "/#faq"]] },
             { head: "Account", links: [["Log in", "/login"], ["Create account", "/register"], ["My dashboard", "/dashboard"], ["My referrals", "/dashboard"], ["Support", "/login"]] },
             { head: "Resources", links: [["Privacy Policy", "/privacy"], ["Terms of Service", "/terms"], ["Refund Policy", "#"], ["Contact Us", "#"]] },
           ].map((col) => (

@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_jnKkDg": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>A well-designed pendant deserves a connector that feels just as considered. Our Pendant Bails collection brings together essential jewellery-making components designed to create a clean, secure transition between your pendant and chain. Crafted in carefully selected finishes, these small details help bring the complete design together.</p><p>From simple silhouettes to versatile attachment styles, each bail offers a practical way to connect pendants while maintaining a refined appearance. Whether you are creating a new piece or refreshing an existing design, the right bail can make the finished jewellery feel more cohesive.</p><p>Designed with both form and function in mind, these components allow pendants to sit naturally and move with ease. Choose a finish and style that complements your pendant, chain, or overall jewellery concept.</p><p>Whether you are a jewellery maker, designer, or simply creating something of your own, explore the collection to find the component suited to your project.</p><p>Shop now and give your pendant design the perfect finishing connection.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_jnKkDg"
+  ]
+}

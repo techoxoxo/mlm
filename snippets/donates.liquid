@@ -1,0 +1,11 @@
+<span>Your purchase of this product donates</span> <span style="font-weight:bold;color:black;">
+  <span class="visually-hidden">{{ 'product.general.sale_price' | t }}</span>
+  {%- assign original_price = product.selected_or_first_available_variant.price -%}
+  {%- assign twenty_percent_price = original_price | times: 0.2 | round -%}
+  
+  {%- if settings.currency_code_enabled -%}
+    {{- twenty_percent_price | money_with_currency -}}
+  {%- else -%}
+    {{- twenty_percent_price | money -}}
+  {%- endif -%}
+</span> <span> to support <b style="color:black;">Horatio’s Garden Charity </b> in their mission to help NHS pacients affected from spinal cord injuries.</span>

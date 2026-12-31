@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_seo": {
+      "type": "rich-text",
+      "name": "SEO Description",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>Inspired by the timeless beauty of pearls and the enduring strength of femininity, the Venus Collection celebrates elegance in its purest form. Drawing inspiration from Venus - the enduring symbol of beauty, confidence and grace, each piece honours women who embrace both softness and strength with equal confidence.</p><p>Handcrafted using luminous freshwater pearls, premium gold vermeil, sterling silver and carefully selected materials, every design balances contemporary minimalism with timeless sophistication. Delicate pearl necklaces, sculptural earrings, elegant bracelets and refined rings are created to transition effortlessly from everyday moments to life's most memorable occasions.</p><p>Rather than following seasonal trends, the Venus Collection embraces lasting design - pieces intended to remain relevant through changing styles and generations alike. Every pearl is chosen for its natural individuality, making every creation quietly unique.</p><p>Thoughtfully designed in London and crafted with care, this collection reflects our commitment to conscious luxury, responsible craftsmanship and jewellery created to become cherished heirlooms rather than temporary accessories.</p><p>The Venus Collection is an invitation to wear elegance with confidence, knowing true beauty never asks for attention, it simply leaves a lasting impression.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_seo"
+  ]
+}

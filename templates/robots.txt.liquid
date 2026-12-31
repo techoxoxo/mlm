@@ -1,0 +1,129 @@
+# robots.txt.liquid for The Jewellery Store London
+# Custom robots rules supporting standard SEO indexation and AI / AEO bots crawlability
+
+
+{%- for group in robots.default_groups -%}
+  {{- group.user_agent -}}
+
+  {%- for rule in group.rules -%}
+    {{- rule -}}
+  {%- endfor -%}
+
+  {%- if group.sitemap != blank -%}
+    {{ group.sitemap }}
+  {%- endif -%}
+{%- endfor -%}
+
+# ==========================================================
+# AI Agent & Chatbot Crawlers (AEO Optimization)
+# Explicitly allowing indexing of public paths
+# ==========================================================
+
+User-agent: GPTBot
+Disallow: /admin
+Disallow: /cart
+Disallow: /orders
+Disallow: /checkout
+Disallow: /55448371328/checkouts
+Disallow: /checkouts
+Disallow: /account
+Disallow: /collections/*+*
+Disallow: /collections/*%2b*
+Disallow: /collections/*%2B*
+Disallow: /blogs/*+*
+Disallow: /blogs/*%2b*
+Disallow: /blogs/*%2B*
+Allow: /
+
+User-agent: ChatGPT-User
+Disallow: /admin
+Disallow: /cart
+Disallow: /orders
+Disallow: /checkout
+Disallow: /55448371328/checkouts
+Disallow: /checkouts
+Disallow: /account
+Allow: /
+
+User-agent: ClaudeBot
+Disallow: /admin
+Disallow: /cart
+Disallow: /orders
+Disallow: /checkout
+Disallow: /55448371328/checkouts
+Disallow: /checkouts
+Disallow: /account
+Allow: /
+
+User-agent: Claude-Web
+Disallow: /admin
+Disallow: /cart
+Disallow: /orders
+Disallow: /checkout
+Disallow: /55448371328/checkouts
+Disallow: /checkouts
+Disallow: /account
+Allow: /
+
+User-agent: PerplexityBot
+Disallow: /admin
+Disallow: /cart
+Disallow: /orders
+Disallow: /checkout
+Disallow: /55448371328/checkouts
+Disallow: /checkouts
+Disallow: /account
+Allow: /
+
+User-agent: Google-Extended
+Disallow: /admin
+Disallow: /cart
+Disallow: /orders
+Disallow: /checkout
+Disallow: /55448371328/checkouts
+Disallow: /checkouts
+Disallow: /account
+Allow: /
+
+User-agent: Applebot-Extended
+Disallow: /admin
+Disallow: /cart
+Disallow: /orders
+Disallow: /checkout
+Disallow: /55448371328/checkouts
+Disallow: /checkouts
+Disallow: /account
+Allow: /
+
+User-agent: Anthropic-ai
+Disallow: /admin
+Disallow: /cart
+Disallow: /orders
+Disallow: /checkout
+Disallow: /55448371328/checkouts
+Disallow: /checkouts
+Disallow: /account
+Allow: /
+
+User-agent: CohereBot
+Disallow: /admin
+Disallow: /cart
+Disallow: /orders
+Disallow: /checkout
+Disallow: /55448371328/checkouts
+Disallow: /checkouts
+Disallow: /account
+Allow: /
+
+User-agent: facebookexternalhit
+Disallow: /admin
+Disallow: /cart
+Disallow: /orders
+Disallow: /checkout
+Disallow: /55448371328/checkouts
+Disallow: /checkouts
+Disallow: /account
+Allow: /
+
+# Sitemap declaration
+Sitemap: {{ shop.secure_url | default: shop.url | append: '/sitemap.xml' }}

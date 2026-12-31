@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_CMG6yb": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>True luxury is measured by longevity. Our Solid Gold Jewellery Collection celebrates enduring craftsmanship through pieces designed to be worn for a lifetime and passed on for generations.</p><p>Expertly handcrafted in hallmarked 14ct and 18ct solid gold, every necklace, bracelet, ring and earring reflects exceptional attention to detail and uncompromising quality. Unlike plated jewellery, solid gold develops character with time while maintaining its beauty through everyday wear, making each piece a lasting investment in craftsmanship.</p><p>Designed with understated elegance, the collection embraces timeless silhouettes that transcend seasonal trends, allowing every design to remain effortlessly relevant year after year. Whether chosen as an everyday signature piece or to commemorate life's most meaningful milestones, solid gold jewellery carries significance that grows with every memory it accompanies.</p><p>Responsibly sourced materials, meticulous craftsmanship and thoughtful design remain at the heart of every creation, reflecting The Jewellery Store London's commitment to conscious luxury without compromise.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_CMG6yb"
+  ]
+}

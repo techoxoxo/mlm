@@ -1,0 +1,556 @@
+<style>
+  [aria-controls="newsletter-popup"] {
+    display: block; /* Allows to show the toggle icon in the header if the section is disabled */
+  }
+</style>
+
+{%- if section.settings.image != blank -%}
+  <style>
+    @media screen and (max-width: 999px) {
+      .modal__close-button {
+        color: rgb(255, 255, 255);
+      }
+    }
+  </style>
+{%- endif -%}
+
+{%- assign should_appear_automatically = false -%}
+
+{%- unless section.settings.show_only_on_index and request.page_type != 'index' -%}
+  {%- unless section.settings.show_only_for_visitors and customer -%}
+    {%- assign should_appear_automatically = true -%}
+  {%- endunless -%}
+{%- endunless -%}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  sessionStorage.removeItem("theme:popup-appeared"); 
+  localStorage.removeItem("theme:popup-appeared");
+});
+</script>
+
+<modal-content section="{{ section.id }}" {% if should_appear_automatically %}apparition-delay="{{ section.settings.apparition_delay }}"{% endif %} id="newsletter-popup" class="modal">
+<div class="modal__overlay"></div>
+
+  <div class="modal__content nsp-popup">
+    <button type="button" class="nsp-popup__close" data-action="close" title="{{ 'general.accessibility.close' | t | escape }}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <defs>
+        <clipPath id="nsp-blob" clipPathUnits="objectBoundingBox">
+          <path d="M0.14,0.02 L0.70,0.02 C0.83,0.02 0.92,0.12 0.92,0.25 C0.92,0.35 0.81,0.41 0.83,0.51 C0.85,0.61 0.97,0.67 0.95,0.78 C0.92,0.90 0.83,0.98 0.68,0.98 L0.14,0.98 C0.05,0.98 0.02,0.88 0.02,0.50 C0.02,0.12 0.05,0.02 0.14,0.02 Z"/>
+        </clipPath>
+      </defs>
+    </svg>
+
+    <div class="nsp-popup__inner">
+      {%- if section.settings.image != blank -%}
+        <div class="nsp-popup__image-side">
+          {{- section.settings.image | image_url: width: section.settings.image.width | image_tag: loading: 'lazy', sizes: '(max-width: 740px) 100vw, 500px', widths: '300,400,500,600,700,800,900,1000', class: 'nsp-popup__image' -}}
+        </div>
+      {%- endif -%}
+
+      <div class="nsp-popup__form-side">
+        {%- if section.settings.title != blank -%}
+          <h2 class="nsp-popup__title">{{ section.settings.title | escape }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.content != blank -%}
+          <p class="nsp-popup__text">{{ section.settings.content }}</p>
+        {%- endif -%}
+
+        {%- form 'customer', id: newsletter_id, class: 'nsp-popup__form' -%}
+          {%- if form.posted_successfully? -%}
+            <script>
+              window.addEventListener('DOMContentLoaded', function () {
+                const popup = document.getElementById("newsletter-popup");
+                if (popup) { popup.removeAttribute("open"); popup.style.display = "none"; }
+              });
+            </script>
+            <div class="nsp-popup__success">
+              <p>Welcome to The House. Check your inbox.</p>
+            </div>
+          {%- else -%}
+            {%- if form.errors -%}
+              <div class="nsp-popup__error">
+                <p>{{ form.errors.messages['email'] }}</p>
+              </div>
+            {%- endif -%}
+
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <input type="hidden" name="contact[context]" value="{{ newsletter_id }}">
+
+            <div class="nsp-popup__field">
+              <input type="text" name="contact[first_name]" class="nsp-popup__input" placeholder="Name">
+            </div>
+
+            <div class="nsp-popup__field">
+              <input type="email" name="contact[email]" class="nsp-popup__input" placeholder="Email" required>
+            </div>
+
+            <button type="submit" is="loader-button" class="nsp-popup__btn">Subscribe</button>
+
+            <p class="nsp-popup__disclaimer">By submitting your email address you agree to receive our marketing emails. You can unsubscribe anytime.</p>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .nsp-popup {
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important;
+      padding: 0 !important;
+      max-width: 620px !important;
+      width: 90vw !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+    .nsp-popup__close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.08);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      color: #666;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+    .nsp-popup__close:hover { 
+      background: rgba(0, 0, 0, 0.18);
+      color: #111; 
+    }
+    .nsp-popup__inner {
+      display: flex;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.18);
+      min-height: 380px;
+      position: relative;
+    }
+    .nsp-popup__image-side {
+      flex: 0 0 42%;
+      position: relative;
+      overflow: hidden;
+      z-index: 2;
+    }
+    .nsp-popup__image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      -webkit-clip-path: url(#nsp-blob);
+      clip-path: url(#nsp-blob);
+    }
+    .nsp-popup__form-side {
+      flex: 1;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+    .nsp-popup__title {
+      font-family: 'Times New Roman', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1a1a1a;
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+    .nsp-popup__text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      color: #777;
+      line-height: 1.45;
+      margin: 0 0 18px;
+    }
+    .nsp-popup__text p { margin: 0; }
+    .nsp-popup__form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .nsp-popup__field { width: 100%; }
+    .nsp-popup__input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #d5d0c8;
+      border-radius: 6px;
+      background: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: #333;
+      outline: none;
+      transition: border-color 0.2s ease;
+      box-sizing: border-box;
+    }
+    .nsp-popup__input::placeholder { color: #aaa; }
+    .nsp-popup__input:focus { border-color: #8B7355; }
+    .nsp-popup__btn {
+      width: 100%;
+      padding: 12px;
+      background: #3a3028;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      margin-top: 2px;
+    }
+    .nsp-popup__btn:hover { background: #2a2018; }
+    .nsp-popup__disclaimer {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      color: #aaa;
+      line-height: 1.4;
+      margin-top: 12px;
+    }
+    .nsp-popup__success,
+    .nsp-popup__error {
+      padding: 14px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+    .nsp-popup__success {
+      background: rgba(139, 115, 85, 0.1);
+      border: 1px solid #8B7355;
+      color: #3a3028;
+    }
+    .nsp-popup__error {
+      background: rgba(244, 67, 54, 0.1);
+      border: 1px solid #f44336;
+      color: #c62828;
+    }
+    @media screen and (max-width: 740px) {
+      #newsletter-popup {
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        right: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        transform: none !important;
+      }
+      #newsletter-popup .modal__overlay {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        bottom: 0 !important;
+        right: 0 !important;
+      }
+      .nsp-popup {
+        max-width: 92vw !important;
+        overflow: hidden !important;
+        max-height: 85vh !important;
+        margin: auto !important;
+      }
+      .nsp-popup__inner {
+        flex-direction: column;
+        min-height: auto;
+        max-height: 100%;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .nsp-popup__image-side {
+        flex: none;
+        height: 150px;
+        width: 100%;
+      }
+      .nsp-popup__image {
+        width: 100%;
+        height: 100%;
+        clip-path: none !important;
+        -webkit-clip-path: none !important;
+        border-radius: 16px 16px 0 0 !important;
+      }
+      .nsp-popup__form-side {
+        padding: 24px 20px;
+      }
+      .nsp-popup__title { font-size: 1.3rem; }
+      .nsp-popup__text { margin: 0 0 16px; }
+    }
+  </style>
+
+<script>
+document.addEventListener("DOMContentLoaded", init);
+window.addEventListener("pageshow", function(e){
+  // pageshow handles bfcache/back-forward restores
+  if (e.persisted) init();
+});
+
+function init() {
+  const modal = document.getElementById("newsletter-popup");
+  if (!modal) return;
+
+  //  If user subscribed → disable popup forever
+  if (localStorage.getItem("newsletter_subscribed") === "true") {
+    return;
+  }
+
+
+
+  const INTERVAL_MINUTES = 30;
+  const INTERVAL = INTERVAL_MINUTES * 60 * 1000;
+  const STORAGE_KEY = "newsletter_last_shown";
+  const SESSION_KEY = "newsletter_shown_this_session";
+  const PAGE_VIEWS_KEY = "newsletter_page_views";
+  let pageViews = parseInt(sessionStorage.getItem(PAGE_VIEWS_KEY) || '0') + 1;
+  sessionStorage.setItem(PAGE_VIEWS_KEY, pageViews);
+
+  // helper to get cookie banner root (unchanged)
+  function getCookieBannerRoot() {
+    return document.querySelector("#shopify-pc__banner");
+  }
+
+  function openModalNow() {
+    try { modal.dataset.forceClose = "false"; } catch(e){}
+    // open quickly but after micro-delay so markup is ready
+    setTimeout(() => modal.setAttribute("open",""), 30);
+  }
+
+  function safeOpen() {
+    // Mark session and persist timestamp immediately (synchronously)
+    try { sessionStorage.setItem(SESSION_KEY, "true"); } catch (e) {}
+    try { localStorage.setItem(STORAGE_KEY, Date.now().toString()); } catch (e) {}
+    openModalNow();
+  }
+
+  function safeCloseRecord() {
+    modal.dataset.forceClose = "true";
+    setTimeout(() => { modal.dataset.forceClose = "false"; }, 1200);
+    try { localStorage.setItem(STORAGE_KEY, Date.now().toString()); } catch(e){}
+    setTimeout(() => modal.removeAttribute("open"), 10);
+  }
+
+  // — keep your click blocker logic (unchanged) —
+  document.addEventListener("click", function (e) {
+    if (!modal.hasAttribute("open")) return;
+
+    const cookieRoot = getCookieBannerRoot();
+    const isInsideModal = e.target.closest(".modal__content");
+    const isCloseBtn = e.target.closest('[data-action="close"], .modal__close-button');
+    const isSubmitBtn = e.target.closest("button[type='submit'], input[type='submit']");
+    const isOverlay = e.target.closest(".modal__overlay");
+
+    if (cookieRoot && cookieRoot.contains(e.target)) {
+      e.stopImmediatePropagation();
+      return;
+    }
+
+    if (isInsideModal && !isCloseBtn && !isSubmitBtn) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      return;
+    }
+
+    if (isOverlay) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      return;
+    }
+
+    if (!isInsideModal) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      return;
+    }
+  }, true);
+
+  // Close buttons
+  modal.querySelectorAll('[data-action="close"], .modal__close-button')
+    .forEach(btn => {
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        safeCloseRecord();
+      });
+    });
+
+  // optional: avoid removing/clearing session keys that other scripts may need
+  // (commented out intentionally)
+  // ["theme:popup-appeared","newsletter-popup-opened"].forEach(k => {
+  //   try { sessionStorage.removeItem(k); } catch(e){}
+  //   try { localStorage.removeItem(k); } catch(e){}
+  // });
+
+  {% comment %} // MAIN: decide whether to open
+  try {
+    const lastRaw = localStorage.getItem(STORAGE_KEY);
+    const last = lastRaw ? parseInt(lastRaw, 10) : 0;
+    const shownThisSession = sessionStorage.getItem(SESSION_KEY);
+
+    // If not shown this session AND last shown is older than INTERVAL -> show
+   if (!shownThisSession && (!last || Date.now() - last >= INTERVAL)) {
+  setTimeout(() => {
+    safeOpen();
+  }, 20000);
+} {% endcomment %}
+ 
+  // MAIN: decide whether to open
+  try {
+    const lastRaw = localStorage.getItem(STORAGE_KEY);
+    const last = lastRaw ? parseInt(lastRaw, 10) : 0;
+    const shownThisSession = sessionStorage.getItem(SESSION_KEY);
+
+    let exitIntentShown = false;
+    document.addEventListener('mouseleave', function(e) {
+      const currentLastRaw = localStorage.getItem(STORAGE_KEY);
+      const currentLast = currentLastRaw ? parseInt(currentLastRaw, 10) : 0;
+      const currentShownThisSession = sessionStorage.getItem(SESSION_KEY);
+
+      if (e.clientY <= 0 
+      && !currentShownThisSession
+      && (!currentLast || Date.now() - currentLast >= INTERVAL)
+      && !exitIntentShown 
+      && !modal.hasAttribute('open')) {
+        exitIntentShown = true;
+        safeOpen();
+      }
+    });
+
+    // Page views 2+ aur 30 sec delay
+    if (!shownThisSession) {
+      if (pageViews >= 3) {
+        setTimeout(() => {
+          if (!modal.hasAttribute('open')) {
+            safeOpen();
+          }
+        }, 20000);
+      }
+    }
+
+} catch (err) {
+    // If storage access fails, still attempt one-time open but mark session if possible
+    try { sessionStorage.setItem(SESSION_KEY, "true"); } catch(e){}
+    try { localStorage.setItem(STORAGE_KEY, Date.now().toString()); } catch(e){}
+    setTimeout(() => openModalNow(), 20000);
+  }
+
+  // REOPEN while user stays on page — check interval but only if NOT shown this session
+  // (we set session flag synchronously when opening, so this prevents re-open during reloads)
+  const checkIntervalMs = 60 * 1000;
+  setInterval(() => {
+  try {
+    const lastRaw = localStorage.getItem(STORAGE_KEY);
+    const last = lastRaw ? parseInt(lastRaw, 10) : 0;
+
+    // 1️⃣ After interval → allow popup again
+    if (Date.now() - last >= INTERVAL) {
+      sessionStorage.removeItem(SESSION_KEY);
+    }
+
+    const shownThisSession = sessionStorage.getItem(SESSION_KEY);
+
+    // 2️⃣ If not shown (session cleared) and interval passed → show again
+    if (!shownThisSession && Date.now() - last >= INTERVAL && !modal.hasAttribute("open")) {
+      safeOpen();
+    }
+
+  } catch (e) {}
+}, 60000);
+}
+</script>
+
+
+</modal-content>
+
+{% schema %}
+{
+  "name": "Popup",
+  "class": "shopify-section--popup",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Customers who subscribe will have their email address added to the \"accepts marketing\" [customer list](/admin/customers?query=&accepts_marketing=1)."
+    },
+    {
+      "type": "range",
+      "id": "apparition_delay",
+      "min": 0,
+      "max": 15,
+      "step": 1,
+      "unit": "sec",
+      "label": "Delay until the popup appears",
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "show_only_on_index",
+      "label": "Show only on home page",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_only_for_visitors",
+      "label": "Disable for account holders",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_only_once",
+      "label": "Show once to visitors",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "1000 x 1000px .jpg recommended"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Free delivery on orders over £75"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Text",
+      "default": "<p>Promotions, new products and sales. Directly to your inbox.</p>"
+    }
+  ]
+}
+{% endschema %}

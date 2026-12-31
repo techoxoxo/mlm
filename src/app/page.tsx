@@ -1,243 +1,33 @@
 import Link from "next/link";
-import { unstable_cache } from "next/cache";
-import { asc, desc, eq, sql } from "drizzle-orm";
 import {
   ArrowRight, ShieldCheck, Wallet, Users, Zap,
   Star, CheckCircle, ChevronDown, TrendingUp, Lock,
   BarChart3, Network, Globe, Bot, Repeat, GitFork, Clock,
 } from "lucide-react";
-import { db, schema } from "@/db";
+import { loadConfig } from "@/lib/newPlan/core";
+import { DEFAULT_REWARD_TIERS, DEFAULT_SETTINGS } from "@/lib/newPlan/rules";
 import { Logo } from "@/components/Logo";
 import { getSession } from "@/lib/auth";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { EarningsCalculator } from "@/components/EarningsCalculator";
-import { LiveMatrixSimulator } from "@/components/LiveMatrixSimulator";
-import { RoyaltyExplorer } from "@/components/RoyaltyExplorer";
-import { RoiPlanExplorer } from "@/components/RoiPlanExplorer";
+import { ScrollFX } from "@/components/landing/ScrollFX";
+import { PinnedSlides } from "@/components/landing/PinnedSlides";
+import { Carousel3D } from "@/components/landing/Carousel3D";
+import { HeroScene } from "@/components/landing/HeroScene";
+import { Reveal } from "@/components/landing/Reveal";
+import { CountUp } from "@/components/landing/CountUp";
+import { IncomeShowcase } from "@/components/landing/IncomeShowcase";
+import { RewardLadder } from "@/components/landing/RewardLadder";
+import { JourneyRoad } from "@/components/landing/JourneyRoad";
 
 export const dynamic = "force-dynamic";
 
-const getLandingData = unstable_cache(
-  async () => {
-    const [slabRows, ticker, statsRow, settingsRow, royaltyTiers] = await Promise.all([
-      db.select().from(schema.slabs).orderBy(asc(schema.slabs.level)),
-      db
-        .select({ serialNo: schema.users.serialNo, points: schema.transactions.points, slab: schema.transactions.slabLevel })
-        .from(schema.transactions)
-        .innerJoin(schema.users, eq(schema.users.id, schema.transactions.userId))
-        .where(sql`${schema.transactions.points} > 0`)
-        .orderBy(desc(schema.transactions.createdAt))
-        .limit(16),
-      db
-        .select({
-          totalMembers: sql<number>`count(distinct ${schema.users.id})::int`,
-          totalPointsPaid: sql<number>`coalesce(sum(case when ${schema.transactions.type}='slot_credit' then ${schema.transactions.points} else 0 end),0)::int`,
-          totalSlabsCleared: sql<number>`count(${schema.slabCompletions.id})::int`,
-          newMembers24h: sql<number>`coalesce(count(distinct ${schema.users.id}) filter (where ${schema.users.createdAt} >= now() - interval '24 hours'), 0)::int`,
-        })
-        .from(schema.users)
-        .leftJoin(schema.transactions, eq(schema.transactions.userId, schema.users.id))
-        .leftJoin(schema.slabCompletions, eq(schema.slabCompletions.userId, schema.users.id))
-        .where(sql`${schema.users.role} = 'user'`),
-      db.select().from(schema.settings).where(eq(schema.settings.id, 1)),
-      db.select().from(schema.royaltyTiers).orderBy(asc(schema.royaltyTiers.minDirects)),
-    ]);
-
-    // Fetched separately and defensively: the ROI plan is newer than the rest
-    // of this data, and a landing page that every visitor hits (logged in or
-    // not) should never go down just because one still-rolling-out feature's
-    // tables aren't migrated on this environment yet.
-    let roiSettings: typeof schema.roiSettings.$inferSelect | undefined;
-    let roiLevelTiers: (typeof schema.roiLevelTiers.$inferSelect)[] = [];
-    try {
-      const [roiSettingsRow, roiLevelTiersRows] = await Promise.all([
-        db.select().from(schema.roiSettings).where(eq(schema.roiSettings.id, 1)),
-        db.select().from(schema.roiLevelTiers).orderBy(asc(schema.roiLevelTiers.level)),
-      ]);
-      roiSettings = roiSettingsRow[0];
-      roiLevelTiers = roiLevelTiersRows;
-    } catch (e) {
-      console.error("Landing page: failed to load ROI plan data (migrations not run yet?)", e);
-    }
-
-    return {
-      slabRows,
-      ticker,
-      stats: statsRow[0],
-      settings: settingsRow[0],
-      royaltyTiers,
-      roiSettings,
-      roiLevelTiers,
-    };
-  },
-  ["landing-data"],
-  { revalidate: 30 },
-);
-
-/* ── Person icon in pure SVG (no foreignObject) ── */
-function PersonIcon({ x, y, r, color }: { x: number; y: number; r: number; color: string }) {
-  const headR = r * 0.28;
-  const bodyW = r * 0.44;
-  return (
-    <g>
-      <circle cx={x} cy={y - r * 0.18} r={headR} fill={color} opacity="0.85" />
-      <path
-        d={`M ${x - bodyW} ${y + r * 0.42} Q ${x} ${y + r * 0.08} ${x + bodyW} ${y + r * 0.42}`}
-        fill="none" stroke={color} strokeWidth={r * 0.12} strokeLinecap="round" opacity="0.75"
-      />
-    </g>
-  );
-}
-
-/* ── Robot mascot SVG ── */
-function RobotMascot() {
-  const nodes: [number, number, number, string][] = [
-    [38, 88, 22, "#7c3aed"],
-    [316, 62, 18, "#f59e0b"],
-    [18, 230, 18, "#f59e0b"],
-    [328, 210, 22, "#7c3aed"],
-    [55, 330, 16, "#7c3aed"],
-  ];
-  const coins: [number, number, number, number][] = [
-    [180, 375, 90, 20],
-    [180, 350, 74, 16],
-    [180, 328, 58, 13],
-  ];
-  const sparkles: [number, number][] = [[82, 44], [272, 40], [44, 164], [318, 176], [184, 26]];
-
-  return (
-    <svg viewBox="0 0 368 430" width="100%" style={{ display: "block", overflow: "visible", maxWidth: 380 }} aria-hidden>
-      <defs>
-        <radialGradient id="pglow" cx="50%" cy="50%">
-          <stop offset="0%" stopColor="rgba(120,70,255,0.55)" />
-          <stop offset="65%" stopColor="rgba(100,50,220,0.2)" />
-          <stop offset="100%" stopColor="transparent" />
-        </radialGradient>
-        <radialGradient id="cg2" cx="35%" cy="28%">
-          <stop offset="0%" stopColor="#fff0a0" />
-          <stop offset="55%" stopColor="#f5c617" />
-          <stop offset="100%" stopColor="#c8980a" />
-        </radialGradient>
-        <radialGradient id="rb" cx="28%" cy="22%">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="100%" stopColor="#d8e2ee" />
-        </radialGradient>
-        <radialGradient id="eyeGrad" cx="30%" cy="30%">
-          <stop offset="0%" stopColor="#a78bfa" />
-          <stop offset="100%" stopColor="#6d28d9" />
-        </radialGradient>
-        <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="6" result="b" />
-          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
-        <filter id="coinShadow" x="-10%" y="-10%" width="120%" height="130%">
-          <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="rgba(180,130,0,0.3)" />
-        </filter>
-      </defs>
-
-      {/* platform glow ring */}
-      <ellipse cx="184" cy="392" rx="140" ry="30" fill="url(#pglow)" />
-      <ellipse cx="184" cy="384" rx="95" ry="14" fill="rgba(110,60,230,0.28)" />
-
-      {/* coin stack */}
-      {coins.map(([cx, cy, rx, ry], i) => (
-        <g key={i} filter="url(#coinShadow)">
-          <rect x={cx - rx} y={cy - ry + 4} width={rx * 2} height={ry + 14} rx={ry} fill="#a07608" />
-          <ellipse cx={cx} cy={cy - ry + 5} rx={rx} ry={ry} fill="url(#cg2)" stroke="#8a6a05" strokeWidth="2.5" />
-          <text x={cx} y={cy - ry + 11} textAnchor="middle" fontFamily="serif" fontWeight="900" fontSize={ry * 0.85} fill="#7a5c02">★</text>
-          {/* coin shine */}
-          <ellipse cx={cx - rx * 0.28} cy={cy - ry - 1} rx={rx * 0.28} ry={ry * 0.35} fill="rgba(255,255,220,0.45)" />
-        </g>
-      ))}
-
-      {/* floating node circles with SVG person icons */}
-      {nodes.map(([x, y, r, c], i) => (
-        <g key={i} style={{ animation: `floaty ${3.2 + i * 0.55}s ease-in-out ${i * 0.38}s infinite` }}>
-          {/* circle bg */}
-          <circle cx={x} cy={y} r={r} fill={c === "‌#7c3aed" ? "rgba(124,58,237,0.12)" : "rgba(245,158,11,0.1)"}
-            stroke={c} strokeWidth="1.8" opacity="0.9"
-          />
-          {/* person icon drawn in pure SVG */}
-          <PersonIcon x={x} y={y} r={r} color={c} />
-          {/* dashed connector line */}
-          <line x1={x} y1={y} x2="184" y2="220"
-            stroke={c} strokeWidth="1" strokeDasharray="4 7" opacity="0.22"
-          />
-        </g>
-      ))}
-
-      {/* sparkle dots */}
-      {sparkles.map(([x, y], i) => (
-        <g key={i} style={{ animation: `pulse-node ${1.9 + i * 0.35}s ease-in-out ${i * 0.22}s infinite` }}>
-          <circle cx={x} cy={y} r={3} fill="#f5c617" opacity="0.85" />
-          <circle cx={x} cy={y} r={6} fill="#f5c617" opacity="0.18" />
-        </g>
-      ))}
-
-      {/* ── ROBOT BODY ── */}
-      {/* legs */}
-      <rect x="153" y="282" width="30" height="52" rx="15" fill="url(#rb)" stroke="#b8c4d0" strokeWidth="2" />
-      <rect x="191" y="282" width="30" height="52" rx="15" fill="url(#rb)" stroke="#b8c4d0" strokeWidth="2" />
-      {/* feet */}
-      <rect x="144" y="322" width="42" height="18" rx="9" fill="#cdd6e0" stroke="#b8c4d0" strokeWidth="1.5" />
-      <rect x="186" y="322" width="42" height="18" rx="9" fill="#cdd6e0" stroke="#b8c4d0" strokeWidth="1.5" />
-
-      {/* body */}
-      <rect x="128" y="190" width="112" height="104" rx="28" fill="url(#rb)" stroke="#b8c4d0" strokeWidth="2" />
-
-      {/* chest window */}
-      <rect x="148" y="208" width="72" height="48" rx="12" fill="rgba(109,40,217,0.07)" stroke="rgba(109,40,217,0.3)" strokeWidth="1.5" />
-      <circle cx="164" cy="226" r="7" fill="#7c3aed" opacity="0.8" />
-      <circle cx="184" cy="226" r="7" fill="#f59e0b" opacity="0.8" />
-      <circle cx="204" cy="226" r="7" fill="#10b981" opacity="0.8" />
-      <rect x="148" y="240" width="72" height="2" fill="rgba(109,40,217,0.18)" rx="1" />
-      <rect x="148" y="246" width="50" height="2" fill="rgba(109,40,217,0.12)" rx="1" />
-
-      {/* left arm */}
-      <rect x="90" y="196" width="40" height="72" rx="20" fill="url(#rb)" stroke="#b8c4d0" strokeWidth="2" />
-      <rect x="84" y="256" width="48" height="22" rx="11" fill="#cdd6e0" stroke="#b8c4d0" strokeWidth="1.5" />
-
-      {/* right arm */}
-      <rect x="238" y="196" width="40" height="68" rx="20" fill="url(#rb)" stroke="#b8c4d0" strokeWidth="2" />
-      <rect x="236" y="252" width="48" height="22" rx="11" fill="#cdd6e0" stroke="#b8c4d0" strokeWidth="1.5" />
-      {/* wand */}
-      <line x1="264" y1="198" x2="310" y2="136" stroke="#f5c617" strokeWidth="4" strokeLinecap="round" filter="url(#glow)" />
-      <circle cx="312" cy="132" r="14" fill="rgba(245,198,23,0.2)" />
-      <path d="M312 118 l4 8.5 l9 1.2 l-6.5 6.2 l1.6 9 l-8.1-4.2 l-8.1 4.2 l1.6-9 l-6.5-6.2 l9-1.2 Z" fill="#f5c617" filter="url(#glow)" />
-
-      {/* neck */}
-      <rect x="168" y="173" width="38" height="20" rx="7" fill="#cdd6e0" stroke="#b8c4d0" strokeWidth="1.5" />
-
-      {/* head */}
-      <rect x="116" y="88" width="136" height="94" rx="38" fill="url(#rb)" stroke="#b8c4d0" strokeWidth="2" />
-
-      {/* ear nubs */}
-      <rect x="108" y="114" width="12" height="28" rx="6" fill="#cdd6e0" stroke="#b8c4d0" strokeWidth="1.5" />
-      <rect x="248" y="114" width="12" height="28" rx="6" fill="#cdd6e0" stroke="#b8c4d0" strokeWidth="1.5" />
-
-      {/* eye sockets */}
-      <rect x="136" y="110" width="40" height="32" rx="12" fill="#0e1220" />
-      <rect x="192" y="110" width="40" height="32" rx="12" fill="#0e1220" />
-      {/* glowing eyes */}
-      <rect x="139" y="113" width="34" height="26" rx="9" fill="url(#eyeGrad)" />
-      <rect x="195" y="113" width="34" height="26" rx="9" fill="url(#eyeGrad)" />
-      {/* eye highlights */}
-      <circle cx="148" cy="121" r="6" fill="white" opacity="0.95" />
-      <circle cx="204" cy="121" r="6" fill="white" opacity="0.95" />
-      <circle cx="160" cy="130" r="3" fill="white" opacity="0.45" />
-      <circle cx="216" cy="130" r="3" fill="white" opacity="0.45" />
-
-      {/* mouth */}
-      <rect x="152" y="156" width="64" height="12" rx="6" fill="#cdd6e0" stroke="#b8c4d0" strokeWidth="1" />
-      <rect x="157" y="158" width="54" height="8" rx="4" fill="rgba(109,40,217,0.5)" />
-
-      {/* antenna */}
-      <rect x="178" y="60" width="12" height="30" rx="6" fill="#b8c4d0" />
-      <circle cx="184" cy="55" r="14" fill="#7c3aed" filter="url(#glow)" />
-      <circle cx="184" cy="55" r="8" fill="#a78bfa" />
-      <circle cx="180" cy="51" r="3" fill="white" opacity="0.75" />
-    </svg>
-  );
+async function getLandingData() {
+  try {
+    const c = await loadConfig();
+    return { settings: c.settings, tiers: c.rewardTiers };
+  } catch (e) {
+    console.error("Landing page: could not load plan settings, using defaults", e);
+    return { settings: DEFAULT_SETTINGS, tiers: DEFAULT_REWARD_TIERS };
+  }
 }
 
 function MiniChart() {
@@ -256,55 +46,48 @@ function MiniChart() {
 }
 
 const FAQ_ITEMS = [
-  { q: "How can I understand and deposit a processed?", a: "All transactions are processed in USDT (BEP-20) via secure smart checkouts and automated payouts." },
-  { q: "What happens when the cycle starts?", a: "Every partner who joins opens slots at their tier. New joiners fill the oldest open slot first — globally, across all members. This is enforced at the database level with row locks." },
-  { q: "Where does my royalty pool come from?", a: "10 points from every member's registration flow into the shared royalty pool. It's distributed twice a month (1st and 16th) to partners with 10+ direct referrals, split by rank band." },
-  { q: "Can I participate without a referral code?", a: "No. To maintain the system structure, every member must register using a valid referral code or sponsor link. If you do not have one, you can contact support to get one." },
-  { q: "Is the auto pool fazed?", a: "No. The auto pool runs continuously. Once your slots are active, your balance starts building without any manual intervention." },
-  { q: "Can I purchase a higher tier slot directly?", a: "No. The system uses a strict sequential progression. You cannot buy or bypass to a higher slot (e.g. Bronze, Silver, Gold) directly. You must clear your current active slot level first before you are allowed to upgrade to the next tier." },
-];
-
-const TESTIMONIALS = [
-  { name: "Michael T.", role: "Verified Member", quote: "This system changed the way I think about passive income.", initials: "MT", color: "#7c3aed" },
-  { name: "Sarah K.", role: "Verified Member", quote: "Simple, transparent, and the payouts are super fast!", initials: "SK", color: "#2563eb" },
-  { name: "Daniel R.", role: "Verified Member", quote: "Finally, a system that rewards effort and community.", initials: "DR", color: "#059669" },
+  { q: "How do I start?", a: "Create an account with your email and a one-time code, then buy a package in USDT (BEP-20). Your daily spin starts the next weekday." },
+  { q: "How does the daily spin work?", a: "Once on every weekday you spin. Most days you earn 0.50% of your package, and some days a bonus spin pays more, up to 1.00%. The server picks the result, so nobody can change it. There is no spin on Saturday or Sunday." },
+  { q: "Is there a limit on what I can earn?", a: "Yes. You can earn up to 2× your package on your own, and up to 5× once you have a direct referral who has invested. Everything you earn counts towards that limit, except Bonanza." },
+  { q: "When do I get paid?", a: "Direct income is held until the Saturday closing and then paid out. Salary is earned on weekdays and paid with the weekly payout. Spin income reaches your balance as soon as you spin." },
+  { q: "How do withdrawals work?", a: "The minimum is $10, in multiples of $10, paid in USDT. 20% of each withdrawal is kept: 10% goes to your Green Wallet for package top-ups and 10% goes to the pool shared by qualified members." },
+  { q: "Can I join without a referral code?", a: "No. Every member joins through a sponsor link. If you do not have one, contact support." },
+  { q: "Can I have more than one account?", a: "Yes, as long as each account has its own email address that has been verified with a one-time code." },
 ];
 
 const TRUST_BADGES = [
-  { icon: Bot, title: "AI Verification System", desc: "Smart & secure member verification", bg: "rgba(59,130,246,0.08)", border: "rgba(59,130,246,0.2)", color: "#3b82f6" },
-  { icon: Clock, title: "Powerful Re-entry Rule", desc: "Keep the system in balance, ensuring fair member positions", bg: "rgba(124,58,237,0.08)", border: "rgba(124,58,237,0.2)", color: "#9061f9" },
-  { icon: BarChart3, title: "100% Transparent Ledger", desc: "All transactions recorded on secure blockchain", bg: "rgba(245,198,23,0.08)", border: "rgba(245,198,23,0.2)", color: "var(--gold)" },
-  { icon: Zap, title: "Fully Automated Payouts", desc: "Payments are automatic, fast and reliable", bg: "rgba(59,130,246,0.08)", border: "rgba(59,130,246,0.2)", color: "#3b82f6" },
-  { icon: ShieldCheck, title: "Anti-Fraud Protection", desc: "Advanced AI protection for a safe environment", bg: "rgba(124,58,237,0.08)", border: "rgba(124,58,237,0.2)", color: "#9061f9" },
-  { icon: Globe, title: "Global Community", desc: "A worldwide movement of like-minded people", bg: "rgba(245,198,23,0.08)", border: "rgba(245,198,23,0.2)", color: "var(--gold)" },
+  { icon: Bot, title: "Server-drawn spins", desc: "Your result is chosen on our server, not in your browser", bg: "rgba(59,130,246,0.08)", border: "rgba(59,130,246,0.2)", color: "#3b82f6" },
+  { icon: Clock, title: "Clear weekly rhythm", desc: "The week closes on Saturday, then payouts follow", bg: "rgba(124,58,237,0.08)", border: "rgba(124,58,237,0.2)", color: "#9061f9" },
+  { icon: BarChart3, title: "Full income history", desc: "Every credit is recorded in your account", bg: "rgba(245,198,23,0.08)", border: "rgba(245,198,23,0.2)", color: "var(--gold)" },
+  { icon: Zap, title: "Simple limits", desc: "2× or 5× of your package, shown on your dashboard", bg: "rgba(59,130,246,0.08)", border: "rgba(59,130,246,0.2)", color: "#3b82f6" },
+  { icon: ShieldCheck, title: "Protected admin changes", desc: "Plan changes need a master password and are logged", bg: "rgba(124,58,237,0.08)", border: "rgba(124,58,237,0.2)", color: "#9061f9" },
+  { icon: Globe, title: "Paid in USDT", desc: "Deposits and withdrawals on BEP-20", bg: "rgba(245,198,23,0.08)", border: "rgba(245,198,23,0.2)", color: "var(--gold)" },
 ];
 
-const SLOT_ICONS = ["🟢", "🔵", "🟤", "⚪", "🟡", "💎", "🔷", "💠"];
+const INCOMES = [
+  { icon: Users, title: "Direct income", desc: "Earn 5% once on every package your direct referral buys. Held for the Saturday closing, then paid out." },
+  { icon: Repeat, title: "Daily ROI spin", desc: "Spin once each weekday. Usually 0.50% of your package, sometimes a bonus up to 1.00%." },
+  { icon: Network, title: "ROI to ROI", desc: "Earn from the daily spin of your team across 15 levels, as long as they keep spinning." },
+  { icon: Star, title: "Team rewards", desc: "Reach team business steps and unlock one-time cash rewards at every step, shown in the table below." },
+  { icon: Wallet, title: "Daily salary", desc: "Every reward step also pays a salary for each weekday, collected and paid out weekly." },
+  { icon: TrendingUp, title: "Weekly royalty", desc: "From the sixth step, earn a weekly royalty that grows with every step above it." },
+  { icon: GitFork, title: "Pool share", desc: "Qualified members share the pool equally. The pool is funded by 10% of every withdrawal." },
+  { icon: Zap, title: "Bonanza", desc: "Special bonus campaigns added by the company. Bonanza does not count towards your limit." },
+];
 
 export default async function Landing() {
-  const [{ slabRows, ticker, stats, settings: cfg, royaltyTiers, roiSettings, roiLevelTiers }, session] = await Promise.all([
-    getLandingData(), getSession(),
-  ]);
+  const [{ settings: cfg, tiers }, session] = await Promise.all([getLandingData(), getSession()]);
 
-  const tickerItems =
-    ticker.length >= 5
-      ? ticker.map((t) => `APX-${String(t.serialNo).padStart(6, "0")} earned +${t.points} pts · Tier ${t.slab ?? 1}`)
-      : [
-        "APX-000042 earned +60 pts · Tier 1", "APX-000018 climbed to Tier 3",
-        "APX-000088 earned +150 pts · Tier 2", "APX-000094 cashed out 30%",
-        "APX-000102 activated · Tier 1", "APX-000067 earned +200 pts · Tier 2",
-      ];
-
-  const totalMembers = Math.max(stats?.totalMembers ?? 0, 10000);
-  const totalPts = Math.max(stats?.totalPointsPaid ?? 0, 2430850);
-  const sponsorReward = cfg?.sponsorReward ?? 5;
-  const minRoyaltyPct = royaltyTiers[0]?.percent ?? 10;
-  const maxRoyaltyPct = royaltyTiers[royaltyTiers.length - 1]?.percent ?? 30;
-  const s1 = slabRows.find((s) => s.level === 1);
-  const calcEst = ((s1?.fee ?? 30) * (s1?.slots ?? 2));
+  const tickerItems = [
+    "Spin every weekday", "Direct income 5%", `Spin ${cfg.spinBasePercent}% to ${cfg.spinMaxPercent}%`,
+    "Weekly closing on Saturday", "15 levels of ROI to ROI", "Limit 2× or 5× of your package",
+    "Pool shared by qualified members", "Paid in USDT",
+  ];
+  const usd = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
 
   return (
-    <main style={{ paddingBottom: 0 }}>
+    <main className="lpx" style={{ paddingBottom: 0 }}>
+      <ScrollFX />
       <style>{`
         /* ── Hero: dark mode dark navy, light mode lavender ── */
         .lp-hero {
@@ -604,10 +387,264 @@ export default async function Landing() {
         .ticker-item { display:inline-flex; align-items:center; gap:9px; padding:0 30px; font-family:var(--font-num); font-size:13.5px; font-weight:500; color:rgba(255,255,255,0.85); white-space:nowrap; }
         .coin-dot { display:inline-flex; width:18px; height:18px; border-radius:999px; background:linear-gradient(180deg,#ffe27a,#eeb705); border:1.5px solid #8a6a05; align-items:center; justify-content:center; font-size:10px; font-weight:800; color:#5c4603; }
 
+
+        @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+        /* ═══ Premium dark gold theme (always on for the landing page) ═══ */
+        .lpx {
+          --bg:#07030f; --bg-2:#0d0720; --surface:rgba(34,16,66,0.6); --surface-2:rgba(42,20,78,0.7); --surface-3:rgba(50,24,92,0.8);
+          --border:rgba(255,255,255,0.08); --border-2:rgba(255,205,100,0.3); --border-3:rgba(255,205,100,0.55);
+          --text:#ffffff; --muted:#dccdf0; --faint:#a995c6;
+          --gold:#ffd35c; --gold-bright:#ffe08a; --gold-soft:#fff0b8;
+          color:#fff; font-family:"Poppins",var(--font-sans),system-ui,sans-serif;
+          background:
+            radial-gradient(900px 600px at 85% 4%, rgba(160,60,230,0.28), transparent 60%),
+            radial-gradient(800px 600px at 0% 38%, rgba(230,18,138,0.16), transparent 60%),
+            radial-gradient(900px 700px at 100% 72%, rgba(120,50,220,0.22), transparent 60%),
+            linear-gradient(180deg,#0a0418 0%,#12072b 45%,#07030f 100%);
+        }
+        .lpx h1,.lpx h2,.lpx h3,.lpx h4 { font-family:"Poppins",var(--font-display),sans-serif; letter-spacing:-0.01em; }
+        .lpx h2 { color:#fff; background:none; -webkit-text-fill-color:#fff; text-shadow:0 2px 24px rgba(180,80,255,0.35); font-weight:800; }
+        .lpx .kicker { color:var(--gold); letter-spacing:0.22em; font-weight:700; }
+        .lpx header { background:rgba(12,5,28,0.88)!important; border-bottom:1px solid rgba(255,205,100,0.28)!important; }
+        .lpx .lp-nav-link { color:rgba(255,255,255,0.82); }
+        .lpx .lp-nav-link:hover { color:var(--gold); }
+        .lp-plate { display:inline-flex; align-items:center; background:#fff; border:2px solid #ffd35c; border-radius:14px; padding:4px 12px; box-shadow:0 0 22px rgba(255,190,70,0.35); }
+        .lp-plate span { width:auto!important; }
+        .lp-plate img { height:40px!important; }
+        .lpx .lp-hero { background:transparent; }
+        .lpx .lp-hero::before { background:radial-gradient(800px 560px at 72% 40%, rgba(180,70,255,0.28), transparent 62%), radial-gradient(500px 360px at 8% 80%, rgba(230,18,138,0.16), transparent 60%); }
+        .lpx .lp-hero-text { color:#fff; }
+        .lpx .lp-hero-sub { color:rgba(255,255,255,0.78); }
+        .lpx .lp-h1-accent { color:var(--gold); -webkit-text-fill-color:var(--gold); text-shadow:0 0 30px rgba(255,190,70,0.45); }
+        .lpx .lp-badge { background:rgba(255,205,100,0.1); border:1px solid rgba(255,205,100,0.45); color:var(--gold-bright); }
+        .lpx .lp-fdot { background:var(--gold); box-shadow:0 0 10px rgba(255,205,100,0.8); }
+        .lpx .lp-ftag, .lpx .lp-avatar-txt { color:rgba(255,255,255,0.88); }
+        .lpx .lp-avatar-sub { color:rgba(255,255,255,0.55); }
+        .lpx .lp-hero-outline { color:#fff; border:1.5px solid rgba(255,205,100,0.55); background:rgba(255,255,255,0.05); }
+        .lpx .lp-hero-outline:hover { background:rgba(255,205,100,0.12); }
+        .lpx .btn-primary { background:linear-gradient(135deg,#ffe08a 0%,#f5b63a 55%,#e8921a 100%); color:#2a1300; border:none; font-weight:700; box-shadow:0 8px 26px rgba(245,166,35,0.35); }
+        .lpx .btn-secondary { background:rgba(255,255,255,0.06); border:1px solid rgba(255,205,100,0.4); color:#fff; }
+        .lpx .lp-login-btn { border-color:rgba(255,205,100,0.5)!important; color:var(--gold-bright)!important; }
+        /* Gold-ringed glass cards */
+        .lpx .lp-benefit-card, .lpx .lp-step-card-dynamic, .lpx .lp-stats-card, .lpx .card, .lpx .faq-item, .lpx .lp-testi-card {
+          background:linear-gradient(160deg,rgba(78,34,132,0.62),rgba(26,10,52,0.72));
+          border:1.5px solid rgba(255,205,100,0.42); border-radius:22px;
+          box-shadow:0 0 0 1px rgba(255,205,100,0.06) inset, 0 14px 38px rgba(0,0,0,0.5);
+        }
+        .lpx .lp-benefit-card:hover, .lpx .lp-step-card-dynamic:hover { border-color:var(--gold); box-shadow:0 0 28px rgba(255,205,100,0.2), 0 16px 40px rgba(0,0,0,0.55); background:linear-gradient(160deg,rgba(96,42,160,0.7),rgba(30,12,60,0.78)); }
+        .lpx .lp-benefit-card .icon-wrapper, .lpx .lp-step-card-dynamic .step-icon-container { background:radial-gradient(circle at 30% 25%,rgba(255,224,138,0.28),rgba(60,24,100,0.9))!important; border:2px solid #ffd35c!important; box-shadow:0 0 16px rgba(255,205,100,0.35); }
+        .lpx .lp-benefit-card .icon-wrapper svg, .lpx .lp-step-card-dynamic .step-icon-container svg { color:#ffd35c; stroke:#ffd35c; }
+        .lpx .lp-step-card-dynamic .step-watermark { opacity:0.08; color:#ffd35c!important; }
+        .lpx .lp-stats-label { color:rgba(255,255,255,0.6); } .lpx .lp-stats-val { color:var(--gold-bright); }
+        .lpx .lp-trust-grid { background:rgba(255,205,100,0.14); }
+        .lpx .lp-trust-item { background:rgba(14,6,32,0.92); }
+        .lpx .lp-trust-item > div:first-child { background:radial-gradient(circle at 30% 25%,rgba(255,224,138,0.22),rgba(60,24,100,0.9))!important; border:2px solid #ffd35c!important; }
+        .lpx .lp-trust-item svg { color:#ffd35c; stroke:#ffd35c; }
+        .lpx .ticker-strip { background:linear-gradient(90deg,#3a0f66,#8e1a74,#3a0f66); border-color:rgba(255,205,100,0.4); }
+        .lpx .lp-calc-section { background:linear-gradient(135deg,rgba(142,36,168,0.22),rgba(255,190,70,0.08)); border-color:rgba(255,205,100,0.25); }
+        .lpx .card thead tr { background:linear-gradient(180deg,#ffe08a,#e8a932); }
+        .lpx .card thead th { color:#2a1300!important; font-weight:700; font-size:13px!important; }
+        .lpx .card tbody tr:nth-child(even) { background:rgba(255,255,255,0.03); }
+        .lpx .card { overflow:hidden; }
+        .lpx .lp-cta-card { background:linear-gradient(150deg,#6a1fb0 0%,#a3166f 60%,#e6128a 120%); border:1.5px solid #ffd35c; box-shadow:0 0 40px rgba(255,190,70,0.25); }
+        .lpx .faq-item:hover, .lpx .faq-item[open] { border-color:var(--gold); background:linear-gradient(160deg,rgba(96,42,160,0.7),rgba(30,12,60,0.78)); }
+        .lpx .lp-why { background:linear-gradient(160deg,rgba(90,36,150,0.6),rgba(24,8,48,0.75)); border:2px solid #ffd35c; box-shadow:0 0 50px rgba(255,190,70,0.22), 0 20px 50px rgba(0,0,0,0.5); }
+        .lpx .lp-why-item { background:rgba(10,4,24,0.45); border:1.5px solid rgba(255,205,100,0.35); }
+        .lpx .lp-footer { background:rgba(6,2,14,0.98); border-top:1px solid rgba(255,205,100,0.3); }
+        .lpx .lp-hero-art { filter:drop-shadow(0 20px 50px rgba(160,60,230,0.45)); animation:floaty 6s ease-in-out infinite; }
+
+
+        /* ═══ Motion and interactive pieces ═══ */
+        @keyframes hsfloat { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-14px) rotate(2deg); } }
+        @keyframes hsspin { to { transform: rotate(360deg); } }
+        @keyframes hsburst { 0% { transform: rotate(var(--a)) translateY(0) scale(1); opacity: 1; } 100% { transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(.4); opacity: 0; } }
+        @keyframes jrdash { to { stroke-dashoffset: -72; } }
+        @keyframes iscfill { from { width: 0; } to { width: 100%; } }
+        @keyframes iscin { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        @keyframes pinpop { 0% { transform: scale(.3); opacity: 0; } 70% { transform: scale(1.12); } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes shine { to { background-position: 200% 0; } }
+        .rv { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.16,1,.3,1); }
+        .rv.in { opacity: 1; transform: none; }
+
+        .hs-glow { position:absolute; inset:6%; border-radius:50%; background:radial-gradient(circle, rgba(190,80,255,.55), rgba(120,40,200,.15) 55%, transparent 70%); filter:blur(14px); }
+        .hs-ring { position:absolute; border-radius:50%; pointer-events:none; }
+        .hs-ring1 { inset:7%; border:2px dashed rgba(255,205,100,.5); animation:hsspin 40s linear infinite; }
+        .hs-ring2 { inset:-2%; border:1.5px solid rgba(255,111,181,.35); animation:hsspin 70s linear infinite reverse; }
+        .hs-l { position:absolute; transition:transform .25s ease-out; will-change:transform; }
+        .hs-f { width:100%; display:block; animation:hsfloat 6s ease-in-out infinite; filter:drop-shadow(0 18px 24px rgba(0,0,0,.45)); }
+        .hs-wheelwrap { position:relative; width:100%; height:100%; }
+        .hs-wheel { width:100%; height:100%; display:block; user-select:none; }
+        .hs-pointer { position:absolute; left:50%; top:-3%; width:0; height:0; transform:translateX(-50%); border-left:14px solid transparent; border-right:14px solid transparent; border-top:30px solid #ffd35c; filter:drop-shadow(0 4px 6px rgba(0,0,0,.5)); z-index:3; }
+        .hs-go { position:absolute; left:50%; top:50%; width:23%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; border:3px solid #fff; cursor:pointer; font:800 clamp(12px,1.6vw,18px) "Poppins",sans-serif; letter-spacing:.08em; color:#2a1300; background:linear-gradient(135deg,#ffe08a,#f5b63a 55%,#e8921a); box-shadow:0 0 0 5px rgba(255,205,100,.25), 0 10px 26px rgba(0,0,0,.5); z-index:4; transition:transform .15s; }
+        .hs-go:hover:not(:disabled) { transform:translate(-50%,-50%) scale(1.08); }
+        .hs-go:disabled { cursor:default; filter:saturate(.7); }
+        .hs-res { position:absolute; left:50%; bottom:-78px; transform:translateX(-50%); width:min(100%,440px); text-align:center; padding:12px 18px; border-radius:18px; font-size:14px; line-height:1.5; color:#eadff7; background:linear-gradient(160deg,rgba(78,34,132,.8),rgba(26,10,52,.85)); border:1.5px solid rgba(255,205,100,.5); box-shadow:0 12px 30px rgba(0,0,0,.45); }
+        .hs-res small { display:block; margin-top:3px; font-size:11.5px; color:#a995c6; }
+        .hs-burst { position:absolute; left:50%; top:46%; width:0; height:0; z-index:5; pointer-events:none; }
+        .hs-burst i { position:absolute; left:-7px; top:-7px; width:14px; height:14px; border-radius:50%; background:radial-gradient(circle at 30% 30%,#fff3b0,#f5b63a 60%,#b9780a); animation:hsburst 1s ease-out forwards; }
+
+        .lp-band { display:grid; grid-template-columns:repeat(5,1fr); gap:0; border-top:1px solid rgba(255,205,100,.3); border-bottom:1px solid rgba(255,205,100,.3); background:linear-gradient(90deg,rgba(78,34,132,.55),rgba(142,26,116,.45),rgba(78,34,132,.55)); }
+        .lp-band > div { padding:26px 12px; text-align:center; border-right:1px solid rgba(255,205,100,.14); }
+        .lp-band > div:last-child { border-right:none; }
+        .lp-band b { display:block; font:800 clamp(24px,3.2vw,38px) "Poppins",sans-serif; color:#ffd35c; text-shadow:0 0 24px rgba(255,190,70,.4); }
+        .lp-band > div > span { font-size:12.5px; color:#dccdf0; letter-spacing:.04em; }
+
+        .isc { display:grid; grid-template-columns:230px 1fr; gap:26px; text-align:left; }
+        .isc-tabs { display:flex; flex-direction:column; gap:8px; }
+        .isc-tab { display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px; cursor:pointer; text-align:left; font:600 14px "Poppins",sans-serif; color:#dccdf0; background:rgba(255,255,255,.04); border:1.5px solid rgba(255,205,100,.18); transition:all .2s; }
+        .isc-tab:hover { border-color:rgba(255,205,100,.6); transform:translateX(3px); }
+        .isc-tab.on { color:#2a1300; background:linear-gradient(135deg,#ffe08a,#f5b63a 60%,#e8921a); border-color:#ffd35c; box-shadow:0 8px 24px rgba(245,166,35,.35); }
+        .isc-num { width:26px; height:26px; flex:none; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:800; background:rgba(0,0,0,.25); color:#ffd35c; }
+        .isc-tab.on .isc-num { background:#2a1300; color:#ffd35c; }
+        .isc-stage { display:grid; grid-template-columns:1fr 1.15fr; gap:26px; align-items:center; padding:30px; border-radius:26px; min-height:380px; background:linear-gradient(160deg,rgba(78,34,132,.62),rgba(26,10,52,.78)); border:1.5px solid rgba(255,205,100,.45); box-shadow:0 18px 50px rgba(0,0,0,.5); animation:iscin .5s ease both; }
+        .isc-art { position:relative; display:grid; place-items:center; min-height:260px; }
+        .isc-halo { position:absolute; width:78%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,rgba(255,205,100,.38),rgba(190,80,255,.2) 55%,transparent 72%); filter:blur(6px); }
+        .isc-img { position:relative; width:74%; max-width:300px; animation:hsfloat 5s ease-in-out infinite; filter:drop-shadow(0 18px 28px rgba(0,0,0,.5)); }
+        .isc-chip { position:absolute; bottom:4px; left:50%; transform:translateX(-50%); white-space:nowrap; padding:6px 16px; border-radius:999px; font:700 13px "Poppins",sans-serif; color:#2a1300; background:linear-gradient(135deg,#ffe08a,#e8921a); box-shadow:0 6px 18px rgba(0,0,0,.4); }
+        .isc-kick { font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; color:#ffd35c; font-weight:700; }
+        .isc-body h3 { font-size:clamp(24px,3vw,34px); margin:6px 0 8px; color:#fff; -webkit-text-fill-color:#fff; background:none; }
+        .isc-line { color:#eadff7; font-size:15.5px; line-height:1.6; margin:0 0 12px; }
+        .isc-body ul { margin:0 0 14px; padding:0; list-style:none; display:grid; gap:7px; }
+        .isc-body li { position:relative; padding-left:24px; font-size:14px; color:#dccdf0; line-height:1.5; }
+        .isc-body li::before { content:""; position:absolute; left:0; top:6px; width:12px; height:12px; border-radius:50%; background:radial-gradient(circle at 30% 30%,#fff3b0,#f5b63a); box-shadow:0 0 10px rgba(255,205,100,.6); }
+        .isc-ex { padding:11px 14px; border-radius:14px; font-size:13.5px; color:#eadff7; background:rgba(0,0,0,.28); border:1px dashed rgba(255,205,100,.45); }
+        .isc-ex b { color:#ffd35c; margin-right:8px; }
+        .isc-bar { height:3px; border-radius:3px; background:rgba(255,255,255,.1); margin-top:16px; overflow:hidden; }
+        .isc-bar i { display:block; height:100%; background:linear-gradient(90deg,#e6128a,#ffd35c); animation:iscfill 6.5s linear forwards; }
+
+        .rl { max-width:980px; margin:0 auto; }
+        .rl-stairs { display:flex; align-items:flex-end; gap:8px; height:300px; padding:0 4px; }
+        .rl-bar { position:relative; flex:1; min-width:0; border-radius:12px 12px 4px 4px; cursor:pointer; border:1.5px solid rgba(255,205,100,.25); background:linear-gradient(180deg,rgba(78,34,132,.55),rgba(26,10,52,.7)); transition:all .35s cubic-bezier(.16,1,.3,1); color:#a995c6; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:8px; }
+        .rl-bar.on { border-color:#ffd35c; background:linear-gradient(180deg,#ffe08a,#e8921a 70%,#b9780a); color:#2a1300; box-shadow:0 0 22px rgba(255,190,70,.35); }
+        .rl-bar.cur { transform:translateY(-6px); box-shadow:0 0 34px rgba(255,190,70,.6); }
+        .rl-n { font:800 clamp(14px,2vw,22px) "Poppins",sans-serif; }
+        .rl-amt { font:700 clamp(9px,1.2vw,12px) "Poppins",sans-serif; opacity:.85; margin-top:2px; }
+        .rl-trophy { position:absolute; left:50%; bottom:100%; width:clamp(44px,7vw,82px); transform:translate(-50%,6px); animation:hsfloat 3s ease-in-out infinite; filter:drop-shadow(0 10px 14px rgba(0,0,0,.5)); pointer-events:none; }
+        .rl-ctl { margin:22px 0 14px; text-align:center; }
+        .rl-ctl label { display:block; font-size:13px; color:#dccdf0; margin-bottom:8px; }
+        .rl-ctl input { width:min(100%,560px); accent-color:#ffd35c; height:6px; }
+        .rl-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+        .rl-card { padding:16px; border-radius:18px; text-align:center; background:linear-gradient(160deg,rgba(78,34,132,.62),rgba(26,10,52,.72)); border:1.5px solid rgba(255,205,100,.35); }
+        .rl-card.hot { border-color:#ffd35c; box-shadow:0 0 26px rgba(255,190,70,.25); }
+        .rl-card small { display:block; font-size:12px; color:#bfa9de; margin-bottom:4px; }
+        .rl-card b { font:800 clamp(18px,2.4vw,26px) "Poppins",sans-serif; color:#ffd35c; }
+        .rl-card em { font:500 12px "Poppins",sans-serif; color:#dccdf0; font-style:normal; }
+        .rl-total { text-align:center; margin:14px 0 0; color:#dccdf0; font-size:14px; }
+        .rl-total b { color:#7ee0a0; }
+
+        .jr { position:relative; }
+        .jr-road { position:absolute; left:0; right:0; top:10px; width:100%; height:190px; opacity:.9; }
+        .jr-dash { animation:jrdash 1.6s linear infinite; }
+        .jr-steps { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:18px; padding-top:20px; }
+        .jr-step { text-align:center; padding:0 6px; }
+        .jr-step:nth-child(odd) .jr-pin { margin-top:30px; } .jr-step:nth-child(even) .jr-pin { margin-top:60px; }
+        .jr-pin { width:74px; height:74px; margin:0 auto 16px; border-radius:50% 50% 50% 8%; transform:rotate(-45deg); display:grid; place-items:center; background:linear-gradient(135deg,#ffe08a,#e8921a); border:3px solid #fff; box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 24px rgba(255,190,70,.45); }
+        .jr-step.in .jr-pin { animation:pinpop .7s cubic-bezier(.2,1.4,.4,1) both; animation-delay:inherit; }
+        .jr-pin span { transform:rotate(45deg); font:800 24px "Poppins",sans-serif; color:#2a1300; }
+        .jr-step h3 { font-size:17px; margin:0 0 6px; color:#fff; -webkit-text-fill-color:#fff; background:none; }
+        .jr-step p { margin:0 0 10px; font-size:13.5px; line-height:1.55; color:#dccdf0; }
+        .jr-tag { display:inline-block; padding:4px 14px; border-radius:999px; font:700 12px "Poppins",sans-serif; color:#ffd35c; background:rgba(255,205,100,.1); border:1px solid rgba(255,205,100,.4); }
+
+        .lpx .btn-primary { background-size:200% 100%; }
+        .lpx .btn-primary:hover { animation:shine 1.2s linear infinite; background-image:linear-gradient(110deg,#e8921a 0%,#ffe08a 35%,#fff3b0 50%,#ffe08a 65%,#e8921a 100%); }
+        .lpx .lp-benefit-card, .lpx .lp-step-card-dynamic { transition:transform .25s, border-color .25s, box-shadow .25s; }
+
+        @media (max-width: 960px) {
+          .isc { grid-template-columns:1fr; }
+          .isc-tabs { flex-direction:row; overflow-x:auto; padding-bottom:6px; }
+          .isc-tab { white-space:nowrap; }
+          .isc-stage { grid-template-columns:1fr; padding:22px; }
+          .lp-band { grid-template-columns:repeat(2,1fr); }
+          .lp-band > div { border-bottom:1px solid rgba(255,205,100,.14); }
+          .rl-cards { grid-template-columns:repeat(2,1fr); }
+          .jr-road { display:none; }
+          .jr-steps { grid-template-columns:repeat(2,1fr); gap:30px 18px; }
+          .jr-step .jr-pin, .jr-step:nth-child(n) .jr-pin { margin-top:0; }
+          .hs-res { bottom:-96px; }
+        }
+        @media (max-width: 560px) { .jr-steps { grid-template-columns:1fr; } .rl-stairs { height:230px; } .hs-ring2 { display:none; } }
+
+        /* ── Modern motion layer: progress, parallax, 3D ── */
+        .fx-progress { position:fixed; top:0; left:0; right:0; height:3px; z-index:60; background:transparent; pointer-events:none; }
+        .fx-progress > div { height:100%; transform-origin:0 50%; transform:scaleX(0); background:linear-gradient(90deg,#ff2d95,#ffd35c,#7cd13a); }
+        [data-px], [data-pxx] { will-change:transform; }
+        .tilt { transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .18s ease-out; transform-style:preserve-3d; }
+
+        .net { position:relative; overflow:hidden; padding:96px 0; background:radial-gradient(ellipse at 70% 40%,rgba(120,40,190,.38),transparent 60%),linear-gradient(180deg,#0b041c,#150832 50%,#0b041c); border-top:1px solid rgba(255,205,100,.2); border-bottom:1px solid rgba(255,205,100,.2); }
+        .net-orb { position:absolute; border-radius:50%; filter:blur(70px); opacity:.55; transform:translate3d(0,var(--py,0),0); pointer-events:none; }
+        .net-orb.o1 { width:380px; height:380px; background:#ff2d95; left:-100px; top:40px; }
+        .net-orb.o2 { width:340px; height:340px; background:#ffb52e; right:-80px; bottom:20px; opacity:.35; }
+        .net-grid { position:relative; display:grid; grid-template-columns:1fr 1.05fr; gap:48px; align-items:center; }
+        .net-copy h2 { font-size:clamp(28px,4.2vw,48px); margin:12px 0 16px; }
+        .net-copy p { color:#d8c9ee; line-height:1.75; font-size:16px; margin:0 0 22px; }
+        .net-bar { display:flex; height:44px; border-radius:14px; overflow:hidden; border:1.5px solid rgba(255,205,100,.5); margin-bottom:22px; }
+        .net-bar i { display:flex; align-items:center; justify-content:center; font-style:normal; font-weight:800; color:#2a1300; }
+        .net-bar i:first-child { background:linear-gradient(90deg,#ffe08a,#e8921a); }
+        .net-bar i:last-child { background:linear-gradient(90deg,#c24be0,#ff2d95); color:#fff; }
+        .net-list { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+        .net-list li { padding:12px 16px; border-radius:14px; background:rgba(255,255,255,.05); border:1px solid rgba(255,205,100,.2); color:#e9defa; font-size:14.5px; }
+        .net-list b { color:#ffd35c; }
+        .net-scene { position:relative; height:500px; }
+        .net-scene img { position:absolute; display:block; transform:translate3d(0,var(--py,0),0); filter:drop-shadow(0 20px 30px rgba(0,0,0,.5)); }
+        .ns-pyr { width:62%; left:19%; bottom:2%; }
+        .ns-globe { width:30%; right:2%; top:4%; animation:hsspin 40s linear infinite; }
+        .ns-ppl { width:34%; left:0; top:10%; }
+        .ns-coins { width:36%; right:4%; bottom:6%; }
+        .cube-wrap { position:absolute; left:42%; top:14%; width:120px; height:120px; perspective:700px; transform:translate3d(0,var(--py,0),0); }
+        .cube { position:relative; width:100%; height:100%; transform-style:preserve-3d; animation:cubespin 16s linear infinite; }
+        .cube .f { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px; color:#2a1300; background:linear-gradient(135deg,#ffe08a,#e8921a); border:2px solid #fff3c4; border-radius:14px; box-shadow:inset 0 0 24px rgba(255,255,255,.35); backface-visibility:visible; opacity:.94; }
+        .cube .f1 { transform:translateZ(60px); } .cube .f2 { transform:rotateY(90deg) translateZ(60px); background:linear-gradient(135deg,#ff6bb5,#c0188a); color:#fff; }
+        .cube .f3 { transform:rotateY(180deg) translateZ(60px); } .cube .f4 { transform:rotateY(-90deg) translateZ(60px); background:linear-gradient(135deg,#b868f0,#6a24b8); color:#fff; }
+        .cube .f5 { transform:rotateX(90deg) translateZ(60px); background:linear-gradient(135deg,#9be05a,#4a9a1c); } .cube .f6 { transform:rotateX(-90deg) translateZ(60px); }
+        @keyframes cubespin { from { transform:rotateX(-20deg) rotateY(0); } to { transform:rotateX(-20deg) rotateY(360deg); } }
+
+        .bigwords { overflow:hidden; padding:34px 0; background:#0b041c; white-space:nowrap; }
+        .bigwords > div { font-size:clamp(46px,9vw,120px); font-weight:900; letter-spacing:-.02em; line-height:1.05; color:#ffd35c; transform:translate3d(var(--pxx,0),0,0); width:max-content; }
+        .bigwords > div.o { color:transparent; -webkit-text-stroke:1.5px rgba(255,205,100,.55); margin-left:-300px; }
+
+        .c3-wrap { position:relative; user-select:none; touch-action:pan-y; }
+        .c3-stage { position:relative; height:290px; perspective:1400px; perspective-origin:50% 40%; display:flex; justify-content:center; }
+        .c3-card { position:absolute; top:0; width:min(360px,78%); min-height:260px; padding:28px; border-radius:24px; text-align:left; background:linear-gradient(160deg,#6a2cb0,#240c46); border:1.5px solid rgba(255,205,100,.35); box-shadow:0 24px 50px rgba(0,0,0,.55); transition:transform .7s cubic-bezier(.2,.8,.2,1), opacity .5s; cursor:pointer; }
+        .c3-card.on { border-color:#ffd35c; box-shadow:0 0 40px rgba(255,190,70,.3), 0 24px 50px rgba(0,0,0,.55); cursor:default; }
+        .c3-num { display:inline-flex; width:38px; height:38px; border-radius:50%; align-items:center; justify-content:center; font-weight:850; font-size:13px; color:#2a1300; background:linear-gradient(135deg,#ffe08a,#e8921a); margin-bottom:16px; }
+        .c3-card h4 { font-size:20px; font-weight:800; margin:0 0 10px; color:#ffd35c; background:none; -webkit-text-fill-color:#ffd35c; }
+        .c3-card p { margin:0; color:#e3d6f5; font-size:14.5px; line-height:1.65; }
+        .c3-ctl { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:18px; }
+        .c3-ctl > button { width:42px; height:42px; border-radius:50%; border:1.5px solid rgba(255,205,100,.6); background:rgba(255,255,255,.06); color:#ffd35c; font-size:22px; line-height:1; cursor:pointer; }
+        .c3-dots { display:flex; gap:8px; }
+        .c3-dots button { width:9px; height:9px; border-radius:50%; border:0; padding:0; background:rgba(255,255,255,.25); cursor:pointer; transition:all .3s; }
+        .c3-dots button.on { width:26px; border-radius:6px; background:#ffd35c; }
+
+        .lp-hero::before { content:""; position:absolute; inset:0; background:radial-gradient(circle at 20% 20%,rgba(255,45,149,.18),transparent 40%); pointer-events:none; }
+        @media (max-width: 900px) { .net-grid { grid-template-columns:1fr; } .net-scene { height:400px; } .c3-stage { height:300px; } }
+
+        html:has(.lpx), html:has(.lpx) body { overflow-x:clip !important; }
+        .lpx { overflow-x:clip; }
+        .ps { position:relative; background:radial-gradient(ellipse at 50% 0%,#3a1470,#0b041c 70%); }
+        .ps-pin { position:sticky; top:0; height:100vh; overflow:hidden; }
+        .ps-bar { position:absolute; left:6%; right:6%; top:86px; height:4px; border-radius:4px; background:rgba(255,255,255,.12); z-index:3; }
+        .ps-bar > div { height:100%; border-radius:4px; transform-origin:0 50%; transform:scaleX(0); background:linear-gradient(90deg,#ff2d95,#ffd35c); }
+        .ps-track { display:flex; height:100%; will-change:transform; }
+        .ps-slide { flex:none; height:100%; display:flex; align-items:center; }
+        .ps-in { width:100%; max-width:1180px; margin:0 auto; padding:110px 28px 60px; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+        .ps-txt { will-change:transform,opacity; }
+        .ps-no { display:block; font-size:clamp(70px,11vw,150px); font-weight:900; line-height:.9; color:transparent; -webkit-text-stroke:2px rgba(255,205,100,.6); margin-bottom:10px; }
+        .ps-no small { font-size:.28em; -webkit-text-stroke:0; color:#bda8e0; }
+        .ps-txt h3 { font-size:clamp(30px,5vw,58px); margin:10px 0 14px; line-height:1.05; }
+        .ps-txt p { color:#e0d3f3; font-size:clamp(15px,1.6vw,19px); line-height:1.7; max-width:480px; margin:0 0 22px; }
+        .ps-tag { display:inline-block; padding:10px 20px; border-radius:999px; font-weight:800; color:#2a1300; background:linear-gradient(135deg,#ffe08a,#e8921a); box-shadow:0 0 30px rgba(255,190,70,.4); }
+        .ps-art { position:relative; display:flex; align-items:center; justify-content:center; min-height:380px; }
+        .ps-ring { position:absolute; width:min(420px,80%); aspect-ratio:1; border-radius:50%; border:2px dashed rgba(255,205,100,.45); animation:hsspin 30s linear infinite; }
+        .ps-img { position:relative; width:min(380px,78%); filter:drop-shadow(0 30px 40px rgba(0,0,0,.6)); will-change:transform; }
+        .ps-hint { position:absolute; right:6%; bottom:26px; color:#ffd35c; font-weight:700; font-size:13px; letter-spacing:.08em; animation:hsfloat 2s ease-in-out infinite; }
+        @media (max-width: 800px) { .ps-in { grid-template-columns:1fr; gap:10px; padding-top:100px; } .ps-art { min-height:230px; order:-1; } .ps-no { font-size:64px; } }
+        @media (prefers-reduced-motion: reduce) { .cube,.ns-globe { animation:none; } .c3-card { transition:none; } }
+        @media (prefers-reduced-motion: reduce) { .rv { opacity:1; transform:none; transition:none; } .hs-f,.isc-img,.rl-trophy,.hs-ring,.jr-dash { animation:none; } .isc-bar i { animation:none; width:100%; } }
+
         /* Responsive */
         @media(max-width:960px){
           .lp-hero-grid{grid-template-columns:1fr!important;gap:24px!important;padding:48px 0 32px!important;}
-          .lp-hero-right{display:none!important;}
+          .lp-hero-right{padding-bottom:110px;}
           .lp-trust-grid{grid-template-columns:repeat(3,1fr)!important;}
           .lp-steps-grid{grid-template-columns:repeat(2,1fr)!important;}
           .lp-benefits-grid{grid-template-columns:repeat(2,1fr)!important;}
@@ -637,17 +674,16 @@ export default async function Landing() {
       <header style={{ position: "sticky", top: 0, zIndex: 30, backdropFilter: "blur(16px)", background: "rgba(255,255,255,0.85)", borderBottom: "1px solid rgba(0,0,0,0.06)" }}>
         <style>{`[data-theme="dark"] header{background:rgba(8,9,18,0.88)!important;border-bottom-color:rgba(255,255,255,0.06)!important;}`}</style>
         <div className="container" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: 70 }}>
-          <Logo size={19} />
+          <span className="lp-plate"><Logo size={19} /></span>
           <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
             <nav className="landing-nav-links" style={{ display: "flex", gap: 26, alignItems: "center" }}>
-              {[["How it works", "#how"], ["The 2-Pool", "#ladder"], ["Earnings", "#earn"], ["FAQ", "#faq"], ["About", "#benefits"]].map(([l, h]) => (
+              {[["How it works", "#how"], ["Ways to earn", "#incomes"], ["Rewards", "#ladder"], ["FAQ", "#faq"]].map(([l, h]) => (
                 <Link key={l} href={h} className="lp-nav-link">{l}</Link>
               ))}
             </nav>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <ThemeToggle />
               {session ? (
-                <Link href={session.role === "admin" ? "/admin" : "/dashboard"} className="btn btn-primary landing-nav-auth-btn" style={{ padding: "8px 16px", fontSize: 13.5 }}>
+                <Link href={session.role === "admin" ? "/admin/np" : "/dashboard"} className="btn btn-primary landing-nav-auth-btn" style={{ padding: "8px 16px", fontSize: 13.5 }}>
                   <Wallet size={15} /> Dashboard
                 </Link>
               ) : (
@@ -663,35 +699,29 @@ export default async function Landing() {
 
       {/* ─── HERO ─── */}
       <section className="lp-hero">
+        <div className="net-orb o1" data-px="0.35" style={{ top: 120 }} />
+        <div className="net-orb o2" data-px="-0.3" style={{ bottom: 40 }} />
         <div className="container">
           <div className="lp-hero-grid">
             {/* Left */}
             <div>
               <div className="lp-badge" style={{ marginBottom: 24 }}>
                 <span style={{ width: 6, height: 6, borderRadius: "50%", background: "currentColor", display: "inline-block" }} />
-                AI-Powered. Smart. Secure.
+                New Income Plan. Simple. Clear.
               </div>
 
-              {/* Light mode heading */}
-              <h1 className="lp-h1-light lp-hero-text" style={{ fontSize: "clamp(38px,5vw,60px)", lineHeight: 1.08, marginBottom: 0, background: "none", WebkitTextFillColor: "unset", color: "#1e1b4b" }}>
-                Build today.<br />
-                Benefit{" "}
-                <span className="lp-h1-accent">forever.</span>
-              </h1>
-              {/* Dark mode heading */}
-              <h1 className="lp-h1-dark lp-hero-text" style={{ fontSize: "clamp(38px,5vw,60px)", lineHeight: 1.08, marginBottom: 0, background: "none", WebkitTextFillColor: "white", color: "white" }}>
-                Take full control<br />
-                of your{" "}
-                <span className="lp-h1-accent">future.</span>
+              <h1 className="lp-hero-text" style={{ fontSize: "clamp(40px,5.4vw,66px)", lineHeight: 1.06, marginBottom: 0, background: "none", WebkitTextFillColor: "#fff", color: "#fff", fontWeight: 800 }}>
+                Spin. Earn.<br />
+                Grow. <span className="lp-h1-accent">Win.</span>
               </h1>
 
               <p className="lp-hero-sub" style={{ fontSize: 16, maxWidth: 420, margin: "20px 0 32px", lineHeight: 1.65, fontWeight: 400 }}>
-                A dual matrix + auto pool system that puts you in control of your income, your time, and your family&apos;s future.
+                Eight ways to earn: a daily spin on every weekday, direct income, team income, rewards, salary, royalty and a shared pool. Clear limits, paid every week.
               </p>
 
               {/* Feature tags */}
               <div style={{ display: "flex", gap: 18, marginBottom: 28, flexWrap: "wrap" }}>
-                {["Secure", "Autonomous", "High-Velocity"].map((f) => (
+                {["Weekday spin", "Weekly payouts", "Clear limits"].map((f) => (
                   <div key={f} className="lp-ftag">
                     <span className="lp-fdot" />{f}
                   </div>
@@ -707,237 +737,97 @@ export default async function Landing() {
                 </Link>
               </div>
 
-              {/* Social proof */}
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <div style={{ display: "flex" }}>
-                  {["#7c3aed", "#2563eb", "#059669", "#d97706"].map((c, i) => (
-                    <div key={i} style={{ width: 34, height: 34, borderRadius: "50%", background: c, border: "2px solid white", marginLeft: i > 0 ? -10 : 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "white", flexShrink: 0 }}>
-                      {["A", "B", "C", "D"][i]}
-                    </div>
-                  ))}
-                </div>
                 <div className="lp-avatar-txt">
-                  {totalMembers >= 10000 ? "10K+" : totalMembers + "+"}
-                  <span className="lp-avatar-sub"> Active members worldwide</span>
+                  {cfg.capNonWorking}× / {cfg.capWorking}×
+                  <span className="lp-avatar-sub"> earning limit on your package</span>
                 </div>
               </div>
             </div>
 
             {/* Right */}
-            <div className="lp-hero-right" style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              {/* Stats card */}
-              <div className="lp-stats-card" style={{ position: "absolute", top: 10, right: 0, zIndex: 2, minWidth: 195 }}>
-                <div className="lp-stats-label">Total Payouts</div>
-                <div className="lp-stats-val">${totalPts.toLocaleString()}+</div>
-                <MiniChart />
-                <div style={{ fontSize: 11, color: "#22c55e", fontWeight: 700, marginTop: 4 }}>+18.6% this month</div>
-              </div>
-              {/* Robot */}
-              <div style={{ width: "100%", maxWidth: 360, marginTop: 20 }}>
-                <RobotMascot />
-              </div>
+            <div className="lp-hero-right" style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center", padding: "8px 0 80px" }}>
+              <HeroScene base={cfg.spinBasePercent} max={cfg.spinMaxPercent} bonusChance={cfg.spinBonusProbability} />
             </div>
           </div>
         </div>
       </section>
 
-      {/* ─── SMART AUTO POOLS ─── */}
-      <section className="container" style={{ padding: "72px 24px 20px", textAlign: "center" }}>
+      {/* ─── NUMBERS BAND ─── */}
+      <div className="lp-band">
+        <div><b><CountUp to={8} /></b><span>ways to earn</span></div>
+        <div><b><CountUp to={15} /></b><span>levels of ROI to ROI</span></div>
+        <div><b><CountUp to={9} /></b><span>reward steps</span></div>
+        <div><b><CountUp to={125} prefix="$" /></b><span>salary per day</span></div>
+        <div><b><CountUp to={75000} prefix="$" /></b><span>biggest reward</span></div>
+      </div>
+
+      {/* ─── WAYS TO EARN ─── */}
+      <section id="incomes" className="container" style={{ padding: "72px 24px 20px", textAlign: "center" }}>
         <div className="kicker" style={{ justifyContent: "center", marginBottom: 14 }}>
-          <span>Smart</span>
-          <span style={{ color: "var(--border-3)", margin: "0 8px" }}>•</span>
-          <span>Auto Pools</span>
-          <span style={{ color: "var(--border-3)", margin: "0 8px" }}>•</span>
-          <span>System</span>
+          <span>Eight</span><span style={{ color: "var(--border-3)", margin: "0 8px" }}>•</span><span>Ways</span><span style={{ color: "var(--border-3)", margin: "0 8px" }}>•</span><span>To earn</span>
         </div>
-        <h2 style={{ fontSize: "clamp(26px,4vw,44px)", marginBottom: 14 }}>Secure. Autonomous. High-Velocity.</h2>
-        <p style={{ color: "var(--muted)", fontSize: 16, lineHeight: 1.7, maxWidth: 680, margin: "0 auto 48px" }}>
-          Backed by smart AI-powered automation and two powerful pools — the 1×2 matrix and global auto pool. Guided by clear upgrade options and a value algorithm. The system is secure, self-sustaining, and built to create ongoing value, every cycle.
+        <h2 style={{ fontSize: "clamp(26px,4vw,44px)", marginBottom: 14 }}>One package. Eight incomes.</h2>
+        <p style={{ color: "var(--muted)", fontSize: 16, lineHeight: 1.7, maxWidth: 680, margin: "0 auto 40px" }}>
+          Buy a package, spin every weekday, and grow a team. Your income comes from your own spin and from the people you bring in.
         </p>
-        <div className="lp-hl-grid">
-          {/* Matrix Pool Card */}
-          <div className="lp-matrix-card" style={{ textAlign: "left" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-              <div style={{ width: 7, height: 7, borderRadius: "50%", background: "rgba(255,255,255,0.45)" }} />
-              <span style={{ fontSize: 10, fontWeight: 700, color: "rgba(255,255,255,0.55)", letterSpacing: "0.14em", textTransform: "uppercase" }}>Matrix Pool (1×2)</span>
-            </div>
-            <h3 style={{ fontSize: 23, color: "white", background: "none", WebkitTextFillColor: "white", marginBottom: 12 }}>Matrix Slot Engine</h3>
-            <p style={{ fontSize: 14, color: "rgba(255,255,255,0.7)", lineHeight: 1.65, marginBottom: 20 }}>
-              A structured 1×2 matrix system that rewards quick positioning and smart execution.
-            </p>
-            {/* Tree visual */}
-            <div style={{ background: "rgba(255,255,255,0.07)", borderRadius: 16, padding: "20px 16px", marginBottom: 20, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", width: "100%", height: 220 }}>
-              <svg viewBox="0 0 300 180" style={{ width: "100%", maxWidth: 300, display: "block", overflow: "visible" }}>
-                {/* Connector lines (Root to Level 2) */}
-                <line x1={150} y1={28} x2={85} y2={85} stroke="rgba(255,255,255,0.3)" strokeWidth={2} />
-                <line x1={150} y1={28} x2={215} y2={85} stroke="rgba(255,255,255,0.3)" strokeWidth={2} />
-
-                {/* Connector lines (Level 2 to Level 3) */}
-                <line x1={85} y1={85} x2={50} y2={140} stroke="rgba(255,255,255,0.18)" strokeWidth={1.5} />
-                <line x1={85} y1={85} x2={120} y2={140} stroke="rgba(255,255,255,0.18)" strokeWidth={1.5} />
-                <line x1={215} y1={85} x2={180} y2={140} stroke="rgba(255,255,255,0.18)" strokeWidth={1.5} />
-                <line x1={215} y1={85} x2={250} y2={140} stroke="rgba(255,255,255,0.18)" strokeWidth={1.5} />
-
-                {/* Root node circle */}
-                <circle cx={150} cy={28} r={18} fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.4)" strokeWidth={2} />
-                <PersonIcon x={150} y={28} r={18} color="white" />
-
-                {/* Level 2 circles */}
-                <circle cx={85} cy={85} r={15} fill="rgba(245,198,23,0.22)" stroke="rgba(245,198,23,0.55)" strokeWidth={2} />
-                <PersonIcon x={85} y={85} r={15} color="#f5c617" />
-
-                <circle cx={215} cy={85} r={15} fill="rgba(245,198,23,0.22)" stroke="rgba(245,198,23,0.55)" strokeWidth={2} />
-                <PersonIcon x={215} y={85} r={15} color="#f5c617" />
-
-                {/* Level 3 circles */}
-                <circle cx={50} cy={140} r={12} fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.25)" strokeWidth={1.5} />
-                <PersonIcon x={50} y={140} r={12} color="rgba(255,255,255,0.6)" />
-
-                <circle cx={120} cy={140} r={12} fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.25)" strokeWidth={1.5} />
-                <PersonIcon x={120} y={140} r={12} color="rgba(255,255,255,0.6)" />
-
-                <circle cx={180} cy={140} r={12} fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.25)" strokeWidth={1.5} />
-                <PersonIcon x={180} y={140} r={12} color="rgba(255,255,255,0.6)" />
-
-                <circle cx={250} cy={140} r={12} fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.25)" strokeWidth={1.5} />
-                <PersonIcon x={250} y={140} r={12} color="rgba(255,255,255,0.6)" />
-              </svg>
-              <div style={{ textAlign: "center", marginTop: 10, fontSize: 22, fontWeight: 800, color: "white" }}>1×2</div>
-            </div>
-            {["100% Automated Placement", "Level-based carry forward", "Exit or upgrade upon completion", "Fast cycling & powerful leverage"].map((f) => (
-              <div key={f} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                <CheckCircle size={14} color="rgba(255,255,255,0.7)" />
-                <span style={{ fontSize: 13.5, color: "rgba(255,255,255,0.82)" }}>{f}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* Auto Pool Card */}
-          <div className="lp-pool-card" style={{ textAlign: "left" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-              <div style={{ width: 7, height: 7, borderRadius: "50%", background: "rgba(255,255,255,0.45)" }} />
-              <span style={{ fontSize: 10, fontWeight: 700, color: "rgba(255,255,255,0.55)", letterSpacing: "0.14em", textTransform: "uppercase" }}>Auto Pool (Global)</span>
-            </div>
-            <h3 style={{ fontSize: 23, color: "white", background: "none", WebkitTextFillColor: "white", marginBottom: 12 }}>Auto Pool Automation</h3>
-            <p style={{ fontSize: 14, color: "rgba(255,255,255,0.7)", lineHeight: 1.65, marginBottom: 20 }}>
-              Powered by the smart AI + blockchain logic that fills your matrix globally.
-            </p>
-            {/* Globe visual */}
-            <div style={{ background: "rgba(255,255,255,0.07)", borderRadius: 16, padding: "20px 16px", marginBottom: 20, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", width: "100%", height: 220 }}>
-              <div style={{ position: "relative", width: 140, height: 140 }}>
-                <div style={{ width: 140, height: 140, borderRadius: "50%", background: "radial-gradient(circle at 35% 35%,#60a5fa,#1d4ed8 60%,#1e3a8a)", border: "3px solid rgba(255,255,255,0.2)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 0 50px rgba(59,130,246,0.45)" }}>
-                  <Globe size={60} color="rgba(255,255,255,0.8)" />
-                </div>
-                {([[18, 24], [110, 18], [118, 88], [24, 90]] as [number, number][]).map(([x, y], i) => (
-                  <div key={i} style={{ position: "absolute", width: 10, height: 10, borderRadius: "50%", background: "#f5c617", left: x, top: y, boxShadow: "0 0 8px #f5c617", animation: `pulse-node ${1.5 + i * 0.3}s ease-in-out ${i * 0.2}s infinite` }} />
-                ))}
-              </div>
-            </div>
-            {["Global placement", "Continuous activity", "No need to invite", "Sustainable long-term system"].map((f) => (
-              <div key={f} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                <CheckCircle size={14} color="rgba(255,255,255,0.7)" />
-                <span style={{ fontSize: 13.5, color: "rgba(255,255,255,0.82)" }}>{f}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div style={{ marginTop: 48 }}>
-          <LiveMatrixSimulator />
-        </div>
-
-        <div style={{ marginTop: 48 }}>
-          <RoyaltyExplorer />
-        </div>
-
-        {roiSettings && (
-          <div style={{ marginTop: 48 }}>
-            <RoiPlanExplorer settings={roiSettings} tiers={roiLevelTiers} />
-          </div>
-        )}
+        <Reveal>
+          <IncomeShowcase spinBase={cfg.spinBasePercent} spinMax={cfg.spinMaxPercent} direct={cfg.directPercent} capLow={cfg.capNonWorking} capHigh={cfg.capWorking} />
+        </Reveal>
       </section>
 
-      {/* ─── NEXT 2 POOLS ─── */}
-      <section className="container" style={{ padding: "64px 24px 16px" }}>
-        <div style={{ textAlign: "center", marginBottom: 36 }}>
-          <span className="kicker" style={{ color: "var(--gold)", display: "block", marginBottom: 10 }}>Ecosystem Expansion</span>
-          <h2 style={{ fontSize: "clamp(26px,4vw,40px)" }}>Upcoming Premium Pools</h2>
-          <p style={{ color: "var(--muted)", fontSize: 15, maxWidth: 540, margin: "12px auto 0", lineHeight: 1.65 }}>
-            Launch phase details for our upcoming high-tier matrix pools currently on the roadmap.
-          </p>
-        </div>
-        <div className="lp-pools-grid">
-          {/* Sapphire */}
-          <div className="lp-pool-tier">
-            <div style={{ position: "absolute", top: 18, left: 20 }}>
-              <span style={{ background: "rgba(245,198,23,0.1)", color: "var(--gold)", fontSize: 10, fontWeight: 800, padding: "4px 10px", borderRadius: 999, border: "1px solid rgba(245,198,23,0.3)", letterSpacing: "0.08em" }}>ROADMAP</span>
-            </div>
-            <div style={{ textAlign: "center", paddingTop: 20 }}>
-              <div style={{ fontSize: 56, marginBottom: 10 }}>💎</div>
-              <h3 style={{ fontSize: 22, marginBottom: 10, color: "#7c3aed", background: "none", WebkitTextFillColor: "#7c3aed" }}>Tier 6: Sapphire</h3>
-              <p style={{ fontSize: 14, color: "var(--muted)", lineHeight: 1.65, marginBottom: 24, maxWidth: 260, marginLeft: "auto", marginRight: "auto" }}>
-                Designed for high-yield slot satisfies, featuring global royalty multipliers and auto re-entries.
-              </p>
-              <span className="pill" style={{ padding: "10px 24px", fontSize: 13, background: "rgba(255,255,255,0.06)", border: "1px solid var(--border)", color: "var(--muted)" }}>Coming soon</span>
-            </div>
+      {/* ─── NETWORK / PARALLAX SCENE ─── */}
+      <section id="team" className="net">
+        <div className="net-orb o1" data-px="0.18" />
+        <div className="net-orb o2" data-px="-0.12" />
+        <div className="container net-grid">
+          <div className="net-copy">
+            <span className="kicker">Build a team</span>
+            <h2>Two legs. One growing team.</h2>
+            <p>Your team income is counted on both sides of your network. The bigger leg counts for at most {cfg.maxLegPercent}% of the total, so building on every side is what moves you up the reward steps.</p>
+            <div className="net-bar" role="img" aria-label="60 to 40 legs"><i style={{ width: "60%" }}>60%</i><i style={{ width: "40%" }}>40%</i></div>
+            <ul className="net-list">
+              <li><b>15 levels</b> of ROI to ROI income from your team's spins</li>
+              <li><b>5% direct</b> income when someone you invite buys a package</li>
+              <li><b>9 reward steps</b> as your team business grows</li>
+            </ul>
           </div>
-
-          {/* Lightning Bolt Connector */}
-          <div className="lp-pool-connector">
-            <div style={{
-              display: "flex",
-              width: 52,
-              height: 52,
-              borderRadius: "50%",
-              background: "linear-gradient(135deg, #ffe27a, #f8c617)",
-              alignItems: "center",
-              justifyContent: "center",
-              boxShadow: "0 0 20px rgba(248,198,23,0.35)",
-              border: "2px solid #ffffff"
-            }}>
-              <Zap size={22} color="#141002" fill="#141002" />
-            </div>
-          </div>
-
-          {/* Apex Diamond */}
-          <div className="lp-pool-tier">
-            <div style={{ position: "absolute", top: 18, right: 20 }}>
-              <span style={{ background: "rgba(245,198,23,0.1)", color: "var(--gold)", fontSize: 10, fontWeight: 800, padding: "4px 10px", borderRadius: 999, border: "1px solid rgba(245,198,23,0.3)", letterSpacing: "0.08em" }}>ROADMAP</span>
-            </div>
-            <div style={{ textAlign: "center", paddingTop: 20 }}>
-              <div style={{ fontSize: 56, marginBottom: 10 }}>👑</div>
-              <h3 style={{ fontSize: 22, marginBottom: 10, color: "var(--gold-bright)", background: "none", WebkitTextFillColor: "var(--gold-bright)" }}>Tier 7: Apex Diamond</h3>
-              <p style={{ fontSize: 14, color: "var(--muted)", lineHeight: 1.65, marginBottom: 24, maxWidth: 260, marginLeft: "auto", marginRight: "auto" }}>
-                The ultimate tier. Offers double-fill queue priority overrides and direct cuts of global fee collections.
-              </p>
-              <span className="pill pill-gold" style={{ padding: "10px 24px", fontSize: 13 }}>Coming soon</span>
+          <div className="net-scene tilt">
+            <img className="ns-pyr" src="/landing/pyramid.svg" alt="" data-px="0.12" />
+            <img className="ns-globe" src="/landing/globe.svg" alt="" data-px="0.35" />
+            <img className="ns-ppl" src="/landing/people.svg" alt="" data-px="-0.25" />
+            <img className="ns-coins" src="/landing/coins.svg" alt="" data-px="0.5" />
+            <div className="cube-wrap" data-px="0.3">
+              <div className="cube">
+                <span className="f f1">60:40</span><span className="f f2">15 levels</span><span className="f f3">5% direct</span>
+                <span className="f f4">8 incomes</span><span className="f f5">9 steps</span><span className="f f6">USDT</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ─── TRUST BADGES ─── */}
-      <section style={{ padding: "64px 0 0", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", marginTop: 64 }}>
-        <div className="lp-trust-grid">
-          {TRUST_BADGES.map((b) => (
-            <div key={b.title} className="lp-trust-item">
-              <div style={{ width: 50, height: 50, borderRadius: 14, background: b.bg, border: `1.5px solid ${b.border}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <b.icon size={22} color={b.color} />
-              </div>
-              <div style={{ fontSize: 13, fontWeight: 700 }}>{b.title}</div>
-              <div style={{ fontSize: 11.5, color: "var(--muted)", lineHeight: 1.5 }}>{b.desc}</div>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* ─── BIG MOVING WORDS ─── */}
+      <div className="bigwords" aria-hidden>
+        <div data-pxx="0.35">SPIN · EARN · GROW · WIN · SPIN · EARN · GROW · WIN</div>
+        <div className="o" data-pxx="-0.35">WEEKDAY SPIN · WEEKLY PAYOUTS · CLEAR LIMITS</div>
+      </div>
+
+      {/* ─── PINNED SLIDES ─── */}
+      <PinnedSlides
+        slides={[
+          { kicker: "Step one", title: "Pick a package", body: `Start from ${usd(cfg.minPackage)} and pay in USDT. Your package sets your daily spin and your earning limit.`, img: "/landing/coins.svg", tag: `From ${usd(cfg.minPackage)}` },
+          { kicker: "Step two", title: "Spin every weekday", body: `One spin a day. The server draws ${cfg.spinBasePercent}% on most days and up to ${cfg.spinMaxPercent}% on a bonus day.`, img: "/landing/wheel.svg", tag: `${cfg.spinBasePercent}% to ${cfg.spinMaxPercent}% a day` },
+          { kicker: "Step three", title: "Grow your team", body: "Invite people, earn 5% direct income and ROI to ROI income down 15 levels. Build both legs.", img: "/landing/pyramid.svg", tag: "15 levels" },
+          { kicker: "Step four", title: "Climb and get paid", body: "Nine reward steps, a daily salary, a weekly royalty and a shared pool. The week closes on Saturday.", img: "/landing/trophy.svg", tag: "9 reward steps" },
+        ]}
+      />
 
       {/* ─── TICKER ─── */}
       <div className="ticker-strip">
         <div className="ticker-track">
           {[...tickerItems, ...tickerItems].map((t, i) => (
-            <span key={i} className="ticker-item">
-              <span className="coin-dot">★</span>{t}
-            </span>
+            <span key={i} className="ticker-item"><span className="coin-dot">★</span>{t}</span>
           ))}
         </div>
       </div>
@@ -946,259 +836,77 @@ export default async function Landing() {
       <section id="how" className="container" style={{ padding: "72px 24px 60px" }}>
         <div style={{ textAlign: "center", marginBottom: 48 }}>
           <span className="kicker" style={{ justifyContent: "center", marginBottom: 12 }}>How it works</span>
-          <h2 style={{ fontSize: "clamp(26px,4vw,42px)" }}>From zero to apex — four moves.</h2>
-          <p style={{ color: "var(--muted)", fontSize: 15, maxWidth: 400, margin: "14px auto 0", lineHeight: 1.65 }}>
-            One code. Four steps. Achievement starts with a decision.
+          <h2 style={{ fontSize: "clamp(26px,4vw,42px)" }}>Four simple steps.</h2>
+          <p style={{ color: "var(--muted)", fontSize: 15, maxWidth: 420, margin: "14px auto 0", lineHeight: 1.65 }}>From joining to your first payout.</p>
+        </div>
+        <JourneyRoad
+          steps={[
+            { n: "1", title: "Join and buy a package", body: "Register with your email and a one-time code, then pay in USDT.", tag: `From ${usd(cfg.minPackage)}` },
+            { n: "2", title: "Spin every weekday", body: "One spin a day. Most days pay the base rate, some days pay a bonus.", tag: `${cfg.spinBasePercent}% to ${cfg.spinMaxPercent}%` },
+            { n: "3", title: "Build your team", body: "Share your link. Earn 5% direct income and income from your team's spins.", tag: "5% direct" },
+            { n: "4", title: "Get paid every week", body: "The week closes on Saturday. Withdraw $10 or more to your USDT wallet.", tag: "Weekly payout" },
+          ]}
+        />
+      </section>
+
+      {/* ─── REWARD STEPS + LIMIT ─── */}
+      <section id="ladder" className="container" style={{ padding: "72px 24px 60px" }}>
+        <div style={{ textAlign: "center", marginBottom: 36 }}>
+          <span className="kicker" style={{ justifyContent: "center", marginBottom: 10 }}>Team rewards</span>
+          <h2 style={{ fontSize: "clamp(26px,4vw,42px)" }}>Nine steps to climb</h2>
+          <p style={{ color: "var(--muted)", fontSize: 15, maxWidth: 560, margin: "12px auto 0", lineHeight: 1.65 }}>
+            Each step pays a one-time reward and a daily salary. From step 6, a weekly royalty is added. Steps add up as your team grows.
           </p>
         </div>
-        <div className="lp-steps-grid">
-          {[
-            { step: "01", icon: Users, title: "Register & activate", body: "Join in 30 seconds. Choose your package.", detail: "50 pts total", bg: "rgba(59,130,246,0.1)", border: "rgba(59,130,246,0.3)", color: "#3b82f6", iconBg: "rgba(59,130,246,0.08)", iconBorder: "rgba(59,130,246,0.2)" },
-            { step: "02", icon: Network, title: "Wait slots open", body: "You'll enter the queue. Our AI prepares your position.", detail: "FIFO queue", bg: "rgba(124,58,237,0.1)", border: "rgba(124,58,237,0.3)", color: "#9061f9", iconBg: "rgba(124,58,237,0.08)", iconBorder: "rgba(124,58,237,0.2)" },
-            { step: "03", icon: BarChart3, title: "Slots fill, balance grows", body: "Once your slots are active, your balance starts building.", detail: "+USDT per fill", bg: "rgba(245,198,23,0.1)", border: "rgba(245,198,23,0.3)", color: "var(--gold)", iconBg: "rgba(245,198,23,0.08)", iconBorder: "rgba(245,198,23,0.2)" },
-            { step: "04", icon: Star, title: "Auto earnings begin", body: "Watch compounding deposits as your matrix cycles.", detail: "Your call", bg: "rgba(255,255,255,0.1)", border: "rgba(255,255,255,0.3)", color: "#ffffff", iconBg: "rgba(255,255,255,0.08)", iconBorder: "rgba(255,255,255,0.2)" },
-          ].map((f, i) => (
-            <div key={f.step} className={`lp-step-card-dynamic ${i === 0 ? 'step-blue' : i === 1 ? 'step-purple' : i === 2 ? 'step-gold' : 'step-white'}`}>
-              <div className="step-watermark" style={{ color: f.color }}>
-                {f.step}
-              </div>
-              <div style={{ display: "flex", flexDirection: "column" }}>
-                <div className="step-icon-container" style={{ background: f.iconBg, border: `1px solid ${f.iconBorder}` }}>
-                  <f.icon size={20} color={f.color} />
-                </div>
-                <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 8, color: "var(--text)" }}>{f.title}</h3>
-                <p style={{ color: "var(--muted)", fontSize: 13.5, margin: "0 0 20px", lineHeight: 1.6 }}>{f.body}</p>
-              </div>
-              <div className="step-badge">
-                <Zap size={11} color="var(--gold)" />
-                <span style={{ fontSize: 12, fontWeight: 700, color: "var(--gold)" }}>{f.detail}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ─── EARNINGS CALCULATOR ─── */}
-      <section id="earn" className="lp-calc-section" style={{ padding: "60px 0" }}>
-        <div className="container">
-          <EarningsCalculator slabs={slabRows} />
-        </div>
-      </section>
-
-      {/* ─── GLOBAL MATRIX SLOTS ─── */}
-      <section id="ladder" className="container" style={{ padding: "72px 24px 60px" }}>
-        <div style={{ textAlign: "center", marginBottom: 44 }}>
-          <span className="kicker" style={{ justifyContent: "center", marginBottom: 10 }}>Activated globally. Born in data. Payouts on the blockchain.</span>
-          <h2 style={{ fontSize: "clamp(26px,4vw,42px)" }}>Global Matrix Slots</h2>
-        </div>
-        <div className="lp-slots-row">
-          {slabRows.map((s, idx) => (
-            <div key={s.level} className="lp-slot-card">
-              <div style={{ fontSize: 22, marginBottom: 4 }}>{SLOT_ICONS[idx] ?? "🔵"}</div>
-              <div style={{ fontSize: 11, fontWeight: 800, color: "var(--muted)", letterSpacing: "0.08em", textTransform: "uppercase" }}>{s.name}</div>
-              <div style={{ fontSize: 11, color: "var(--faint)", marginBottom: 2 }}>{s.slots}×{s.slots}</div>
-              <div style={{ fontSize: 22, fontWeight: 800, fontFamily: "var(--font-num)", color: "var(--text)" }}>${s.fee}</div>
-              <div style={{ fontSize: 17, fontWeight: 700, fontFamily: "var(--font-num)", color: "#22c55e" }}>${s.fee}</div>
-            </div>
-          ))}
-          {slabRows.length === 0 && (
-            [{ name: "Starter", fee: 30 }, { name: "Basic", fee: 50 }, { name: "Bronze", fee: 150 }, { name: "Silver", fee: 300 }, { name: "Gold", fee: 1000 }, { name: "Platinum", fee: 10000 }].map((s, idx) => (
-              <div key={s.name} className="lp-slot-card">
-                <div style={{ fontSize: 22, marginBottom: 4 }}>{SLOT_ICONS[idx]}</div>
-                <div style={{ fontSize: 11, fontWeight: 800, color: "var(--muted)", letterSpacing: "0.08em", textTransform: "uppercase" }}>{s.name}</div>
-                <div style={{ fontSize: 11, color: "var(--faint)", marginBottom: 2 }}>1×2</div>
-                <div style={{ fontSize: 22, fontWeight: 800, fontFamily: "var(--font-num)", color: "var(--text)" }}>${s.fee.toLocaleString()}</div>
-                <div style={{ fontSize: 17, fontWeight: 700, fontFamily: "var(--font-num)", color: "#22c55e" }}>${s.fee.toLocaleString()}</div>
-              </div>
-            ))
-          )}
-          {[{ name: "Sponsor Slot" }, { name: "Apex Diamond" }].map((s, idx) => (
-            <div key={s.name} className="lp-slot-card" style={{ opacity: 0.65, borderStyle: "dashed" }}>
-              <div style={{ fontSize: 22, marginBottom: 4 }}>{SLOT_ICONS[6 + idx]}</div>
-              <div style={{ fontSize: 11, fontWeight: 800, color: "var(--muted)", letterSpacing: "0.08em", textTransform: "uppercase", lineHeight: 1.3 }}>{s.name}</div>
-              <div style={{ fontSize: 14, color: "var(--gold)", fontWeight: 700, marginTop: 12 }}>Ask us</div>
-              <div style={{ fontSize: 12, color: "var(--gold)", fontWeight: 600 }}>Ask us</div>
-            </div>
-          ))}
-        </div>
-
-        {/* Sequential Progression Warning Notice */}
-        <div style={{
-          marginTop: 32,
-          padding: "20px 24px",
-          background: "rgba(245, 198, 23, 0.04)",
-          border: "1px solid rgba(245, 198, 23, 0.2)",
-          borderRadius: 16,
-          maxWidth: 780,
-          marginInline: "auto",
-          display: "flex",
-          alignItems: "center",
-          gap: 16,
-          textAlign: "left"
-        }}>
-          <span style={{ fontSize: 24 }}>⚠️</span>
-          <div>
-            <h4 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", margin: "0 0 4px" }}>Sequential Autopool Progression Rule</h4>
-            <p style={{ fontSize: 13.5, color: "var(--muted)", margin: 0, lineHeight: 1.6 }}>
-              To ensure structural fairness and stable velocity for all members, <b>there is no buying of higher tier slots/slabs directly</b>. You must successfully complete your active slab level before upgrading and entering the next slot in the ladder.
-            </p>
+        <Reveal><RewardLadder tiers={tiers} /></Reveal>
+        <details style={{ maxWidth: 860, margin: "26px auto 0" }}>
+          <summary style={{ cursor: "pointer", textAlign: "center", color: "var(--gold)", fontWeight: 700, fontSize: 14, listStyle: "none" }}>Show the full table</summary>
+          <div className="card" style={{ padding: 0, overflowX: "auto", marginTop: 14 }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
+            <thead>
+              <tr style={{ textAlign: "left", color: "var(--faint)", fontSize: 12 }}>
+                {["Step", "Team business", "Reward", "Salary per day", "Royalty per week"].map((h) => <th key={h} style={{ padding: "14px 16px" }}>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {tiers.map((t) => (
+                <tr key={t.step} style={{ borderTop: "1px solid var(--border)" }}>
+                  <td style={{ padding: "12px 16px", fontWeight: 700 }}>{t.step}</td>
+                  <td style={{ padding: "12px 16px" }}>{usd(t.teamBusiness)}</td>
+                  <td style={{ padding: "12px 16px", color: "var(--gold)", fontWeight: 700 }}>{usd(t.reward)}</td>
+                  <td style={{ padding: "12px 16px" }}>{usd(t.salaryPerDay)}</td>
+                  <td style={{ padding: "12px 16px" }}>{t.royaltyPerWeek ? usd(t.royaltyPerWeek) : "–"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
           </div>
+        </details>
+        <div className="card" style={{ marginTop: 28, padding: "20px 24px", maxWidth: 780, marginInline: "auto" }}>
+          <h4 style={{ fontSize: 15, fontWeight: 700, margin: "0 0 6px" }}>Your earning limit and the 60:40 rule</h4>
+          <p style={{ fontSize: 13.5, color: "var(--muted)", margin: 0, lineHeight: 1.65 }}>
+            You can earn up to <b>{cfg.capNonWorking}×</b> your package, or <b>{cfg.capWorking}×</b> once a direct referral of yours has invested. For team business, your biggest leg counts for at most 60% of the total, so building on every side pays best.
+          </p>
         </div>
       </section>
-
-      {/* ─── BENEFITS ─── */}
-      <section id="benefits" style={{ background: "linear-gradient(180deg,var(--bg-2) 0%,var(--bg) 100%)", padding: "60px 0" }}>
-        <div className="container">
-          <div style={{ textAlign: "center", marginBottom: 44 }}>
-            <span className="kicker" style={{ justifyContent: "center", marginBottom: 12 }}>Core Advantages</span>
-            <h2 style={{ fontSize: "clamp(26px,4vw,40px)" }}>Built for Security &amp; Fairness</h2>
-            <p style={{ color: "var(--muted)", maxWidth: 520, margin: "14px auto 0", fontSize: 15, lineHeight: 1.65 }}>
-              Unlike traditional systems, the matrix runs on a fixed mathematical algorithm with zero manual bias, full database integrity, and instant settlements.
-            </p>
-          </div>
-          <div className="lp-benefits-grid">
-            {[
-              { icon: ShieldCheck, title: "Autonomous System", desc: "The matrix runs entirely on fixed code logic. Parameters cannot be altered by anyone once launched.", color: "#3b82f6", bg: "rgba(59,130,246,0.08)", border: "rgba(59,130,246,0.2)" },
-              { icon: Lock, title: "Provably Fair FIFO", desc: "Slots are claimed in strict order using database row-level locking. No one can skip the queue.", color: "#9061f9", bg: "rgba(124,58,237,0.08)", border: "rgba(124,58,237,0.2)" },
-              { icon: BarChart3, title: "100% Transparent Ledger", desc: "Every point transaction is recorded to an append-only database audit log. Publicly verifiable.", color: "var(--gold)", bg: "rgba(245,198,23,0.08)", border: "rgba(245,198,23,0.2)" },
-              { icon: Zap, title: "Fully Automated Payouts", desc: "No human approval required. Payouts process instantly to your USDT wallet.", color: "#3b82f6", bg: "rgba(59,130,246,0.08)", border: "rgba(59,130,246,0.2)" },
-              { icon: Star, title: "Royalty Rewards", desc: `Earn royalty pool rewards ${minRoyaltyPct}–${maxRoyaltyPct}% distributed twice a month (1st and 16th) to top partners.`, color: "#9061f9", bg: "rgba(124,58,237,0.08)", border: "rgba(124,58,237,0.2)" },
-              { icon: GitFork, title: "Open Strategy", desc: "No lock-in. Every tier completion is your decision — cash out or upgrade with earnings.", color: "var(--gold)", bg: "rgba(245,198,23,0.08)", border: "rgba(245,198,23,0.2)" },
-            ].map((b, i) => (
-              <div key={i} className={`lp-benefit-card ${i % 3 === 0 ? 'card-blue' : i % 3 === 1 ? 'card-purple' : 'card-gold'}`}>
-                <div className="icon-wrapper" style={{ background: b.bg, border: `1px solid ${b.border}` }}>
-                  <b.icon size={20} color={b.color} />
-                </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <h3 style={{ fontSize: 16, margin: 0, fontWeight: 700, color: "var(--text)" }}>{b.title}</h3>
-                  <p style={{ fontSize: 13.5, color: "var(--muted)", margin: 0, lineHeight: 1.55 }}>{b.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
 
       {/* ─── WHY JOIN US ─── */}
-      <section className="container" style={{ padding: "60px 24px" }}>
-        <div style={{
-          background: "linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%)",
-          border: "2px solid rgba(255, 255, 255, 0.4)",
-          boxShadow: "0 10px 40px rgba(139, 92, 246, 0.3)",
-          borderRadius: 28,
-          padding: "48px 36px",
-          maxWidth: 960,
-          margin: "0 auto",
-          textAlign: "center"
-        }}>
-          <span style={{
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "4px 12px",
-            borderRadius: 99,
-            background: "rgba(255, 255, 255, 0.15)",
-            border: "1px solid rgba(255, 255, 255, 0.25)",
-            fontSize: 11,
-            fontWeight: 800,
-            letterSpacing: "0.12em",
-            textTransform: "uppercase",
-            color: "#ffffff",
-            marginBottom: 14
-          }}>
-            ✦ Why Choose Us ✦
-          </span>
-          <h2 style={{
-            fontSize: "clamp(26px,4vw,40px)",
-            fontWeight: 800,
-            color: "#191508",
-            background: "none",
-            WebkitTextFillColor: "#191508",
-            WebkitBackgroundClip: "initial",
-            marginBottom: 16,
-            letterSpacing: "-0.02em"
-          }}>
+      <section id="benefits" className="container" style={{ padding: "60px 24px" }}>
+        <div className="lp-why" style={{ borderRadius: 28, padding: "48px 36px", maxWidth: 960, margin: "0 auto", textAlign: "center" }}>
+          <h2 style={{ fontSize: "clamp(26px,4vw,40px)", fontWeight: 800, color: "#fff", background: "none", WebkitTextFillColor: "#fff", WebkitBackgroundClip: "initial", marginBottom: 16 }}>
             Why Join Revolutionary Group?
           </h2>
-          <p style={{
-            color: "#28200b",
-            fontSize: 16,
-            lineHeight: 1.7,
-            maxWidth: 740,
-            margin: "0 auto 36px",
-            fontWeight: 700
-          }}>
-            Revolutionary Group is redefining the mechanics of decentralized passive rewards. By marrying on-chain checkout velocity with provably fair database-level sequencing, we create a secure ecosystem where everyone plays by the exact same mathematical rules.
+          <p style={{ color: "#dccdf0", fontSize: 16, lineHeight: 1.7, maxWidth: 740, margin: "0 auto 36px", fontWeight: 500 }}>
+            Clear rules, a clear limit and a weekly rhythm you can plan around.
           </p>
-
-          <div style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-            gap: 24,
-            marginTop: 12
-          }}>
-            {[
-              {
-                title: "Mathematical Integrity",
-                desc: "Every single slot placement is ordered via strict database-level row locks. There are no admin backdoors, no queue skipping, and no manually manipulated waitlists."
-              },
-              {
-                title: "Aligned Incentive Loop",
-                desc: "A shared royalty pool contribution of 10 points feeds directly into a pool paid twice a month to top partners. Active sponsor rewards drive continuous network momentum."
-              },
-              {
-                title: "Instant Global Payouts",
-                desc: "Earned virtual points can be cashed out instantly to your BEP-20 USDT wallet. Zero processing wait times, zero human authorization loops."
-              }
-            ].map((item, idx) => (
-              <div key={idx} style={{
-                background: "rgba(255, 255, 255, 0.35)",
-                border: "1px solid rgba(255, 255, 255, 0.5)",
-                borderRadius: 20,
-                padding: 24,
-                textAlign: "left",
-                boxShadow: "0 4px 15px rgba(0,0,0,0.04)",
-                transition: "all 0.3s ease",
-              }}>
-                <div style={{
-                  display: "inline-flex",
-                  width: 32,
-                  height: 32,
-                  borderRadius: "50%",
-                  background: "#191508",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: 13,
-                  fontWeight: 850,
-                  color: "#f5c617",
-                  marginBottom: 16
-                }}>
-                  {idx + 1}
-                </div>
-                <h4 style={{
-                  fontSize: 17,
-                  fontWeight: 800,
-                  color: "#191508",
-                  background: "none",
-                  WebkitTextFillColor: "#191508",
-                  WebkitBackgroundClip: "initial",
-                  margin: "0 0 8px"
-                }}>
-                  {item.title}
-                </h4>
-                <p style={{
-                  fontSize: 13.5,
-                  color: "#28200b",
-                  margin: 0,
-                  lineHeight: 1.6,
-                  fontWeight: 700
-                }}>
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
+          <Carousel3D
+            slides={[
+              { title: "Know your limit", desc: `Your dashboard shows how much you have earned and how much room is left, up to ${cfg.capNonWorking}× or ${cfg.capWorking}× of your package.` },
+              { title: "Fair spin", desc: "The daily spin result is drawn on the server and recorded. It cannot be changed from your browser." },
+              { title: "Weekly payouts", desc: "The week closes on Saturday and payouts follow every week, so you always know when money arrives." },
+              ...TRUST_BADGES.slice(2, 5).map((b) => ({ title: b.title, desc: b.desc })),
+            ]}
+          />
         </div>
       </section>
 
@@ -1210,23 +918,10 @@ export default async function Landing() {
             <div style={{ marginBottom: 32 }}>
               <span className="kicker" style={{ marginBottom: 10, display: "block" }}>Got questions?</span>
               <h2 style={{ fontSize: "clamp(26px,4vw,38px)", marginBottom: 10 }}>We&apos;ve got answers.</h2>
-              {/* Chat bubble icon */}
-              <div style={{ display: "inline-flex", gap: 6, marginTop: 10, marginBottom: 24 }}>
-                {[0, 1, 2].map((i) => (
-                  <div key={i} style={{ width: 36, height: 36, borderRadius: 10, background: "var(--surface-2)", border: "1px solid var(--border-2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>
-                    {["💬", "❓", "✅"][i]}
-                  </div>
-                ))}
-              </div>
-              <Link href="#faq" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 700, color: "var(--gold)" }}>
-                View all FAQs <ArrowRight size={14} />
-              </Link>
+              
             </div>
             {FAQ_ITEMS.map((f) => {
-              let answer = f.a;
-              if (f.q === "Where does my royalty pool come from?") {
-                answer = `${cfg?.royaltyFee ?? 10} points from every member's registration flow into the shared royalty pool. It's distributed twice a month (1st and 16th) to partners with ${royaltyTiers[0]?.minDirects ?? 10}+ direct referrals, split by rank band.`;
-              }
+              const answer = f.a;
               return (
                 <details key={f.q} className="faq-item">
                   <summary style={{ display: "flex", alignItems: "center", gap: 14, padding: "17px 20px", cursor: "pointer", userSelect: "none" }}>
@@ -1266,15 +961,15 @@ export default async function Landing() {
       <section id="whitepaper" className="container" style={{ padding: "60px 24px 80px" }}>
         <div style={{ textAlign: "center", marginBottom: 36 }}>
           <span className="kicker" style={{ justifyContent: "center", marginBottom: 12 }}>Official Documentation</span>
-          <h2 style={{ fontSize: "clamp(26px,4vw,38px)" }}>Revolution Plan Whitepaper</h2>
+          <h2 style={{ fontSize: "clamp(26px,4vw,38px)" }}>Revolution New Income Plan</h2>
           <p style={{ color: "var(--muted)", fontSize: 15, maxWidth: 540, margin: "12px auto 0", lineHeight: 1.65 }}>
-            Read or download the complete business layout, multi-slab progression formula, and reward tiers.
+            Read or download the full guide to the new income plan: every income, the limits and the reward steps.
           </p>
         </div>
 
         <div style={{
-          background: "rgba(15, 23, 42, 0.4)",
-          border: "1px solid rgba(255,255,255,0.06)",
+          background: "linear-gradient(160deg,rgba(78,34,132,0.5),rgba(20,8,42,0.7))",
+          border: "1.5px solid rgba(255,205,100,0.42)",
           borderRadius: 24,
           padding: 24,
           maxWidth: 960,
@@ -1295,11 +990,11 @@ export default async function Landing() {
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#ef4444" }} />
-              <span style={{ fontSize: 13, fontWeight: 700, color: "rgba(255,255,255,0.8)" }}>revolution_plan_white.pdf</span>
+              <span style={{ fontSize: 13, fontWeight: 700, color: "rgba(255,255,255,0.8)" }}>Revolution-New-Income-Plan.pdf</span>
             </div>
             <div style={{ display: "flex", gap: 10 }}>
               <a
-                href="/revolution plan White.pdf"
+                href="/Revolution-New-Income-Plan.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-secondary"
@@ -1308,8 +1003,8 @@ export default async function Landing() {
                 Open Fullscreen
               </a>
               <a
-                href="/revolution plan White.pdf"
-                download="revolution_plan_white.pdf"
+                href="/Revolution-New-Income-Plan.pdf"
+                download="Revolution-New-Income-Plan.pdf"
                 className="btn btn-primary"
                 style={{ padding: "6px 14px", fontSize: 13, borderRadius: 10, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }}
               >
@@ -1329,14 +1024,14 @@ export default async function Landing() {
             height: "550px"
           }}>
             <iframe
-              src="/revolution plan White.pdf#toolbar=0"
+              src="/Revolution-New-Income-Plan.pdf#toolbar=0"
               style={{
                 width: "100%",
                 height: "100%",
                 border: "none",
                 borderRadius: 16
               }}
-              title="Revolution Plan Whitepaper Viewer"
+              title="Revolution New Income Plan Viewer"
             />
           </div>
         </div>
@@ -1346,9 +1041,9 @@ export default async function Landing() {
       <footer className="lp-footer">
         <div className="container lp-footer-grid" style={{ padding: "52px 24px 32px", display: "grid", gridTemplateColumns: "1.4fr 1fr 1fr 1fr 1.2fr", gap: 28 }}>
           <div>
-            <Logo size={18} color="rgba(255,255,255,0.88)" />
+            <span className="lp-plate"><Logo size={18} /></span>
             <p style={{ color: "rgba(255,255,255,0.32)", fontSize: 13, marginTop: 14, lineHeight: 1.7, maxWidth: 200 }}>
-              A global matrix + auto pool platform based on fair algorithms. Built to create long-term value for everyone.
+              A team-based income platform with clear rules, clear limits and weekly payouts.
             </p>
             <div style={{ display: "flex", gap: 8, marginTop: 18 }}>
               {[
@@ -1364,7 +1059,7 @@ export default async function Landing() {
             </div>
           </div>
           {[
-            { head: "Navigate", links: [["How it works", "#how"], ["The 2-Pool", "#ladder"], ["Earnings", "#earn"], ["FAQ", "#faq"], ["About", "#benefits"]] },
+            { head: "Navigate", links: [["How it works", "#how"], ["Ways to earn", "#incomes"], ["Rewards", "#ladder"], ["FAQ", "#faq"]] },
             { head: "Account", links: [["Log in", "/login"], ["Create account", "/register"], ["My dashboard", "/dashboard"], ["My referrals", "/dashboard"], ["Support", "/login"]] },
             { head: "Resources", links: [["Privacy Policy", "/privacy"], ["Terms of Service", "/terms"], ["Refund Policy", "/refund"], ["Disclaimer", "/disclaimer"]] },
           ].map((col) => (
@@ -1394,7 +1089,7 @@ export default async function Landing() {
         <div className="container" style={{ padding: "0 24px 28px" }}>
           <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 22, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
             <span style={{ color: "rgba(255,255,255,0.22)", fontSize: 12 }}>© {new Date().getFullYear()} Revolutionary Group. All rights reserved.</span>
-            <span style={{ color: "rgba(255,255,255,0.22)", fontSize: 12 }}>Secure • Autonomous • High-Velocity</span>
+            <span style={{ color: "rgba(255,255,255,0.22)", fontSize: 12 }}>Weekday spin • Weekly payouts • Clear limits</span>
           </div>
         </div>
       </footer>

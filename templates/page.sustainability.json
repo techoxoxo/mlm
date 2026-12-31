@@ -1,0 +1,42 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_title": false,
+        "page_width": "medium"
+      }
+    },
+    "sustainability": {
+      "type": "sustainability",
+      "settings": {
+        "subheading_text": "Crafted with Intention",
+        "heading_text": "Luxury That Leaves a Legacy with Values",
+        "intro_paragraph_1": "At The Jewellery Store London, every decision begins with intention. We believe beautiful jewellery should honour not only the person who wears it, but also the people who create it and the world it comes from.",
+        "intro_paragraph_2": "Our approach to sustainability isn't a promise added at the end of the process; it's woven into every stage of our journey. As a family-led brand, we continue to make conscious choices that celebrate exceptional craftsmanship while protecting the planet for generations to come.",
+        "title_1": "We Honour Every Step!",
+        "desc_1": "Every gemstone tells a story long before it becomes part of a finished piece. That's why we believe knowing where our materials come from is just as important as how they are crafted.\n\nWe carefully source our precious metals and gemstones through trusted suppliers who share our commitment to ethical practices, environmental responsibility, and fair labour standards. From recycled sterling silver to conflict-free, natural gemstones, every material is chosen with care.\n\nBecause true luxury begins with integrity, and every beautiful piece deserves an equally beautiful origin.",
+        "title_2": "Designed Beyond Seasons & Created Beyond Trends!",
+        "desc_2": "We don't believe jewellery should follow seasons or trends. Instead, we create timeless collections designed to move effortlessly through every chapter of your life. By choosing enduring silhouettes over fleeting fashion, we encourage mindful purchasing and reduce unnecessary consumption.\n\nEach piece is carefully handcrafted using traditional jewellery-making techniques, where patience, precision, and human craftsmanship take priority over mass production.\n\nFor us, sustainability means creating fewer pieces, but creating them exceptionally well.",
+        "title_3": "Behind Every Piece Are Hands That Matter",
+        "desc_3": "Craftsmanship has always been, and will always remain, deeply human. Behind every collection is a community of talented artisans whose craftsmanship transforms raw materials into meaningful heirlooms. As a family-run business, we are committed to maintaining respectful partnerships built on fairness, dignity, and long-term relationships. Every workshop we collaborate with shares our belief that exceptional craftsmanship can only exist when people are valued, supported, and empowered.",
+        "title_4": "Thoughtful Packaging for Beautiful Beginnings",
+        "desc_4": "The journey of conscious craftsmanship doesn't end with the jewellery itself.\n\nOur packaging has been carefully designed to protect every piece while reducing unnecessary waste. We use responsibly sourced, recyclable, and FSC-certified materials wherever possible, creating elegant packaging that reflects the same care as the jewellery inside.\n\nFrom the first sketch to the final unboxing, every detail is considered with longevity, simplicity, and sustainability in mind."
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sustainability"
+  ]
+}

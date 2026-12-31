@@ -1,0 +1,1247 @@
+{%- comment -%}
+  PDP E-Gift Card Section - Exact Luxury Match to "The Art of Giving" Reference Design
+  Features:
+  - High-resolution travertine plinth, gift box & gold ribbon card showcase
+  - Editorial header: "— THE ART OF GIVING —" & "A Gift They'll Always Treasure"
+  - 4 Denomination cards with custom tier subtitles (£25 "A LITTLE JOY", £50 "A SPECIAL TREAT", £75 "A BIGGER SMILE", £100 "THE FULL EXPERIENCE") and checkmark badge
+  - Interactive "Make it a gift" accordion with recipient fields (name, email, message, date)
+  - Satin gold CTA button: "GIFT SOMEONE BEAUTIFUL →" with AJAX mini-cart drawer integration
+  - 3 Trust features with vertical dividers (Valid for 12 months, Instant delivery, A thoughtful gift)
+  - Calligraphic handwritten sign-off: "Because the most beautiful gifts are the ones they choose themselves."
+  - 100% responsive for desktop, tablet, and mobile
+{%- endcomment -%}
+
+{%- assign gift_card_product = section.settings.gift_card_product -%}
+{%- if gift_card_product == blank -%}
+  {%- assign gift_card_product = all_products['e-gift-card'] -%}
+{%- endif -%}
+{%- if gift_card_product == blank -%}
+  {%- for p in collections.all.products -%}
+    {%- if p.handle == 'e-gift-card' -%}
+      {%- assign gift_card_product = p -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- assign gift_card_handle = gift_card_product.handle | default: 'e-gift-card' -%}
+
+{%- comment -%} Do not display on the gift card PDP itself to avoid duplicate forms {%- endcomment -%}
+{%- if template.name == 'product' and product.handle == gift_card_handle -%}
+  {%- assign is_gift_card_page = true -%}
+{%- else -%}
+  {%- assign is_gift_card_page = false -%}
+{%- endif -%}
+
+{%- unless is_gift_card_page or gift_card_product == blank -%}
+  {%- assign selected_variant = gift_card_product.selected_or_first_available_variant -%}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    #shopify-section-{{ section.id }} {
+      --gc-bg: {{ section.settings.background | default: '#e6dfd8' }};
+      --gc-blend-top: {{ section.settings.blend_color_top | default: '#e6dfd8' }};
+      --gc-blend-bottom: {{ section.settings.blend_color_bottom | default: '#e6dfd8' }};
+      --gc-text-dark: #231F1C;
+      --gc-text-muted: #6B5E52;
+      --gc-gold: #8E6833;
+      --gc-gold-light: #A8824D;
+      --gc-gold-dark: #7E5926;
+      --gc-border: rgba(220, 210, 195, 0.85);
+      --gc-divider: rgba(220, 210, 195, 0.7);
+      --gc-card-bg: rgba(255, 255, 255, 0.88);
+      --gc-card-hover: #FFFFFF;
+      --gc-pt: {{ section.settings.padding_top | default: 64 }}px;
+      --gc-pb: {{ section.settings.padding_bottom | default: 84 }}px;
+    }
+
+    .pdp-gc-wrapper {
+      position: relative;
+      background: var(--gc-bg, #e6dfd8);
+      padding-top: var(--gc-pt);
+      padding-bottom: var(--gc-pb);
+      color: var(--gc-text-dark);
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* 4K Panoramic Background Layer */
+    .pdp-gc-bg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .pdp-gc-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left center;
+      display: block;
+    }
+
+    /* Multi-stop Seamless Edge Fades - 100% Blended into #e6dfd8 */
+    .pdp-gc-edge-fade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .pdp-gc-edge-fade--top {
+      top: 0;
+      height: clamp(65px, 8vw, 110px);
+      background: linear-gradient(
+        180deg,
+        var(--gc-blend-top, #e6dfd8) 0%,
+        rgba(230, 223, 216, 0.95) 25%,
+        rgba(230, 223, 216, 0.6) 55%,
+        rgba(230, 223, 216, 0.2) 80%,
+        transparent 100%
+      );
+    }
+
+    .pdp-gc-edge-fade--bottom {
+      bottom: 0;
+      height: clamp(65px, 8vw, 110px);
+      background: linear-gradient(
+        0deg,
+        var(--gc-blend-bottom, #e6dfd8) 0%,
+        rgba(230, 223, 216, 0.95) 25%,
+        rgba(230, 223, 216, 0.6) 55%,
+        rgba(230, 223, 216, 0.2) 80%,
+        transparent 100%
+      );
+    }
+
+    .pdp-gc-container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 56px);
+      box-sizing: border-box;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Mobile Visual Banner (Hidden on Desktop) */
+    .pdp-gc-mobile-visual-wrap {
+      display: none;
+    }
+
+    /* Main 2-Column Row */
+    .pdp-gc-main-row {
+      display: grid;
+      grid-template-columns: minmax(360px, 1.25fr) minmax(420px, 1fr);
+      align-items: center;
+      gap: clamp(24px, 4vw, 56px);
+      min-height: 600px;
+    }
+
+    /* Left Spacer: keeps the 4K card, travertine plinth & gift box 100% visible */
+    .pdp-gc-visual-spacer {
+      display: block;
+      min-height: 540px;
+    }
+
+    /* Right Column: Configurator & Editorial */
+    .pdp-gc-configurator-col {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      max-width: 560px;
+      width: 100%;
+      margin-left: auto;
+    }
+
+    /* Eyebrow: — THE ART OF GIVING — */
+    .pdp-gc-eyebrow-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pdp-gc-eyebrow-line {
+      width: 28px;
+      height: 1px;
+      background: #C5A880;
+    }
+
+    .pdp-gc-eyebrow {
+      font-family: var(--heading-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gc-gold);
+    }
+
+    /* Title: A Gift They'll Always Treasure */
+    .pdp-gc-title {
+      font-family: var(--heading-font-family, 'Playfair Display', Georgia, serif);
+      font-size: clamp(2rem, 3vw, 2.85rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--gc-text-dark);
+      margin: 0 0 14px 0;
+      letter-spacing: -0.015em;
+    }
+
+    .pdp-gc-title em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    /* Subtitle */
+    .pdp-gc-subtitle {
+      font-family: var(--text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+      font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+      line-height: 1.55;
+      color: var(--gc-text-muted);
+      margin: 0 0 28px 0;
+      max-width: 480px;
+    }
+
+    /* Section Label: CHOOSE A GIFT AMOUNT */
+    .pdp-gc-field-label {
+      display: block;
+      font-family: var(--text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gc-text-dark);
+      margin-bottom: 12px;
+    }
+
+    /* 4-Card Denomination Grid */
+    .pdp-gc-amounts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pdp-gc-amount-btn {
+      position: relative;
+      background: var(--gc-card-bg);
+      border: 1.5px solid var(--gc-border);
+      border-radius: 8px;
+      padding: 16px 8px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 8px rgba(90, 70, 50, 0.03);
+    }
+
+    .pdp-gc-amount-btn:hover {
+      background: var(--gc-card-hover);
+      border-color: #B59872;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(90, 70, 50, 0.08);
+    }
+
+    .pdp-gc-amount-btn.is-active {
+      background: var(--gc-card-hover);
+      border-color: var(--gc-gold);
+      box-shadow: 0 6px 20px rgba(142, 104, 51, 0.14);
+    }
+
+    .pdp-gc-amount-val {
+      font-family: var(--heading-font-family, 'Playfair Display', Georgia, serif);
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--gc-text-dark);
+      line-height: 1.1;
+      margin-bottom: 5px;
+    }
+
+    .pdp-gc-amount-sub {
+      font-family: var(--text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gc-text-muted);
+      line-height: 1.2;
+    }
+
+    /* Checkmark Badge on Active Amount Card */
+    .pdp-gc-check-circle {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 18px;
+      height: 18px;
+      background: var(--gc-gold);
+      color: #FFFFFF;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(142, 104, 51, 0.35);
+      border: 1.5px solid #FFFFFF;
+    }
+
+    .pdp-gc-amount-btn.is-active .pdp-gc-check-circle {
+      display: flex;
+    }
+
+    /* Accordion: Make It A Gift */
+    .pdp-gc-gift-accordion {
+      background: var(--gc-card-bg);
+      border: 1.5px solid var(--gc-border);
+      border-radius: 8px;
+      margin-bottom: 22px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .pdp-gc-gift-accordion:hover {
+      background: var(--gc-card-hover);
+      border-color: #B59872;
+    }
+
+    .pdp-gc-accordion-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      gap: 14px;
+    }
+
+    .pdp-gc-accordion-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pdp-gc-gift-icon {
+      width: 22px;
+      height: 22px;
+      color: var(--gc-gold);
+      flex-shrink: 0;
+    }
+
+    .pdp-gc-accordion-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pdp-gc-accordion-title {
+      font-family: var(--text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gc-text-dark);
+      line-height: 1.25;
+    }
+
+    .pdp-gc-accordion-desc {
+      font-family: var(--text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+      font-size: 11.5px;
+      color: var(--gc-text-muted);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    .pdp-gc-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--gc-text-muted);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .pdp-gc-gift-accordion.is-open .pdp-gc-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Accordion Body: Form Fields */
+    .pdp-gc-accordion-body {
+      display: none;
+      padding: 0 18px 18px 18px;
+      border-top: 1px solid rgba(220, 210, 195, 0.5);
+      margin-top: 4px;
+    }
+
+    .pdp-gc-gift-accordion.is-open .pdp-gc-accordion-body {
+      display: block;
+      animation: pdpGcFadeIn 0.3s ease;
+    }
+
+    @keyframes pdpGcFadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pdp-gc-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .pdp-gc-form-col-full {
+      grid-column: 1 / -1;
+    }
+
+    .pdp-gc-input-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gc-text-dark);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pdp-gc-input,
+    .pdp-gc-textarea {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid var(--gc-border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--gc-text-dark);
+      box-sizing: border-box;
+      transition: border-color 0.2s ease;
+    }
+
+    .pdp-gc-input:focus,
+    .pdp-gc-textarea:focus {
+      outline: none;
+      border-color: var(--gc-gold);
+    }
+
+    .pdp-gc-textarea {
+      min-height: 72px;
+      resize: vertical;
+    }
+
+    /* CTA Button: GIFT SOMEONE BEAUTIFUL → */
+    .pdp-gc-cta-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #A8824D 0%, #8E6833 50%, #7E5926 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 16px 28px;
+      font-family: var(--heading-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(142, 104, 51, 0.25);
+      transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .pdp-gc-cta-btn:hover {
+      background: linear-gradient(135deg, #B28C57 0%, #98723D 50%, #886330 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(142, 104, 51, 0.35);
+    }
+
+    .pdp-gc-cta-btn:active {
+      transform: translateY(0);
+    }
+
+    .pdp-gc-btn-arrow {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.3s ease;
+    }
+
+    .pdp-gc-cta-btn:hover .pdp-gc-btn-arrow {
+      transform: translateX(4px);
+    }
+
+    .pdp-gc-cta-btn.is-loading {
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .pdp-gc-spinner {
+      display: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: pdpGcSpin 0.7s infinite linear;
+    }
+
+    .pdp-gc-cta-btn.is-loading .pdp-gc-spinner {
+      display: inline-block;
+    }
+
+    .pdp-gc-cta-btn.is-loading .pdp-gc-btn-text,
+    .pdp-gc-cta-btn.is-loading .pdp-gc-btn-arrow {
+      display: none;
+    }
+
+    @keyframes pdpGcSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Trust Features Row (3 Columns with vertical dividers) */
+    .pdp-gc-trust-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      padding-top: 18px;
+      border-top: 1px solid var(--gc-divider);
+      margin-bottom: 24px;
+    }
+
+    .pdp-gc-trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 8px;
+    }
+
+    .pdp-gc-trust-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--gc-gold);
+      margin-bottom: 8px;
+      stroke-width: 1.6;
+    }
+
+    .pdp-gc-trust-title {
+      font-family: var(--text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gc-text-dark);
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .pdp-gc-trust-sub {
+      font-family: var(--text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+      font-size: 10.5px;
+      color: var(--gc-text-muted);
+      line-height: 1.25;
+    }
+
+    .pdp-gc-trust-divider {
+      width: 1px;
+      height: 38px;
+      background: var(--gc-divider);
+    }
+
+    /* Calligraphic Handwritten Sign-off */
+    .pdp-gc-quote-wrap {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .pdp-gc-quote {
+      font-family: 'Alex Brush', 'Playfair Display', cursive, serif;
+      font-size: clamp(20px, 1.8vw, 24px);
+      color: #635548;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .pdp-gc-quote-line {
+      width: 48px;
+      height: 1px;
+      background: #C5A880;
+      margin: 10px auto 0;
+    }
+
+    /* Corner Floral Accent */
+    .pdp-gc-corner-flower {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      max-width: 180px;
+      opacity: 0.85;
+      z-index: 1;
+    }
+
+    /* Inline Alerts */
+    .pdp-gc-alert {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+
+    .pdp-gc-alert--error {
+      background: #FDF2F2;
+      border: 1px solid #F8B4B4;
+      color: #9B1C1C;
+    }
+
+    .pdp-gc-alert--success {
+      background: #F3FAF7;
+      border: 1px solid #C4E3C9;
+      color: #276B37;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 990px) {
+      .pdp-gc-bg-layer {
+        display: none;
+      }
+
+      .pdp-gc-mobile-visual-wrap {
+        display: block;
+        width: 100%;
+        max-width: 580px;
+        margin: 0 auto 32px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(90, 70, 50, 0.08);
+      }
+
+      .pdp-gc-mobile-img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .pdp-gc-main-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+        min-height: auto;
+      }
+
+      .pdp-gc-visual-spacer {
+        display: none;
+      }
+
+      .pdp-gc-configurator-col {
+        max-width: 580px;
+        margin: 0 auto;
+      }
+
+      .pdp-gc-corner-flower {
+        display: none;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .pdp-gc-amounts-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .pdp-gc-trust-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .pdp-gc-trust-divider {
+        display: none;
+      }
+
+      .pdp-gc-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <div class="pdp-gc-wrapper" data-section-id="{{ section.id }}">
+    <!-- 4K Studio Scene Background Layer -->
+    <div class="pdp-gc-bg-layer" aria-hidden="true">
+      {%- if section.settings.image_desktop != blank -%}
+        <img
+          src="{{ section.settings.image_desktop | image_url: width: 3400 }}"
+          alt="The Jewellery Store London E-Gift Card Scene"
+          class="pdp-gc-bg-img"
+          loading="eager"
+          fetchpriority="high"
+          width="3440"
+          height="1920"
+        >
+      {%- else -%}
+        <img
+          src="{{ 'pdp-gift-card-4k-backdrop.jpg' | asset_url }}"
+          alt="The Jewellery Store London E-Gift Card Scene"
+          class="pdp-gc-bg-img"
+          loading="eager"
+          fetchpriority="high"
+          width="3440"
+          height="1920"
+        >
+      {%- endif -%}
+    </div>
+
+    <!-- Multi-stop Edge Fades for Seamless Page Blending -->
+    <div class="pdp-gc-edge-fade pdp-gc-edge-fade--top" aria-hidden="true"></div>
+    <div class="pdp-gc-edge-fade pdp-gc-edge-fade--bottom" aria-hidden="true"></div>
+
+    <div class="pdp-gc-container">
+      <!-- On Mobile (< 990px): Visual banner on top -->
+      <div class="pdp-gc-mobile-visual-wrap">
+        {%- if section.settings.image_mobile != blank -%}
+          <img
+            src="{{ section.settings.image_mobile | image_url: width: 1400 }}"
+            alt="The Jewellery Store London E-Gift Card"
+            class="pdp-gc-mobile-img"
+            loading="lazy"
+            width="1699"
+            height="1211"
+          >
+        {%- else -%}
+          <img
+            src="{{ 'pdp-gift-card-4k-mobile.jpg' | asset_url }}"
+            alt="The Jewellery Store London E-Gift Card"
+            class="pdp-gc-mobile-img"
+            loading="lazy"
+            width="1699"
+            height="1211"
+          >
+        {%- endif -%}
+      </div>
+
+      <div class="pdp-gc-main-row">
+        <!-- Desktop Left Spacer: keeps the 4K card, travertine plinth & gift box 100% visible -->
+        <div class="pdp-gc-visual-spacer" aria-hidden="true"></div>
+
+        <!-- Right Column: Interactive Configurator & Content -->
+        <div class="pdp-gc-configurator-col">
+          <form id="pdp-gc-form-{{ section.id }}" class="pdp-gc-form" action="/cart/add" method="post" novalidate>
+            <input type="hidden" name="id" id="pdp-gc-variant-input-{{ section.id }}" value="{{ selected_variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+
+            <!-- Eyebrow: — THE ART OF GIVING — -->
+            <div class="pdp-gc-eyebrow-wrap">
+              <span class="pdp-gc-eyebrow-line"></span>
+              <span class="pdp-gc-eyebrow">{{ section.settings.eyebrow | default: 'THE ART OF GIVING' }}</span>
+              <span class="pdp-gc-eyebrow-line"></span>
+            </div>
+
+            <!-- Title: A Gift They'll Always Treasure -->
+            <h2 class="pdp-gc-title">
+              {{ section.settings.heading | default: "A Gift They'll <em>Always Treasure</em>" }}
+            </h2>
+
+            <!-- Subtitle -->
+            <p class="pdp-gc-subtitle">
+              {{ section.settings.subheading | default: "Let them choose what they love. Our gift cards offer the perfect way to celebrate life's most special moments." }}
+            </p>
+
+            <!-- Denomination Label -->
+            <label class="pdp-gc-field-label">CHOOSE A GIFT AMOUNT</label>
+
+            <!-- 4 Amount Cards -->
+            <div class="pdp-gc-amounts-grid" role="group" aria-label="Gift Card Denominations">
+              {%- for variant in gift_card_product.variants -%}
+                {%- assign v_title = variant.title | remove: '.00' -%}
+                {%- assign v_sub = 'GIFT CARD' -%}
+                {%- if variant.title contains '25' -%}
+                  {%- assign v_sub = 'A LITTLE JOY' -%}
+                {%- elsif variant.title contains '50' -%}
+                  {%- assign v_sub = 'A SPECIAL TREAT' -%}
+                {%- elsif variant.title contains '75' -%}
+                  {%- assign v_sub = 'A BIGGER SMILE' -%}
+                {%- elsif variant.title contains '100' -%}
+                  {%- assign v_sub = 'THE FULL EXPERIENCE' -%}
+                {%- endif -%}
+
+                <button
+                  type="button"
+                  class="pdp-gc-amount-btn{% if forloop.first %} is-active{% endif %}"
+                  data-variant-id="{{ variant.id }}"
+                  data-variant-price="{{ variant.price | money }}"
+                  data-unit-price="{{ variant.price }}"
+                  aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+                >
+                  <span class="pdp-gc-amount-val">{{ v_title }}</span>
+                  <span class="pdp-gc-amount-sub">{{ v_sub }}</span>
+                  <span class="pdp-gc-check-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                </button>
+              {%- endfor -%}
+            </div>
+
+            <!-- Accordion: Make It A Gift -->
+            <div class="pdp-gc-gift-accordion" id="pdp-gc-accordion-{{ section.id }}">
+              <button type="button" class="pdp-gc-accordion-header" id="pdp-gc-accordion-btn-{{ section.id }}" aria-expanded="false">
+                <div class="pdp-gc-accordion-header-left">
+                  <!-- Gift Icon -->
+                  <svg class="pdp-gc-gift-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                    <rect x="2" y="7" width="20" height="5"></rect>
+                    <line x1="12" y1="22" x2="12" y2="7"></line>
+                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                  </svg>
+                  <div class="pdp-gc-accordion-title-wrap">
+                    <span class="pdp-gc-accordion-title">Make it a gift</span>
+                    <span class="pdp-gc-accordion-desc">Add a personal message and we'll send it directly to their inbox (or yours).</span>
+                  </div>
+                </div>
+                <!-- Chevron -->
+                <svg class="pdp-gc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              <div class="pdp-gc-accordion-body" id="pdp-gc-accordion-body-{{ section.id }}">
+                <div class="pdp-gc-form-grid">
+                  <div class="pdp-gc-input-group">
+                    <label for="pdp-gc-name-{{ section.id }}">Recipient Name</label>
+                    <input type="text" id="pdp-gc-name-{{ section.id }}" name="properties[Recipient name]" class="pdp-gc-input" placeholder="e.g. Eleanor">
+                  </div>
+                  <div class="pdp-gc-input-group">
+                    <label for="pdp-gc-email-{{ section.id }}">Recipient Email *</label>
+                    <input type="email" id="pdp-gc-email-{{ section.id }}" name="properties[Recipient email]" class="pdp-gc-input" placeholder="eleanor@example.com">
+                  </div>
+                  <div class="pdp-gc-input-group pdp-gc-form-col-full">
+                    <label for="pdp-gc-msg-{{ section.id }}">Personal Message</label>
+                    <textarea id="pdp-gc-msg-{{ section.id }}" name="properties[Message]" class="pdp-gc-textarea" placeholder="Wishing you unforgettable moments..."></textarea>
+                  </div>
+                  <div class="pdp-gc-input-group pdp-gc-form-col-full">
+                    <label for="pdp-gc-date-{{ section.id }}">Send Date (Optional)</label>
+                    <input type="date" id="pdp-gc-date-{{ section.id }}" name="properties[Send on]" class="pdp-gc-input">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline Alerts -->
+            <div class="pdp-gc-alert pdp-gc-alert--error" id="pdp-gc-error-{{ section.id }}" role="alert"></div>
+            <div class="pdp-gc-alert pdp-gc-alert--success" id="pdp-gc-success-{{ section.id }}" role="alert"></div>
+
+            <!-- CTA Button: GIFT SOMEONE BEAUTIFUL → -->
+            <button type="submit" id="pdp-gc-submit-btn-{{ section.id }}" class="pdp-gc-cta-btn">
+              <span class="pdp-gc-spinner" aria-hidden="true"></span>
+              <span class="pdp-gc-btn-text" id="pdp-gc-btn-label-{{ section.id }}">
+                {{ section.settings.button_text | default: 'GIFT SOMEONE BEAUTIFUL' }}
+              </span>
+              <svg class="pdp-gc-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+
+            <!-- 3 Trust Badges with Dividers -->
+            <div class="pdp-gc-trust-row">
+              <!-- Feature 1: Valid for 12 months -->
+              <div class="pdp-gc-trust-item">
+                <svg class="pdp-gc-trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 3h12l4 6-10 13L2 9z"></path>
+                  <path d="M11 3v6l-4 4"></path>
+                  <path d="M13 3v6l4 4"></path>
+                </svg>
+                <span class="pdp-gc-trust-title">VALID FOR 12 MONTHS</span>
+                <span class="pdp-gc-trust-sub">Flexible & convenient</span>
+              </div>
+
+              <div class="pdp-gc-trust-divider" aria-hidden="true"></div>
+
+              <!-- Feature 2: Instant Delivery -->
+              <div class="pdp-gc-trust-item">
+                <svg class="pdp-gc-trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span class="pdp-gc-trust-title">INSTANT DELIVERY</span>
+                <span class="pdp-gc-trust-sub">By email or post</span>
+              </div>
+
+              <div class="pdp-gc-trust-divider" aria-hidden="true"></div>
+
+              <!-- Feature 3: A Thoughtful Gift -->
+              <div class="pdp-gc-trust-item">
+                <svg class="pdp-gc-trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <span class="pdp-gc-trust-title">A THOUGHTFUL GIFT</span>
+                <span class="pdp-gc-trust-sub">For every occasion</span>
+              </div>
+            </div>
+
+            <!-- Calligraphic Handwritten Sign-off -->
+            {%- if section.settings.quote_text != blank -%}
+              <div class="pdp-gc-quote-wrap">
+                <p class="pdp-gc-quote">“{{ section.settings.quote_text }}”</p>
+                <div class="pdp-gc-quote-line" aria-hidden="true"></div>
+              </div>
+            {%- endif -%}
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const sectionId = {{ section.id | json }};
+      const form = document.getElementById('pdp-gc-form-' + sectionId);
+      if (!form) return;
+
+      const variantInput = document.getElementById('pdp-gc-variant-input-' + sectionId);
+      const amountBtns = form.querySelectorAll('.pdp-gc-amount-btn');
+      const submitBtn = document.getElementById('pdp-gc-submit-btn-' + sectionId);
+      const btnLabel = document.getElementById('pdp-gc-btn-label-' + sectionId);
+      const errorAlert = document.getElementById('pdp-gc-error-' + sectionId);
+      const successAlert = document.getElementById('pdp-gc-success-' + sectionId);
+
+      // Accordion
+      const accordion = document.getElementById('pdp-gc-accordion-' + sectionId);
+      const accordionBtn = document.getElementById('pdp-gc-accordion-btn-' + sectionId);
+      const emailInput = document.getElementById('pdp-gc-email-' + sectionId);
+
+      // 1. Denomination Switching
+      amountBtns.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          amountBtns.forEach(b => {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          this.classList.add('is-active');
+          this.setAttribute('aria-pressed', 'true');
+
+          const variantId = this.getAttribute('data-variant-id');
+          if (variantInput) variantInput.value = variantId;
+
+          clearAlerts();
+        });
+      });
+
+      // 2. Accordion Toggle
+      if (accordion && accordionBtn) {
+        accordionBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          const isOpen = accordion.classList.toggle('is-open');
+          accordionBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          if (isOpen && emailInput) {
+            setTimeout(() => emailInput.focus(), 200);
+          }
+        });
+      }
+
+      // Date limits
+      const dateInput = document.getElementById('pdp-gc-date-' + sectionId);
+      if (dateInput) {
+        const today = new Date();
+        dateInput.min = today.toISOString().split('T')[0];
+        const maxDate = new Date();
+        maxDate.setDate(today.getDate() + 90);
+        dateInput.max = maxDate.toISOString().split('T')[0];
+      }
+
+      function clearAlerts() {
+        if (errorAlert) {
+          errorAlert.style.display = 'none';
+          errorAlert.textContent = '';
+        }
+        if (successAlert) {
+          successAlert.style.display = 'none';
+          successAlert.textContent = '';
+        }
+      }
+
+      function showError(msg) {
+        if (errorAlert) {
+          errorAlert.textContent = msg;
+          errorAlert.style.display = 'block';
+        }
+        if (successAlert) {
+          successAlert.style.display = 'none';
+        }
+      }
+
+      function showSuccess(msg) {
+        if (successAlert) {
+          successAlert.textContent = msg;
+          successAlert.style.display = 'block';
+        }
+        if (errorAlert) {
+          errorAlert.style.display = 'none';
+        }
+      }
+
+      // 3. AJAX Add to Cart & Open Mini-Cart Drawer
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        clearAlerts();
+
+        // Validate recipient email only if accordion is open and email is provided
+        const isAccordionOpen = accordion && accordion.classList.contains('is-open');
+        if (isAccordionOpen && emailInput) {
+          const emailVal = emailInput.value.trim();
+          if (emailVal) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(emailVal)) {
+              showError('Please enter a valid recipient email address.');
+              emailInput.focus();
+              return;
+            }
+          }
+        }
+
+        submitBtn.setAttribute('disabled', 'disabled');
+        submitBtn.classList.add('is-loading');
+
+        try {
+          const formData = new FormData(form);
+          formData.append('sections', 'mini-cart');
+
+          // If accordion is closed, purge empty recipient properties
+          if (!isAccordionOpen) {
+            for (const key of Array.from(formData.keys())) {
+              if (key.startsWith('properties[')) {
+                formData.delete(key);
+              }
+            }
+          } else {
+            // Delete properties with empty strings
+            for (const [key, val] of Array.from(formData.entries())) {
+              if (key.startsWith('properties[') && (!val || !val.toString().trim())) {
+                formData.delete(key);
+              }
+            }
+          }
+
+          const addUrl = (window.themeVariables?.routes?.cartAddUrl || '/cart/add') + '.js';
+          const response = await fetch(addUrl, {
+            method: 'POST',
+            body: formData,
+            headers: {
+              'X-Requested-With': 'XMLHttpRequest'
+            }
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            submitBtn.classList.remove('is-loading');
+
+            if (btnLabel) {
+              btnLabel.textContent = '✓ ADDED TO BAG!';
+            }
+            showSuccess('Gift card added to your bag!');
+
+            // Update Theme Mini-Cart Drawer and Cart Badges
+            try {
+              const cartUrl = (window.themeVariables?.routes?.cartUrl || '/cart') + '.js';
+              const cartRes = await fetch(cartUrl);
+              const cartJson = await cartRes.json();
+              if (data.sections) {
+                cartJson.sections = data.sections;
+              }
+
+              // Update badges
+              document.querySelectorAll('.header__cart-count, [data-cart-count]').forEach(el => {
+                el.textContent = cartJson.item_count;
+              });
+
+              // Dispatch theme events
+              document.documentElement.dispatchEvent(new CustomEvent('cart:updated', {
+                bubbles: true,
+                detail: { cart: cartJson }
+              }));
+
+              document.documentElement.dispatchEvent(new CustomEvent('cart:refresh', {
+                bubbles: true,
+                detail: {
+                  cart: cartJson,
+                  openMiniCart: true
+                }
+              }));
+
+              // Open Mini-Cart Drawer Directly
+              const toggleLink = document.querySelector('a[aria-controls="mini-cart"]');
+              if (toggleLink) {
+                toggleLink.click();
+              } else {
+                const miniCart = document.getElementById('mini-cart');
+                if (miniCart) miniCart.open = true;
+              }
+            } catch (cartErr) {
+              console.warn('Mini cart drawer refresh warning:', cartErr);
+            }
+
+            setTimeout(() => {
+              submitBtn.removeAttribute('disabled');
+              if (btnLabel) {
+                btnLabel.textContent = {{ section.settings.button_text | default: 'GIFT SOMEONE BEAUTIFUL' | json }};
+              }
+            }, 3000);
+
+          } else {
+            submitBtn.classList.remove('is-loading');
+            submitBtn.removeAttribute('disabled');
+
+            let errMessage = 'Could not add gift card to cart. Please try again.';
+            if (data.description) {
+              if (typeof data.description === 'string') {
+                errMessage = data.description;
+              } else if (typeof data.description === 'object') {
+                const vals = Object.values(data.description).flat();
+                if (vals.length > 0) errMessage = vals.join(', ');
+              }
+            } else if (data.message) {
+              errMessage = data.message;
+            }
+            showError(errMessage);
+          }
+        } catch (fetchErr) {
+          submitBtn.classList.remove('is-loading');
+          submitBtn.removeAttribute('disabled');
+          showError('Network error. Please try again.');
+        }
+      });
+    })();
+  </script>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "PDP E-Gift Card Showcase",
+  "class": "shopify-section--pdp-gift-card",
+  "settings": [
+    {
+      "type": "product",
+      "id": "gift_card_product",
+      "label": "Gift Card Product",
+      "info": "Select the E-Gift Card product."
+    },
+    {
+      "type": "header",
+      "content": "Editorial Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "THE ART OF GIVING"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A Gift They'll <em>Always Treasure</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Let them choose what they love. Our gift cards offer the perfect way to celebrate life's most special moments."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Label",
+      "default": "GIFT SOMEONE BEAUTIFUL"
+    },
+    {
+      "type": "text",
+      "id": "quote_text",
+      "label": "Calligraphic Quote",
+      "default": "Because the most beautiful gifts are the ones they choose themselves."
+    },
+    {
+      "type": "header",
+      "content": "Artwork & Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Custom 4K Panoramic Backdrop",
+      "info": "Overrides the built-in 4K luxury travertine & satin ribbon studio scene."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Custom Mobile Artwork",
+      "info": "Overrides the mobile artwork banner."
+    },
+    {
+      "type": "header",
+      "content": "Styling & Colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Section Background",
+      "default": "#e6dfd8"
+    },
+    {
+      "type": "color",
+      "id": "blend_color_top",
+      "label": "Top Edge Blend Color",
+      "default": "#e6dfd8",
+      "info": "Color of the section directly above to blend seamlessly into."
+    },
+    {
+      "type": "color",
+      "id": "blend_color_bottom",
+      "label": "Bottom Edge Blend Color",
+      "default": "#e6dfd8",
+      "info": "Color of the section directly below to blend seamlessly into."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 84
+    }
+  ],
+  "presets": [
+    {
+      "name": "PDP E-Gift Card Showcase"
+    }
+  ]
+}
+{% endschema %}

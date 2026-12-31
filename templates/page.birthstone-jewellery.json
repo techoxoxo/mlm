@@ -1,0 +1,807 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "show_title": false,
+        "page_width": "medium"
+      }
+    },
+    "rich_text_xhHBcM": {
+      "type": "rich-text",
+      "settings": {
+        "subheading": "",
+        "title": "Birthstone Jewellery",
+        "content": "<p>Discover your birth month sparkle with our stunning range of birthstone jewellery! Explore our elegant necklaces, earrings, and rings, each tailored to your birth month. Let your story shine.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "center",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "multi_column_FCFYNa": {
+      "type": "multi-column",
+      "blocks": {
+        "item_NrTpBa": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "January(Garnet)",
+            "link_url": "shopify://collections/januarygarnet",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_yndYwB": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "February(Amethyst)",
+            "link_url": "shopify://collections/februaryamethyst",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_EMK4pq": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "March (Aqua Chalcedony)",
+            "link_url": "shopify://collections/march-aqua-chalcedony",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_XY86P3": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "April (Crystal)",
+            "link_url": "shopify://collections/april-crystal",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_xEaAtb": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "May(Emerald)",
+            "link_url": "shopify://collections/mayemerald",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_pAPQVJ": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "June (Moonstone, Pearl)",
+            "link_url": "shopify://collections/june-moonstone-pearl",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_6aCpRz": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "July(Ruby)",
+            "link_url": "shopify://collections/july-ruby",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_h4CMjU": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "August(Peridot)",
+            "link_url": "shopify://collections/august-peridot",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_kha48D": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "September (Blue Sapphire)",
+            "link_url": "shopify://collections/september-blue-sapphire",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_HAhq6G": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "October(Pink Tourmaline)",
+            "link_url": "shopify://collections/october-pink-tourmaline",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_R4MYqN": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "November(Citrine)",
+            "link_url": "shopify://collections/november-citrine",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        },
+        "item_d9khM7": {
+          "type": "item",
+          "settings": {
+            "image_width": 100,
+            "image_border": "rgba(0,0,0,0)",
+            "title": "",
+            "content": "",
+            "link_text": "December(Turquoise)",
+            "link_url": "shopify://collections/december-turquoise",
+            "link_style": "link",
+            "text_alignment": "center",
+            "vertical_alignment": "start"
+          }
+        }
+      },
+      "block_order": [
+        "item_NrTpBa",
+        "item_yndYwB",
+        "item_EMK4pq",
+        "item_XY86P3",
+        "item_xEaAtb",
+        "item_pAPQVJ",
+        "item_6aCpRz",
+        "item_h4CMjU",
+        "item_kha48D",
+        "item_HAhq6G",
+        "item_R4MYqN",
+        "item_d9khM7"
+      ],
+      "name": "Multi-column",
+      "settings": {
+        "reveal_on_scroll": true,
+        "stack_items": true,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "column_alignment": "center",
+        "mobile_item_size": "medium",
+        "desktop_item_size": "medium",
+        "spacing": "tight",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "custom_liquid_birthstone_reorder": {
+      "type": "custom-liquid",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "liquid": "{%- assign current_month_index = 'now' | date: '%m' | minus: 1 -%}\n<style id=\"birthstone-reorder-style\">\n  .shopify-section--featured-collections {\n    display: none !important;\n  }\n</style>\n<style>\n  html {\n    scroll-behavior: smooth;\n  }\n  .shopify-section--featured-collections {\n    scroll-margin-top: 80px;\n  }\n  .shopify-section--multi-column a.multi-column__link {\n    cursor: pointer;\n    transition: color 0.2s ease, opacity 0.2s ease;\n  }\n  .shopify-section--multi-column a.multi-column__link:hover {\n    opacity: 0.7;\n  }\n</style>\n<script>\n  (function() {\n    function setupBirthstonePage() {\n      const monthNames = [\n        \"january\", \"february\", \"march\", \"april\", \"may\", \"june\",\n        \"july\", \"august\", \"september\", \"october\", \"november\", \"december\"\n      ];\n      const multiColumnSection = document.querySelector('.shopify-section--multi-column');\n      const sections = Array.from(document.querySelectorAll('.shopify-section--featured-collections'));\n      if (!multiColumnSection || sections.length === 0) {\n        removeStyle();\n        return;\n      }\n\n      const sectionMap = {};\n      sections.forEach(section => {\n        const heading = section.querySelector('h3.heading');\n        if (heading) {\n          const text = heading.textContent.trim().toLowerCase();\n          monthNames.forEach((month, index) => {\n            if (text.startsWith(month)) {\n              sectionMap[index] = section;\n              section.id = 'month-' + month;\n              section.setAttribute('data-birthstone-month', month);\n            }\n          });\n        }\n      });\n\n      const urlParams = new URLSearchParams(window.location.search);\n      const paramMonth = urlParams.get('month');\n      let currentMonthIndex = -1;\n      if (paramMonth) {\n        currentMonthIndex = monthNames.indexOf(paramMonth.toLowerCase().trim());\n      }\n      if (currentMonthIndex === -1) {\n        currentMonthIndex = {{ current_month_index }};\n      }\n\n      const orderedIndices = [];\n      for (let i = 0; i < 12; i++) {\n        orderedIndices.push((currentMonthIndex + i) % 12);\n      }\n\n      let referenceNode = multiColumnSection;\n      orderedIndices.forEach(index => {\n        const sec = sectionMap[index];\n        if (sec && referenceNode && sec.parentNode) {\n          referenceNode.parentNode.insertBefore(sec, referenceNode.nextSibling);\n          referenceNode = sec;\n        }\n      });\n\n      const monthLinks = multiColumnSection.querySelectorAll('a');\n      monthLinks.forEach(link => {\n        const linkText = (link.textContent || '').trim().toLowerCase();\n        const linkHref = (link.getAttribute('href') || '').toLowerCase();\n\n        let matchedIndex = -1;\n        monthNames.forEach((month, idx) => {\n          if (linkText.startsWith(month) || linkHref.includes(month)) {\n            matchedIndex = idx;\n          }\n        });\n\n        if (matchedIndex !== -1) {\n          const targetMonthName = monthNames[matchedIndex];\n          link.setAttribute('href', '#month-' + targetMonthName);\n\n          link.addEventListener('click', function(e) {\n            e.preventDefault();\n            const targetSection = sectionMap[matchedIndex];\n            if (targetSection) {\n              const header = document.querySelector('store-header') || document.querySelector('.header');\n              const headerHeight = header ? header.offsetHeight : 50;\n              const targetPosition = targetSection.getBoundingClientRect().top + window.pageYOffset - headerHeight - 20;\n\n              window.scrollTo({\n                top: targetPosition,\n                behavior: 'smooth'\n              });\n\n              if (window.history && window.history.pushState) {\n                window.history.pushState(null, null, '#month-' + targetMonthName);\n              }\n            }\n          });\n        }\n      });\n\n      if (window.location.hash) {\n        const hashMonth = window.location.hash.replace('#month-', '').toLowerCase().trim();\n        const hashIndex = monthNames.indexOf(hashMonth);\n        if (hashIndex !== -1 && sectionMap[hashIndex]) {\n          setTimeout(function() {\n            const header = document.querySelector('store-header') || document.querySelector('.header');\n            const headerHeight = header ? header.offsetHeight : 50;\n            const targetPosition = sectionMap[hashIndex].getBoundingClientRect().top + window.pageYOffset - headerHeight - 20;\n            window.scrollTo({\n              top: targetPosition,\n              behavior: 'smooth'\n            });\n          }, 150);\n        }\n      }\n\n      removeStyle();\n    }\n\n    function removeStyle() {\n      const style = document.getElementById('birthstone-reorder-style');\n      if (style) {\n        style.remove();\n      }\n    }\n\n    if (document.readyState === 'loading') {\n      document.addEventListener('DOMContentLoaded', setupBirthstonePage);\n    } else {\n      setupBirthstonePage();\n    }\n  })();\n</script>",
+        "add_vertical_spacing": false,
+        "background_type": "full_width",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "logo_list_xjxLA8": {
+      "type": "logo-list",
+      "blocks": {
+        "logo_zLqgiw": {
+          "type": "logo",
+          "settings": {
+            "link": "shopify://collections/january-garnet"
+          }
+        },
+        "logo_HtxK7P": {
+          "type": "logo",
+          "settings": {
+            "link": "shopify://collections/february-amethyst"
+          }
+        },
+        "logo_qimcQP": {
+          "type": "logo",
+          "settings": {
+            "link": "shopify://collections/march-aqua-chalcedony"
+          }
+        },
+        "logo_HAJjUT": {
+          "type": "logo",
+          "settings": {
+            "link": "shopify://collections/april-crystal"
+          }
+        },
+        "logo_Ata6wz": {
+          "type": "logo",
+          "settings": {
+            "link": "shopify://collections/may-emerald"
+          }
+        },
+        "logo_bbcH8g": {
+          "type": "logo",
+          "settings": {
+            "link": "shopify://collections/june-moonstone-pearl"
+          }
+        },
+        "logo_wLDF4B": {
+          "type": "logo",
+          "settings": {
+            "link": "shopify://collections/july-ruby"
+          }
+        },
+        "logo_KcD3LM": {
+          "type": "logo",
+          "settings": {
+            "link": "shopify://collections/august-peridot"
+          }
+        },
+        "logo_RMMKct": {
+          "type": "logo",
+          "settings": {
+            "link": "shopify://collections/september-blue-sapphire"
+          }
+        },
+        "logo_rp77QH": {
+          "type": "logo",
+          "settings": {
+            "link": "shopify://collections/october-pink-tourmaline"
+          }
+        },
+        "logo_jmCDJM": {
+          "type": "logo",
+          "settings": {
+            "link": "shopify://collections/november-citrine"
+          }
+        },
+        "logo_Gk7JjV": {
+          "type": "logo",
+          "settings": {
+            "link": "shopify://collections/december-turquoise"
+          }
+        },
+        "logo_P6TdM3": {
+          "type": "logo",
+          "settings": {
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_zLqgiw",
+        "logo_HtxK7P",
+        "logo_qimcQP",
+        "logo_HAJjUT",
+        "logo_Ata6wz",
+        "logo_bbcH8g",
+        "logo_wLDF4B",
+        "logo_KcD3LM",
+        "logo_RMMKct",
+        "logo_rp77QH",
+        "logo_jmCDJM",
+        "logo_Gk7JjV",
+        "logo_P6TdM3"
+      ],
+      "disabled": true,
+      "settings": {
+        "reveal_on_scroll": true,
+        "subheading": "",
+        "title": "",
+        "button_text": "",
+        "button_link": "",
+        "stack_logos": true,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)",
+        "logo_background": "rgba(0,0,0,0)"
+      }
+    },
+    "featured_collections_gfUYca": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_cbXGcN": {
+          "type": "collection",
+          "settings": {
+            "collection": "januarygarnet",
+            "label": "",
+            "button_text": "",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_cbXGcN"
+      ],
+      "name": "jan",
+      "settings": {
+        "subheading": "",
+        "title": "January (Garnet)",
+        "content": "",
+        "products_count": 21,
+        "products_per_row": 4,
+        "stack_products": true,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "featured_collections_wKzerU": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_gG6iyz": {
+          "type": "collection",
+          "settings": {
+            "collection": "februaryamethyst",
+            "label": "",
+            "button_text": "",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_gG6iyz"
+      ],
+      "name": "feb",
+      "settings": {
+        "subheading": "",
+        "title": "February (Amethyst)",
+        "content": "",
+        "products_count": 20,
+        "products_per_row": 4,
+        "stack_products": true,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "featured_collections_qpYfCT": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_BPTYWT": {
+          "type": "collection",
+          "settings": {
+            "collection": "march-aqua-chalcedony",
+            "label": "",
+            "button_text": "",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_BPTYWT"
+      ],
+      "name": "march",
+      "settings": {
+        "subheading": "",
+        "title": "March (Aqua Chalcedony)",
+        "content": "",
+        "products_count": 20,
+        "products_per_row": 4,
+        "stack_products": true,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "featured_collections_3whYbn": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_3n7mrb": {
+          "type": "collection",
+          "settings": {
+            "collection": "april-crystal",
+            "label": "",
+            "button_text": "",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_3n7mrb"
+      ],
+      "name": "april",
+      "settings": {
+        "subheading": "",
+        "title": "April (Crystal)",
+        "content": "",
+        "products_count": 22,
+        "products_per_row": 4,
+        "stack_products": true,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "featured_collections_nGRMKc": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_rpbdDe": {
+          "type": "collection",
+          "settings": {
+            "collection": "mayemerald",
+            "label": "",
+            "button_text": "",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_rpbdDe"
+      ],
+      "name": "may",
+      "settings": {
+        "subheading": "",
+        "title": "May (Emerald)",
+        "content": "",
+        "products_count": 20,
+        "products_per_row": 4,
+        "stack_products": true,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "featured_collections_apqy8r": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_YabBXj": {
+          "type": "collection",
+          "settings": {
+            "collection": "june-moonstone-pearl",
+            "label": "",
+            "button_text": "",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_YabBXj"
+      ],
+      "name": "june",
+      "settings": {
+        "subheading": "",
+        "title": "June (Moonstone, Pearl)",
+        "content": "",
+        "products_count": 20,
+        "products_per_row": 4,
+        "stack_products": true,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "featured_collections_Ed3Eic": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_NtqNkW": {
+          "type": "collection",
+          "settings": {
+            "collection": "july-ruby",
+            "label": "",
+            "button_text": "",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_NtqNkW"
+      ],
+      "name": "july",
+      "settings": {
+        "subheading": "",
+        "title": "July (Ruby)",
+        "content": "",
+        "products_count": 20,
+        "products_per_row": 4,
+        "stack_products": true,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "featured_collections_KkxrB3": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_fknr49": {
+          "type": "collection",
+          "settings": {
+            "collection": "august-peridot",
+            "label": "",
+            "button_text": "",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_fknr49"
+      ],
+      "name": "aug",
+      "settings": {
+        "subheading": "",
+        "title": "August (Peridot)",
+        "content": "",
+        "products_count": 20,
+        "products_per_row": 4,
+        "stack_products": true,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "featured_collections_qk6Nni": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_3ikWRJ": {
+          "type": "collection",
+          "settings": {
+            "collection": "september-blue-sapphire",
+            "label": "",
+            "button_text": "",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_3ikWRJ"
+      ],
+      "name": "sept",
+      "settings": {
+        "subheading": "",
+        "title": "September (Blue Sapphire)",
+        "content": "",
+        "products_count": 20,
+        "products_per_row": 4,
+        "stack_products": true,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "featured_collections_FjLjjy": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_wRnL9r": {
+          "type": "collection",
+          "settings": {
+            "collection": "october-pink-tourmaline",
+            "label": "",
+            "button_text": "",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_wRnL9r"
+      ],
+      "name": "oct",
+      "settings": {
+        "subheading": "",
+        "title": "October (Pink Tourmaline)",
+        "content": "",
+        "products_count": 20,
+        "products_per_row": 4,
+        "stack_products": true,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "featured_collections_BkXWPe": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_Bhe7bA": {
+          "type": "collection",
+          "settings": {
+            "collection": "november-citrine",
+            "label": "",
+            "button_text": "",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_Bhe7bA"
+      ],
+      "name": "nov",
+      "settings": {
+        "subheading": "",
+        "title": "November (Citrine)",
+        "content": "",
+        "products_count": 20,
+        "products_per_row": 4,
+        "stack_products": true,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "featured_collections_TAG8Lj": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_LamG3M": {
+          "type": "collection",
+          "settings": {
+            "collection": "december-turquoise",
+            "label": "",
+            "button_text": "",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_LamG3M"
+      ],
+      "name": "dec",
+      "settings": {
+        "subheading": "",
+        "title": "December (Turquoise)",
+        "content": "",
+        "products_count": 20,
+        "products_per_row": 4,
+        "stack_products": true,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "rich_text_LQB9Kw": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<p>Celebrate life’s moments with our <strong>Birthstone Jewellery</strong> collection, a carefully curated range of necklaces, rings and earrings crafted to represent each birth month. Every piece is <strong>designed and handcrafted. </strong>using sterling silver, premium gold vermeil and ethically sourced gemstones, making them meaningful gifts and everyday keepsakes.<a href=\"https://www.thejewellerystorelondon.co.uk/pages/birthstone-jewellery\"> </a></p><p>Whether you’re shopping for a personalised present or choosing a piece that reflects your own story, our collection pairs timeless design with thoughtful materials. Choose a delicate <strong>birthstone pendant</strong> for subtle everyday wear, a sparkling <strong>birthstone ring</strong> to mark a milestone, or elegant <strong>birthstone earrings</strong> to give a loved one something truly personal.</p><p>Each month’s gemstone from Garnet for January to Turquoise for December  is selected for its colour, character and the symbolism people have cherished for generations. We prioritise sustainably sourced stones and durable settings so your jewellery lasts a lifetime.</p><p>Explore by month below or use our gifting filter to find the ideal birthstone present. Enjoy free UK shipping on orders over £75 and secure checkout. Be the first to give (or wear) a birthstone piece that’s handcrafted and made with care.</p><p><em>Shop birthstone jewellery UK personalised, meaningful and made to be treasured.</em></p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "featured_collections_TPhqUQ": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_PLzdyT": {
+          "type": "collection",
+          "settings": {
+            "collection": "all-bracelets-and-bangles",
+            "label": "",
+            "button_text": "",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_PLzdyT"
+      ],
+      "disabled": true,
+      "name": "Featured collections",
+      "settings": {
+        "subheading": "Your title",
+        "title": "Collection",
+        "content": "",
+        "products_count": 8,
+        "products_per_row": 4,
+        "stack_products": true,
+        "show_cta": false,
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_xhHBcM",
+    "multi_column_FCFYNa",
+    "custom_liquid_birthstone_reorder",
+    "logo_list_xjxLA8",
+    "featured_collections_nGRMKc",
+    "featured_collections_gfUYca",
+    "featured_collections_wKzerU",
+    "featured_collections_qpYfCT",
+    "featured_collections_3whYbn",
+    "featured_collections_apqy8r",
+    "featured_collections_Ed3Eic",
+    "featured_collections_KkxrB3",
+    "featured_collections_qk6Nni",
+    "featured_collections_FjLjjy",
+    "featured_collections_BkXWPe",
+    "featured_collections_TAG8Lj",
+    "rich_text_LQB9Kw",
+    "featured_collections_TPhqUQ"
+  ]
+}

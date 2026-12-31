@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_EafDGA": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<h3>Refined Simplicity, Beautifully Matched</h3><p>There is an effortless confidence to sterling silver. Clean, versatile, and quietly luminous, it brings a sense of modern refinement to every jewellery wardrobe. Our Sterling Silver Sets collection pairs complementary pieces to create a cohesive look without taking away from your individual style.</p><p>Discover coordinated combinations of necklaces, earrings, bracelets, and rings, crafted to work beautifully together. From minimal silhouettes for everyday wear to more detailed designs with added presence, each set offers an easy way to create polished jewellery combinations.</p><p>The versatility of silver is what makes it so enduring. Wear an entire set when you want your jewellery to feel beautifully put together, or separate the pieces and style them independently across different outfits. Mix them with existing favourites, layer them with other textures, or let the simplicity of silver speak for itself.</p><p>Created with thoughtful craftsmanship and an emphasis on lasting style, these sets are made for jewellery that becomes part of your everyday life. Whether you are building your own collection or searching for an elegant gift, discover coordinated silver pieces with plenty of room for individuality.</p><p>Keep it polished. Keep it personal. Keep it timeless.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_EafDGA"
+  ]
+}

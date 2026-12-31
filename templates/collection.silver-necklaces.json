@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "show_collection_image": false,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "section_height": "small",
+        "text_width": "fill",
+        "image_text_color": "#ffffff",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 30,
+        "quick_links": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_sort_by": true,
+        "products_per_page": 24,
+        "mobile_products_per_row": "2",
+        "desktop_products_per_row": 4,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_color_swatch": false,
+        "open_first_filter_group": false,
+        "filter_position": "drawer",
+        "promotion_position": "bottom",
+        "promotion_height": "small"
+      }
+    },
+    "rich_text_PDRd4L": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "content": "<h3>Effortless Elegance in Silver</h3><p>There is a reason silver remains a jewellery-box essential. Cool, understated and remarkably versatile, it has the ability to feel contemporary one moment and timeless the next. Our Silver Necklaces collection celebrates that adaptability through designs created for everyday expression.</p><p>Explore delicate chains, refined pendants and more distinctive silhouettes crafted in sterling silver. Whether you prefer a barely-there necklace, a layered combination or a piece with enough presence to stand alone, discover styles that work naturally with the jewellery you already wear.</p><p>Silver makes personal styling wonderfully uncomplicated. It complements different colours and textures, transitions easily from day to evening and gives you the freedom to mix, match and layer without overthinking the result.</p><p>Thoughtfully designed with lasting wear in mind, our silver necklaces bring together clean aesthetics, considered craftsmanship and everyday versatility. Find a piece that becomes part of your routine\u2014a necklace you reach for because it simply feels right.</p><p>Keep it simple. Keep it silver. Keep wearing it.</p>",
+        "button_text": "",
+        "button_link": "",
+        "background_type": "full_width",
+        "text_width": "fill",
+        "text_position": "left",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main",
+    "rich_text_PDRd4L"
+  ]
+}

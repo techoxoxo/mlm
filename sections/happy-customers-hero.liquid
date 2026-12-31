@@ -1,0 +1,204 @@
+<section class="hc-hero" data-section-id="{{ section.id }}">
+  <div class="hc-hero__container">
+    <div class="hc-hero__header">
+      <span class="hc-hero__badge">
+        <svg class="hc-hero__star-icon" viewBox="0 0 24 24" width="16" height="16" fill="#A78B5A">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+        VERIFIED REVIEWS & STORIES
+      </span>
+      
+      <h1 class="hc-hero__title">
+        {{ section.settings.title | default: "Loved by Over 8,000+ Customers" }}
+      </h1>
+      
+      <p class="hc-hero__subtitle">
+        {{ section.settings.subtitle | default: "Discover authentic stories and reviews from our global community of jewellery lovers." }}
+      </p>
+    </div>
+
+    <!-- Trust Stats Grid -->
+    <div class="hc-hero__stats">
+      <div class="hc-hero__stat-card">
+        <div class="hc-hero__stat-rating">
+          <span class="hc-hero__stat-number">4.9</span>
+          <div class="hc-hero__stars">
+            {% for i in (1..5) %}
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="#A78B5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            {% endfor %}
+          </div>
+        </div>
+        <span class="hc-hero__stat-label">Average Customer Rating</span>
+      </div>
+
+      <div class="hc-hero__stat-card">
+        <span class="hc-hero__stat-number">8,000+</span>
+        <span class="hc-hero__stat-label">Happy Jewellery Owners</span>
+      </div>
+
+      <div class="hc-hero__stat-card">
+        <span class="hc-hero__stat-number">100%</span>
+        <span class="hc-hero__stat-label">Recycled Precious Metals</span>
+      </div>
+
+      <div class="hc-hero__stat-card">
+        <span class="hc-hero__stat-number">1 Year</span>
+        <span class="hc-hero__stat-label">Quality & Craft Warranty</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hc-hero {
+    background-color: #faf9f5;
+    padding: 70px 20px 50px 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    text-align: center;
+  }
+
+  .hc-hero__container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hc-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #A78B5A;
+    font-weight: 600;
+    margin-bottom: 16px;
+    background: rgba(167, 139, 90, 0.08);
+    padding: 6px 16px;
+    border-radius: 30px;
+    border: 1px solid rgba(167, 139, 90, 0.2);
+  }
+
+  .hc-hero__title {
+    font-family: 'Italiana', 'Cormorant Garamond', serif;
+    font-size: 42px;
+    line-height: 1.15;
+    color: #111111;
+    margin: 0 0 16px 0;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+  }
+
+  .hc-hero__subtitle {
+    font-family: var(--text-font-family, sans-serif);
+    font-size: 15px;
+    line-height: 1.6;
+    color: #666666;
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+  }
+
+  /* Stats Row */
+  .hc-hero__stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 10px;
+  }
+
+  .hc-hero__stat-card {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 12px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hc-hero__stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  }
+
+  .hc-hero__stat-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .hc-hero__stat-number {
+    font-family: 'Italiana', 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #111111;
+    line-height: 1;
+  }
+
+  .hc-hero__stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .hc-hero__stat-label {
+    font-size: 12px;
+    color: #777777;
+    margin-top: 6px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  @media screen and (max-width: 900px) {
+    .hc-hero {
+      padding: 45px 16px 35px 16px;
+    }
+    .hc-hero__title {
+      font-size: 32px;
+    }
+    .hc-hero__stats {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .hc-hero__stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .hc-hero__stat-number {
+      font-size: 22px;
+    }
+    .hc-hero__stat-label {
+      font-size: 10px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Happy Customers Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Hero Title",
+      "default": "Loved by Over 8,000+ Customers"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Hero Subtitle",
+      "default": "Discover authentic stories and reviews from our global community of jewellery lovers."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Happy Customers Hero"
+    }
+  ]
+}
+{% endschema %}

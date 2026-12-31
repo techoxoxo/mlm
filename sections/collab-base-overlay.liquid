@@ -1,0 +1,210 @@
+{{ 'collab-base.css' | asset_url | stylesheet_tag }}
+
+{% style %}
+  .cb-overlay-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+  }
+  .cb-overlay-{{ section.id }} .cb-campaign-tag {
+    color: {{ section.settings.tag_color }};
+  }
+  .cb-overlay-{{ section.id }} .cb-campaign-heading {
+    color: {{ section.settings.heading_color }};
+  }
+  .cb-overlay-{{ section.id }} .cb-campaign-link {
+    color: {{ section.settings.link_color }};
+  }
+  .cb-overlay-{{ section.id }} .cb-campaign-desc {
+    color: {{ section.settings.desc_color }};
+  }
+  .cb-overlay-{{ section.id }} .cb-campaign-signature {
+    color: {{ section.settings.signature_color }};
+  }
+{% endstyle %}
+
+<div class="cb-section cb-overlay cb-overlay-{{ section.id }}">
+  <div class="cb-campaign-split">
+    
+    <!-- Left Column: The Campaign -->
+    <div class="cb-campaign-col-left">
+      {% if section.settings.left_tag != blank %}
+        <span class="cb-campaign-tag">{{ section.settings.left_tag }}</span>
+      {% endif %}
+      {% if section.settings.left_heading != blank %}
+        <h3 class="cb-campaign-heading">{{ section.settings.left_heading }}</h3>
+      {% endif %}
+      {% if section.settings.left_link_text != blank %}
+        <a href="{{ section.settings.left_link_url | default: '#' }}" class="cb-campaign-link">
+          {{ section.settings.left_link_text }} →
+        </a>
+      {% endif %}
+    </div>
+    
+    <!-- Middle Column: 4 Image Grid -->
+    <div class="cb-campaign-col-middle">
+      <div class="cb-campaign-img-wrap">
+        {% if section.settings.image_1 != blank %}
+          <img src="{{ section.settings.image_1 | img_url: '400x400', crop: 'center' }}" alt="Campaign Image 1" loading="lazy">
+        {% else %}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'cb-placeholder' }}
+        {% endif %}
+      </div>
+      <div class="cb-campaign-img-wrap">
+        {% if section.settings.image_2 != blank %}
+          <img src="{{ section.settings.image_2 | img_url: '400x400', crop: 'center' }}" alt="Campaign Image 2" loading="lazy">
+        {% else %}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'cb-placeholder' }}
+        {% endif %}
+      </div>
+      <div class="cb-campaign-img-wrap">
+        {% if section.settings.image_3 != blank %}
+          <img src="{{ section.settings.image_3 | img_url: '400x400', crop: 'center' }}" alt="Campaign Image 3" loading="lazy">
+        {% else %}
+          {{ 'lifestyle-3' | placeholder_svg_tag: 'cb-placeholder' }}
+        {% endif %}
+      </div>
+      <div class="cb-campaign-img-wrap">
+        {% if section.settings.image_4 != blank %}
+          <img src="{{ section.settings.image_4 | img_url: '400x400', crop: 'center' }}" alt="Campaign Image 4" loading="lazy">
+        {% else %}
+          {{ 'lifestyle-4' | placeholder_svg_tag: 'cb-placeholder' }}
+        {% endif %}
+      </div>
+    </div>
+    
+    <!-- Right Column: Personal Story & Signature -->
+    <div class="cb-campaign-col-right">
+      {% if section.settings.right_tag != blank %}
+        <span class="cb-campaign-tag">{{ section.settings.right_tag }}</span>
+      {% endif %}
+      {% if section.settings.right_description != blank %}
+        <div class="cb-campaign-desc">{{ section.settings.right_description }}</div>
+      {% endif %}
+      {% if section.settings.signature_text != blank %}
+        <div class="cb-campaign-signature">{{ section.settings.signature_text }}</div>
+      {% endif %}
+    </div>
+    
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collab Campaign Split",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f7f4f0"
+    },
+    {
+      "type": "header",
+      "content": "Left Column Settings"
+    },
+    {
+      "type": "text",
+      "id": "left_tag",
+      "label": "Left Column Tag",
+      "default": "THE CAMPAIGN"
+    },
+    {
+      "type": "color",
+      "id": "tag_color",
+      "label": "Tag Color",
+      "default": "#8b624c"
+    },
+    {
+      "type": "text",
+      "id": "left_heading",
+      "label": "Left Column Heading",
+      "default": "A celebration of the ocean's raw beauty."
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#3a322e"
+    },
+    {
+      "type": "text",
+      "id": "left_link_text",
+      "label": "Link Text",
+      "default": "VIEW GALLERY"
+    },
+    {
+      "type": "url",
+      "id": "left_link_url",
+      "label": "Link URL"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link Color",
+      "default": "#8b624c"
+    },
+    {
+      "type": "header",
+      "content": "Middle Gallery Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Gallery Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Gallery Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Gallery Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Gallery Image 4"
+    },
+    {
+      "type": "header",
+      "content": "Right Column Settings"
+    },
+    {
+      "type": "text",
+      "id": "right_tag",
+      "label": "Right Column Tag",
+      "default": "FROM MIRZA"
+    },
+    {
+      "type": "textarea",
+      "id": "right_description",
+      "label": "Right Description Text",
+      "default": "This collection is a love letter to the open road and the shapes it creates. I hope these pieces become a part of your story."
+    },
+    {
+      "type": "color",
+      "id": "desc_color",
+      "label": "Description Color",
+      "default": "#3a322e"
+    },
+    {
+      "type": "text",
+      "id": "signature_text",
+      "label": "Signature Text",
+      "default": "Mirza Grošić"
+    },
+    {
+      "type": "color",
+      "id": "signature_color",
+      "label": "Signature Color",
+      "default": "#8b624c"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collab Campaign Split"
+    }
+  ]
+}
+{% endschema %}
