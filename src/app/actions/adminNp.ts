@@ -175,6 +175,7 @@ export async function creditNpBonanzaAction(form: FormData): Promise<Res> {
  *         false = complimentary start (no direct income, no team business), like a Green Wallet top-up.
  */
 export async function startNpPlanAction(userId: string, amount: number, paid: boolean, masterPassword: string): Promise<Res> {
+  void paid; // every start counts as paid business; kept so existing callers keep working
   return guarded(masterPassword, "np_admin_start_plan", { type: "np_member", id: userId }, async () => {
     const cfg = await loadConfig();
     const { minPackage, maxPackage, packageStep } = cfg.settings;
@@ -188,7 +189,7 @@ export async function startNpPlanAction(userId: string, amount: number, paid: bo
         if (u.role === "admin") throw new Error("Admins cannot hold a package");
         const [m] = await tx.select({ p: npMembers.packageAmount }).from(npMembers).where(eq(npMembers.userId, userId));
         if (m && m.p > 0) throw new Error("This member already has a package");
-        return activatePackageTx(tx, userId, amount, new Date(), { fresh: paid });
+        return activatePackageTx(tx, userId, amount, new Date(), { fresh: true, origin: { kind: "admin", adminId: (await getSession())!.uid, note: "Started by admin without a gateway payment" } });
       }),
     );
     return {

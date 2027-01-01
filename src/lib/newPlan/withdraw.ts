@@ -104,6 +104,6 @@ export const upgradeWithGreenWallet = (userId: string, amount: number, now = new
       const [m] = await tx.select().from(npMembers).where(and(eq(npMembers.userId, userId))).for("update");
       if (!m || Number(m.greenBalance) < amount) throw new Error("Not enough Green Wallet balance");
       await tx.update(npMembers).set({ greenBalance: sql`${npMembers.greenBalance} - ${amount}` }).where(eq(npMembers.userId, userId));
-      return activatePackageTx(tx, userId, amount, now, { fresh: false });
+      return activatePackageTx(tx, userId, amount, now, { fresh: false, origin: { kind: "green_wallet" } });
     }),
   );

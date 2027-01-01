@@ -177,7 +177,7 @@ const paymentCreditWorker = new Worker<PaymentCreditJob>(
       // New income plan: the payment buys a package directly. It never touches the
       // old points wallet or the old slab activation below.
       if (purpose === "np_package") {
-        const r = await activatePackageTx(tx, userId, amountPoints);
+        const r = await activatePackageTx(tx, userId, amountPoints, new Date(), { origin: { kind: "gateway", cryptoTxId: ctx.id } });
         npSponsorId = r.directCredited > 0 ? r.sponsorId : null;
         return null;
       }

@@ -580,6 +580,17 @@ export const npPackages = pgTable(
     userId: uuid("user_id").notNull(),
     amount: integer("amount").notNull(),
     active: boolean("active").notNull().default(true),
+    // How this package was activated (start or top-up):
+    //   gateway      = paid through the payment gateway (crypto_tx_id and gateway_payment_id are then mandatory)
+    //   admin        = started by an admin without a payment (bypass); activated_by holds the admin
+    //   system       = started by the system without a payment (bypass)
+    //   green_wallet = top-up paid from the member's own Green Wallet
+    source: text("source").notNull().default("system"),
+    cryptoTxId: uuid("crypto_tx_id"),
+    gatewayPaymentId: text("gateway_payment_id"),
+    gatewayInfo: jsonb("gateway_info"), // snapshot of the payment at activation time
+    activatedBy: uuid("activated_by"),
+    note: text("note"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => ({ userIdx: index("np_packages_user_idx").on(t.userId) }),

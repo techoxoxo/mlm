@@ -5,7 +5,9 @@ import { capLimit } from "@/lib/newPlan/rules";
 import { Badge, Card, Table, money } from "../ui";
 
 export const dynamic = "force-dynamic";
-const { npMembers, users } = schema;
+const { npMembers, npPackages, users } = schema;
+
+const SOURCE: Record<string, string> = { gateway: "Gateway payment", admin: "Admin bypass", system: "System bypass", green_wallet: "Green Wallet" };
 
 export default async function NpMembers() {
   const cfg = await loadConfig();
@@ -16,11 +18,14 @@ export default async function NpMembers() {
     .where(gt(npMembers.packageAmount, 0))
     .orderBy(desc(npMembers.createdAt))
     .limit(500);
+  const pk = await db.select().from(npPackages).orderBy(npPackages.createdAt);
+  const pkgs = new Map<string, (typeof pk)[number][]>();
+  for (const p of pk) pkgs.set(p.userId, [...(pkgs.get(p.userId) ?? []), p]);
 
   return (
     <Card title={`Members (${rows.length})`} hint="Everyone who has started a plan, with their package, earnings and balances.">
       <Table
-        head={["Member", "Package", "Earned / cap", "Withdrawable", "Green", "Step", "Flags"]}
+        head={["Member", "Package", "Earned / cap", "Withdrawable", "Green", "Step", "Activated by", "Flags"]}
         rows={rows.map(({ m, name, email, serial, frozen }) => {
           const cap = capLimit(m.packageAmount, m.isWorking, cfg.settings);
           return [
@@ -30,6 +35,14 @@ export default async function NpMembers() {
             money(m.incomeBalance),
             money(m.greenBalance),
             m.rewardStep || "–",
+            <div key="a" style={{ fontSize: 12, display: "grid", gap: 3 }}>
+              {(pkgs.get(m.userId) ?? []).map((p) => (
+                <div key={p.id}>
+                  <b>{money(p.amount, 0)}</b> {SOURCE[p.source] ?? p.source}
+                  {p.source === "gateway" && <span className="mono" style={{ color: "var(--faint)" }}> {p.gatewayPaymentId}</span>}
+                </div>
+              ))}
+            </div>,
             <span key="f" style={{ display: "inline-flex", gap: 6, flexWrap: "wrap" }}>
               {m.isWorking && <Badge tone="good">working 5×</Badge>}
               {m.poolEligible && <Badge>pool</Badge>}

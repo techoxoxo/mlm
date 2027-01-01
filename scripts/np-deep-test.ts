@@ -648,3 +648,4 @@ async function main() {
 function pick2<T>(a: T[], n: number): T[] { const c = [...a]; const out: T[] = []; while (out.length < n && c.length) out.push(c.splice(Math.floor(rnd() * c.length), 1)[0]); return out; }
 
 main().catch((e) => { console.error(e); process.exit(2); });
+export {};

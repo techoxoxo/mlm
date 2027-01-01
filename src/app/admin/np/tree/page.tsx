@@ -13,7 +13,7 @@ const { users, npMembers } = schema;
 export default async function AdminTree({ searchParams }: { searchParams: Promise<{ q?: string; root?: string; focus?: string; view?: string }> }) {
   const sp = await searchParams;
   const q = (sp.q ?? "").trim().slice(0, 80);
-  const rootId = /^[0-9a-f-]{36}$/i.test(sp.root ?? "") ? sp.root! : null;
+  const rootParam = /^[0-9a-f-]{36}$/i.test(sp.root ?? "") ? sp.root! : null;
 
   // starting points: top of every tree (no sponsor), or search results
   const picks = await db
@@ -24,6 +24,8 @@ export default async function AdminTree({ searchParams }: { searchParams: Promis
     .orderBy(asc(npMembers.memberNo))
     .limit(30);
 
+  // nothing chosen yet: open the first tree straight away instead of waiting for a click
+  const rootId = rootParam ?? (picks.length === 1 || !q ? picks[0]?.id ?? null : null);
   const list = sp.view === "list";
   const t = rootId ? await loadDownline(rootId, 15) : null;
   const [info] = rootId ? await db.select({ name: users.name, email: users.email }).from(users).where(eq(users.id, rootId)) : [];

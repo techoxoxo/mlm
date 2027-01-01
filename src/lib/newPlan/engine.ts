@@ -23,7 +23,7 @@ import {
   type RewardTier,
 } from "./rules";
 
-const { users, npSettings, npLevelTiers, npRewardTiers, npMembers, npPackages, npLedger, npSpins } = schema;
+const { users, npSettings, npLevelTiers, npRewardTiers, npMembers, npPackages, npLedger, npSpins, cryptoTransactions } = schema;
 
 import { evaluateRewardsTx } from "./rewards";
 import { addLegBusiness, qualifyLevel15 } from "./team";
@@ -41,7 +41,18 @@ export type ActivateResult = { packageId: string; sponsorId: string | null; dire
  * held until the next closing and paid on Monday.
  * Called after a confirmed payment, inside that payment's transaction.
  */
-export async function activatePackageTx(tx: Tx, userId: string, amount: number, now = new Date(), opts: { fresh?: boolean } = {}): Promise<ActivateResult> {
+/**
+ * Every package must say how it was activated. A gateway payment must carry the id of its
+ * completed crypto_transactions row (the transaction id and payment info are stored with the package);
+ * a bypass is either an admin (who is recorded) or the system.
+ */
+export type Activation =
+  | { kind: "gateway"; cryptoTxId: string }
+  | { kind: "admin"; adminId: string; note?: string }
+  | { kind: "system"; note?: string }
+  | { kind: "green_wallet" };
+
+export async function activatePackageTx(tx: Tx, userId: string, amount: number, now = new Date(), opts: { fresh?: boolean; origin: Activation }): Promise<ActivateResult> {
   // fresh=false: money recycled from the member's own Green Wallet. It raises their package and
   // limit, but is not new business, so it pays no direct income and counts for no one's team.
   const fresh = opts.fresh ?? true;
@@ -64,7 +75,25 @@ export async function activatePackageTx(tx: Tx, userId: string, amount: number, 
       ...(before.packageAmount === 0 && amount >= 1000 ? { poolEligible: true } : {}),
     })
     .where(eq(npMembers.userId, userId));
-  const [pkg] = await tx.insert(npPackages).values({ userId, amount }).returning({ id: npPackages.id });
+  const origin = opts.origin;
+  if (!origin) throw new Error("Say how this package was activated (gateway payment or bypass)");
+  let provenance: Partial<typeof npPackages.$inferInsert> = { source: origin.kind };
+  if (origin.kind === "gateway") {
+    const [ct] = await tx.select().from(cryptoTransactions).where(eq(cryptoTransactions.id, origin.cryptoTxId));
+    if (!ct || !ct.paymentId) throw new Error("A gateway activation needs the payment transaction (id and payment id are mandatory)");
+    if (ct.userId !== userId) throw new Error("That payment belongs to a different account");
+    provenance = {
+      source: "gateway",
+      cryptoTxId: ct.id,
+      gatewayPaymentId: ct.paymentId,
+      gatewayInfo: { gateway: ct.gateway, paymentId: ct.paymentId, txHash: ct.txHash, network: ct.network, amountUsdt: ct.amountUsdt, status: ct.status, paidAt: now.toISOString() },
+    };
+  } else if (origin.kind === "admin") {
+    provenance = { source: "admin", activatedBy: origin.adminId, note: origin.note ?? null };
+  } else if (origin.kind === "system") {
+    provenance = { source: "system", note: origin.note ?? null };
+  }
+  const [pkg] = await tx.insert(npPackages).values({ userId, amount, ...provenance }).returning({ id: npPackages.id });
 
   let directCredited = 0;
   let directPayoutOn: string | null = null;
@@ -96,8 +125,9 @@ export async function activatePackageTx(tx: Tx, userId: string, amount: number, 
   return { packageId: pkg.id, sponsorId: user.sponsorId ?? null, directCredited, directPayoutOn };
 }
 
-export const activatePackage = (userId: string, amount: number, now = new Date()) =>
-  withTxRetry(() => db.transaction((tx) => activatePackageTx(tx, userId, amount, now)));
+/** Convenience for scripts and tests: a bypass activation by the system (no payment). */
+export const activatePackage = (userId: string, amount: number, now = new Date(), origin: Activation = { kind: "system", note: "script/test" }) =>
+  withTxRetry(() => db.transaction((tx) => activatePackageTx(tx, userId, amount, now, { origin })));
 
 /* ------------------------------------------------------------------ spin */
 
