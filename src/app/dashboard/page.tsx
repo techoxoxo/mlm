@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { Wallet, Layers, TrendingUp, Users, ArrowUpRight, ArrowDownRight, Zap, Star, Crown, Target } from "lucide-react";
+import { isOldPlanOnly } from "@/lib/newPlan/scope";
 import { getSession } from "@/lib/auth";
 import { getDashboard } from "@/lib/queries";
 import { env } from "@/lib/env";
@@ -134,7 +135,7 @@ export default async function DashboardHome() {
   if (!session) redirect("/login");
   const data = await getDashboard(session.uid);
   if (!data) redirect("/logout");
-  if (data.user.status === "registered") {
+  if (data.user.role === "user" && !(await isOldPlanOnly(session.uid))) {
     const cfg = await loadConfig().catch(() => null);
     if (cfg?.enabled) redirect("/dashboard/new-plan");
   }

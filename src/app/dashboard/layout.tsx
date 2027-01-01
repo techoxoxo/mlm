@@ -40,7 +40,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   // New-plan members never pay the old activation fee, so they must not be
   // stuck on that screen. They get a menu limited to the new plan.
-  if (user.status === "registered" && npOn) {
+  if (npOn && user.role === "user" && !(await isOldPlanOnly(user.id))) {
     const npItems: NavItem[] = [
       npItem,
       { href: "/dashboard/new-plan/team", label: "My team", icon: "users" },

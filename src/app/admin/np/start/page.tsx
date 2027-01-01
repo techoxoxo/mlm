@@ -1,3 +1,4 @@
+import { SearchBox } from "@/components/np/SearchBox";
 import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { loadConfig } from "@/lib/newPlan/core";
@@ -32,10 +33,7 @@ export default async function StartPlan({ searchParams }: { searchParams: Promis
       title={`Members without a plan (${rows.length})`}
       hint={`Only accounts with no plan are listed. Delete removes an account for good, and is refused if anyone joined under it or it holds a package or payment. These people registered but have not bought a package. Pick an amount (${s.minPackage} to ${s.maxPackage}, in steps of ${s.packageStep}) and start their plan. Starting a plan counts as new business and pays their sponsor's direct income, so only do it once you have received the payment.`}
     >
-      <form style={{ marginBottom: 14, display: "flex", gap: 8 }}>
-        <input className="input" name="q" defaultValue={term} placeholder="Search name or email" style={{ maxWidth: 280 }} />
-        <button className="btn" type="submit">Search</button>
-      </form>
+      <SearchBox initial={term} placeholder="Search name or email" maxWidth={280} />
       <Table
         head={["Member", "Joined", "Start plan or delete"]}
         rows={rows.map((u) => [

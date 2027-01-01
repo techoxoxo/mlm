@@ -35,6 +35,7 @@ async function main() {
     await db.delete(users).where(inArray(users.id, old));
   }
   await db.execute(sql`truncate np_pool`);
+  await db.execute(sql`select setval('np_members_member_no_seq', coalesce((select max(member_no) from np_members), 0) + 1, false)`);
   await db.insert(npSettings).values({ id: 1, enabled: true, launchedAt: at("2026-12-01T00:00:00") }).onConflictDoUpdate({ target: npSettings.id, set: { enabled: true, launchedAt: at("2026-12-01T00:00:00") } });
 
   // a completed gateway payment row, so demo gateway activations carry a real transaction id and payment info
@@ -65,7 +66,7 @@ async function main() {
       email: `demo${i}@yopmail.com`, passwordHash: hash,
       name: i === 1 ? "Demo Top Member" : `${first[i % first.length]} ${last[(i * 7) % last.length]}`,
       sponsorId: sp ? ids[sp - 1] : null, referralCode: genReferralCode(), role: "user",
-      status: i < UNSTARTED_FROM ? "active" : "registered", emailVerified: true,
+      status: "registered", emailVerified: true,
       createdAt: new Date(at("2026-12-13T10:00:00").getTime() + i * 3600_000),
     }).returning({ id: users.id });
     ids.push(r.id);

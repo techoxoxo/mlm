@@ -1,3 +1,4 @@
+import { SearchBox } from "@/components/np/SearchBox";
 import { and, asc, eq, ilike, isNull, or, sql } from "drizzle-orm";
 import Link from "next/link";
 import { db, schema } from "@/db";
@@ -34,10 +35,7 @@ export default async function AdminTree({ searchParams }: { searchParams: Promis
   return (
     <div style={stack}>
       <Card title="Team tree" hint="See who sponsored whom, level by level. Search for a member, or start from the top of a tree, then click names to open their teams.">
-        <form style={{ marginBottom: 12, display: "flex", gap: 8 }}>
-          <input className="input" name="q" defaultValue={q} placeholder="Search name, email or referral code" style={{ maxWidth: 300 }} />
-          <button className="btn" type="submit">Search</button>
-        </form>
+        <SearchBox initial={q} placeholder="Search name, email or referral code" maxWidth={300} />
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           {picks.map((p) => (
             <Link key={p.id} href={`/admin/np/tree?root=${p.id}`} className="btn" style={{ fontSize: 12.5, padding: "5px 12px", borderColor: p.id === rootId ? "var(--gold-bright)" : undefined }}>

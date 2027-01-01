@@ -1,3 +1,4 @@
+import { SearchBox } from "@/components/np/SearchBox";
 import { and, desc, eq, ilike, or } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { newPlanUserScope } from "@/lib/newPlan/scope";
@@ -18,10 +19,7 @@ export default async function NpUsers({ searchParams }: { searchParams: Promise<
 
   return (
     <Card title={`Users (${rows.length})`} hint="Everyone on the new plan, including people who registered but have not started a plan yet. Old-plan members are not shown here (see Old plans).">
-      <form style={{ marginBottom: 14, display: "flex", gap: 8 }}>
-        <input className="input" name="q" defaultValue={term} placeholder="Search name, email or referral code" style={{ maxWidth: 300 }} />
-        <button className="btn" type="submit">Search</button>
-      </form>
+      <SearchBox initial={term} placeholder="Search name, email or referral code" maxWidth={300} />
       <Table
         head={["Member", "Referral code", "Joined", "Plan", "Package", "Earned", "Withdrawable"]}
         rows={rows.map((u) => [
