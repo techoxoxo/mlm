@@ -1,7 +1,7 @@
 import type { TreeNode } from "@/lib/newPlan/tree";
 
 const money = (n: number) => `$${n.toLocaleString("en-US")}`;
-const code = (s: number) => `APX-${String(s).padStart(6, "0")}`;
+const code = (s: number) => (s > 0 ? `#${s}` : "not started");
 
 function Node({ n, open }: { n: TreeNode; open: boolean }) {
   const label = (

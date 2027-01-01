@@ -689,7 +689,7 @@ export default async function Landing() {
               ) : (
                 <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
                   <Link href="/login" className="btn lp-login-btn" style={{ padding: "8px 16px", fontSize: 13.5, fontWeight: 700 }}>Log in</Link>
-                  <Link href="/register" className="btn btn-primary landing-nav-auth-btn" style={{ padding: "8px 16px", fontSize: 13.5 }}>Get started</Link>
+                  <Link href="/register" className="btn btn-primary landing-nav-auth-btn" style={{ padding: "9px 18px", fontSize: 14, fontWeight: 800 }}>Create account</Link>
                 </div>
               )}
             </div>

@@ -70,7 +70,7 @@ export default function Manual() {
       <Sec id="week" title="3. What happens each week">
         <p style={p}>You do not need to do any of this. It is here so you know what to expect.</p>
         <ul style={{ ...p, paddingLeft: 22, listStyle: "disc" }}>
-          <li><B>Monday to Friday:</B> members can spin once a day. Salary builds up each weekday for members who reached Reward 1 or higher.</li>
+          <li><B>Monday to Friday, 6:00 AM to 6:00 PM (India time):</B> members can spin once a day, only inside that window. Salary builds up each weekday for members who reached Reward 1 or higher.</li>
           <li><B>Saturday and Sunday:</B> no spins and no income of any kind.</li>
           <li><B>Direct income (5%):</B> earned when a member’s referral buys a package. It is held, then released after the Saturday closing. A sale on Sunday goes to the next closing.</li>
           <li><B>Every night (just after midnight, server time):</B> due payouts are released to members’ balances and the day’s salary is added.</li>

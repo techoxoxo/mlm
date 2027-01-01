@@ -49,8 +49,23 @@ function isUniqueViolation(e: unknown): { constraint?: string } | null {
   return null;
 }
 
-export async function sendOtpAction(email: string): Promise<{ ok: boolean; error?: string }> {
+const OLD_SPONSOR_MESSAGE = "This referral code belongs to a member of the old plans. New members can only join with a referral code from someone on the new plan.";
+
+/** A referral code is usable only if it exists and is not an old-plan-only account. Returns the sponsor id or an error. */
+async function resolveSponsor(ref: string): Promise<{ id: string } | { error: string }> {
+  const sponsor = await db.query.users.findFirst({ where: eq(users.referralCode, ref.trim().toUpperCase()) });
+  if (!sponsor) return { error: "Invalid referral code. Please check your sponsor link or code." };
+  const { isOldPlanOnly } = await import("@/lib/newPlan/scope");
+  if (await isOldPlanOnly(sponsor.id)) return { error: OLD_SPONSOR_MESSAGE };
+  return { id: sponsor.id };
+}
+
+export async function sendOtpAction(email: string, ref?: string): Promise<{ ok: boolean; error?: string }> {
   if (!(await registrationOpen())) return { ok: false, error: ONBOARDING_CLOSED_MESSAGE };
+  if (ref && ref.trim()) {
+    const r = await resolveSponsor(ref);
+    if ("error" in r) return { ok: false, error: r.error };
+  }
   const cleanEmail = String(email || "").trim().toLowerCase();
   if (!cleanEmail || !cleanEmail.includes("@")) {
     return { ok: false, error: "Please enter a valid email address" };
@@ -116,11 +131,9 @@ export async function registerAction(_prev: ActionState, form: FormData): Promis
     if (!ref) {
       return { error: "Referral code is required" };
     }
-    const sponsor = await db.query.users.findFirst({ where: eq(users.referralCode, ref.toUpperCase()) });
-    if (!sponsor) {
-      return { error: "Invalid referral code. Please check your sponsor link or code." };
-    }
-    sponsorId = sponsor.id;
+    const r = await resolveSponsor(ref);
+    if ("error" in r) return { error: r.error };
+    sponsorId = r.id;
   }
 
   const passwordHash = await hashPassword(password);

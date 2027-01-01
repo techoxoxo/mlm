@@ -14,7 +14,7 @@ export default async function StartPlan({ searchParams }: { searchParams: Promis
   const cfg = await loadConfig();
   const s = cfg.settings;
   const rows = await db
-    .select({ id: users.id, name: users.name, email: users.email, serial: users.serialNo, frozen: users.frozen, joined: users.createdAt })
+    .select({ id: users.id, name: users.name, email: users.email, frozen: users.frozen, joined: users.createdAt })
     .from(users)
     .leftJoin(npMembers, eq(npMembers.userId, users.id))
     .where(
@@ -39,7 +39,7 @@ export default async function StartPlan({ searchParams }: { searchParams: Promis
       <Table
         head={["Member", "Joined", "Start plan or delete"]}
         rows={rows.map((u) => [
-          <div key="n"><b>{u.name}</b> <span style={{ color: "var(--faint)" }}>#{u.serial}</span><div style={{ color: "var(--faint)", fontSize: 12 }}>{u.email}</div></div>,
+          <div key="n"><b>{u.name}</b><div style={{ color: "var(--faint)", fontSize: 12 }}>{u.email}</div></div>,
           u.joined ? new Date(u.joined).toLocaleDateString() : "–",
           <StartPlanForm frozen={u.frozen} key="s" userId={u.id} min={s.minPackage} max={s.maxPackage} step={s.packageStep} />,
         ])}

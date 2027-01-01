@@ -556,6 +556,8 @@ export const npRewardTiers = pgTable("np_reward_tiers", {
 
 export const npMembers = pgTable("np_members", {
   userId: uuid("user_id").primaryKey(),
+  // New-plan member number, counted from #1 in the order members joined the plan.
+  memberNo: serial("member_no").notNull(),
   packageAmount: integer("package_amount").notNull().default(0), // total of active packages
   earned: numeric("earned", { precision: 18, scale: 6 }).notNull().default("0"), // counts toward the cap (all but bonanza)
   isWorking: boolean("is_working").notNull().default(false), // permanent once true

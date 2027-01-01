@@ -127,6 +127,13 @@
       "when": 1798750598773,
       "tag": "0017_material_gamma_corps",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1798788582843,
+      "tag": "0018_np_member_no",
+      "breakpoints": true
     }
   ]
 }

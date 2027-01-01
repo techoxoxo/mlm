@@ -21,6 +21,7 @@ function GoldenCoinUSDT({ x, y, r, label }: { x: number; y: number; r: number; l
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <main
+      data-theme="dark"
       style={{
         minHeight: "100vh",
         display: "flex",
@@ -211,7 +212,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
               boxShadow: "0 4px 12px rgba(139,92,246,0.3)",
             }}
           >
-            Register
+            Create account
           </Link>
         </div>
       </header>

@@ -33,12 +33,22 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
 
       <AuthForm mode="login" next={next} />
 
-      <p style={{ color: "#94a3b8", fontSize: 14, marginTop: 20, textAlign: "center" }}>
-        No account?{" "}
-        <Link href="/register" style={{ color: "#a855f7", fontWeight: 700 }}>
-          Create one
-        </Link>
-      </p>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "26px 0 16px", color: "#64748b", fontSize: 12.5, letterSpacing: ".08em", textTransform: "uppercase" }}>
+        <span style={{ flex: 1, height: 1, background: "rgba(148,163,184,.25)" }} />
+        New here?
+        <span style={{ flex: 1, height: 1, background: "rgba(148,163,184,.25)" }} />
+      </div>
+      <Link
+        href="/register"
+        style={{
+          display: "flex", alignItems: "center", justifyContent: "center", width: "100%", padding: "14px 18px", borderRadius: 12,
+          fontSize: 16, fontWeight: 800, color: "#1a1204", textDecoration: "none",
+          background: "linear-gradient(135deg,#ffd35c,#f0a81c)", boxShadow: "0 8px 24px rgba(240,168,28,.28)",
+        }}
+      >
+        Create a new account
+      </Link>
+      <p style={{ color: "#94a3b8", fontSize: 12.5, marginTop: 10, textAlign: "center" }}>Free to join. You need a referral code from your sponsor.</p>
     </>
   );
 }

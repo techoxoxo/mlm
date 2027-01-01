@@ -9,6 +9,7 @@ import { ActivationPaymentScreen } from "@/components/ActivationPaymentScreen";
 import { MockPaymentGate } from "@/components/MockPaymentGate";
 import { loadConfig } from "@/lib/newPlan/core";
 import { NpGuard } from "@/components/np/NpGuard";
+import { isOldPlanOnly } from "@/lib/newPlan/scope";
 
 const items: NavItem[] = [
   { href: "/dashboard", label: "Overview", icon: "dashboard" },
@@ -69,7 +70,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   return (
     <MockPaymentGate>
       <AppShell
-        items={npOn ? [items[0], npItem, ...items.slice(1)] : items}
+        items={npOn && !(await isOldPlanOnly(user.id)) ? [items[0], npItem, ...items.slice(1)] : items}
         title={`Welcome back, ${user.name.split(" ")[0]}`}
         subtitle="Here's how your matrix is growing"
         badge={<span className="pill pill-green tnum">{user.pointsBalance.toLocaleString()} pts</span>}

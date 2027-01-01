@@ -1,7 +1,7 @@
 "use client";
 import { sliceFor } from "@/lib/wheel";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { initiateNpPackageDepositAction } from "@/app/actions/payment";
 import { requestNpWithdrawalAction, spinAction, upgradeWithGreenWalletAction } from "@/app/actions/newPlan";
@@ -45,19 +45,57 @@ function NextSpin({ at, tz }: { at: string; tz?: string }) {
         {box(m, "MIN")}
         {box(x, "SEC")}
       </div>
-      {tz && <div style={{ fontSize: 11, color: "var(--faint)", marginTop: 8 }}>Opens at 00:00 ({tz}) on the next weekday</div>}
+      {tz && <div style={{ fontSize: 11, color: "var(--faint)", marginTop: 8 }}>Spin opens at 6:00 AM ({tz})</div>}
     </div>
   );
 }
 
 
+/** Confetti burst: falls from the top of the screen for a few seconds, then removes itself. */
+function Confetti({ count }: { count: number }) {
+  const [alive, setAlive] = useState(true);
+  useEffect(() => { const t = setTimeout(() => setAlive(false), 5200); return () => clearTimeout(t); }, []);
+  const pieces = useMemo(() => {
+    const colors = ["#ffd35c", "#ff4fa3", "#8ee05a", "#a855f7", "#38bdf8", "#fb923c", "#ffffff"];
+    return Array.from({ length: count }, (_, i) => ({
+      i,
+      left: Math.random() * 100,
+      dx: Math.round((Math.random() - 0.5) * 240),
+      rot: Math.round((Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 720)),
+      delay: Math.random() * 0.9,
+      dur: 2.6 + Math.random() * 1.8,
+      w: 6 + Math.random() * 7,
+      h: 8 + Math.random() * 10,
+      color: colors[i % colors.length],
+      round: Math.random() > 0.7,
+    }));
+  }, [count]);
+  if (!alive) return null;
+  return (
+    <div className="npconf" aria-hidden style={{ position: "fixed", inset: 0, pointerEvents: "none", overflow: "hidden", zIndex: 60 }}>
+      {pieces.map((p) => (
+        <span
+          key={p.i}
+          style={{
+            position: "absolute", top: 0, left: `${p.left}%`, width: p.w, height: p.h, background: p.color,
+            borderRadius: p.round ? "50%" : 2, opacity: 0.95,
+            ["--dx" as string]: `${p.dx}px`, ["--rot" as string]: `${p.rot}deg`,
+            animation: `npfall ${p.dur}s ${p.delay}s cubic-bezier(.3,.6,.4,1) forwards`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 /** The daily spin. The server draws the rate; the wheel only animates to that answer. */
-export function SpinCard({ canSpin, spunToday, hasPackage, weekend, nextSpinAt, timezone }: { canSpin: boolean; spunToday: boolean; hasPackage: boolean; weekend: boolean; nextSpinAt?: string | null; timezone?: string }) {
+export function SpinCard({ canSpin, spunToday, hasPackage, weekend, phase, nextSpinAt, timezone }: { canSpin: boolean; spunToday: boolean; hasPackage: boolean; weekend: boolean; phase?: "weekend" | "before" | "open" | "after"; nextSpinAt?: string | null; timezone?: string }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [rot, setRot] = useState(0);
   const [ease, setEase] = useState("none");
-  const [out, setOut] = useState<{ ok: boolean; text: string; pct?: number; amount?: number; bonus?: boolean } | null>(null);
+  const [out, setOut] = useState<{ ok: boolean; text: string; pct?: number; amount?: number; bonus?: boolean; fresh?: boolean } | null>(null);
+  const [burst, setBurst] = useState(0);
 
   const spin = async () => {
     if (busy) return;
@@ -84,15 +122,17 @@ export function SpinCard({ canSpin, spunToday, hasPackage, weekend, nextSpinAt, 
       pct: d.percent,
       amount: d.credited,
       bonus: !!d.bonus,
+      fresh: !d.alreadyClaimed,
       text: d.alreadyClaimed
         ? `Already spun today: ${d.percent}% ($${d.credited.toFixed(2)}).`
         : `${d.bonus ? "Bonus spin! " : ""}You got ${d.percent}%: $${d.credited.toFixed(2)} added to your balance.${d.cut > 0 ? ` ($${d.cut.toFixed(2)} was over your limit.)` : ""}`,
     });
+    if (!d.alreadyClaimed) setBurst((b) => b + 1);
     setBusy(false);
     router.refresh();
   };
 
-  const label = !hasPackage ? "Buy a package to spin" : weekend ? "No spin on Saturday and Sunday" : spunToday ? "Spun today. Come back on the next weekday" : "Spin now";
+  const label = !hasPackage ? "Buy a package to spin" : weekend ? "No spin on Saturday and Sunday" : spunToday ? "Spun today. Come back on the next weekday" : phase === "before" ? "The spin opens at 6:00 AM" : phase === "after" ? "Today's spin window (6:00 AM to 6:00 PM) is closed. A day you miss earns nothing" : "Spin now";
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
       <div style={{ position: "relative", width: "min(300px, 78vw)", aspectRatio: "1", filter: out?.bonus ? "drop-shadow(0 0 26px rgba(255,200,70,.7))" : "drop-shadow(0 12px 24px rgba(0,0,0,.45))" }}>
@@ -117,16 +157,17 @@ export function SpinCard({ canSpin, spunToday, hasPackage, weekend, nextSpinAt, 
       </div>
       <div style={{ fontSize: 13, color: "var(--muted)", textAlign: "center" }}>{canSpin ? (busy ? "Spinning…" : "Press SPIN to draw today's rate") : label}</div>
       {!canSpin && !busy && nextSpinAt && <NextSpin at={nextSpinAt} tz={timezone} />}
+      {burst > 0 && out?.fresh && <Confetti key={burst} count={out.bonus ? 150 : 100} />}
       {out && out.ok && (
         <div style={{ textAlign: "center", padding: "14px 22px", borderRadius: 16, border: "1.5px solid #ffd35c", background: "linear-gradient(160deg,rgba(255,211,92,.16),rgba(120,40,190,.18))", animation: "nppop .5s cubic-bezier(.2,1.4,.4,1)" }}>
-          <div style={{ fontSize: 12, letterSpacing: ".12em", color: "#ffd35c", fontWeight: 800 }}>{out.bonus ? "BONUS SPIN!" : "TODAY'S REWARD"}</div>
+          <div style={{ fontSize: 12, letterSpacing: ".12em", color: "#ffd35c", fontWeight: 800 }}>{out.fresh ? (out.bonus ? "🎉 BONUS SPIN! 🎉" : "🎉 CONGRATULATIONS! 🎉") : "TODAY'S REWARD"}</div>
           <div style={{ fontSize: 34, fontWeight: 900, color: "#fff" }}>{out.pct}%</div>
           <div style={{ fontSize: 15, color: "#22c55e", fontWeight: 700 }}>+${(out.amount ?? 0).toFixed(2)} added to your balance</div>
           <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 4 }}>{out.text}</div>
         </div>
       )}
       {out && !out.ok && <p style={msgStyle(false)}>{out.text}</p>}
-      <style>{`@keyframes nppop{from{opacity:0;transform:scale(.7) translateY(10px)}to{opacity:1;transform:none}}`}</style>
+      <style>{`@keyframes npfall{0%{transform:translate3d(0,-10vh,0) rotate(0)}100%{transform:translate3d(var(--dx),110vh,0) rotate(var(--rot))}}@media (prefers-reduced-motion:reduce){.npconf{display:none}}@keyframes nppop{from{opacity:0;transform:scale(.7) translateY(10px)}to{opacity:1;transform:none}}`}</style>
     </div>
   );
 }

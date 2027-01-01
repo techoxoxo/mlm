@@ -9,7 +9,7 @@ const { npMembers, users } = schema;
 export default async function NpUsers({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const term = ((await searchParams).q ?? "").trim().slice(0, 80);
   const rows = await db
-    .select({ id: users.id, name: users.name, email: users.email, serial: users.serialNo, code: users.referralCode, frozen: users.frozen, joined: users.createdAt, m: npMembers })
+    .select({ id: users.id, name: users.name, email: users.email, serial: npMembers.memberNo, code: users.referralCode, frozen: users.frozen, joined: users.createdAt, m: npMembers })
     .from(users)
     .leftJoin(npMembers, eq(npMembers.userId, users.id))
     .where(and(newPlanUserScope, term ? or(ilike(users.name, `%${term}%`), ilike(users.email, `%${term}%`), ilike(users.referralCode, `%${term}%`)) : undefined))
@@ -25,7 +25,7 @@ export default async function NpUsers({ searchParams }: { searchParams: Promise<
       <Table
         head={["Member", "Referral code", "Joined", "Plan", "Package", "Earned", "Withdrawable"]}
         rows={rows.map((u) => [
-          <div key="n"><b>{u.name}</b> <span style={{ color: "var(--faint)" }}>#{u.serial}</span><div style={{ color: "var(--faint)", fontSize: 12 }}>{u.email}</div></div>,
+          <div key="n"><b>{u.name}</b> <span style={{ color: "var(--faint)" }}>{u.serial ? `#${u.serial}` : ""}</span><div style={{ color: "var(--faint)", fontSize: 12 }}>{u.email}</div></div>,
           <span key="c" className="mono">{u.code}</span>,
           u.joined ? new Date(u.joined).toLocaleDateString() : "–",
           <span key="p" style={{ display: "inline-flex", gap: 6 }}>

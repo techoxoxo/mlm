@@ -595,6 +595,8 @@ export async function initiateNpPackageDepositAction(
     const { loadConfig } = await import("@/lib/newPlan/core");
     const cfg = await loadConfig();
     if (!cfg.enabled) return { ok: false, error: "The new income plan isn't open yet" };
+    const { isOldPlanOnly } = await import("@/lib/newPlan/scope");
+    if (await isOldPlanOnly(userId)) return { ok: false, error: "The new plan is for new members. Your account stays on the current plans." };
 
     const { minPackage, maxPackage, packageStep } = cfg.settings;
     if (!Number.isInteger(amount) || amount < minPackage || amount > maxPackage || amount % packageStep !== 0) {

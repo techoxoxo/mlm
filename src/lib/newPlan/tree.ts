@@ -14,7 +14,7 @@ export async function loadDownline(rootId: string, maxDepth = 15, limit = 3000) 
       UNION ALL
       SELECT u.id, t.depth + 1 FROM users u JOIN t ON u.sponsor_id = t.id WHERE t.depth < ${maxDepth}
     )
-    SELECT u.id, u.name, u.serial_no AS serial, u.sponsor_id AS "sponsorId", t.depth, u.frozen, u.created_at AS joined,
+    SELECT u.id, u.name, COALESCE(m.member_no, 0) AS serial, u.sponsor_id AS "sponsorId", t.depth, u.frozen, u.created_at AS joined,
            COALESCE(m.package_amount, 0)::int AS pkg, COALESCE(m.is_working, false) AS working, COALESCE(m.reward_step, 0)::int AS step
     FROM t JOIN users u ON u.id = t.id LEFT JOIN np_members m ON m.user_id = u.id
     ORDER BY t.depth, u.created_at
@@ -32,5 +32,5 @@ export async function loadDownline(rootId: string, maxDepth = 15, limit = 3000) 
   const perLevel: number[] = [];
   const active: number[] = [];
   for (const n of nodes.values()) if (n.depth > 0) { perLevel[n.depth - 1] = (perLevel[n.depth - 1] ?? 0) + 1; if (n.pkg > 0) active[n.depth - 1] = (active[n.depth - 1] ?? 0) + 1; }
-  return { root, total: nodes.size - 1, perLevel, active, truncated };
+  return { root, total: Math.max(0, nodes.size - 1), perLevel, active, truncated };
 }

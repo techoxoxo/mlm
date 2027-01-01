@@ -51,7 +51,7 @@ export function AuthForm({ mode, refCode, next, isFirstUser = false }: { mode: "
 
     setSendingOtp(true);
     try {
-      const res = await sendOtpAction(emailInput);
+      const res = await sendOtpAction(emailInput, refInput);
       if (res.ok) {
         setOtpSent(true);
         setOtpCooldown(60);

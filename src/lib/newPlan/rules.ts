@@ -127,14 +127,44 @@ function tzOffsetMs(d: Date, tz: string): number {
   return Date.UTC(g("year"), g("month") - 1, g("day"), g("hour"), g("minute"), g("second")) - Math.floor(d.getTime() / 1000) * 1000;
 }
 
-/** The moment the next spin opens: 00:00 on the next weekday, after today, in the plan's time zone. */
-export function nextSpinInstant(now: Date, tz: string = DEFAULT_SETTINGS.timezone): Date {
-  let key = dateKey(now, tz);
+/** Spins are only possible between these local hours (plan timezone), Monday to Friday: 6:00 AM up to 6:00 PM. */
+export const SPIN_OPEN_HOUR = 6;
+export const SPIN_CLOSE_HOUR = 18;
+
+/** Local hour of day as a fraction (06:30 = 6.5) in the plan timezone. */
+export function localHour(d: Date, tz: string = DEFAULT_SETTINGS.timezone): number {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", hour: "2-digit", minute: "2-digit" }).formatToParts(d);
+  return Number(parts.find((p) => p.type === "hour")!.value) + Number(parts.find((p) => p.type === "minute")!.value) / 60;
+}
+
+/** Where we are in the spin day: weekend, before the window, inside it, or after it. */
+export function spinPhase(d: Date, tz: string = DEFAULT_SETTINGS.timezone): "weekend" | "before" | "open" | "after" {
+  if (!isEarningDay(d, tz)) return "weekend";
+  const h = localHour(d, tz);
+  return h < SPIN_OPEN_HOUR ? "before" : h >= SPIN_CLOSE_HOUR ? "after" : "open";
+}
+
+/** True only inside the daily spin window on a weekday. */
+export const isSpinOpen = (d: Date, tz: string = DEFAULT_SETTINGS.timezone) => spinPhase(d, tz) === "open";
+
+/** The instant the spin window opens on the local calendar day `key` (YYYY-MM-DD). */
+function openingOn(key: string, tz: string): Date {
+  const [y, m, d] = key.split("-").map(Number);
+  const guess = new Date(Date.UTC(y, m - 1, d, SPIN_OPEN_HOUR));
+  return new Date(guess.getTime() - tzOffsetMs(guess, tz));
+}
+
+/**
+ * The next moment a spin opens. Today at 6:00 AM if it is a weekday, not yet 6:00 AM and the member has not spun;
+ * otherwise 6:00 AM on the next weekday.
+ */
+export function nextSpinInstant(now: Date, tz: string = DEFAULT_SETTINGS.timezone, spunToday = false): Date {
+  const today = dateKey(now, tz);
+  if (!spunToday && spinPhase(now, tz) === "before") return openingOn(today, tz);
+  let key = today;
   for (let i = 0; i < 8; i++) {
     key = addDays(key, 1);
-    const [y, m, d] = key.split("-").map(Number);
-    const guess = new Date(Date.UTC(y, m - 1, d));
-    const at = new Date(guess.getTime() - tzOffsetMs(guess, tz));
+    const at = openingOn(key, tz);
     if (isEarningDay(new Date(at.getTime() + 60 * 60 * 1000), tz)) return at;
   }
   return new Date(now.getTime() + 24 * 60 * 60 * 1000);

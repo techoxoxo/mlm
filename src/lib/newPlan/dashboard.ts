@@ -4,7 +4,7 @@ import { loadConfig } from "./core";
 import { getMemberOverview } from "./engine";
 import { countedTeamBusiness } from "./rules";
 
-const { users, npTeamLegs, npLedger, npWithdrawals } = schema;
+const { users, npMembers, npTeamLegs, npLedger, npWithdrawals } = schema;
 
 /** Everything the member's new-plan page needs, in one read. */
 export async function getNpDashboard(userId: string, now = new Date()) {
@@ -22,7 +22,15 @@ export async function getNpDashboard(userId: string, now = new Date()) {
   const rawTotal = legs.reduce((a, l) => a + l.amount, 0);
 
   const [{ directs }] = await db.select({ directs: sql<number>`count(*)::int` }).from(users).where(eq(users.sponsorId, userId));
-  const ledger = await db.select().from(npLedger).where(eq(npLedger.userId, userId)).orderBy(desc(npLedger.createdAt)).limit(25);
+  const ledgerRows = await db
+    .select({ r: npLedger, cpName: users.name, cpSerial: npMembers.memberNo })
+    .from(npLedger)
+    .leftJoin(users, eq(users.id, npLedger.counterpartyId))
+    .leftJoin(npMembers, eq(npMembers.userId, npLedger.counterpartyId))
+    .where(eq(npLedger.userId, userId))
+    .orderBy(desc(npLedger.createdAt))
+    .limit(30);
+  const ledger = ledgerRows.map((x) => ({ ...x.r, cpName: x.cpName ?? null, cpSerial: x.cpSerial ?? null }));
   const withdrawals = await db.select().from(npWithdrawals).where(eq(npWithdrawals.userId, userId)).orderBy(desc(npWithdrawals.createdAt)).limit(10);
 
   const step = overview?.rewardStep ?? 0;

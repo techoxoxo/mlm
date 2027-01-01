@@ -221,6 +221,16 @@ async function main() {
   const spinners = started.filter((u) => u.id !== W.id || true);
   await throws("no spin on Saturday", () => eng.claimSpin(R.id, at("2027-01-09T11:00:00")), /Saturday and Sunday/);
   await throws("no spin on Sunday", () => eng.claimSpin(R.id, at("2027-01-10T11:00:00")), /Saturday and Sunday/);
+  await throws("no spin before 6:00 AM", () => eng.claimSpin(R.id, at("2027-01-04T05:59:00")), /6:00 AM to 6:00 PM/);
+  await throws("no spin at 6:00 PM sharp", () => eng.claimSpin(R.id, at("2027-01-04T18:00:00")), /6:00 AM to 6:00 PM/);
+  await throws("no spin late at night", () => eng.claimSpin(R.id, at("2027-01-04T23:30:00")), /6:00 AM to 6:00 PM/);
+  eq("the spin window opens exactly at 6:00 AM", rules.isSpinOpen(at("2027-01-05T06:00:00")), true);
+  eq("and is still open at 5:59 PM", rules.isSpinOpen(at("2027-01-05T17:59:00")), true);
+  eq("phase before 6 AM", rules.spinPhase(at("2027-01-05T03:00:00")), "before");
+  eq("phase after 6 PM", rules.spinPhase(at("2027-01-05T19:00:00")), "after");
+  eq("next spin from Tuesday 3 AM (not spun) is today 6 AM", rules.nextSpinInstant(at("2027-01-05T03:00:00")).toISOString(), at("2027-01-05T06:00:00").toISOString());
+  eq("next spin after spinning Tuesday is Wednesday 6 AM", rules.nextSpinInstant(at("2027-01-05T11:00:00"), undefined, true).toISOString(), at("2027-01-06T06:00:00").toISOString());
+  eq("next spin from Friday evening is Monday 6 AM", rules.nextSpinInstant(at("2027-01-08T19:00:00")).toISOString(), at("2027-01-11T06:00:00").toISOString());
   await throws("a member with no package cannot spin", () => eng.claimSpin(idle[2].id, day(WEEK1[0])), /Activate a package/);
   const spinLog: { u: string; d: string; r: Any }[] = [];
   const spinRand = mulberry32(777);
@@ -575,7 +585,7 @@ async function main() {
   const ov = await eng.getMemberOverview(idle[7].id);
   eq("a member who never started has no overview (page shows the buy form)", ov, null);
   const sunday = await eng.getMemberOverview(R.id, at("2027-01-17T12:00:00"));
-  check("on Sunday the spin is closed and the next spin is Monday", !sunday.canSpinToday && String(sunday.nextSpinAt).startsWith("2027-01-17T18:30"), sunday.nextSpinAt);
+  check("on Sunday the spin is closed and the next spin is Monday 6 AM", !sunday.canSpinToday && String(sunday.nextSpinAt).startsWith("2027-01-18T00:30"), sunday.nextSpinAt);
 
   /* ------------------------------------------------------------ global invariants */
   step("Global accounting invariants (the books must balance)");

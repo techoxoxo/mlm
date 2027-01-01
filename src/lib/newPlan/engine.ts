@@ -11,7 +11,11 @@ import {
   creditWithCap,
   dateKey,
   isEarningDay,
+  isSpinOpen,
   nextSpinInstant,
+  spinPhase,
+  SPIN_CLOSE_HOUR,
+  SPIN_OPEN_HOUR,
   payoutDateKey,
   rollSpin,
   spinAmount,
@@ -118,6 +122,7 @@ export async function claimSpin(userId: string, now = new Date(), rand: () => nu
       if (!cfg.enabled) throw new Error("The new income plan is not open yet");
       const tz = cfg.settings.timezone;
       if (!isEarningDay(now, tz)) throw new Error("No spin on Saturday and Sunday");
+      if (!isSpinOpen(now, tz)) throw new Error(`Spins are open from ${SPIN_OPEN_HOUR}:00 AM to ${SPIN_CLOSE_HOUR - 12}:00 PM (${tz}) on weekdays`);
 
       const [u] = await tx.select().from(users).where(eq(users.id, userId));
       if (!u || u.frozen) throw new Error("This account cannot spin");
@@ -224,8 +229,9 @@ export async function getMemberOverview(userId: string, now = new Date()) {
     pendingPayout: Number(pending?.total ?? 0),
     rewardStep: m.rewardStep,
     spunToday: !!today,
-    canSpinToday: isEarningDay(now, cfg.settings.timezone) && !today && m.packageAmount > 0,
-    nextSpinAt: !(isEarningDay(now, cfg.settings.timezone) && !today) && m.packageAmount > 0 ? nextSpinInstant(now, cfg.settings.timezone).toISOString() : null,
+    canSpinToday: isSpinOpen(now, cfg.settings.timezone) && !today && m.packageAmount > 0,
+    spinPhase: spinPhase(now, cfg.settings.timezone),
+    nextSpinAt: !(isSpinOpen(now, cfg.settings.timezone) && !today) && m.packageAmount > 0 ? nextSpinInstant(now, cfg.settings.timezone, !!today).toISOString() : null,
     timezone: cfg.settings.timezone,
   };
 }
