@@ -335,15 +335,27 @@ export default async function NewPlanPage() {
       )}
 
       {d.withdrawals.length > 0 && (
-        <Card title="Your withdrawals">
-          <table style={{ width: "100%", fontSize: 13, borderCollapse: "collapse" }}>
-            <thead><tr style={{ textAlign: "left", color: "var(--faint)" }}><th>Requested</th><th>Amount</th><th>Status</th><th>Payout</th><th>Transaction id</th></tr></thead>
-            <tbody>
-              {d.withdrawals.map((w) => (
-                <tr key={w.id}><td>{w.createdAt.toLocaleDateString("en-GB")}</td><td className="tnum">{usd(Number(w.amount))}</td><td>{w.status}</td><td>{w.payoutOn}</td><td style={{ wordBreak: "break-all", fontSize: 12 }}>{w.paidTxId ?? "–"}</td></tr>
-              ))}
-            </tbody>
-          </table>
+        <Card title="Your withdrawals" hint="When a withdrawal is paid, the transaction id of the transfer appears here so you can check it on the blockchain.">
+          <div style={{ overflowX: "auto" }}>
+            <table style={{ width: "100%", fontSize: 13, borderCollapse: "collapse" }}>
+              <thead><tr style={{ textAlign: "left", color: "var(--faint)" }}><th style={{ padding: "4px 8px 8px 0" }}>Requested</th><th>Amount</th><th>You receive</th><th>Status</th><th>Transaction id</th></tr></thead>
+              <tbody>
+                {d.withdrawals.map((w) => {
+                  const label = { pending: "Waiting for approval", approved: "Approved, payment on the way", paid: "Paid", rejected: "Rejected, amount returned" }[w.status as string] ?? w.status;
+                  const color = w.status === "paid" ? "#22c55e" : w.status === "rejected" ? "#f87171" : "#f59e0b";
+                  return (
+                    <tr key={w.id} style={{ borderTop: "1px solid var(--border)" }}>
+                      <td style={{ padding: "9px 8px 9px 0" }}>{w.createdAt.toLocaleDateString("en-GB")}</td>
+                      <td className="tnum">{usd(Number(w.amount))}</td>
+                      <td className="tnum">{usd(Number(w.netAmount))}</td>
+                      <td><span style={{ fontSize: 11.5, fontWeight: 700, padding: "2px 9px", borderRadius: 999, color, border: `1px solid ${color}55`, whiteSpace: "nowrap" }}>{label}</span></td>
+                      <td style={{ wordBreak: "break-all", fontSize: 12 }}>{w.paidTxId ? <code style={{ userSelect: "all" }}>{w.paidTxId}</code> : <span style={{ color: "var(--faint)" }}>{w.status === "rejected" ? "–" : "Shown once paid"}</span>}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </Card>
       )}
     </div>
