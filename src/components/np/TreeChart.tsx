@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { TreeNode } from "@/lib/newPlan/tree";
+import { EmailReveal } from "./EmailReveal";
 
 const code = (s: number) => (s > 0 ? `#${s}` : "not started");
 const money = (n: number) => `$${n.toLocaleString("en-US")}`;
@@ -41,7 +42,7 @@ const CSS = `
 .tc-more{margin-top:6px;font-size:11px;color:var(--faint)}
 `;
 
-function Card({ n, hrefFor, isFocus, hiddenBelow }: { n: TreeNode; hrefFor: (id: string) => string; isFocus: boolean; hiddenBelow: number }) {
+function Card({ n, hrefFor, isFocus, hiddenBelow, showEmail }: { n: TreeNode; hrefFor: (id: string) => string; isFocus: boolean; hiddenBelow: number; showEmail?: boolean }) {
   const active = n.pkg > 0;
   const c = n.frozen ? "#ef4444" : active ? "#22c55e" : "#f59e0b";
   return (
@@ -49,6 +50,7 @@ function Card({ n, hrefFor, isFocus, hiddenBelow }: { n: TreeNode; hrefFor: (id:
       <div className="tc-av" style={{ background: `${c}22`, border: `1px solid ${c}66`, color: c }}>{initials(n.name)}</div>
       <div style={{ fontWeight: 800, fontSize: 13, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{n.name}</div>
       <div style={{ fontSize: 11, color: "var(--faint)" }}>{code(n.serial)}</div>
+      {showEmail && n.email && <EmailReveal email={n.email} />}
       <div style={{ fontSize: 13, fontWeight: 800, marginTop: 4, color: c }}>{n.frozen ? "Frozen" : active ? money(n.pkg) : "No package yet"}</div>
       <div style={{ fontSize: 10.5, color: "var(--muted)", marginTop: 2 }}>
         {n.depth > 0 ? `Level ${n.depth}` : "Top"}{n.working ? " · working" : ""}{n.step > 0 ? ` · step ${n.step}` : ""}
@@ -58,24 +60,24 @@ function Card({ n, hrefFor, isFocus, hiddenBelow }: { n: TreeNode; hrefFor: (id:
   );
 }
 
-function Branch({ n, levels, hrefFor, focusId }: { n: TreeNode; levels: number; hrefFor: (id: string) => string; focusId: string }) {
+function Branch({ n, levels, hrefFor, focusId, showEmail }: { n: TreeNode; levels: number; hrefFor: (id: string) => string; focusId: string; showEmail?: boolean }) {
   const showKids = levels > 0 && n.children.length > 0;
   return (
     <li>
-      <Card n={n} hrefFor={hrefFor} isFocus={n.id === focusId} hiddenBelow={showKids ? 0 : subtreeSize(n)} />
+      <Card n={n} hrefFor={hrefFor} isFocus={n.id === focusId} hiddenBelow={showKids ? 0 : subtreeSize(n)} showEmail={showEmail} />
       {showKids && (
-        <ul>{n.children.map((c) => <Branch key={c.id} n={c} levels={levels - 1} hrefFor={hrefFor} focusId={focusId} />)}</ul>
+        <ul>{n.children.map((c) => <Branch key={c.id} n={c} levels={levels - 1} hrefFor={hrefFor} focusId={focusId} showEmail={showEmail} />)}</ul>
       )}
     </li>
   );
 }
 
 /** A real hierarchy chart: the focused member on top, their team below with connecting lines, `levels` levels deep. */
-export function TreeChart({ focus, levels = 3, hrefFor }: { focus: TreeNode; levels?: number; hrefFor: (id: string) => string }) {
+export function TreeChart({ focus, levels = 3, hrefFor, showEmail = false }: { focus: TreeNode; levels?: number; hrefFor: (id: string) => string; showEmail?: boolean }) {
   return (
     <div style={{ overflowX: "auto", border: "1px solid var(--border)", borderRadius: 16, background: "rgba(255,255,255,.015)", padding: "18px 14px 4px" }}>
       <style>{CSS}</style>
-      <div className="tc"><ul><Branch n={focus} levels={levels} hrefFor={hrefFor} focusId={focus.id} /></ul></div>
+      <div className="tc"><ul><Branch n={focus} levels={levels} hrefFor={hrefFor} focusId={focus.id} showEmail={showEmail} /></ul></div>
     </div>
   );
 }

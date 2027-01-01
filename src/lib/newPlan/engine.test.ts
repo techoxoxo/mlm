@@ -137,7 +137,7 @@ test("rewards, salary, royalty, withdrawal, pool (integration)", { skip: !url },
   s = await mem(S);
   assert.equal(s.green, 10);
   assert.equal(Number((await db.select().from(npPool))[0].balance), 10);
-  await w.markWithdrawalPaid(req.id);
+  await w.markWithdrawalPaid(req.id, "TX-TEST-0001");
   const req2 = await w.requestWithdrawal(S, 50, "wallet-1", NEXT_MON);
   await w.rejectWithdrawal(req2.id, "test");
   assert.equal((await mem(S)).income, 402.5); // refunded in full

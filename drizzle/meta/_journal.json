@@ -141,6 +141,13 @@
       "when": 1798793256512,
       "tag": "0019_np_package_source",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1798797007776,
+      "tag": "0020_np_withdrawal_tx",
+      "breakpoints": true
     }
   ]
 }

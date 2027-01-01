@@ -13,11 +13,18 @@ export async function getNpDashboard(userId: string, now = new Date()) {
   const [me] = await db.select({ name: users.name, referralCode: users.referralCode }).from(users).where(eq(users.id, userId));
 
   const legRows = await db
-    .select({ name: users.name, amount: npTeamLegs.amount })
+    .select({ name: users.name, amount: npTeamLegs.amount, own: npMembers.packageAmount })
     .from(npTeamLegs)
     .innerJoin(users, eq(users.id, npTeamLegs.legId))
+    .leftJoin(npMembers, eq(npMembers.userId, npTeamLegs.legId))
     .where(eq(npTeamLegs.userId, userId));
-  const legs = legRows.map((l) => ({ name: l.name, amount: Number(l.amount) })).sort((a, b) => b.amount - a.amount);
+  const legs = legRows
+    .map((l) => {
+      const amount = Number(l.amount);
+      const own = Math.min(amount, Number(l.own ?? 0));
+      return { name: l.name, amount, own, below: amount - own };
+    })
+    .sort((a, b) => b.amount - a.amount);
   const counted = countedTeamBusiness(legs.map((l) => l.amount), cfg.settings);
   const rawTotal = legs.reduce((a, l) => a + l.amount, 0);
 

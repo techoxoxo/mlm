@@ -1,13 +1,15 @@
 import type { TreeNode } from "@/lib/newPlan/tree";
+import { EmailReveal } from "./EmailReveal";
 
 const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 const code = (s: number) => (s > 0 ? `#${s}` : "not started");
 
-function Node({ n, open }: { n: TreeNode; open: boolean }) {
+function Node({ n, open, showEmail }: { n: TreeNode; open: boolean; showEmail?: boolean }) {
   const label = (
     <span style={{ display: "inline-flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
       <b>{n.name}</b>
       <span style={{ color: "var(--faint)", fontSize: 12 }}>{code(n.serial)}</span>
+      {showEmail && n.email && <EmailReveal email={n.email} compact />}
       {n.depth > 0 && <span style={{ fontSize: 11, color: "var(--muted)", border: "1px solid var(--border)", borderRadius: 999, padding: "1px 8px" }}>Level {n.depth}</span>}
       {n.pkg > 0 ? <span style={{ fontSize: 12, color: "#22c55e", fontWeight: 700 }}>{money(n.pkg)}</span> : <span style={{ fontSize: 12, color: "#f59e0b" }}>no package yet</span>}
       {n.working && <span style={{ fontSize: 11, color: "var(--gold-bright)" }}>working</span>}
@@ -21,14 +23,14 @@ function Node({ n, open }: { n: TreeNode; open: boolean }) {
     <details open={open} style={{ padding: "3px 0" }}>
       <summary style={{ cursor: "pointer", padding: "3px 0" }}>{label}</summary>
       <div style={{ marginLeft: 14, paddingLeft: 12, borderLeft: "1px solid var(--border)" }}>
-        {n.children.map((c) => <Node key={c.id} n={c} open={false} />)}
+        {n.children.map((c) => <Node key={c.id} n={c} open={false} showEmail={showEmail} />)}
       </div>
     </details>
   );
 }
 
-export function TreeView({ root }: { root: TreeNode }) {
-  return <div style={{ fontSize: 13.5 }}><Node n={root} open /></div>;
+export function TreeView({ root, showEmail = false }: { root: TreeNode; showEmail?: boolean }) {
+  return <div style={{ fontSize: 13.5 }}><Node n={root} open showEmail={showEmail} /></div>;
 }
 
 export function LevelTable({ perLevel, active }: { perLevel: number[]; active: number[] }) {

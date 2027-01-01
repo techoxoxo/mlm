@@ -72,11 +72,16 @@ export const approveWithdrawal = (id: string) =>
     }),
   );
 
-export const markWithdrawalPaid = (id: string) =>
+export const markWithdrawalPaid = (id: string, txId: string) =>
   withTxRetry(() =>
     db.transaction(async (tx) => {
+      const ref = (txId ?? "").trim();
+      if (ref.length < 6 || ref.length > 200) throw new Error("Enter the transaction id of the payment you made (at least 6 characters)");
+      const [dup] = await tx.select({ id: npWithdrawals.id }).from(npWithdrawals).where(eq(npWithdrawals.paidTxId, ref));
+      if (dup) throw new Error("That transaction id is already recorded on another withdrawal");
       await lockWithdrawal(tx, id, ["approved"]);
-      await tx.update(npWithdrawals).set({ status: "paid", decidedAt: new Date() }).where(eq(npWithdrawals.id, id));
+      const now = new Date();
+      await tx.update(npWithdrawals).set({ status: "paid", decidedAt: now, paidAt: now, paidTxId: ref }).where(eq(npWithdrawals.id, id));
     }),
   );
 

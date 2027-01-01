@@ -426,9 +426,14 @@ async function main() {
   for (const q of toApprove) await wd.approveWithdrawal(q.id);
   await throws("approving twice is refused", () => wd.approveWithdrawal(toApprove[0].id), /already approved/);
   await throws("rejecting an approved withdrawal is refused", () => wd.rejectWithdrawal(toApprove[0].id, "x"), /already approved/);
-  await throws("paying a pending withdrawal is refused", () => wd.markWithdrawalPaid(toReject[0].id), /already pending/);
-  for (const q of toPay) await wd.markWithdrawalPaid(q.id);
-  await throws("paying twice is refused", () => wd.markWithdrawalPaid(toPay[0].id), /already paid/);
+  await throws("paying a pending withdrawal is refused", () => wd.markWithdrawalPaid(toReject[0].id, "TX-PEND-0001"), /already pending/);
+  await throws("paying without a transaction id is refused", () => wd.markWithdrawalPaid(toPay[0].id, ""), /transaction id/);
+  await throws("a too-short transaction id is refused", () => wd.markWithdrawalPaid(toPay[0].id, "abc"), /transaction id/);
+  for (const [i, q] of toPay.entries()) await wd.markWithdrawalPaid(q.id, `TX-DEEP-${String(i).padStart(4, "0")}`);
+  await throws("paying twice is refused", () => wd.markWithdrawalPaid(toPay[0].id, "TX-DEEP-9999"), /already paid/);
+  if (toPay.length > 1) await throws("the same transaction id cannot be used twice", () => wd.markWithdrawalPaid(toReject[0].id, "TX-DEEP-0000"), /already recorded|already/);
+  const paidRow = (await db.select().from(npWithdrawals).where(deq(npWithdrawals.id, toPay[0].id)))[0];
+  eq("the transaction id is stored on the withdrawal", paidRow.paidTxId, "TX-DEEP-0000");
   const approvedTotal = toApprove.reduce((a, q) => a + q.amount, 0);
   const poolAfter = Number(((await db.select().from(npPool))[0] as Any).balance);
   near("pool reserve grew by exactly 10% of approved withdrawals", poolAfter - poolBefore, approvedTotal * 0.1, 1e-5);

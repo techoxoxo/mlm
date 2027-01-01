@@ -124,10 +124,10 @@ export async function approveNpWithdrawalAction(id: string, masterPassword: stri
   });
 }
 
-export async function markNpWithdrawalPaidAction(id: string, masterPassword: string): Promise<Res> {
+export async function markNpWithdrawalPaidAction(id: string, txId: string, masterPassword: string): Promise<Res> {
   return guarded(masterPassword, "np_mark_withdrawal_paid", { type: "np_withdrawal", id }, async () => {
-    await markWithdrawalPaid(id);
-    return { after: { status: "paid" } };
+    await markWithdrawalPaid(id, txId);
+    return { after: { status: "paid", txId: txId.trim() } };
   });
 }
 

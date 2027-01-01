@@ -279,7 +279,10 @@ export default async function NewPlanPage() {
                 <b style={{ fontSize: 14 }}>Your legs ({d.directs} direct)</b>
                 <span style={{ fontSize: 12.5, color: "var(--faint)" }}>Total {usd(d.rawTotal)} · Counted {usd(d.counted)}</span>
               </div>
-              <div style={{ display: "grid", gap: 10 }}>
+              <p style={{ fontSize: 12.5, color: "var(--muted)", margin: "0 0 12px" }}>
+                Each row is one person you invited directly, with their whole team under them. The amount is <b>their own package plus everything bought below them</b>, so a small account can sit on top of a big team.
+              </p>
+              <div style={{ display: "grid", gap: 12 }}>
                 {d.legs.map((l, i) => {
                   const share = d.rawTotal > 0 ? (l.amount / d.rawTotal) * 100 : 0;
                   const partly = i === 0 && limited;
@@ -288,6 +291,10 @@ export default async function NewPlanPage() {
                       <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 4 }}>
                         <span><b>{l.name}</b>{partly && <span style={{ color: "#f7a21b", marginLeft: 8, fontSize: 11.5 }}>only part counts</span>}</span>
                         <span className="tnum">{usd(l.amount)} <span style={{ color: "var(--faint)" }}>({share.toFixed(0)}%)</span></span>
+                      </div>
+                      <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 6 }}>
+                        Their own package <b>{usd(l.own)}</b> + their team below <b>{usd(l.below)}</b>
+                        {partly && <span style={{ color: "#f7a21b" }}> · only {usd(Math.max(0, d.counted - (d.rawTotal - l.amount)))} of this counts toward your reward</span>}
                       </div>
                       <div style={{ height: 8, borderRadius: 999, background: "rgba(255,255,255,.07)", overflow: "hidden" }}>
                         <div style={{ width: `${Math.max(2, share)}%`, height: "100%", borderRadius: 999, background: partly ? "linear-gradient(90deg,#f7a21b,#f5c542)" : "linear-gradient(90deg,#7c3aed,#db2777)" }} />
@@ -330,10 +337,10 @@ export default async function NewPlanPage() {
       {d.withdrawals.length > 0 && (
         <Card title="Your withdrawals">
           <table style={{ width: "100%", fontSize: 13, borderCollapse: "collapse" }}>
-            <thead><tr style={{ textAlign: "left", color: "var(--faint)" }}><th>Requested</th><th>Amount</th><th>Status</th><th>Payout</th></tr></thead>
+            <thead><tr style={{ textAlign: "left", color: "var(--faint)" }}><th>Requested</th><th>Amount</th><th>Status</th><th>Payout</th><th>Transaction id</th></tr></thead>
             <tbody>
               {d.withdrawals.map((w) => (
-                <tr key={w.id}><td>{w.createdAt.toLocaleDateString("en-GB")}</td><td className="tnum">{usd(Number(w.amount))}</td><td>{w.status}</td><td>{w.payoutOn}</td></tr>
+                <tr key={w.id}><td>{w.createdAt.toLocaleDateString("en-GB")}</td><td className="tnum">{usd(Number(w.amount))}</td><td>{w.status}</td><td>{w.payoutOn}</td><td style={{ wordBreak: "break-all", fontSize: 12 }}>{w.paidTxId ?? "–"}</td></tr>
               ))}
             </tbody>
           </table>

@@ -626,10 +626,13 @@ export const npWithdrawals = pgTable(
     status: npWithdrawalStatus("status").notNull().default("pending"),
     payoutOn: text("payout_on").notNull(), // Monday this request is paid
     note: text("note"),
+    // set when the admin marks it paid: the id of the transfer they made (mandatory for "paid")
+    paidTxId: text("paid_tx_id"),
+    paidAt: timestamp("paid_at", { withTimezone: true }),
     decidedAt: timestamp("decided_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => ({ userIdx: index("np_withdrawals_user_idx").on(t.userId, t.createdAt), statusIdx: index("np_withdrawals_status_idx").on(t.status, t.payoutOn) }),
+  (t) => ({ paidTxIdx: uniqueIndex("np_withdrawals_paid_tx_idx").on(t.paidTxId), userIdx: index("np_withdrawals_user_idx").on(t.userId, t.createdAt), statusIdx: index("np_withdrawals_status_idx").on(t.status, t.payoutOn) }),
 );
 
 // Single row: the pool reserve fed by 10% of every approved withdrawal.

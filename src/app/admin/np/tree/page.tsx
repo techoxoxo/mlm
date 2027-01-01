@@ -28,7 +28,7 @@ export default async function AdminTree({ searchParams }: { searchParams: Promis
   // nothing chosen yet: open the first tree straight away instead of waiting for a click
   const rootId = rootParam ?? (picks.length === 1 || !q ? picks[0]?.id ?? null : null);
   const list = sp.view === "list";
-  const t = rootId ? await loadDownline(rootId, 15) : null;
+  const t = rootId ? await loadDownline(rootId, 15, 3000, true) : null;
   const [info] = rootId ? await db.select({ name: users.name, email: users.email }).from(users).where(eq(users.id, rootId)) : [];
   void sql;
 
@@ -53,10 +53,10 @@ export default async function AdminTree({ searchParams }: { searchParams: Promis
             ))}
           </div>
           <LevelTable perLevel={t.perLevel} active={t.active} />
-          {list ? <TreeView root={t.root} /> : (() => {
+          {list ? <TreeView root={t.root} showEmail /> : (() => {
             const focus = (sp.focus && findNode(t.root!, sp.focus)) || t.root!;
             const hrefFor = (id: string) => `/admin/np/tree?root=${rootId}&focus=${id}`;
-            return (<><Legend /><Crumbs path={pathTo(t.root!, focus.id) ?? []} hrefFor={hrefFor} /><TreeChart focus={focus} levels={3} hrefFor={hrefFor} /></>);
+            return (<><Legend /><Crumbs path={pathTo(t.root!, focus.id) ?? []} hrefFor={hrefFor} /><TreeChart focus={focus} levels={3} hrefFor={hrefFor} showEmail /></>);
           })()}
           {t.truncated && <p style={{ color: "#f59e0b", fontSize: 12.5 }}>Very large team: only the first 3,000 people are shown.</p>}
         </Card>
