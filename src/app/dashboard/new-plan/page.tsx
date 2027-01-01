@@ -58,6 +58,24 @@ const KIND: Record<string, { title: string; icon: typeof Coins; color: string }>
   adjustment: { title: "Adjustment or refund", icon: Coins, color: "#94a3b8" },
 };
 
+/** The income kind, in the words members use: which of the 8 incomes this is. */
+function sourceTag(r: LedgerRow): string | null {
+  switch (r.type) {
+    case "spin_roi": return "MY SPIN · ROI";
+    case "level_income": return `ROI OF ROI · LEVEL ${r.level ?? ""}`.trim();
+    case "direct_income": return "DIRECT INCOME";
+    case "salary": return "SALARY";
+    case "royalty": return "ROYALTY";
+    case "reward": return "REWARD";
+    case "pool": return "POOL";
+    case "bonanza": return "BONANZA";
+    case "withdrawal": return "WITHDRAWAL";
+    case "withdrawal_green": return "GREEN WALLET";
+    case "withdrawal_pool": return "POOL";
+    default: return null;
+  }
+}
+
 function describe(r: LedgerRow, levelPercents: number[], directPercent: number): string {
   switch (r.type) {
     case "direct_income": return `${directPercent}% of the package they bought`;
@@ -88,7 +106,10 @@ function IncomeRow({ r, levelPercents, directPercent }: { r: LedgerRow; levelPer
         <Icon size={18} />
       </span>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontWeight: 700, fontSize: 14 }}>{k.title}</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          <span style={{ fontWeight: 700, fontSize: 14 }}>{k.title}</span>
+          {sourceTag(r) && <span style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: ".06em", padding: "2px 8px", borderRadius: 6, color: k.color, background: `${k.color}1f`, border: `1px solid ${k.color}55` }}>{sourceTag(r)}</span>}
+        </div>
         {r.cpName && (
           <div style={{ fontSize: 13, marginTop: 3 }}>
             <span style={{ color: "var(--faint)" }}>From </span>
@@ -146,9 +167,9 @@ export default async function NewPlanPage() {
       {o && (
         <>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))", gap: 12 }}>
-            <Stat label="Withdrawable" value={usd(o.incomeBalance)} />
-            <Stat label="On hold until Monday" value={usd(o.pendingPayout)} sub="Direct income and salary" />
-            <Stat label="Green Wallet" value={usd(o.greenBalance)} sub="For package top-ups" />
+            <Stat label="Withdrawable" value={usd(o.incomeBalance)} sub="Yours now. You can withdraw this" />
+            <Stat label="Coming on Monday" value={usd(o.pendingPayout)} sub="Already earned. It joins Withdrawable at the Monday payout" />
+            <Stat label="Green Wallet (locked)" value={usd(o.greenBalance)} sub="Saved from your withdrawals. Cannot be withdrawn, only used to top up your package" />
             <Stat label="Your package" value={usd(o.packageAmount)} sub={o.isWorking ? "Working member (5×)" : "Not yet working (2×)"} />
           </div>
 
