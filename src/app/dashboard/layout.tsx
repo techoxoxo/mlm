@@ -43,7 +43,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
   if (npOn && user.role === "user" && !(await isOldPlanOnly(user.id))) {
     const npItems: NavItem[] = [
       npItem,
+      { href: "/dashboard/new-plan/income", label: "Income", icon: "wallet" },
       { href: "/dashboard/new-plan/team", label: "My team", icon: "users" },
+      { href: "/dashboard/new-plan/reports", label: "Reports", icon: "reports" },
       { href: "/dashboard/support", label: "Support", icon: "zap" },
       { href: "/dashboard/security", label: "Security", icon: "settings" },
     ];

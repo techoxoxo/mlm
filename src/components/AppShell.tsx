@@ -6,7 +6,7 @@ import { Logo } from "@/components/Logo";
 import { SideNav, type NavItem } from "@/components/SideNav";
 import { LogoutButton } from "@/components/LogoutButton";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { LogOut, LayoutDashboard, Network, ReceiptText, Layers, Settings, Users, ListChecks, Gift, GitFork, BookOpen, Wallet, Zap, Menu, X } from "lucide-react";
+import { LogOut, LayoutDashboard, Network, ReceiptText, Layers, Settings, Users, ListChecks, Gift, GitFork, BookOpen, Wallet, Zap, Menu, X, FileSpreadsheet } from "lucide-react";
 import { logoutAction } from "@/app/actions/auth";
 import { usePathname } from "next/navigation";
 
@@ -24,6 +24,7 @@ const ICONS: Record<string, typeof LayoutDashboard> = {
   guide: BookOpen,
   wallet: Wallet,
   zap: Zap,
+  reports: FileSpreadsheet,
 };
 
 export function AppShell({

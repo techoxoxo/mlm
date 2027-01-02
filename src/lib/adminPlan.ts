@@ -46,6 +46,7 @@ export const NAV: Record<AdminPlanMode, NavItem[]> = {
     { href: "/admin/np/start", label: "Start a plan", icon: "zap" },
     { href: "/admin/np/pool", label: "Pool & Bonanza", icon: "gift" },
     { href: "/admin/np/income", label: "Income history", icon: "receipt" },
+    { href: "/admin/np/reports", label: "Reports", icon: "reports" },
     { href: "/admin/np/settings", label: "Settings", icon: "settings" },
     { href: "/admin/np/users", label: "Users", icon: "users" },
     { href: "/admin/np/payments", label: "Payments", icon: "wallet" },

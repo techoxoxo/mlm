@@ -8,7 +8,10 @@ import Link from "next/link";
 import { Advanced, Badge, Card, Stat, Table, Todo, grid, money, stack } from "./ui";
 
 export const dynamic = "force-dynamic";
-const { npMembers, npLedger, npWithdrawals, npPool, npSpins } = schema;
+const { npMembers, npLedger, npWithdrawals, npPool, npSpins, npPackages } = schema;
+
+const INCOME = new Set(["spin_roi", "level_income", "direct_income", "salary", "royalty", "reward", "pool", "bonanza"]);
+const NAME: Record<string, string> = { spin_roi: "My spin (ROI)", level_income: "ROI of ROI", direct_income: "Direct income", salary: "Salary", royalty: "Royalty", reward: "Reward", pool: "Pool share", bonanza: "Bonanza" };
 
 export default async function NpOverview() {
   const cfg = await loadConfig();
@@ -25,8 +28,30 @@ export default async function NpOverview() {
   const [wd] = await db.select({ n: sql<number>`count(*)::int`, total: sql<string>`coalesce(sum(${npWithdrawals.amount}),0)` }).from(npWithdrawals).where(eq(npWithdrawals.status, "pending"));
   const [pool] = await db.select().from(npPool).where(eq(npPool.id, 1));
   const [spins] = await db.select({ n: sql<number>`count(*)::int` }).from(npSpins).where(eq(npSpins.claimDate, today));
-  const byType = await db.select({ type: npLedger.type, total: sql<string>`sum(${npLedger.amount})`, cut: sql<string>`sum(${npLedger.cut})`, n: sql<number>`count(*)::int` })
-    .from(npLedger).groupBy(npLedger.type).orderBy(sql`sum(${npLedger.amount}) desc`);
+  const byType = await db.select({
+    type: npLedger.type, total: sql<string>`sum(${npLedger.amount})`, cut: sql<string>`sum(${npLedger.cut})`, n: sql<number>`count(*)::int`,
+    paid: sql<string>`coalesce(sum(case when ${npLedger.releasedAt} is not null then ${npLedger.amount} else 0 end),0)`,
+    held: sql<string>`coalesce(sum(case when ${npLedger.releasedAt} is null then ${npLedger.amount} else 0 end),0)`,
+  }).from(npLedger).groupBy(npLedger.type).orderBy(sql`sum(${npLedger.amount}) desc`);
+
+  // ---- funds: money received, money paid out, what is still owed
+  const pk = await db.select({ source: npPackages.source, total: sql<string>`coalesce(sum(${npPackages.amount}),0)`, n: sql<number>`count(*)::int` }).from(npPackages).groupBy(npPackages.source);
+  const pkg = (src: string) => Number(pk.find((r) => r.source === src)?.total ?? 0);
+  const wds = await db.select({
+    status: npWithdrawals.status, n: sql<number>`count(*)::int`, gross: sql<string>`coalesce(sum(${npWithdrawals.amount}),0)`, net: sql<string>`coalesce(sum(${npWithdrawals.netAmount}),0)`,
+  }).from(npWithdrawals).groupBy(npWithdrawals.status);
+  const wdOf = (st: string) => wds.find((r) => r.status === st);
+  const viaGateway = pkg("gateway");
+  const outside = pkg("admin") + pkg("system"); // started by an admin/system: the company was paid outside the gateway
+  const received = viaGateway + outside;
+  const paidOut = Number(wdOf("paid")?.net ?? 0);
+  const onHand = received - paidOut;
+  const netPct = 100 - cfg.settings.greenWalletPercent - cfg.settings.poolPercent;
+  const queued = Number(wdOf("approved")?.net ?? 0) + Number(wdOf("pending")?.net ?? 0);
+  const owedGross = Number(m.income) + Number(pending?.total ?? 0);
+  const cashNeeded = (owedGross * netPct) / 100 + queued;
+  const surplus = onHand - cashNeeded;
+  const creditedTotal = byType.filter((t) => INCOME.has(t.type)).reduce((a, t) => a + Number(t.total), 0);
 
   const heldCount = Number((await db.select({ n: sql<number>`count(*)::int` }).from(npLedger).where(isNull(npLedger.releasedAt)))[0].n);
   const [approved] = await db.select({ n: sql<number>`count(*)::int` }).from(npWithdrawals).where(eq(npWithdrawals.status, "approved"));
@@ -57,12 +82,54 @@ export default async function NpOverview() {
         </div>
       </Card>
 
+      <Card title="Funds" hint="Money received (through the payment gateway, plus packages an admin started after being paid outside the gateway), what has been paid out, and whether what is still owed to members is covered. Green Wallet top-ups are members' own recycled money, so they are not counted as new money.">
+        <div style={grid}>
+          <Stat label="Money received" value={money(received)} hint={`Gateway ${money(viaGateway)} + outside the gateway ${money(outside)}`} tone="good" />
+          <Stat label="Paid out to members" value={money(paidOut)} hint={`${wdOf("paid")?.n ?? 0} withdrawals paid (the ${netPct}% sent)`} />
+          <Stat label="Funds on hand" value={money(onHand)} hint="Received minus paid out" tone="gold" />
+          <Stat label="Still owed to members" value={money(cashNeeded)} hint={`Cash to send if everyone withdrew all they have earned so far (${netPct}% of ${money(owedGross)}, plus ${money(queued)} already requested)`} tone="warn" />
+          <Stat label={surplus >= 0 ? "Surplus after owed" : "Shortfall"} value={money(Math.abs(surplus))} hint={surplus >= 0 ? "Funds on hand cover everything owed so far" : "Funds on hand do not cover everything owed so far"} tone={surplus >= 0 ? "good" : "warn"} />
+          <Stat label="Pool reserve" value={money(pool?.balance)} hint="10% of approved withdrawals, shared with qualified members" />
+        </div>
+        <div style={{ marginTop: 16 }}>
+          <Table
+            head={["Where packages came from", "Packages", "Amount"]}
+            rows={[
+              ["Gateway payment", pk.find((r) => r.source === "gateway")?.n ?? 0, money(pkg("gateway"))],
+              ["Started by admin (paid outside the gateway)", pk.find((r) => r.source === "admin")?.n ?? 0, money(pkg("admin"))],
+              ["Started by the system (paid outside the gateway)", pk.find((r) => r.source === "system")?.n ?? 0, money(pkg("system"))],
+              ["Green Wallet top-up (members' own recycled money)", pk.find((r) => r.source === "green_wallet")?.n ?? 0, money(pkg("green_wallet"))],
+            ]}
+          />
+        </div>
+        <div style={{ marginTop: 16 }}>
+          <Table
+            head={["Withdrawals", "Count", "Requested", "To send (net)"]}
+            rows={(["pending", "approved", "paid", "rejected"] as const).map((st) => [
+              { pending: "Waiting for approval", approved: "Approved, not paid yet", paid: "Paid", rejected: "Rejected (returned)" }[st],
+              wdOf(st)?.n ?? 0, money(wdOf(st)?.gross), money(wdOf(st)?.net),
+            ])}
+          />
+        </div>
+      </Card>
+
+      <Card title="How income was distributed" hint={`Total credited to members so far: ${money(creditedTotal)}. “In balance” is already released to members, “Held” is waiting for the Monday payout. Nothing leaves the company until a member withdraws.`}>
+        <Table
+          head={["Income", "Entries", "Credited", "Share", "In balance", "Held", "Cut by cap"]}
+          rows={byType.filter((t) => INCOME.has(t.type)).map((t) => [
+            NAME[t.type] ?? t.type, t.n, <b key="c">{money(t.total)}</b>,
+            `${creditedTotal > 0 ? ((Number(t.total) / creditedTotal) * 100).toFixed(1) : "0.0"}%`,
+            money(t.paid), money(t.held), money(t.cut),
+          ])}
+          empty="No income yet"
+        />
+      </Card>
+
       <div style={grid}>
         <Stat label="Active members" value={m.members} hint={`${m.working} are working members`} />
         <Stat label="Packages bought" value={money(m.packages, 0)} />
         <Stat label="Members can withdraw" value={money(m.income)} hint="Total withdrawable balances" />
         <Stat label="Held until payout" value={money(pending?.total)} hint={`${heldCount} entries, released after the Saturday closing`} tone="warn" />
-        <Stat label="Pool reserve" value={money(pool?.balance)} hint="Shared among qualified members" />
         <Stat label="Spins today" value={spins.n} hint={today} />
       </div>
 
